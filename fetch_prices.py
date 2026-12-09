@@ -31,7 +31,8 @@ def fetch_by_date(date_str: str):
         "pageNo": 1,
         "numOfRows": 1000,
         "cond[trd_clcln_ymd::EQ]": date_str,
-        "cond[gds_mclsf_cd::EQ]": "0803",
+        "cond[gds_lclsf_cd::EQ]": "08",  # 과채류 (대분류)
+        "cond[gds_mclsf_cd::EQ]": "03",  # 토마토 (중분류)
     }
     resp = requests.get(API_URL, params=params, timeout=20)
     resp.raise_for_status()
@@ -42,7 +43,23 @@ def fetch_by_date(date_str: str):
         .get("items", {})
         .get("item", [])
     )
+    if isinstance(items, dict):
+        return [items]
     return items if isinstance(items, list) else []
+
+
+def extract_price(r: dict):
+    # 정산정보(avg_prc) 및 경락가(scsbd_prc) 필드 모두 대응
+    for key in ("avg_prc", "scsbd_prc", "max_prc"):
+        val = r.get(key)
+        if val not in (None, "", 0, "0"):
+            try:
+                p = float(val)
+                if p > 0:
+                    return p
+            except (ValueError, TypeError):
+                pass
+    return 0.0
 
 
 def summarize(records):
@@ -50,8 +67,8 @@ def summarize(records):
     prices_10kg = []
 
     for r in records:
+        price = extract_price(r)
         try:
-            price = float(r.get("scsbd_prc", 0))
             qty = float(r.get("unit_qty", 0))
         except (ValueError, TypeError):
             continue
@@ -84,12 +101,14 @@ def main():
     target_date = None
     items = []
 
-    for delta in range(0, 4):
+    for delta in range(0, 5):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
         fetched = fetch_by_date(d)
+        print(f"Checked {d}: {len(fetched)} items")
         if fetched:
             target_date = d
             items = fetched
+            print("Sample item keys:", list(items[0].keys()))
             break
 
     eastern_records = []
