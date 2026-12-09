@@ -1298,6 +1298,81 @@
       </div>
     </section>
 
+    <!-- Section 4: Daily Auto-Synced Preventative Biosecurity & Worker Checklist -->
+    <section class="section" id="biosecurity-section">
+      <h2 class="section-title">
+        <span class="section-num">4</span>
+        인부 출입·작업·퇴근 예방 방역 &amp; 체크리스트 (매일 최신화)
+      </h2>
+      <p class="desc-text" id="biosecurity-meta" style="margin-bottom: 12px;">
+        확진 이후 대응보다 사전 예방(입실 전 차단·작업 중 분리·퇴근 후 소독/환기) 중심으로 오늘 기상과 방역 소식을 반영해 매일 갱신됩니다.
+      </p>
+
+      <div class="path-list" id="biosecurity-list" style="margin-bottom: 16px;">
+        <div class="path-item">
+          <div class="path-icon">사전</div>
+          <div class="path-body">
+            <h3>1. 인부 입실 전 예방: 타 농장 동선 분리 및 보호구 교체 <span class="tag-inline tag-warn">예방 최우선</span></h3>
+            <p id="bio-pre-text">
+              여러 농장을 이동하는 인부는 외부 하우스 접촉 이력이 있을 수 있으므로 출입구를 하나로 통일하고, 재배동 진입 전 농장 전용 작업복·일회용 덧신·장갑으로 갈아입게 합니다. 소독제는 유기물(흙·식물 수액)이 묻어 있으면 효력이 떨어질 수 있으므로 먼저 털어낸 뒤 적용합니다.
+            </p>
+          </div>
+        </div>
+        <div class="path-item">
+          <div class="path-icon">작업</div>
+          <div class="path-body">
+            <h3>2. 작업 중 예방: 수경 라인·도구 분리 및 조기 관찰 <span class="tag-inline tag-warn">교차 오염 차단</span></h3>
+            <p id="bio-work-text">
+              수경재배는 양액·배관·배지를 통해 병원균이나 바이러스가 구역 전체로 빠르게 번질 수 있으므로, 인부별·구역별로 전정가위와 장갑을 구분해 사용합니다. 작업 중 잎 모자이크·황화나 과실 주름·갈색 반점 등 이상 징후가 보이면 만지지 말고 즉시 표시한 뒤 작업 라인을 멈춥니다.
+            </p>
+          </div>
+        </div>
+        <div class="path-item">
+          <div class="path-icon">사후</div>
+          <div class="path-body">
+            <h3>3. 인부 퇴근 후 예방: 도구·표면 소독 및 오존·과산화수소 주의 <span class="tag-inline tag-danger">보조·안전 수칙</span></h3>
+            <p id="biosecurity-post-text">
+              퇴근 후에는 공용 도구·출입구 손잡이·선별대를 닦아 소독하고 환기로 마무리합니다. 오존($\mathrm{O}_3$)이나 과산화수소($\mathrm{H}_2\mathrm{O}_2$)는 표면 재질·농도·접촉 시간에 따라 바이러스 감소 폭에 차이가 날 수 있고, 금속 부식이나 인체·작물 호흡기·잎 자극 위험이 있으므로 환기·안전수칙을 지키며 보조 수단으로만 활용하세요.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px; color: var(--primary);">
+        ✅ 오늘 인부 방역 실행 체크리스트 (터치해서 체크)
+      </h3>
+      <ul class="checklist" id="biosecurity-checklist">
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>입실 전 외부 옷·신발 분리 및 농장 전용 덧신·장갑 착용</strong>
+            <span>다른 하우스에서 바로 온 인부도 진입 전 보호구 교체와 손·도구 정비를 먼저 진행</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>유기물 제거 후 소독제 사용 및 구역·라인별 가위·장갑 구분</strong>
+            <span>흙·수액을 털어낸 뒤 소독하고, 수경 라인 간 공용 도구 교차 사용을 최소화</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text" id="chk-post-weather">
+            <strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong>
+            <span>오존·과산화수소 사용 시 무인·환기 수칙과 부식·자극 주의를 지키고, 습도 높은 날은 물기 건조를 철저히 진행</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>이상 증상 발견 시 즉시 격리 및 농업기술센터 신고 준비</strong>
+            <span>의심주를 임의로 옮기거나 폐기하지 않고 증상 위치·사진을 기록해 즉시 상담</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <!-- Section 5: Tomato Disease & Pest Photo Guide -->
     <section class="section" id="disease-section">
       <h2 class="section-title">
@@ -1606,6 +1681,12 @@
             `);
           });
           policyList.innerHTML = cards.join('');
+        }
+
+        // 4번 카드: 최신 확산 소식 수집일 반영 (확진보다 사전 예방 방역 중심)
+        const bioMetaEl = document.getElementById('biosecurity-meta');
+        if (bioMetaEl && data.updated_at) {
+          bioMetaEl.textContent = `매일 자동 최신화 (소식 수집 ${data.updated_at}) · 확진 전 인부 출입·작업·퇴근 사전 예방 방역`;
         }
 
         const newsList = document.getElementById('news-list');
@@ -1979,6 +2060,34 @@
             hydroBadge.textContent = '일조 양호·환기 체크';
             hydroEnvText.innerHTML = `오늘 일조시간은 <strong>${todaySunHours}시간</strong>(일사량 ${todayRadSum} MJ/m²)으로 양호합니다. 광합성에 유리한 날이지만 한낮 하우스 과열과 양액 증산량 변화에 맞춰 환기와 급액량을 조절하세요.`;
           }
+        }
+
+        // 4번 카드: 오늘 기상(습도·강수·기온·일조)에 맞춘 인부 예방 방역 & 체크리스트 매일 갱신
+        const bioMeta = document.getElementById('biosecurity-meta');
+        const bioPostText = document.getElementById('biosecurity-post-text');
+        const chkPostWeather = document.getElementById('chk-post-weather');
+        const isDampToday = cur.relative_humidity_2m >= 80 || Number(todayRain) >= 3;
+        const isColdToday = todayMin <= 2;
+
+        if (bioMeta) {
+          bioMeta.textContent =
+            `${daily.time[0]} 무릉도원면 예방 방역 (습도 ${cur.relative_humidity_2m}% · 강수 ${todayRain}mm · 최저 ${todayMin}°C) · 매일 자동 최신화`;
+        }
+        if (bioPostText) {
+          const weatherPrevAdvice = isDampToday
+            ? `오늘 습도(${cur.relative_humidity_2m}%)·강수(${todayRain}mm)로 내부 습기가 높아 병원균·바이러스 생존에 유리할 수 있으므로, 인부 퇴근 후 소독 뒤 환기·제습으로 표면 물기를 말리는 예방 조치를 특히 신경 쓰세요.`
+            : isColdToday
+              ? `오늘 최저기온(${todayMin}°C)으로 저온기 환기가 제한될 수 있으므로, 인부 퇴근 후 국소 도구·접촉면 소독과 짧은 환기·보온 균형을 함께 챙기세요.`
+              : `인부 퇴근 후에는 공용 가위·장갑 보관함·출입 손잡이를 닦아 소독하고, 오존(O3)이나 과산화수소(H2O2)는 표면·농도·접촉 시간에 따라 바이러스 불활성화 편차가 있고 부식·자극 위험이 있으므로 환기·안전수칙을 지키며 보조 수단으로만 활용하세요.`;
+          bioPostText.innerHTML =
+            `${weatherPrevAdvice} 사전 예방 차원에서 차아염소산나트륨·과황산수소칼륨계 소독제 활용과 작업동선 분리를 기본으로 유지하세요.`;
+        }
+        if (chkPostWeather) {
+          const chkSub = isDampToday
+            ? '오늘 다습·강수 조건 반영: 퇴근 후 소독 및 환기·제습으로 하우스 내부 물기 건조 필수'
+            : '오존·과산화수소 사용 시 무인·환기 수칙과 부식·자극 주의를 지키고 도구·표면 소독 완료';
+          chkPostWeather.innerHTML =
+            `<strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong><span>${chkSub}</span>`;
         }
 
         // 5일 예보 카드 렌더링
