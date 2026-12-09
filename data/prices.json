@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-09 19:37 KST",
+  "trade_date": "데이터 없음",
+  "eastern": {
+    "5kg": {
+      "avg": null,
+      "min": null,
+      "max": null,
+      "count": 0
+    },
+    "10kg": {
+      "avg": null,
+      "min": null,
+      "max": null,
+      "count": 0
+    }
+  },
+  "western": {
+    "5kg": {
+      "avg": null,
+      "min": null,
+      "max": null,
+      "count": 0
+    },
+    "10kg": {
+      "avg": null,
+      "min": null,
+      "max": null,
+      "count": 0
+    }
+  }
+}
