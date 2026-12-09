@@ -576,8 +576,9 @@
       </div>
 
       <div class="map-legend">
-        <span><span class="legend-dot" style="background:#dc2626;"></span>확진 발생 지역 (원이 클수록 확산 규모 큼)</span>
-        <span><span class="legend-dot" style="background:#16a34a;"></span>우리 농장 기준 (영월 무릉도원면)</span>
+        <span><span class="legend-dot" style="background:#dc2626;"></span>공식 확진 지역</span>
+        <span><span class="legend-dot" style="background:#f97316; border:1px dashed #9a3412;"></span>뉴스 자동 감지 지역</span>
+        <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
       <div id="outbreak-map"></div>
@@ -589,6 +590,13 @@
           <span class="timeline-date-badge" id="timeline-date">2026.12 초</span>
         </div>
         <div class="timeline-log" id="timeline-log"></div>
+      </div>
+
+      <div id="news-box" style="margin-top:14px;">
+        <h3 style="font-size:14.5px; font-weight:700; margin-bottom:8px; color:#1f2933;">📰 최신 바이러스 관련 보도 (매일 자동 수집)</h3>
+        <ul id="news-list" style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13.5px;">
+          <li style="color:#52606d;">최신 기사를 불러오는 중...</li>
+        </ul>
       </div>
     </section>
 
@@ -836,59 +844,15 @@
         document.getElementById('western-price').textContent = '대기 중';
       });
 
-    /* ===== 3. 바이러스 확산 지도 및 타임라인 (Leaflet.js) ===== */
-    const outbreakStages = [
-      {
-        date: '2026.10 중순',
-        summary: '전북 김제 시설하우스에서 국내 최초 토마토갈색주름과실바이러스(ToBRFV) 확진 보고.',
-        points: [
-          { name: '전북 김제 (최초 발생)', lat: 35.8036, lng: 126.8807, radius: 14000, desc: '국내 첫 확진 (2026.10)' }
-        ]
-      },
-      {
-        date: '2026.11 초',
-        summary: '전북·전남·충남권 주요 토마토 주산지 육묘·유통 경로를 따라 인접 시군으로 확산 시작.',
-        points: [
-          { name: '전북 김제', lat: 35.8036, lng: 126.8807, radius: 18000, desc: '초기 집중 발생지' },
-          { name: '충남 부여·논산권', lat: 36.2757, lng: 126.9098, radius: 15000, desc: '충남권 시설단지 확산' },
-          { name: '전남 담양·화순권', lat: 35.3212, lng: 126.9882, radius: 13000, desc: '호남권 확산' }
-        ]
-      },
-      {
-        date: '2026.11 하순',
-        summary: '경남·경북 등 영남권 시설하우스 단지로 확산하며 전국 단위 방역 비상 단계 격상.',
-        points: [
-          { name: '전북 김제', lat: 35.8036, lng: 126.8807, radius: 18000, desc: '초기 집중 발생지' },
-          { name: '충남 부여·논산권', lat: 36.2757, lng: 126.9098, radius: 17000, desc: '충남권 확산' },
-          { name: '전남권', lat: 35.3212, lng: 126.9882, radius: 15000, desc: '호남권 확산' },
-          { name: '경남 함안·진주권', lat: 35.2725, lng: 128.4065, radius: 15000, desc: '영남권 확산' },
-          { name: '경북 상주·성주권', lat: 36.4109, lng: 128.1591, radius: 13000, desc: '경북권 확산' }
-        ]
-      },
-      {
-        date: '2026.12 초',
-        summary: '전국 8개 시도 580여 개 농가로 확산. 강원 인접 지역인 경기(화성) 및 충북 지역에서도 확진 사례 보고.',
-        points: [
-          { name: '전북 김제', lat: 35.8036, lng: 126.8807, radius: 20000, desc: '최초 발생 및 확산' },
-          { name: '충남권', lat: 36.2757, lng: 126.9098, radius: 18000, desc: '충남 주산지' },
-          { name: '전남권', lat: 35.3212, lng: 126.9882, radius: 16000, desc: '전남 주산지' },
-          { name: '경남권', lat: 35.2725, lng: 128.4065, radius: 16000, desc: '경남 주산지' },
-          { name: '경북권', lat: 36.4109, lng: 128.1591, radius: 15000, desc: '경북 주산지' },
-          { name: '경기 화성', lat: 37.1995, lng: 126.8312, radius: 15000, desc: '수도권 확진 보고 (인접 도)' },
-          { name: '충북 청주·진천권', lat: 36.6424, lng: 127.4890, radius: 15000, desc: '충북 확진 보고 (강원 인접)' }
-        ]
-      },
+    /* ===== 3. 바이러스 확산 지도 및 타임라인 (매일 자동 갱신) ===== */
+    let outbreakStages = [
       {
         date: '2026.12 현재',
-        summary: '강원도 내 공식 발생은 미확인 상태. 영월 무릉도원면은 산간 지형으로 자연 전파 위험은 낮으나, 외부 모종·출하 상자 유입 차단 필수.',
+        summary: '확산 데이터를 불러오는 중입니다. GitHub Actions를 1회 실행하면 최신 뉴스 기반 자동 추적이 시작됩니다.',
         points: [
-          { name: '전북 김제', lat: 35.8036, lng: 126.8807, radius: 20000, desc: '최초 발생지' },
-          { name: '충남권', lat: 36.2757, lng: 126.9098, radius: 18000, desc: '충남 확산' },
-          { name: '전남권', lat: 35.3212, lng: 126.9882, radius: 16000, desc: '전남 확산' },
-          { name: '경남권', lat: 35.2725, lng: 128.4065, radius: 16000, desc: '경남 확산' },
-          { name: '경북권', lat: 36.4109, lng: 128.1591, radius: 15000, desc: '경북 확산' },
-          { name: '경기 화성', lat: 37.1995, lng: 126.8312, radius: 15000, desc: '경기 확진' },
-          { name: '충북권', lat: 36.6424, lng: 127.4890, radius: 15000, desc: '충북 확진 (강원 인접)' }
+          { name: '전북 김제', lat: 35.8036, lng: 126.8807, radius: 20000, type: 'confirmed', desc: '최초 발생지' },
+          { name: '경기 화성', lat: 37.1995, lng: 126.8312, radius: 15000, type: 'confirmed', desc: '경기 확진' },
+          { name: '충북권', lat: 36.6424, lng: 127.4890, radius: 15000, type: 'confirmed', desc: '충북 확진 (강원 인접)' }
         ]
       }
     ];
@@ -913,17 +877,19 @@
     let playTimer = null;
 
     function renderTimeline(idx) {
-      const stage = outbreakStages[Number(idx)];
+      const stage = outbreakStages[Number(idx)] || outbreakStages[outbreakStages.length - 1];
       document.getElementById('timeline-date').textContent = stage.date;
       document.getElementById('timeline-log').innerHTML = `<strong>[${stage.date}]</strong> ${stage.summary}`;
 
       outbreakLayer.clearLayers();
-      stage.points.forEach((p) => {
+      (stage.points || []).forEach((p) => {
+        const isDetected = p.type === 'detected';
         L.circle([p.lat, p.lng], {
-          radius: p.radius,
-          color: '#dc2626',
-          fillColor: '#ef4444',
-          fillOpacity: 0.45,
+          radius: p.radius || 15000,
+          color: isDetected ? '#ea580c' : '#dc2626',
+          fillColor: isDetected ? '#fb923c' : '#ef4444',
+          fillOpacity: isDetected ? 0.35 : 0.45,
+          dashArray: isDetected ? '6, 6' : null,
           weight: 2
         })
           .bindPopup(`<strong>${p.name}</strong><br/>${p.desc}`)
@@ -959,7 +925,44 @@
       }, 1300);
     }
 
-    renderTimeline(4);
+    fetch('./data/outbreaks.json?t=' + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error('no outbreaks');
+        return res.json();
+      })
+      .then((data) => {
+        if (data.stages && data.stages.length > 0) {
+          outbreakStages = data.stages;
+          const slider = document.getElementById('timeline-slider');
+          slider.max = outbreakStages.length - 1;
+          slider.value = outbreakStages.length - 1;
+          renderTimeline(outbreakStages.length - 1);
+        }
+
+        const newsList = document.getElementById('news-list');
+        if (data.news && data.news.length > 0) {
+          newsList.innerHTML = data.news
+            .map(
+              (n) => `
+              <li style="padding:8px 10px; background:#f9fbfa; border:1px solid #dfe5e1; border-radius:8px;">
+                <a href="${n.link}" target="_blank" rel="noopener" style="color:#1f2933; text-decoration:none; font-weight:600;">
+                  ${n.is_alert ? '🔴 ' : '• '}${n.title}
+                </a>
+                <span style="display:block; font-size:12px; color:#52606d; margin-top:2px;">
+                  ${n.date}${n.source ? ' · ' + n.source : ''}
+                </span>
+              </li>`
+            )
+            .join('');
+        } else {
+          newsList.innerHTML = '<li style="color:#52606d;">수집된 최신 기사가 없습니다.</li>';
+        }
+      })
+      .catch(() => {
+        renderTimeline(0);
+        document.getElementById('news-list').innerHTML =
+          '<li style="color:#52606d;">GitHub Actions를 1회 실행하면 최신 바이러스 기사가 자동 수집됩니다.</li>';
+      });
   </script>
 </body>
 </html>
