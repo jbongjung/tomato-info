@@ -24,20 +24,8 @@ def classify_variety(name: str):
     return "eastern"
 
 
-def fetch_by_date(date_str: str, use_filter=True):
-    params = {
-        "serviceKey": API_KEY,
-        "returnType": "json",
-        "pageNo": 1,
-        "numOfRows": 1000 if use_filter else 5,
-        "cond[trd_clcln_ymd::EQ]": date_str,
-    }
-    if use_filter:
-        params["cond[gds_lclsf_cd::EQ]"] = "08"
-        params["cond[gds_mclsf_cd::EQ]"] = "03"
-
+def fetch_api(params: dict, label: str):
     resp = requests.get(API_URL, params=params, timeout=20)
-    print(f"[{date_str} filter={use_filter}] HTTP {resp.status_code} | raw: {resp.text[:300]}")
     resp.raise_for_status()
     payload = resp.json()
     items = (
@@ -47,8 +35,11 @@ def fetch_by_date(date_str: str, use_filter=True):
         .get("item", [])
     )
     if isinstance(items, dict):
-        return [items]
-    return items if isinstance(items, list) else []
+        items = [items]
+    elif not isinstance(items, list):
+        items = []
+    print(f"[{label}] count={len(items)} | raw={resp.text[:350]}")
+    return items
 
 
 def extract_price(r: dict):
@@ -103,18 +94,37 @@ def main():
     target_date = None
     items = []
 
-    for delta in range(0, 3):
+    # 1) 최근 10일간 토마토(대분류 08, 중분류 03) 탐색
+    for delta in range(0, 10):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
-        fetched = fetch_by_date(d, use_filter=True)
+        fetched = fetch_api(
+            {
+                "serviceKey": API_KEY,
+                "returnType": "json",
+                "pageNo": 1,
+                "numOfRows": 1000,
+                "cond[trd_clcln_ymd::EQ]": d,
+                "cond[gds_lclsf_cd::EQ]": "08",
+                "cond[gds_mclsf_cd::EQ]": "03",
+            },
+            f"date={d}",
+        )
         if fetched:
             target_date = d
             items = fetched
             break
 
-    # 필터로 0건이면 어제 날짜 전체 품목 5건만 샘플 조회해서 실제 응답 확인
+    # 2) 그래도 0건이면 날짜 조건 없이 최신 데이터 3건 확인
     if not items:
-        yesterday = (now_kst - timedelta(days=1)).strftime("%Y-%m-%d")
-        fetch_by_date(yesterday, use_filter=False)
+        fetch_api(
+            {
+                "serviceKey": API_KEY,
+                "returnType": "json",
+                "pageNo": 1,
+                "numOfRows": 3,
+            },
+            "no-filter-sample",
+        )
 
     eastern_records = []
     western_records = []
