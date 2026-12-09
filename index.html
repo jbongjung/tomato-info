@@ -781,6 +781,127 @@
       }
     }
 
+
+    /* Disease & Pest Photo Guide Section */
+    .disease-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fbfa;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .cat-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .disease-search {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      min-width: 180px;
+      flex: 1 1 180px;
+      max-width: 260px;
+    }
+
+    .disease-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .disease-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .disease-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 35, 25, 0.08);
+    }
+
+    .disease-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #f1f5f3;
+      display: block;
+    }
+
+    .disease-info {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .disease-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .disease-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .disease-badge.cat-virus { background: #fde8e8; color: #b91c1c; }
+    .disease-badge.cat-fungus { background: #fef3c7; color: #92400e; }
+    .disease-badge.cat-pest { background: #e0e7ff; color: #3730a3; }
+
+    .disease-tip {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 680px) {
+      .disease-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .disease-search {
+        max-width: 100%;
+      }
+    }
+
     @media print {
       body { background: #ffffff; padding: 0; }
       .action-bar, .filter-bar, .timeline-controls { display: none; }
@@ -1175,6 +1296,39 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <!-- Section 5: Tomato Disease & Pest Photo Guide -->
+    <section class="section" id="disease-section">
+      <h2 class="section-title">
+        <span class="section-num">5</span>
+        현장 병해충 사진 도감 (농림축산식품부 공공데이터)
+      </h2>
+      <p class="desc-text" id="disease-meta" style="margin-bottom: 12px;">
+        의심 증상이 보이면 사진을 눌러 크게 비교해 보세요.
+      </p>
+
+      <div class="disease-controls">
+        <div class="cat-tabs" id="disease-cat-tabs">
+          <button type="button" class="cat-tab active" onclick="setDiseaseCat('전체', this)">전체</button>
+          <button type="button" class="cat-tab" onclick="setDiseaseCat('바이러스', this)">바이러스</button>
+          <button type="button" class="cat-tab" onclick="setDiseaseCat('곰팡이·세균', this)">곰팡이·세균</button>
+          <button type="button" class="cat-tab" onclick="setDiseaseCat('해충', this)">해충</button>
+        </div>
+        <input
+          type="text"
+          id="disease-search"
+          class="disease-search"
+          placeholder="병해충 이름 검색 (예: 잿빛, 모자이크)"
+          oninput="renderDiseases()"
+        />
+      </div>
+
+      <div class="disease-grid" id="disease-grid">
+        <p style="grid-column: 1 / -1; color: #52606d; font-size: 13.5px; padding: 12px 0;">
+          병해충 도감 데이터를 불러오는 중...
+        </p>
+      </div>
     </section>
 
     <div class="footer-note">
@@ -1733,6 +1887,78 @@
     }
 
     loadFarmWeather();
+
+
+    /* ===== 7. 현장 병해충 사진 도감 (./data/diseases.json) ===== */
+    let diseaseItems = [];
+    let currentDiseaseCat = '전체';
+
+    function setDiseaseCat(cat, btnEl) {
+      currentDiseaseCat = cat;
+      document.querySelectorAll('#disease-cat-tabs .cat-tab').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderDiseases();
+    }
+
+    function getDiseaseTip(cat) {
+      if (cat === '바이러스') return '치료약 없음 · 즉시 격리 및 도구 소독';
+      if (cat === '해충') return '끈끈이트랩 예찰 및 전용 약제 방제';
+      return '환기·제습 관리 및 초기 적용약제 살포';
+    }
+
+    function getDiseaseBadgeClass(cat) {
+      if (cat === '바이러스') return 'cat-virus';
+      if (cat === '해충') return 'cat-pest';
+      return 'cat-fungus';
+    }
+
+    function renderDiseases() {
+      const grid = document.getElementById('disease-grid');
+      const query = (document.getElementById('disease-search').value || '').trim().toLowerCase();
+
+      const filtered = diseaseItems.filter((item) => {
+        const matchCat = currentDiseaseCat === '전체' || item.category === currentDiseaseCat;
+        const matchQuery = !query || (item.name || '').toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML =
+          '<p style="grid-column: 1 / -1; color: #52606d; font-size: 13.5px; padding: 12px 0;">조건에 맞는 병해충 항목이 없습니다.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="disease-card" onclick="openLightbox('${item.image}')">
+            <img class="disease-thumb" src="${item.image}" alt="${item.name}" loading="lazy" />
+            <div class="disease-info">
+              <span class="disease-badge ${getDiseaseBadgeClass(item.category)}">${item.category}</span>
+              <div class="disease-name">${item.name}</div>
+              <div class="disease-tip">${getDiseaseTip(item.category)}</div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    fetch('./data/diseases.json?t=' + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error('no diseases json');
+        return res.json();
+      })
+      .then((data) => {
+        diseaseItems = Array.isArray(data) ? data : [];
+        document.getElementById('disease-meta').textContent =
+          `총 ${diseaseItems.length}종 등록됨 · 의심 증상이 보이면 사진을 눌러 크게 비교해 보세요.`;
+        renderDiseases();
+      })
+      .catch(() => {
+        document.getElementById('disease-grid').innerHTML =
+          '<p style="grid-column: 1 / -1; color: #52606d; font-size: 13.5px; padding: 12px 0;">GitHub의 <code>data/diseases.json</code>과 <code>diseases/</code> 폴더를 업로드하면 사진 도감이 표시됩니다.</p>';
+      });
 
   </script>
 </body>
