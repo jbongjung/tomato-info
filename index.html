@@ -473,6 +473,144 @@
       #outbreak-map { height: 300px; }
     }
 
+
+    /* Ledger / Accounting Section */
+    .ledger-form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field.span-2 {
+      grid-column: span 2;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .ledger-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #17573e;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .ledger-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+      min-width: 600px;
+    }
+
+    .ledger-table th {
+      background: #f1f5f3;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #edf2ef;
+      color: var(--text);
+    }
+
+    .ledger-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ledger-status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .ledger-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-field.span-2 {
+        grid-column: span 2;
+      }
+    }
+
     @media print {
       body { background: #ffffff; padding: 0; }
       .action-bar, .filter-bar, .timeline-controls { display: none; }
@@ -542,6 +680,115 @@
           </div>
           <p id="western-price">데이터 로딩 중...</p>
         </div>
+      </div>
+    </section>
+
+
+    <!-- Sales & Profit Ledger Section (Google Sheets Sync) -->
+    <section class="section" id="ledger-section">
+      <h2 class="section-title">
+        <span class="section-num">📒</span>
+        일별 출하·수익 장부 (가족 실시간 공유)
+      </h2>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">이번 달 출하량</div>
+          <div class="kpi-value" id="sum-boxes">0상자</div>
+          <div class="kpi-sub" id="sum-month-label">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">이번 달 총 매출</div>
+          <div class="kpi-value" id="sum-revenue">0원</div>
+          <div class="kpi-sub">상자 × 단가</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">이번 달 경비</div>
+          <div class="kpi-value" id="sum-expense">0원</div>
+          <div class="kpi-sub">수수료·운송·박스</div>
+        </div>
+        <div class="kpi-card safe">
+          <div class="kpi-label">이번 달 순수익</div>
+          <div class="kpi-value" id="sum-profit">0원</div>
+          <div class="kpi-sub">매출 - 경비</div>
+        </div>
+      </div>
+
+      <form class="ledger-form" id="ledger-form" onsubmit="submitLedger(event)">
+        <div class="form-field">
+          <label for="l-date">출하 날짜</label>
+          <input type="date" id="l-date" required />
+        </div>
+        <div class="form-field">
+          <label for="l-variety">품종</label>
+          <select id="l-variety">
+            <option value="동양계">동양계 (찰/일반)</option>
+            <option value="서양계">서양계 (완숙)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="l-weight">규격</label>
+          <select id="l-weight">
+            <option value="5kg">5kg</option>
+            <option value="10kg">10kg</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="l-grade">등급</label>
+          <select id="l-grade">
+            <option value="특">특</option>
+            <option value="상">상</option>
+            <option value="중">중</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="l-boxes">상자 수량</label>
+          <input type="number" id="l-boxes" min="1" placeholder="예: 50" required />
+        </div>
+        <div class="form-field">
+          <label for="l-price">상자당 단가 (원)</label>
+          <input type="number" id="l-price" min="0" placeholder="예: 18000" required />
+        </div>
+        <div class="form-field">
+          <label for="l-expense">경비 합계 (원)</label>
+          <input type="number" id="l-expense" min="0" value="0" placeholder="운송·박스·수수료" />
+        </div>
+        <div class="form-field">
+          <label for="l-memo">비고 (출하처 등)</label>
+          <input type="text" id="l-memo" placeholder="예: 부산 중앙청과" />
+        </div>
+
+        <div class="ledger-actions">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="fillCurrentPrice()">현재 시세 단가 채우기</button>
+            <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">엑셀(CSV) 저장</button>
+          </div>
+          <button type="submit" class="btn-primary" id="ledger-submit-btn">기록 저장</button>
+        </div>
+      </form>
+
+      <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
+
+      <div class="ledger-table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>품종/규격</th>
+              <th>수량</th>
+              <th>단가</th>
+              <th>매출</th>
+              <th>경비</th>
+              <th>순수익</th>
+              <th>비고</th>
+              <th>삭제</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody">
+            <tr><td colspan="9" style="color:#52606d; padding:16px;">기록이 없습니다.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -963,6 +1210,190 @@
         document.getElementById('news-list').innerHTML =
           '<li style="color:#52606d;">GitHub Actions를 1회 실행하면 최신 바이러스 기사가 자동 수집됩니다.</li>';
       });
+
+    /* ===== 4. 일별 출하·수익 장부 (구글 시트 실시간 연동) ===== */
+    // ★ 아래 따옴표 안에 구글 Apps Script 웹 앱 URL을 붙여넣으세요 ★
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwNKP1OGAN9amOlOVp1rxuAKihPspJBAeZ-cWcpJjkWCwuT04a_-oH22e3t54oKjixHrg/exec";
+
+    let ledgerRows = [];
+    const lDateInput = document.getElementById('l-date');
+    const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    lDateInput.value = todayStr;
+
+    function isSheetConfigured() {
+      return SHEET_API_URL && SHEET_API_URL.startsWith('https://script.google.com/');
+    }
+
+    function fillCurrentPrice() {
+      if (!priceData || !priceData.markets) {
+        alert('먼저 상단 도매시세가 불러와져야 합니다.');
+        return;
+      }
+      const mCode = marketSelect.value;
+      const cName = corpSelect.value;
+      const selected = priceData.markets[mCode]?.corps?.[cName];
+      if (!selected) return;
+
+      const vKey = document.getElementById('l-variety').value === '동양계' ? 'eastern' : 'western';
+      const wKey = document.getElementById('l-weight').value;
+      const avgPrice = selected[vKey]?.[wKey]?.avg;
+
+      if (avgPrice) {
+        document.getElementById('l-price').value = avgPrice;
+        if (!document.getElementById('l-memo').value) {
+          document.getElementById('l-memo').value = `${priceData.markets[mCode].name} ${cName}`;
+        }
+      } else {
+        alert('선택한 품종/규격의 당일 거래 시세가 없습니다.');
+      }
+    }
+
+    function renderLedger() {
+      const tbody = document.getElementById('ledger-tbody');
+      const curMonth = todayStr.slice(0, 7);
+      document.getElementById('sum-month-label').textContent = curMonth + ' 기준';
+
+      let mBoxes = 0, mRev = 0, mExp = 0, mProf = 0;
+
+      if (!ledgerRows.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color:#52606d; padding:16px;">저장된 출하 기록이 없습니다.</td></tr>';
+      } else {
+        const sorted = [...ledgerRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        tbody.innerHTML = sorted.map((r) => {
+          const boxes = Number(r.boxes) || 0;
+          const price = Number(r.price) || 0;
+          const expense = Number(r.expense) || 0;
+          const revenue = boxes * price;
+          const profit = revenue - expense;
+
+          if ((r.date || '').startsWith(curMonth)) {
+            mBoxes += boxes;
+            mRev += revenue;
+            mExp += expense;
+            mProf += profit;
+          }
+
+          return `
+            <tr>
+              <td>${r.date || ''}</td>
+              <td>${r.variety || ''} ${r.weight || ''} (${r.grade || ''})</td>
+              <td><strong>${boxes.toLocaleString()}</strong></td>
+              <td>${price.toLocaleString()}원</td>
+              <td>${revenue.toLocaleString()}원</td>
+              <td style="color:#b91c1c;">${expense.toLocaleString()}원</td>
+              <td style="color:#1f6f50; font-weight:700;">${profit.toLocaleString()}원</td>
+              <td>${r.memo || ''}</td>
+              <td><button class="del-btn" onclick="deleteLedgerRow('${r.id}')">삭제</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('sum-boxes').textContent = mBoxes.toLocaleString() + '상자';
+      document.getElementById('sum-revenue').textContent = mRev.toLocaleString() + '원';
+      document.getElementById('sum-expense').textContent = mExp.toLocaleString() + '원';
+      document.getElementById('sum-profit').textContent = mProf.toLocaleString() + '원';
+    }
+
+    async function loadLedger() {
+      const statusEl = document.getElementById('ledger-status');
+      if (!isSheetConfigured()) {
+        statusEl.textContent = '※ 구글 시트 웹 앱 URL이 아직 연결되지 않았습니다. (index.html의 SHEET_API_URL에 URL을 입력해 주세요)';
+        renderLedger();
+        return;
+      }
+
+      statusEl.textContent = '구글 시트에서 장부 불러오는 중...';
+      try {
+        const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
+        const json = await res.json();
+        ledgerRows = Array.isArray(json.rows) ? json.rows : [];
+        statusEl.textContent = `구글 시트 실시간 연동 완료 (총 ${ledgerRows.length}건)`;
+        renderLedger();
+      } catch (err) {
+        statusEl.textContent = '장부 불러오기 실패: 구글 시트 웹 앱 권한(모든 사용자)을 확인해 주세요.';
+      }
+    }
+
+    async function submitLedger(e) {
+      e.preventDefault();
+      if (!isSheetConfigured()) {
+        alert('먼저 index.html의 SHEET_API_URL에 구글 Apps Script 웹 앱 URL을 입력해 주세요.');
+        return;
+      }
+
+      const btn = document.getElementById('ledger-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '저장 중...';
+
+      const payload = {
+        action: 'add',
+        id: 'row_' + Date.now(),
+        date: document.getElementById('l-date').value,
+        variety: document.getElementById('l-variety').value,
+        weight: document.getElementById('l-weight').value,
+        grade: document.getElementById('l-grade').value,
+        boxes: Number(document.getElementById('l-boxes').value),
+        price: Number(document.getElementById('l-price').value),
+        expense: Number(document.getElementById('l-expense').value) || 0,
+        memo: document.getElementById('l-memo').value.trim()
+      };
+
+      try {
+        await fetch(SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById('l-boxes').value = '';
+        document.getElementById('l-expense').value = '0';
+        await loadLedger();
+      } catch (err) {
+        alert('저장 중 오류가 발생했습니다.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '기록 저장';
+      }
+    }
+
+    async function deleteLedgerRow(id) {
+      if (!confirm('이 출하 기록을 삭제할까요?')) return;
+      try {
+        await fetch(SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        await loadLedger();
+      } catch (err) {
+        alert('삭제 중 오류가 발생했습니다.');
+      }
+    }
+
+    function exportLedgerCSV() {
+      if (!ledgerRows.length) {
+        alert('내보낼 기록이 없습니다.');
+        return;
+      }
+      const header = ['날짜', '품종', '규격', '등급', '상자수량', '단가', '매출', '경비', '순수익', '비고'];
+      const lines = [header.join(',')];
+      ledgerRows.forEach((r) => {
+        const rev = (Number(r.boxes) || 0) * (Number(r.price) || 0);
+        const prof = rev - (Number(r.expense) || 0);
+        lines.push([
+          r.date, r.variety, r.weight, r.grade, r.boxes, r.price, rev, r.expense, prof,
+          `"${String(r.memo || '').replace(/"/g, '""')}"`
+        ].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `토마토_출하장부_${todayStr}.csv`;
+      a.click();
+    }
+
+    loadLedger();
+
   </script>
 </body>
 </html>
