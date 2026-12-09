@@ -8,8 +8,16 @@ KST = timezone(timedelta(hours=9))
 API_KEY = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
 API_URL = "https://apis.data.go.kr/B552845/katSale/trades"
 
-# 주요 공영도매시장 코드 (서울 가락시장 기준)
-MARKET_CODE = "110001"
+# 주요 공영도매시장 목록 (부산 반여도매시장 최우선)
+MARKETS = {
+    "210009": "부산 반여도매시장",
+    "210001": "부산 엄궁도매시장",
+    "110001": "서울 가락도매시장",
+    "110008": "서울 강서도매시장",
+    "220001": "대구 북부도매시장",
+    "250001": "대전 오정도매시장",
+    "320201": "강원 원주도매시장",
+}
 
 EASTERN_KEYWORDS = ["찰토마토", "토마토(일반)", "일반", "동양"]
 WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
@@ -27,66 +35,112 @@ def classify_variety(name: str):
     return "eastern"
 
 
-def fetch_api(params: dict, label: str):
-    resp = requests.get(API_URL, params=params, timeout=20)
-    resp.raise_for_status()
-    payload = resp.json()
-    items = (
-        payload.get("response", {})
-        .get("body", {})
-        .get("items", {})
-        .get("item", [])
-    )
-    if isinstance(items, dict):
-        items = [items]
-    elif not isinstance(items, list):
-        items = []
-    print(f"[{label}] count={len(items)} | sample={str(items[0])[:250] if items else 'empty'}")
-    return items
+def to_float(val):
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return 0.0
 
 
 def extract_price(r: dict):
-    for key in ("avg_prc", "scsbd_prc", "max_prc"):
-        val = r.get(key)
-        if val not in (None, "", 0, "0"):
-            try:
-                p = float(val)
-                if p > 0:
-                    return p
-            except (ValueError, TypeError):
-                pass
+    for key in ("avgprc", "avg_prc", "scsbd_prc", "hgprc", "max_prc"):
+        p = to_float(r.get(key))
+        if p > 0:
+            return p
     return 0.0
 
 
-def summarize(records):
-    prices_5kg = []
-    prices_10kg = []
+def extract_high_price(r: dict):
+    for key in ("hgprc", "max_prc", "avgprc", "scsbd_prc"):
+        p = to_float(r.get(key))
+        if p > 0:
+            return p
+    return 0.0
 
-    for r in records:
-        price = extract_price(r)
-        try:
-            qty = float(r.get("unit_qty", 0))
-        except (ValueError, TypeError):
-            continue
-        if price <= 0 or qty <= 0:
-            continue
 
-        if 4.5 <= qty <= 5.5:
-            prices_5kg.append(price)
-        elif 9.5 <= qty <= 10.5:
-            prices_10kg.append(price)
+def extract_weight(r: dict):
+    for key in ("unit_qty", "unit_sz", "qty"):
+        w = to_float(r.get(key))
+        if w > 0:
+            return w
+    return 0.0
 
-    def calc(arr):
-        if not arr:
-            return {"avg": None, "min": None, "max": None, "count": 0}
-        return {
-            "avg": round(mean(arr)),
-            "min": round(min(arr)),
-            "max": round(max(arr)),
-            "count": len(arr),
-        }
 
-    return {"5kg": calc(prices_5kg), "10kg": calc(prices_10kg)}
+def fetch_market_trades(date_str: str, market_code: str):
+    params = {
+        "serviceKey": API_KEY,
+        "returnType": "json",
+        "pageNo": 1,
+        "numOfRows": 1000,
+        "cond[trd_clcln_ymd::EQ]": date_str,
+        "cond[whsl_mrkt_cd::EQ]": market_code,
+        "cond[gds_lclsf_cd::EQ]": "08",
+        "cond[gds_mclsf_cd::EQ]": "03",
+    }
+    try:
+        resp = requests.get(API_URL, params=params, timeout=20)
+        resp.raise_for_status()
+        payload = resp.json()
+        items = (
+            payload.get("response", {})
+            .get("body", {})
+            .get("items", {})
+            .get("item", [])
+        )
+        if isinstance(items, dict):
+            return [items]
+        return items if isinstance(items, list) else []
+    except Exception as e:
+        print(f"[WARN] {market_code} ({date_str}) fetch failed: {e}")
+        return []
+
+
+def summarize_records(records):
+    eastern_records = []
+    western_records = []
+
+    for item in records:
+        variety_name = str(item.get("gds_sclsf_nm", "")).strip()
+        group = classify_variety(variety_name)
+        if group == "eastern":
+            eastern_records.append(item)
+        elif group == "western":
+            western_records.append(item)
+
+    def summarize_group(recs):
+        avg_5kg, max_5kg = [], []
+        avg_10kg, max_10kg = [], []
+
+        for r in recs:
+            price = extract_price(r)
+            high = extract_high_price(r)
+            qty = extract_weight(r)
+            if price <= 0 or qty <= 0:
+                continue
+
+            if 4.5 <= qty <= 5.5:
+                avg_5kg.append(price)
+                max_5kg.append(high)
+            elif 9.5 <= qty <= 10.5:
+                avg_10kg.append(price)
+                max_10kg.append(high)
+
+        def calc(avgs, highs):
+            if not avgs:
+                return {"avg": None, "min": None, "max": None, "count": 0}
+            return {
+                "avg": round(mean(avgs)),
+                "min": round(min(avgs)),
+                "max": round(max(highs)),
+                "count": len(avgs),
+            }
+
+        return {"5kg": calc(avg_5kg, max_5kg), "10kg": calc(avg_10kg, max_10kg)}
+
+    return {
+        "eastern": summarize_group(eastern_records),
+        "western": summarize_group(western_records),
+    }
 
 
 def main():
@@ -95,68 +149,50 @@ def main():
 
     now_kst = datetime.now(KST)
     target_date = None
-    items = []
 
-    # 1) 최근 7일간 서울 가락시장(110001) 토마토(08/03) 조회
+    # 최근 7일 중 최신 거래일 탐색 (가락시장 기준)
     for delta in range(0, 7):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
-        fetched = fetch_api(
-            {
-                "serviceKey": API_KEY,
-                "returnType": "json",
-                "pageNo": 1,
-                "numOfRows": 1000,
-                "cond[trd_clcln_ymd::EQ]": d,
-                "cond[whsl_mrkt_cd::EQ]": MARKET_CODE,
-                "cond[gds_lclsf_cd::EQ]": "08",
-                "cond[gds_mclsf_cd::EQ]": "03",
-            },
-            f"garak-tomato-{d}",
-        )
-        if fetched:
+        sample = fetch_market_trades(d, "110001")
+        if sample:
             target_date = d
-            items = fetched
             break
 
-    # 2) 토마토 코드로 0건이면 어제 가락시장 전체 3건만 확인
-    if not items:
-        d = (now_kst - timedelta(days=1)).strftime("%Y-%m-%d")
-        fetch_api(
-            {
-                "serviceKey": API_KEY,
-                "returnType": "json",
-                "pageNo": 1,
-                "numOfRows": 3,
-                "cond[trd_clcln_ymd::EQ]": d,
-                "cond[whsl_mrkt_cd::EQ]": MARKET_CODE,
-            },
-            f"garak-all-{d}",
-        )
+    markets_data = {}
 
-    eastern_records = []
-    western_records = []
+    if target_date:
+        for code, name in MARKETS.items():
+            items = fetch_market_trades(target_date, code)
+            print(f"[{target_date}] {name}({code}): {len(items)} items")
 
-    for item in items:
-        variety_name = str(item.get("gds_sclsf_nm", "")).strip()
-        group = classify_variety(variety_name)
-        if group == "eastern":
-            eastern_records.append(item)
-        elif group == "western":
-            western_records.append(item)
+            by_corp = {}
+            for item in items:
+                corp_nm = str(item.get("corp_nm", "")).strip() or "기타법인"
+                by_corp.setdefault(corp_nm, []).append(item)
+
+            corps_summary = {"전체": summarize_records(items)}
+            for corp_nm in sorted(by_corp.keys()):
+                corps_summary[corp_nm] = summarize_records(by_corp[corp_nm])
+
+            markets_data[code] = {
+                "name": name,
+                "total_items": len(items),
+                "corps": corps_summary,
+            }
 
     result = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "trade_date": target_date or "데이터 없음",
-        "market": "서울 가락도매시장",
-        "eastern": summarize(eastern_records),
-        "western": summarize(western_records),
+        "default_market": "210009",
+        "default_corp_keyword": "중앙청과",
+        "markets": markets_data,
     }
 
     os.makedirs("data", exist_ok=True)
     with open("data/prices.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved data/prices.json (trade_date={result['trade_date']})")
+    print(f"Saved data/prices.json (trade_date={result['trade_date']}, markets={len(markets_data)})")
 
 
 if __name__ == "__main__":
