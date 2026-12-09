@@ -1,0 +1,298 @@
+{
+  "updated_at": "2026-12-09 20:06 KST",
+  "new_detected_count": 1,
+  "stages": [
+    {
+      "date": "2026.10 중순",
+      "summary": "전북 김제 시설하우스에서 국내 최초 토마토갈색주름과실바이러스(ToBRFV) 확진 보고.",
+      "points": [
+        {
+          "name": "전북 김제 (최초 발생)",
+          "lat": 35.8036,
+          "lng": 126.8807,
+          "radius": 14000,
+          "type": "confirmed",
+          "desc": "국내 첫 확진 (2026.10)"
+        }
+      ]
+    },
+    {
+      "date": "2026.11 초",
+      "summary": "전북·전남·충남권 주요 토마토 주산지 육묘·유통 경로를 따라 인접 시군으로 확산 시작.",
+      "points": [
+        {
+          "name": "전북 김제",
+          "lat": 35.8036,
+          "lng": 126.8807,
+          "radius": 18000,
+          "type": "confirmed",
+          "desc": "초기 집중 발생지"
+        },
+        {
+          "name": "충남 부여·논산권",
+          "lat": 36.2757,
+          "lng": 126.9098,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "충남권 시설단지 확산"
+        },
+        {
+          "name": "전남 담양·화순권",
+          "lat": 35.3212,
+          "lng": 126.9882,
+          "radius": 13000,
+          "type": "confirmed",
+          "desc": "호남권 확산"
+        }
+      ]
+    },
+    {
+      "date": "2026.11 하순",
+      "summary": "경남·경북 등 영남권 시설하우스 단지로 확산하며 전국 단위 방역 비상 단계 격상.",
+      "points": [
+        {
+          "name": "전북 김제",
+          "lat": 35.8036,
+          "lng": 126.8807,
+          "radius": 18000,
+          "type": "confirmed",
+          "desc": "초기 집중 발생지"
+        },
+        {
+          "name": "충남 부여·논산권",
+          "lat": 36.2757,
+          "lng": 126.9098,
+          "radius": 17000,
+          "type": "confirmed",
+          "desc": "충남권 확산"
+        },
+        {
+          "name": "전남권",
+          "lat": 35.3212,
+          "lng": 126.9882,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "호남권 확산"
+        },
+        {
+          "name": "경남 함안·진주권",
+          "lat": 35.2725,
+          "lng": 128.4065,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "영남권 확산"
+        },
+        {
+          "name": "경북 상주·성주권",
+          "lat": 36.4109,
+          "lng": 128.1591,
+          "radius": 13000,
+          "type": "confirmed",
+          "desc": "경북권 확산"
+        }
+      ]
+    },
+    {
+      "date": "2026.12 초",
+      "summary": "전국 8개 시도 580여 개 농가로 확산. 강원 인접 지역인 경기(화성) 및 충북 지역에서도 확진 사례 보고.",
+      "points": [
+        {
+          "name": "전북 김제",
+          "lat": 35.8036,
+          "lng": 126.8807,
+          "radius": 20000,
+          "type": "confirmed",
+          "desc": "최초 발생 및 확산"
+        },
+        {
+          "name": "충남권",
+          "lat": 36.2757,
+          "lng": 126.9098,
+          "radius": 18000,
+          "type": "confirmed",
+          "desc": "충남 주산지"
+        },
+        {
+          "name": "전남권",
+          "lat": 35.3212,
+          "lng": 126.9882,
+          "radius": 16000,
+          "type": "confirmed",
+          "desc": "전남 주산지"
+        },
+        {
+          "name": "경남권",
+          "lat": 35.2725,
+          "lng": 128.4065,
+          "radius": 16000,
+          "type": "confirmed",
+          "desc": "경남 주산지"
+        },
+        {
+          "name": "경북권",
+          "lat": 36.4109,
+          "lng": 128.1591,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "경북 주산지"
+        },
+        {
+          "name": "경기 화성",
+          "lat": 37.1995,
+          "lng": 126.8312,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "수도권 확진 보고 (인접 도)"
+        },
+        {
+          "name": "충북 청주·진천권",
+          "lat": 36.6424,
+          "lng": 127.489,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "충북 확진 보고 (강원 인접)"
+        }
+      ]
+    },
+    {
+      "date": "2026.12.09 (최신)",
+      "summary": "자동 뉴스 추적 결과 신규 언급 지역(완주)이 감지되었습니다. 하단 최신 기사 링크에서 실제 확진 여부를 확인하세요.",
+      "points": [
+        {
+          "name": "전북 김제",
+          "lat": 35.8036,
+          "lng": 126.8807,
+          "radius": 20000,
+          "type": "confirmed",
+          "desc": "최초 발생 및 확산"
+        },
+        {
+          "name": "충남권",
+          "lat": 36.2757,
+          "lng": 126.9098,
+          "radius": 18000,
+          "type": "confirmed",
+          "desc": "충남 주산지"
+        },
+        {
+          "name": "전남권",
+          "lat": 35.3212,
+          "lng": 126.9882,
+          "radius": 16000,
+          "type": "confirmed",
+          "desc": "전남 주산지"
+        },
+        {
+          "name": "경남권",
+          "lat": 35.2725,
+          "lng": 128.4065,
+          "radius": 16000,
+          "type": "confirmed",
+          "desc": "경남 주산지"
+        },
+        {
+          "name": "경북권",
+          "lat": 36.4109,
+          "lng": 128.1591,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "경북 주산지"
+        },
+        {
+          "name": "경기 화성",
+          "lat": 37.1995,
+          "lng": 126.8312,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "수도권 확진 보고 (인접 도)"
+        },
+        {
+          "name": "충북 청주·진천권",
+          "lat": 36.6424,
+          "lng": 127.489,
+          "radius": 15000,
+          "type": "confirmed",
+          "desc": "충북 확진 보고 (강원 인접)"
+        },
+        {
+          "name": "전북 완주 (뉴스 감지)",
+          "lat": 35.9047,
+          "lng": 127.162,
+          "radius": 13000,
+          "type": "detected",
+          "desc": "[2026-12-09] 완주군, 토마토 바이러스 피해 농가 지원 검토…확산 방지 총력 - 더펜뉴스..."
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "‘토마토갈색주름과실바이러스’ 경기도내 첫 발생…확산 차단 총력 - 경기일보",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MaHZTSDAtSGpJTl9vZjZidVlKSVFnaTJyQl9uR1dBc2FXbDg4eFB2bnFldDZ2RDRabWdUazQ2QTFRU1llTWotT0JmYXFnYlJvaVJhYlJFV1BDQUk?oc=5",
+      "date": "2026-12-07",
+      "source": "경기일보",
+      "regions": [],
+      "is_alert": true
+    },
+    {
+      "title": "화성서 ‘토마토 바이러스’ 첫 발생…경기도, 확산 차단 총력 - 기호일보",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE10ZjNvSlVTU1UwWmIxajVUc0FOQUViZUhrX3docTVfR2d3RmE0RlY4b3hNLWRrbDVXOFVaQ01NVFVzelROMl8tUFBEblJHTllDUkNwTXUxdTQ0ckRrMENWZF8wMDNoRVVUc2VubmJMaw?oc=5",
+      "date": "2026-12-07",
+      "source": "기호일보",
+      "regions": [
+        "화성"
+      ],
+      "is_alert": true
+    },
+    {
+      "title": "경기 화성서 토마토갈색주름과실바이러스 첫 발생…긴급 방제 돌입 - 경기신문",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XejhPelAzYUdDN1pLN0hfM1pBZWVlN1JsYUJiU1E2X2p2Q2E3SThKaUUxNEJ0Z2F3bkR0MURVdUl1ZWswQ0I3V0tYOVJPS05YMzhXUmtBQmV5eUxHSGZjaFZR?oc=5",
+      "date": "2026-12-07",
+      "source": "경기신문",
+      "regions": [
+        "화성"
+      ],
+      "is_alert": true
+    },
+    {
+      "title": "토마토 바이러스 피해 농가들 \"손실보상 기준 마련하라\" - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54bTU1TExJVU9WNE1FUjJXSDBwYWQxWlpYRlhrYzQ3LUViREpJSWdMMVR0cFJ4X1ItSlFic2FUNHNLNlRaY0JCUnB4QzJ3M0JjWm45aGRiaFdtc2vSAWBBVV95cUxOUHZmSWFEMEZlYURwcmMwckh6cVAtMmtUWkJGTzAza0dVVVlJZE1hRk9vTDJFUG9KeHRHOXVTX2NXZF9nb3BodnQxVjc1Qy1qSF85TnJUSTRMSWFGWC1yeHQ?oc=5",
+      "date": "2026-12-09",
+      "source": "연합뉴스",
+      "regions": [],
+      "is_alert": false
+    },
+    {
+      "title": "토마토 바이러스 피해 농가, 실질적 손실보상 촉구 - 전북도민일보",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWHFLUUR3b1o4LWE3LVktLTFPTVR4MmdCb1hNcmlTdl9sMEZWWjFFdTduZFBJQnd3MlZfeGJaMnN3MjVTaXh5ZGZPc3BKZjJpMmZRckxCSmZ0RURwQmRoR291YXBUbXY1RFp4ZmdMcUtndDhOb3NRMnBMMjRKTUtCblBudVlPS1E?oc=5",
+      "date": "2026-12-09",
+      "source": "전북도민일보",
+      "regions": [],
+      "is_alert": false
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWndjSGpJdnNJLVN3d3ZPNXBfbGhSYTk4T1RnVWhsMk55SlVpc2lBUWVIZlg5MDZUSnFCZXRrZThheVlUYllBbTc0WGZYVW8wTHhGTmZXTDJpcGYzT3VWRXo5YUUwdU0yVno4WDRpWGl0TXRtNG90cXQxVV9QNmp4XzZpNXl2OXZOdVlV?oc=5",
+      "date": "2026-12-09",
+      "source": "정책브리핑",
+      "regions": [],
+      "is_alert": false
+    },
+    {
+      "title": "겨울빗속 토마토바이러스 방제… 농가 “손실보상 기준, 현실화를” - 경인일보",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1EbWd1SWtqZy1hd2NDTzZVVUFYYWVVblR5NUVDbl9xS29MNUw2TEV2TzhuUGRWUG5WRDRjWGY5QS1YSWNOT0pCZHhZWXEtcExvQWc?oc=5",
+      "date": "2026-12-09",
+      "source": "경인일보",
+      "regions": [],
+      "is_alert": false
+    },
+    {
+      "title": "[사설] 토마토바이러스 실질적 휴경 보상 필요 - 한국농업신문",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE42Y0czQW02QUktVTNHS2pWZWFhMHRxcG9CeUwyVE9aRWdpVldxSDVvT1p6dWk2Qk4xN1NhV2NPVUdOdnI4WGItWGtZemZPaS1uLTVPQkE5cld2T1l3eWM5Z0VCMGxiN1hodkRkZtIBcEFVX3lxTE9kaGIzQWJDZ0xnVzFweXQ2dWtDR09GdHVjaHRKVVhLSnpnck0zZkF3VTIxVnljWEV5Q0VNQ1NQcmJWOFRRV1FuaVV3ai1Cb2lqYUhKcjBlN3FGdmdwYzNBMGVnbFI0NFNodVpHUm5NRHo?oc=5",
+      "date": "2026-12-09",
+      "source": "한국농업신문",
+      "regions": [],
+      "is_alert": false
+    }
+  ]
+}
