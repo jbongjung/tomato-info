@@ -8,6 +8,9 @@ KST = timezone(timedelta(hours=9))
 API_KEY = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
 API_URL = "https://apis.data.go.kr/B552845/katSale/trades"
 
+# 주요 공영도매시장 코드 (서울 가락시장 기준)
+MARKET_CODE = "110001"
+
 EASTERN_KEYWORDS = ["찰토마토", "토마토(일반)", "일반", "동양"]
 WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
 
@@ -38,7 +41,7 @@ def fetch_api(params: dict, label: str):
         items = [items]
     elif not isinstance(items, list):
         items = []
-    print(f"[{label}] count={len(items)} | raw={resp.text[:350]}")
+    print(f"[{label}] count={len(items)} | sample={str(items[0])[:250] if items else 'empty'}")
     return items
 
 
@@ -94,8 +97,8 @@ def main():
     target_date = None
     items = []
 
-    # 1) 최근 10일간 토마토(대분류 08, 중분류 03) 탐색
-    for delta in range(0, 10):
+    # 1) 최근 7일간 서울 가락시장(110001) 토마토(08/03) 조회
+    for delta in range(0, 7):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
         fetched = fetch_api(
             {
@@ -104,26 +107,30 @@ def main():
                 "pageNo": 1,
                 "numOfRows": 1000,
                 "cond[trd_clcln_ymd::EQ]": d,
+                "cond[whsl_mrkt_cd::EQ]": MARKET_CODE,
                 "cond[gds_lclsf_cd::EQ]": "08",
                 "cond[gds_mclsf_cd::EQ]": "03",
             },
-            f"date={d}",
+            f"garak-tomato-{d}",
         )
         if fetched:
             target_date = d
             items = fetched
             break
 
-    # 2) 그래도 0건이면 날짜 조건 없이 최신 데이터 3건 확인
+    # 2) 토마토 코드로 0건이면 어제 가락시장 전체 3건만 확인
     if not items:
+        d = (now_kst - timedelta(days=1)).strftime("%Y-%m-%d")
         fetch_api(
             {
                 "serviceKey": API_KEY,
                 "returnType": "json",
                 "pageNo": 1,
                 "numOfRows": 3,
+                "cond[trd_clcln_ymd::EQ]": d,
+                "cond[whsl_mrkt_cd::EQ]": MARKET_CODE,
             },
-            "no-filter-sample",
+            f"garak-all-{d}",
         )
 
     eastern_records = []
@@ -140,6 +147,7 @@ def main():
     result = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "trade_date": target_date or "데이터 없음",
+        "market": "서울 가락도매시장",
         "eastern": summarize(eastern_records),
         "western": summarize(western_records),
     }
