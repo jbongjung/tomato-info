@@ -1,0 +1,230 @@
+[
+  {
+    "name": "감자수염진딧물",
+    "category": "해충",
+    "image": "./diseases/d_01.jpg",
+    "source_file": "감자수염진딧물이 토마토 가해(열매).jpg"
+  },
+  {
+    "name": "검은점뿌리썩음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_02.jpg",
+    "source_file": "지상부(기타).jpg"
+  },
+  {
+    "name": "겹무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_03.jpg",
+    "source_file": "병든 과실(열매).jpg"
+  },
+  {
+    "name": "궤양병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_04.jpg",
+    "source_file": "과실(열매).jpg"
+  },
+  {
+    "name": "균핵병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_05.jpg",
+    "source_file": "병든 과실(열매).jpg"
+  },
+  {
+    "name": "꽃노랑총채벌레",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_06.jpg",
+    "source_file": "꽃노랑총채벌레 토마토 잎 뒷면 피해(잎).jpg"
+  },
+  {
+    "name": "담배가루이",
+    "category": "해충",
+    "image": "./diseases/d_07.jpg",
+    "source_file": "담배가루이 토마토 피해(잎).jpg"
+  },
+  {
+    "name": "담배거세미나방",
+    "category": "해충",
+    "image": "./diseases/d_08.jpg",
+    "source_file": "담배거세미나방 방울토마토 열매와 유충(잎).jpg"
+  },
+  {
+    "name": "대만총채벌레",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_09.jpg",
+    "source_file": "토마토 피해(열매).jpg"
+  },
+  {
+    "name": "덤불위축바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_10.jpg",
+    "source_file": "토마토_뒤틀리고 심한 모자이크_1(잎).jpg"
+  },
+  {
+    "name": "도둑나방",
+    "category": "해충",
+    "image": "./diseases/d_11.jpg",
+    "source_file": "토마토 도둑나방_열매 피해증상(열매).jpg"
+  },
+  {
+    "name": "모자이크병",
+    "category": "바이러스",
+    "image": "./diseases/d_12.jpg",
+    "source_file": "CMV(잎).jpg"
+  },
+  {
+    "name": "목화진딧물",
+    "category": "해충",
+    "image": "./diseases/d_13.jpg",
+    "source_file": "목화진딧물 그을음 피해(잎).jpg"
+  },
+  {
+    "name": "반점위조바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_14.jpg",
+    "source_file": "토마토_고추 초기 퇴록링_1(잎).jpg"
+  },
+  {
+    "name": "복숭아혹진딧물",
+    "category": "해충",
+    "image": "./diseases/d_15.jpg",
+    "source_file": "복숭아혹진딧물 피해(잎).jpg"
+  },
+  {
+    "name": "뿌리역병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_16.jpg",
+    "source_file": "병든과실(열매).jpg"
+  },
+  {
+    "name": "뿌리이상비대병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_17.jpg",
+    "source_file": "뿌리 이상비대병(뿌리).jpg"
+  },
+  {
+    "name": "세균점무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_18.jpg",
+    "source_file": "토마토_세균점무늬병.jpg"
+  },
+  {
+    "name": "시들음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_19.jpg",
+    "source_file": "병든 줄기(줄기).jpg"
+  },
+  {
+    "name": "아메리카잎굴파리",
+    "category": "해충",
+    "image": "./diseases/d_20.jpg",
+    "source_file": "아메리카잎굴파리 피해(토마토)(잎).jpg"
+  },
+  {
+    "name": "온실가루이",
+    "category": "해충",
+    "image": "./diseases/d_21.jpg",
+    "source_file": "온실가루이 그을음 피해(잎).jpg"
+  },
+  {
+    "name": "왕담배나방",
+    "category": "해충",
+    "image": "./diseases/d_22.jpg",
+    "source_file": "왕담배나방 토마토 피해(열매).jpg"
+  },
+  {
+    "name": "잎곰팡이병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_23.jpg",
+    "source_file": "병든잎 뒷면(잎).jpg"
+  },
+  {
+    "name": "잎마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_24.jpg",
+    "source_file": "병든 잎(잎).jpg"
+  },
+  {
+    "name": "잎마름역병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_25.jpg",
+    "source_file": "병든과실(열매).jpg"
+  },
+  {
+    "name": "잘록병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_26.jpg",
+    "source_file": "Pythium균(유묘).jpg"
+  },
+  {
+    "name": "잿빛곰팡이병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_27.jpg",
+    "source_file": "병든 과실(열매).jpg"
+  },
+  {
+    "name": "점무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_28.jpg",
+    "source_file": "병든 잎(잎).jpg"
+  },
+  {
+    "name": "줄기끝마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_29.jpg",
+    "source_file": "중기(줄기).jpg"
+  },
+  {
+    "name": "줄기무름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_30.jpg",
+    "source_file": "줄기 내부(줄기).jpg"
+  },
+  {
+    "name": "줄기속썩음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_31.jpg",
+    "source_file": "줄기내부(줄기).jpg"
+  },
+  {
+    "name": "차먼지응애",
+    "category": "해충",
+    "image": "./diseases/d_32.jpg",
+    "source_file": "토마토 차먼지응애 피해(생장점 가해)(줄기).jpg"
+  },
+  {
+    "name": "탄저병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_33.jpg",
+    "source_file": "병든 과실(열매).jpg"
+  },
+  {
+    "name": "토마토녹응애",
+    "category": "해충",
+    "image": "./diseases/d_34.jpg",
+    "source_file": "토마토 잎 고사(잎).jpg"
+  },
+  {
+    "name": "풋마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_35.jpg",
+    "source_file": "토마토_풋마름병_잎(잎).jpg"
+  },
+  {
+    "name": "황화잎말림바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_36.jpg",
+    "source_file": "토마토_심한 황화 및 잎말림_1(잎).jpg"
+  },
+  {
+    "name": "흰무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_37.jpg",
+    "source_file": "병든 잎(잎).jpg"
+  },
+  {
+    "name": "흰비단병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_38.jpg",
+    "source_file": "토마토_흰비단병_뿌리(뿌리).jpg"
+  }
+]
