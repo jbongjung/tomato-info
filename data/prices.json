@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-09 19:49 KST",
-  "trade_date": "데이터 없음",
+  "updated_at": "2026-12-09 19:51 KST",
+  "trade_date": "2026-12-08",
+  "market": "서울 가락도매시장",
   "eastern": {
     "5kg": {
       "avg": null,
