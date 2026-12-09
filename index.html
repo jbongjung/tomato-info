@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>토마토 바이러스(ToBRFV) 확산 지도 및 도매가</title>
+  <title>영월 토마토 하우스 AI 서포터</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -473,7 +473,6 @@
       #outbreak-map { height: 300px; }
     }
 
-
     /* Ledger / Accounting Section */
     .ledger-form {
       display: grid;
@@ -611,7 +610,6 @@
       }
     }
 
-
     /* Family Photo Gallery */
     .photo-showcase {
       background: var(--surface);
@@ -684,28 +682,68 @@
       font-weight: 600;
     }
 
-    /* Lightbox Modal */
+    /* Lightbox Modal with Zoom */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       z-index: 9999;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      cursor: pointer;
+      padding: 16px;
     }
 
     .lightbox.open {
       display: flex;
     }
 
-    .lightbox img {
-      max-width: 95%;
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    .lightbox-stage {
+      width: 100%;
+      height: 80vh;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lightbox-stage img {
+      max-width: 90vw;
+      max-height: 75vh;
+      min-width: 280px;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+      transition: transform 0.15s ease;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      z-index: 10000;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .lb-btn.close-btn {
+      background: #e74c3c;
+      border-color: #e74c3c;
     }
 
     /* Farm Weather Section */
@@ -780,7 +818,6 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
-
 
     /* Disease & Pest Photo Guide Section */
     .disease-controls {
@@ -921,17 +958,20 @@
         <span class="badge">2026년 12월 기준</span>
         <span class="badge">강원 영월군 무릉도원면</span>
       </div>
-      <h1>토마토 바이러스(ToBRFV) 확산 지도<br />및 전국 도매시장 시세</h1>
-      <p>부산 중앙청과 기본 고정 · 전국 도매시장·청과 자유 선택 · 바이러스 확산 타임라인</p>
+      <h1>영월 토마토 하우스 AI 서포터</h1>
+      <p>무릉도원면 실시간 날씨 · 부산 중앙청과 도매시세 · 가족 출하장부 · 병해충 도감</p>
     </header>
 
-    <!-- Family Photo Banner -->
+    <!-- Family Photo Banner (Google Drive Random 2 Photos) -->
     <section class="photo-showcase">
       <div class="photo-showcase-header">
-        <div class="photo-showcase-title">🌿 우리 가족과 함께하는 토마토 농장</div>
-        <div class="photo-showcase-sub">사진을 누르면 크게 볼 수 있어요</div>
+        <div class="photo-showcase-title">🌿 우리 가족 추억 사진첩</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="photo-showcase-sub" id="photo-status">사진을 누르면 확대할 수 있어요</span>
+          <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px;" onclick="pickRandomPhotos()">🔄 다른 사진</button>
+        </div>
       </div>
-      <div class="photo-grid">
+      <div class="photo-grid" id="family-photo-grid">
         <div class="photo-card" onclick="openLightbox('./20260204_142123.jpg')">
           <img src="./20260204_142123.jpg" alt="부모님 따뜻한 식사 시간" loading="lazy" />
           <div class="photo-caption">언제나 건강하고 행복한 두 분 ❤️</div>
@@ -1023,7 +1063,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- Sales & Profit Ledger Section (Google Sheets Sync) -->
     <section class="section" id="ledger-section">
@@ -1340,8 +1379,16 @@
     </footer>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="확대 사진" />
+  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <div class="lightbox-stage" onclick="if(event.target === this) closeLightbox()">
+      <img id="lightbox-img" src="" alt="확대 사진" />
+    </div>
+    <div class="lightbox-controls">
+      <button type="button" class="lb-btn" onclick="zoomLightbox(0.35)">➕ 확대</button>
+      <button type="button" class="lb-btn" onclick="zoomLightbox(-0.35)">➖ 축소</button>
+      <button type="button" class="lb-btn" onclick="resetZoom()">원래 크기</button>
+      <button type="button" class="lb-btn close-btn" onclick="closeLightbox()">✕ 닫기</button>
+    </div>
   </div>
 
   <script>
@@ -1772,16 +1819,74 @@
 
     loadLedger();
 
+    /* ===== 5. 사진 확대/축소 보기 (Lightbox) & 구글 드라이브 랜덤 사진첩 ===== */
+    let currentZoom = 1;
 
-    /* ===== 5. 사진 확대 보기 (Lightbox) ===== */
+    function applyZoom() {
+      const img = document.getElementById('lightbox-img');
+      img.style.transform = `scale(${currentZoom})`;
+    }
+
     function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
+      currentZoom = 1;
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      applyZoom();
       document.getElementById('lightbox').classList.add('open');
+    }
+
+    function zoomLightbox(delta) {
+      currentZoom = Math.min(4, Math.max(0.5, +(currentZoom + delta).toFixed(2)));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      currentZoom = 1;
+      applyZoom();
     }
 
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
     }
+
+    // 마우스 휠 확대/축소 지원
+    document.getElementById('lightbox').addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomLightbox(e.deltaY < 0 ? 0.2 : -0.2);
+    }, { passive: false });
+
+    // 구글 드라이브 랜덤 여행 사진 불러오기
+    let drivePhotoPool = [];
+
+    function pickRandomPhotos() {
+      if (drivePhotoPool.length < 2) return;
+      const shuffled = [...drivePhotoPool].sort(() => Math.random() - 0.5);
+      const picked = shuffled.slice(0, 2);
+      const grid = document.getElementById('family-photo-grid');
+      grid.innerHTML = picked.map((p) => `
+        <div class="photo-card" onclick="openLightbox('${p.full}')">
+          <img src="${p.thumb}" alt="${p.name}" loading="lazy" />
+          <div class="photo-caption">${p.name.replace(/\.[^.]+$/, '')}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadDrivePhotos() {
+      if (!isSheetConfigured()) return;
+      try {
+        const res = await fetch(SHEET_API_URL + '?action=photos&t=' + Date.now());
+        const json = await res.json();
+        if (Array.isArray(json.photos) && json.photos.length >= 2) {
+          drivePhotoPool = json.photos;
+          document.getElementById('photo-status').textContent = `구글 드라이브 여행 사진 ${drivePhotoPool.length}장 중 랜덤 2장`;
+          pickRandomPhotos();
+        }
+      } catch (err) {
+        // 드라이브 미설정 시 기본 사진 2장 유지
+      }
+    }
+
+    loadDrivePhotos();
 
     /* ===== 6. 영월 무릉도원면 토마토 농장 실시간 날씨 (Open-Meteo API) ===== */
     function weatherCodeInfo(code) {
@@ -1888,7 +1993,6 @@
 
     loadFarmWeather();
 
-
     /* ===== 7. 현장 병해충 사진 도감 (./data/diseases.json) ===== */
     let diseaseItems = [];
     let currentDiseaseCat = '전체';
@@ -1963,3 +2067,4 @@
   </script>
 </body>
 </html>
+```[cite: 13]
