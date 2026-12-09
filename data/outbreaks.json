@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 20:06 KST",
+  "updated_at": "2026-12-09 20:17 KST",
   "new_detected_count": 1,
   "stages": [
     {
@@ -287,11 +287,13 @@
       "is_alert": false
     },
     {
-      "title": "[사설] 토마토바이러스 실질적 휴경 보상 필요 - 한국농업신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE42Y0czQW02QUktVTNHS2pWZWFhMHRxcG9CeUwyVE9aRWdpVldxSDVvT1p6dWk2Qk4xN1NhV2NPVUdOdnI4WGItWGtZemZPaS1uLTVPQkE5cld2T1l3eWM5Z0VCMGxiN1hodkRkZtIBcEFVX3lxTE9kaGIzQWJDZ0xnVzFweXQ2dWtDR09GdHVjaHRKVVhLSnpnck0zZkF3VTIxVnljWEV5Q0VNQ1NQcmJWOFRRV1FuaVV3ai1Cb2lqYUhKcjBlN3FGdmdwYzNBMGVnbFI0NFNodVpHUm5NRHo?oc=5",
+      "title": "유희태 완주군수, 토마토 바이러스 피해 농가 현장 방문 - 쿠키뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE94UjBvWUh5T1dLZjRSSG15cWtnWHdnc2lHYnFPQ01RR2JwbFZ5VWtXY0xBZFV2U2pWOE45Tm9SVUxzX1FKV2gydXNMTHJoLVRlQ1ZrdGhac3VXczlrcVA1UGlYdw?oc=5",
       "date": "2026-12-09",
-      "source": "한국농업신문",
-      "regions": [],
+      "source": "쿠키뉴스",
+      "regions": [
+        "완주"
+      ],
       "is_alert": false
     }
   ]
