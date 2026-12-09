@@ -1298,41 +1298,42 @@
       </div>
     </section>
 
-    <!-- Section 4: Daily Auto-Synced Preventative Biosecurity & Worker Checklist -->
+    <!-- Section 4: Daily Auto-Synced Preventative Biosecurity, Disinfectant Guide & Checklist -->
     <section class="section" id="biosecurity-section">
       <h2 class="section-title">
         <span class="section-num">4</span>
-        인부 출입·작업·퇴근 예방 방역 &amp; 체크리스트 (매일 최신화)
+        인부 출입·작업·퇴근 예방 방역 &amp; 소독제 가이드 (매일 최신화)
       </h2>
       <p class="desc-text" id="biosecurity-meta" style="margin-bottom: 12px;">
-        확진 이후 대응보다 사전 예방(입실 전 차단·작업 중 분리·퇴근 후 소독/환기) 중심으로 오늘 기상과 방역 소식을 반영해 매일 갱신됩니다.
+        사전 예방 중심으로 소독제 특성, 현장 활용 우선순위(추천 1·2·3순위), 인부 방역 체크리스트를 매일 최신화합니다.
       </p>
 
       <div class="path-list" id="biosecurity-list" style="margin-bottom: 16px;">
         <div class="path-item">
           <div class="path-icon">사전</div>
           <div class="path-body">
-            <h3>1. 인부 입실 전 예방: 타 농장 동선 분리 및 보호구 교체 <span class="tag-inline tag-warn">예방 최우선</span></h3>
+            <h3>1. 인부 입실 전 예방: 동선 분리·보호구 교체 및 유기물 제거 <span class="tag-inline tag-warn">예방 최우선</span></h3>
             <p id="bio-pre-text">
-              여러 농장을 이동하는 인부는 외부 하우스 접촉 이력이 있을 수 있으므로 출입구를 하나로 통일하고, 재배동 진입 전 농장 전용 작업복·일회용 덧신·장갑으로 갈아입게 합니다. 소독제는 유기물(흙·식물 수액)이 묻어 있으면 효력이 떨어질 수 있으므로 먼저 털어낸 뒤 적용합니다.
+              여러 농장을 이동하는 인부는 재배동 진입 전 출입구를 일원화하고 농장 전용 작업복·덧신·장갑으로 갈아입게 합니다. 소독제는 흙·식물 수액 등 유기물이 남아 있으면 약효가 떨어질 수 있으므로, 닦아내거나 털어낸 뒤 적용하는 것이 기본입니다.
             </p>
           </div>
         </div>
         <div class="path-item">
-          <div class="path-icon">작업</div>
+          <div class="path-icon">소독제</div>
           <div class="path-body">
-            <h3>2. 작업 중 예방: 수경 라인·도구 분리 및 조기 관찰 <span class="tag-inline tag-warn">교차 오염 차단</span></h3>
-            <p id="bio-work-text">
-              수경재배는 양액·배관·배지를 통해 병원균이나 바이러스가 구역 전체로 빠르게 번질 수 있으므로, 인부별·구역별로 전정가위와 장갑을 구분해 사용합니다. 작업 중 잎 모자이크·황화나 과실 주름·갈색 반점 등 이상 징후가 보이면 만지지 말고 즉시 표시한 뒤 작업 라인을 멈춥니다.
+            <h3>2. 현장 소독제 비교 및 활용 우선순위 (매일 자동 갱신) <span class="tag-inline tag-danger">현장 추천</span></h3>
+            <p id="bio-disinfectant-summary" style="margin-bottom: 8px;">
+              농촌진흥청 방역 안내와 현장 활용 기준을 바탕으로 상황별 우선순위를 정리했습니다. (공식 '제품 랭킹'은 별도 존재하지 않으며, 아래 순위는 현장 적합도·범용성 기준 추천입니다.)
             </p>
+            <div id="disinfectant-ranking-box" style="display:flex; flex-direction:column; gap:6px; font-size:13.5px;"></div>
           </div>
         </div>
         <div class="path-item">
-          <div class="path-icon">사후</div>
+          <div class="path-icon">퇴근</div>
           <div class="path-body">
-            <h3>3. 인부 퇴근 후 예방: 도구·표면 소독 및 오존·과산화수소 주의 <span class="tag-inline tag-danger">보조·안전 수칙</span></h3>
+            <h3>3. 작업 중·퇴근 후 예방: 라인 분리·도구 소독 및 환기 마무리 <span class="tag-inline tag-warn">매일 갱신</span></h3>
             <p id="biosecurity-post-text">
-              퇴근 후에는 공용 도구·출입구 손잡이·선별대를 닦아 소독하고 환기로 마무리합니다. 오존($\mathrm{O}_3$)이나 과산화수소($\mathrm{H}_2\mathrm{O}_2$)는 표면 재질·농도·접촉 시간에 따라 바이러스 감소 폭에 차이가 날 수 있고, 금속 부식이나 인체·작물 호흡기·잎 자극 위험이 있으므로 환기·안전수칙을 지키며 보조 수단으로만 활용하세요.
+              작업 중에는 수경 라인·구역별로 전정가위와 장갑을 나누고 의심주는 만지지 않은 채 표시·중단합니다. 퇴근 후에는 공용 도구·손잡이·선별대를 소독하고 환기·제습으로 마무리하세요.
             </p>
           </div>
         </div>
@@ -1346,21 +1347,21 @@
           <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
           <div class="check-text">
             <strong>입실 전 외부 옷·신발 분리 및 농장 전용 덧신·장갑 착용</strong>
-            <span>다른 하우스에서 바로 온 인부도 진입 전 보호구 교체와 손·도구 정비를 먼저 진행</span>
+            <span>다른 하우스에서 온 인부도 재배동 진입 전 보호구 교체와 손·도구 정비를 먼저 진행</span>
           </div>
         </li>
         <li onclick="toggleCheck(this, event)">
           <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
           <div class="check-text">
-            <strong>유기물 제거 후 소독제 사용 및 구역·라인별 가위·장갑 구분</strong>
-            <span>흙·수액을 털어낸 뒤 소독하고, 수경 라인 간 공용 도구 교차 사용을 최소화</span>
+            <strong>유기물 제거 후 소독제 적용 및 수경 라인별 도구 분리</strong>
+            <span>흙·수액을 털어낸 뒤 소독하고, 구역·라인 간 공용 가위·장갑 교차 사용을 차단</span>
           </div>
         </li>
         <li onclick="toggleCheck(this, event)">
           <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
           <div class="check-text" id="chk-post-weather">
             <strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong>
-            <span>오존·과산화수소 사용 시 무인·환기 수칙과 부식·자극 주의를 지키고, 습도 높은 날은 물기 건조를 철저히 진행</span>
+            <span>염소계·과황산수소칼륨계 소독과 무인·환기 안전수칙을 지키며 오늘 기상에 맞게 건조·관리</span>
           </div>
         </li>
         <li onclick="toggleCheck(this, event)">
@@ -1683,10 +1684,18 @@
           policyList.innerHTML = cards.join('');
         }
 
-        // 4번 카드: 최신 확산 소식 수집일 반영 (확진보다 사전 예방 방역 중심)
+        // 4번 카드: 최신 확산 소식 수집일 및 최신 보도 제목 반영 (사전 예방·소독제 안내 매일 최신화)
         const bioMetaEl = document.getElementById('biosecurity-meta');
         if (bioMetaEl && data.updated_at) {
-          bioMetaEl.textContent = `매일 자동 최신화 (소식 수집 ${data.updated_at}) · 확진 전 인부 출입·작업·퇴근 사전 예방 방역`;
+          bioMetaEl.textContent = `매일 자동 최신화 (소식 수집 ${data.updated_at}) · 사전 예방 방역·소독제 추천·체크리스트`;
+        }
+        const firstNewsTitle = (Array.isArray(data.news) && data.news.length > 0 && data.news[0].title) ? data.news[0].title : '';
+        if (firstNewsTitle) {
+          renderDisinfectantRanking({
+            isDamp: false,
+            isCold: false,
+            latestNewsTitle: firstNewsTitle
+          });
         }
 
         const newsList = document.getElementById('news-list');
@@ -2062,7 +2071,7 @@
           }
         }
 
-        // 4번 카드: 오늘 기상(습도·강수·기온·일조)에 맞춘 인부 예방 방역 & 체크리스트 매일 갱신
+        // 4번 카드: 오늘 기상(습도·강수·기온·일조)에 맞춘 인부 예방 방역·소독제 추천·체크리스트 매일 갱신
         const bioMeta = document.getElementById('biosecurity-meta');
         const bioPostText = document.getElementById('biosecurity-post-text');
         const chkPostWeather = document.getElementById('chk-post-weather');
@@ -2078,17 +2087,21 @@
             ? `오늘 습도(${cur.relative_humidity_2m}%)·강수(${todayRain}mm)로 내부 습기가 높아 병원균·바이러스 생존에 유리할 수 있으므로, 인부 퇴근 후 소독 뒤 환기·제습으로 표면 물기를 말리는 예방 조치를 특히 신경 쓰세요.`
             : isColdToday
               ? `오늘 최저기온(${todayMin}°C)으로 저온기 환기가 제한될 수 있으므로, 인부 퇴근 후 국소 도구·접촉면 소독과 짧은 환기·보온 균형을 함께 챙기세요.`
-              : `인부 퇴근 후에는 공용 가위·장갑 보관함·출입 손잡이를 닦아 소독하고, 오존(O3)이나 과산화수소(H2O2)는 표면·농도·접촉 시간에 따라 바이러스 불활성화 편차가 있고 부식·자극 위험이 있으므로 환기·안전수칙을 지키며 보조 수단으로만 활용하세요.`;
-          bioPostText.innerHTML =
-            `${weatherPrevAdvice} 사전 예방 차원에서 차아염소산나트륨·과황산수소칼륨계 소독제 활용과 작업동선 분리를 기본으로 유지하세요.`;
+              : `작업 중에는 수경 라인·구역별로 도구를 분리하고, 퇴근 후에는 공용 가위·장갑 보관함·출입 손잡이를 닦아 소독한 뒤 환기·제습으로 마무리하세요.`;
+          bioPostText.innerHTML = weatherPrevAdvice;
         }
         if (chkPostWeather) {
           const chkSub = isDampToday
             ? '오늘 다습·강수 조건 반영: 퇴근 후 소독 및 환기·제습으로 하우스 내부 물기 건조 필수'
-            : '오존·과산화수소 사용 시 무인·환기 수칙과 부식·자극 주의를 지키고 도구·표면 소독 완료';
+            : '염소계·과황산수소칼륨계 기본 소독 및 오존·과산화수소 사용 시 무인·환기·부식 주의 준수';
           chkPostWeather.innerHTML =
             `<strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong><span>${chkSub}</span>`;
         }
+        renderDisinfectantRanking({
+          isDamp: isDampToday,
+          isCold: isColdToday,
+          todayMin: todayMin
+        });
 
         // 5일 예보 카드 렌더링
         const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
@@ -2193,6 +2206,82 @@
         document.getElementById('disease-grid').innerHTML =
           '<p style="grid-column: 1 / -1; color: #52606d; font-size: 13.5px; padding: 12px 0;">GitHub의 <code>data/diseases.json</code>과 <code>diseases/</code> 폴더를 업로드하면 사진 도감이 표시됩니다.</p>';
       });
+
+
+    /* ===== 8. 소독제 가이드(정부 지침 + 외부 문헌·영농 사례) & 일일 자동 최신화 (4번 카드) ===== */
+    const bioSyncState = {
+      isDamp: false,
+      isCold: false,
+      todayMin: null,
+      latestNewsTitle: ''
+    };
+
+    function renderDisinfectantRanking(ctx) {
+      if (ctx) {
+        if (typeof ctx.isDamp === 'boolean') bioSyncState.isDamp = ctx.isDamp;
+        if (typeof ctx.isCold === 'boolean') bioSyncState.isCold = ctx.isCold;
+        if (typeof ctx.todayMin === 'number') bioSyncState.todayMin = ctx.todayMin;
+        if (typeof ctx.latestNewsTitle === 'string' && ctx.latestNewsTitle) {
+          bioSyncState.latestNewsTitle = ctx.latestNewsTitle;
+        }
+      }
+
+      const box = document.getElementById('disinfectant-ranking-box');
+      if (!box) return;
+
+      const { isDamp, isCold, todayMin, latestNewsTitle } = bioSyncState;
+
+      const rank1Note = isDamp
+        ? '정부 방역 지침 및 해외 온실 소독 시험(차아염소산나트륨·과황산수소칼륨계) 기준에서 가장 널리 쓰이는 조합입니다. 오늘 다습·강수 환경에서는 표면 결로로 약액이 묽어질 수 있으니 흙·수액·물기를 먼저 제거한 뒤 적용하고 환기로 건조하세요.'
+        : '농진청 방역 안내(시설·작업도구 소독) 및 해외 온실 표면 시험(차아염소산나트륨·Virkon S 등 과황산수소칼륨계)에서 기본 소독제로 자주 다뤄집니다. 가위·장갑·출입구·작업대 등 표면 소독에 활용하되, 유기물(토양·수액) 잔류 시 효력이 떨어지고 금속 부식 우려가 있어 헹굼·환기를 챙기세요.';
+
+      const rank2Note = isCold
+        ? `저온(${todayMin !== null ? todayMin + '°C' : '저온'}) 환경에서는 과도한 액상 분무로 습기가 오르지 않도록 주의하며, 희석 배율·적용 대상을 지킨 도구·접촉면 소독과 환기 균형을 우선하세요.`
+        : '공적 방제 지침과 원예·방역 자료에서 시설·작업도구 소독용으로 함께 거론되며, 해외 연구에서도 과황산수소칼륨계(Virkon S 등)나 유기산·과산화계 소독제가 접촉 시간·농도 조건에 따라 평가됩니다. 라벨의 희석 배율과 허용 용도를 반드시 확인하세요.';
+
+      const rank3Note = '해외 유리온실 표면 시험 및 방역 문헌에서는 과산화수소(H2O2)나 오존(O3)이 표면 재질(플라스틱·금속·콘크리트·유리 등)·농도·노출 시간에 따라 ToBRFV 불활성화 효과 차이가 크게 나타날 수 있다고 보고됩니다. 금속 부식과 인체·작물 호흡기·잎 자극 위험이 있으므로 단독 과신보다 무인·환기 상태에서 보조 수단으로만 활용하세요.';
+
+      const items = [
+        {
+          rank: '추천 1순위',
+          name: '차아염소산나트륨(락스 계열) · 과황산수소칼륨계(버콘S 계열)',
+          badge: '정부 지침 + 현장 범용',
+          badgeClass: 'cat-fungus',
+          desc: rank1Note
+        },
+        {
+          rank: '추천 2순위',
+          name: '과황산수소칼륨계 / 용도별 등록 소독제(희석·적용대상 준수)',
+          badge: '도구·표면 병행',
+          badgeClass: 'cat-pest',
+          desc: rank2Note
+        },
+        {
+          rank: '추천 3순위 (보조)',
+          name: '과산화수소(H2O2) · 오존(O3) (무인·환기 보조 수단)',
+          badge: '문헌·보조 주의',
+          badgeClass: 'cat-virus',
+          desc: rank3Note
+        }
+      ];
+
+      const newsLine = latestNewsTitle
+        ? `<div style="font-size:12px; color:#52606d; margin-top:2px;">최근 반영 소식: ${latestNewsTitle} (정부 지침 + 외부 문헌·보도 기준 매일 자동 최신화)</div>`
+        : '<div style="font-size:12px; color:#52606d; margin-top:2px;">정부 방역 지침 + 외부 연구·영농 보도 기준 매일 자동 최신화</div>';
+
+      box.innerHTML = items.map((it) => `
+        <div style="padding:10px 12px; background:#ffffff; border:1px solid #dfe5e1; border-radius:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
+            <strong style="color:#1f6f50;">${it.rank}</strong>
+            <strong>· ${it.name}</strong>
+            <span class="disease-badge ${it.badgeClass}">${it.badge}</span>
+          </div>
+          <p style="font-size:13px; color:#3e4c59; margin:0;">${it.desc}</p>
+        </div>
+      `).join('') + newsLine;
+    }
+
+    renderDisinfectantRanking({ isDamp: false, isCold: false });
 
   </script>
 </body>
