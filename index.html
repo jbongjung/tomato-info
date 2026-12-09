@@ -611,6 +611,176 @@
       }
     }
 
+
+    /* Family Photo Gallery */
+    .photo-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .photo-showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .photo-showcase-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .photo-showcase-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f1f5f3;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 12px 10px;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.72));
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Farm Weather Section */
+    .weather-tip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+    }
+
+    .weather-tip strong {
+      color: #1d4ed8;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .forecast-day {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .forecast-day .f-date {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .forecast-day .f-icon {
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .forecast-day .f-temp {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .forecast-day .f-temp .t-min {
+      color: #2563eb;
+    }
+
+    .forecast-day .f-temp .t-max {
+      color: #dc2626;
+    }
+
+    .forecast-day .f-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 680px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+      .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media print {
       body { background: #ffffff; padding: 0; }
       .action-bar, .filter-bar, .timeline-controls { display: none; }
@@ -634,12 +804,62 @@
       <p>부산 중앙청과 기본 고정 · 전국 도매시장·청과 자유 선택 · 바이러스 확산 타임라인</p>
     </header>
 
-    <section class="summary-box">
-      <div class="summary-label">핵심 결론</div>
-      <p>
-        무릉도원면의 산간 지형 특성상 바람이나 벌레를 통한 <strong>자연 전파 확률은 낮습니다.</strong><br />
-        그러나 외부 육묘장 모종, 공판장 출하 상자, 작업자·도구 등 <strong>인위적 접촉 경로를 통한 유입 위험은 결코 낮지 않아</strong> 철저한 차단 방역이 필수입니다.
+    <!-- Family Photo Banner -->
+    <section class="photo-showcase">
+      <div class="photo-showcase-header">
+        <div class="photo-showcase-title">🌿 우리 가족과 함께하는 토마토 농장</div>
+        <div class="photo-showcase-sub">사진을 누르면 크게 볼 수 있어요</div>
+      </div>
+      <div class="photo-grid">
+        <div class="photo-card" onclick="openLightbox('./20260204_142123.jpg')">
+          <img src="./20260204_142123.jpg" alt="부모님 따뜻한 식사 시간" loading="lazy" />
+          <div class="photo-caption">언제나 건강하고 행복한 두 분 ❤️</div>
+        </div>
+        <div class="photo-card" onclick="openLightbox('./20260128_113154.jpg')">
+          <img src="./20260128_113154.jpg" alt="가족 여행 추억" loading="lazy" />
+          <div class="photo-caption">함께한 소중한 여행의 순간 🚃</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mureungdowon-myeon Real-time Farm Weather Section -->
+    <section class="section" id="weather-section">
+      <h2 class="section-title">
+        <span class="section-num">☀</span>
+        영월 무릉도원면 토마토 농장 실시간 날씨 (일조·강수)
+      </h2>
+      <p class="desc-text" id="weather-meta" style="margin-bottom: 12px;">
+        무릉도원면 실시간 기상 정보를 불러오는 중...
       </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">현재 기온 / 날씨</div>
+          <div class="kpi-value" id="w-temp">-</div>
+          <div class="kpi-sub" id="w-desc">불러오는 중</div>
+        </div>
+        <div class="kpi-card safe">
+          <div class="kpi-label">오늘 일조 / 일사량</div>
+          <div class="kpi-value" id="w-sun">-</div>
+          <div class="kpi-sub" id="w-rad">-</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-label">강수량 / 강수확률</div>
+          <div class="kpi-value" id="w-rain">-</div>
+          <div class="kpi-sub" id="w-rain-prob">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">습도 / 풍속</div>
+          <div class="kpi-value" id="w-humid">-</div>
+          <div class="kpi-sub" id="w-wind">-</div>
+        </div>
+      </div>
+
+      <div class="weather-tip" id="weather-tip">
+        <strong>하우스 관리 팁:</strong> 기상 데이터를 분석하고 있습니다...
+      </div>
+
+      <div class="forecast-grid" id="forecast-grid"></div>
     </section>
 
     <!-- Wholesale Price Section -->
@@ -964,6 +1184,10 @@
     <footer class="footer-meta">
       기준 시점: 2026년 12월 | 공유·출력용 농가 방역 및 도매시세 대시보드
     </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="확대 사진" />
   </div>
 
   <script>
@@ -1393,6 +1617,122 @@
     }
 
     loadLedger();
+
+
+    /* ===== 5. 사진 확대 보기 (Lightbox) ===== */
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    /* ===== 6. 영월 무릉도원면 토마토 농장 실시간 날씨 (Open-Meteo API) ===== */
+    function weatherCodeInfo(code) {
+      if (code === 0) return { icon: '☀️', text: '맑음' };
+      if (code <= 3) return { icon: '⛅', text: '구름 조금' };
+      if (code <= 48) return { icon: '🌫️', text: '안개' };
+      if (code <= 67) return { icon: '🌧️', text: '비' };
+      if (code <= 77) return { icon: '❄️', text: '눈' };
+      if (code <= 82) return { icon: '🌦️', text: '소나기' };
+      if (code <= 86) return { icon: '🌨️', text: '눈보라' };
+      return { icon: '⛈️', text: '뇌우' };
+    }
+
+    async function loadFarmWeather() {
+      const url =
+        'https://api.open-meteo.com/v1/forecast' +
+        '?latitude=37.2725&longitude=128.2585' +
+        '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,shortwave_radiation,cloud_cover' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max' +
+        '&timezone=Asia%2FSeoul&forecast_days=5';
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('weather fetch failed');
+        const data = await res.json();
+
+        const cur = data.current;
+        const daily = data.daily;
+        const curInfo = weatherCodeInfo(cur.weather_code);
+
+        const todaySunHours = (daily.sunshine_duration[0] / 3600).toFixed(1);
+        const todayRadSum = Number(daily.shortwave_radiation_sum[0] || 0).toFixed(1);
+        const todayRain = Number(daily.precipitation_sum[0] || 0).toFixed(1);
+        const todayRainProb = daily.precipitation_probability_max[0] ?? 0;
+        const todayMin = Math.round(daily.temperature_2m_min[0]);
+        const todayMax = Math.round(daily.temperature_2m_max[0]);
+
+        document.getElementById('weather-meta').textContent =
+          `영월군 무릉도원면 실시간 관측 (최저 ${todayMin}°C / 최고 ${todayMax}°C · 운량 ${cur.cloud_cover}% · 현재 일사량 ${Math.round(cur.shortwave_radiation)}W/m²)`;
+
+        document.getElementById('w-temp').textContent = `${cur.temperature_2m.toFixed(1)}°C`;
+        document.getElementById('w-desc').textContent = `${curInfo.icon} ${curInfo.text}`;
+
+        document.getElementById('w-sun').textContent = `${todaySunHours}시간`;
+        document.getElementById('w-rad').textContent = `일사량 ${todayRadSum} MJ/m²`;
+
+        document.getElementById('w-rain').textContent = `${todayRain}mm`;
+        document.getElementById('w-rain-prob').textContent = `강수확률 ${todayRainProb}%`;
+
+        document.getElementById('w-humid').textContent = `${cur.relative_humidity_2m}%`;
+        document.getElementById('w-wind').textContent = `풍속 ${cur.wind_speed_10m} km/h`;
+
+        // 토마토 하우스 맞춤 관리 팁 자동 생성
+        const tips = [];
+        if (todayMin <= 0) {
+          tips.push('야간 영하권 저온 주의 — 보온커튼 밀폐 및 난방기 정상 작동 여부를 꼭 점검하세요.');
+        } else if (todayMin <= 5) {
+          tips.push('야간 기온 하강 — 하우스 야간 적정온도(10~13°C) 유지를 위해 보온에 신경 써주세요.');
+        }
+        if (cur.relative_humidity_2m >= 80 || Number(todayRain) >= 3) {
+          tips.push('다습·강수 환경 — 잿빛곰팡이병·잎곰팡이병 예방을 위해 낮 시간 환기 및 제습을 권장합니다.');
+        }
+        if (Number(todaySunHours) < 4) {
+          tips.push('일조시간 부족 — 광합성이 떨어지므로 관수 횟수를 평소보다 줄여 과습을 피하세요.');
+        } else if (Number(todaySunHours) >= 6) {
+          tips.push('일조량 양호 — 광합성에 좋은 날씨입니다. 한낮 하우스 과열 시 천창 환기를 조절해 주세요.');
+        }
+        if (tips.length === 0) {
+          tips.push('평이한 기상 상태입니다. 오전 환기와 적정 양액 관수를 평소대로 유지해 주세요.');
+        }
+        document.getElementById('weather-tip').innerHTML =
+          `<strong>🍅 토마토 하우스 관리 팁:</strong> ${tips.join(' ')}`;
+
+        // 5일 예보 카드 렌더링
+        const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+        const fGrid = document.getElementById('forecast-grid');
+        fGrid.innerHTML = daily.time.map((dateStr, i) => {
+          const d = new Date(dateStr + 'T00:00:00');
+          const label = i === 0 ? '오늘' : `${d.getMonth() + 1}/${d.getDate()}(${dayNames[d.getDay()]})`;
+          const info = weatherCodeInfo(daily.weather_code[i]);
+          const tMin = Math.round(daily.temperature_2m_min[i]);
+          const tMax = Math.round(daily.temperature_2m_max[i]);
+          const sunH = (daily.sunshine_duration[i] / 3600).toFixed(1);
+          const rainMm = Number(daily.precipitation_sum[i] || 0).toFixed(1);
+          const rainP = daily.precipitation_probability_max[i] ?? 0;
+
+          return `
+            <div class="forecast-day">
+              <div class="f-date">${label}</div>
+              <div class="f-icon">${info.icon}</div>
+              <div class="f-temp"><span class="t-min">${tMin}°</span> / <span class="t-max">${tMax}°</span></div>
+              <div class="f-meta">
+                일조 ${sunH}h<br/>
+                강수 ${rainMm}mm (${rainP}%)
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        document.getElementById('weather-meta').textContent =
+          '날씨 정보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+      }
+    }
+
+    loadFarmWeather();
 
   </script>
 </body>
