@@ -2070,9 +2070,19 @@
       }
     ];
 
-    const map = L.map('outbreak-map', { scrollWheelZoom: false }).setView([36.45, 127.8], 7);
+    const koreaBounds = L.latLngBounds([33.0, 124.5], [38.9, 131.9]);
+    const map = L.map('outbreak-map', {
+      scrollWheelZoom: false,
+      zoomControl: true,
+      minZoom: 6,
+      maxZoom: 15,
+      maxBounds: koreaBounds,
+      maxBoundsViscosity: 1.0
+    }).setView([36.45, 127.8], 7);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
+      attribution: '&copy; OpenStreetMap contributors',
+      noWrap: true,
+      bounds: koreaBounds
     }).addTo(map);
 
     // 영월 무릉도원면 기준 위치 (초록색 마커)
