@@ -1,0 +1,79 @@
+{
+  "updated_at": "2026-12-10 11:34 KST",
+  "count": 10,
+  "items": [
+    {
+      "name": "도태랑 다이아 (도태랑 계열)",
+      "category": "동양계",
+      "meta": "분홍색 찰토마토 · 식미·당도 우수",
+      "desc": "국내 찰토마토 대표 계통으로 과육이 쫀득하고 당산비 균형이 좋아 직거래 및 도매시장 선호도가 높습니다. 저온기 착과력과 비대력이 안정적입니다.",
+      "note": "수경 관리 팁: 과습 시 열과가 생길 수 있어 흐린 날 관수량 조절과 칼슘 공급이 중요합니다."
+    },
+    {
+      "name": "다볼 (Dabol)",
+      "category": "동양계",
+      "meta": "분홍색 찰토마토 · 다수확·저온 신장성",
+      "desc": "겨울·촉성 재배에서 저온 착과성과 수량성이 뛰어나 시설 농가에서 널리 쓰입니다. 과형이 균일하고 초세가 안정적입니다.",
+      "note": "유의사항: 초세가 강해질 수 있어 초기 질소 과다를 피하고 적정 EC 관리가 필요합니다."
+    },
+    {
+      "name": "TY올스타 / TY트러스트 계열",
+      "category": "동양계",
+      "meta": "TYLCV(황화잎말림) 내병성 찰토마토",
+      "desc": "담배가루이가 옮기는 황화잎말림바이러스(TYLCV) 저항성을 갖춘 동양계 품종군으로, 여름·억제 작기나 가루이 밀도가 높은 시기에 유리합니다.",
+      "note": "유의사항: TYLCV 저항성 품종이라도 ToBRFV와는 별개이므로 접촉 방역은 동일하게 유지해야 합니다."
+    },
+    {
+      "name": "데프니스 (Daphnis)",
+      "category": "서양계",
+      "meta": "적색 완숙토마토 · 수경재배 대표 유럽계",
+      "desc": "네덜란드계 완숙토마토 중 국내 수경재배 하우스에서 가장 널리 재배되는 품종 중 하나입니다. 경도와 저장성이 뛰어나고 200~230g 내외의 균일한 과형을 유지합니다.",
+      "note": "수경 관리 팁: 연속 착과력이 좋아 화방별 적과와 충분한 일조·양액 밸런스를 맞추면 상품과율이 높습니다."
+    },
+    {
+      "name": "메를리스 / 엔자(Enza) 완숙 계열",
+      "category": "서양계",
+      "meta": "적색 완숙 · 고경도·장기재배 적합",
+      "desc": "장기 수경재배에 맞춰 육성된 유럽계 품종군으로, 상단 화방까지 과실 크기 편차가 적고 꼭지 빠짐·열과에 비교적 강합니다.",
+      "note": "유의사항: 겨울철 저일조기에는 착색 지연을 막기 위해 야간 온도 편차와 환기 관리를 신경 써야 합니다."
+    },
+    {
+      "name": "타이탄 / 카프리 (대과 완숙 계열)",
+      "category": "서양계",
+      "meta": "적색 대과종 · 단단한 과육·운송성 강점",
+      "desc": "과실이 크고 단단해 장거리 도매시장(부산 등) 출하 시 물러짐이 적습니다. 생식용뿐 아니라 식자재·가공 수요에도 두루 쓰입니다.",
+      "note": "유의사항: 대과 특성상 칼슘 결핍(배꼽썩음과) 예방을 위해 배지 수분 급변을 피해야 합니다."
+    },
+    {
+      "name": "ToBRFV 저항성 신품종 (HR / IR 표기)",
+      "category": "ToBRFV 저항성",
+      "meta": "글로벌 종묘사(신젠타·바스프·엔자·리크즈완 등) 신규 라인업",
+      "desc": "기존 토마토 모자이크 저항성(Tm-2²)만으로는 ToBRFV 감염을 막기 어렵기 때문에, 최근 종묘사들이 ToBRFV 고도저항성(HR) 또는 중도저항성(IR) 품종을 공급하고 있습니다.",
+      "note": "도입 시 체크: 육묘장 주문 전 공식 카탈로그의 ToBRFV(HR/IR) 표기와 무병 종자 검정 여부를 확인하고, 저항성 품종이라도 인부·도구 소독은 병행해야 합니다."
+    },
+    {
+      "name": "[최신 소식] [이슈] 토마토갈색주름과실바이러스 확산, 저항성 품종 조기보급이 해법 - 농경과원예",
+      "category": "ToBRFV 저항성",
+      "meta": "자동 수집 종자·신품종 동향 (Mon, 07 Dec 2026)",
+      "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40RTczd0NjTnJhNmtLUktaZS1ubHptZlZPUUZPQXpGeXl6S1M5VFltNlpVT1B6TzBkQmIzNnBCZmtzdEt3VXQtUTl3SEs0UXBweVQzcDAzak80UTFNTVl3WVN6NlM5NEd1cTNxd3p3?oc=5"
+    },
+    {
+      "name": "[최신 소식] 철원군 토마토 농가 비상! ‘토마토갈색주름과실바이러스(ToBRFV)’ 확산 방지 대응 - 코리아투데이뉴스",
+      "category": "ToBRFV 저항성",
+      "meta": "자동 수집 종자·신품종 동향 (Tue, 10 Nov 2026)",
+      "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9SSlpBMHFkWFpoRWhldDdmcWN0NVJ5SG9aRzF5SWlUM1VBRGFFWjdUYW90Mkd4cXAzalRsalFjMkU5em44WWZV?oc=5"
+    },
+    {
+      "name": "[최신 소식] [청년농업인] 토마토, 상하흔들식 방제의 놀라운 효과 - 농경과원예",
+      "category": "서양계",
+      "meta": "자동 수집 종자·신품종 동향 (Sun, 06 Dec 2026)",
+      "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91VUQwQ19ramROeXNvVEZ4MGg5NXVER0xLeWFBN0cybW83VXhMZnFPYzhGVFRuSGJpYXdRbTR1Yk82bkJRUUNuUTVWaGNGOXJFdGZ1WHFkeEUxaTR0Qkxpdl95cG1tSlo5REdkYVpR?oc=5"
+    }
+  ]
+}
