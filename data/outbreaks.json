@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 09:19 KST",
+  "updated_at": "2026-12-10 09:30 KST",
   "new_detected_count": 0,
   "stages": [
     {
@@ -279,14 +279,12 @@
       "is_alert": false
     },
     {
-      "title": "유희태 완주군수, 토마토 바이러스 피해 농가 찾아 - 동방일보",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IaXJtczlJUDltelY4cE9TVkliTlBFS0lkRm50TXVNWkRxQ1VVUVlqdkdHVEFBMnJpWTBfU0ZSYkE0ejhISkxtMGN2d0FlTl9DYjZtS2VOaFJ3OEtLQU5IOHl6VXgyaVM3MnVhOVFtZThtbDg?oc=5",
-      "date": "2026-12-09",
-      "source": "동방일보",
-      "regions": [
-        "완주"
-      ],
-      "is_alert": false
+      "title": "농진청, 토마토 바이러스 확산 차단·겨울철 농작물 피해 최소화 총력 - 아주경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0a1dMMGZsQkxENzVWN1EzN0ZzWGxlUzN6b09QRzdWd3lFeVJJaUgwd0lGUkxJSWpibFFHTGhGQXp0MHFUckFOODB1WVhDMkZTWndnT0tWY1B1Z9IBWEFVX3lxTE5LaWtaT2lOcGcyMTk0ZlFnUElCODJwejRIa3ItR2VHSlJ1b1pBaDRXOGR4ZzNaelZabURIbzlvME9UbWdzME1uXzZqeEhjUTV0THNodlY5YWs?oc=5",
+      "date": "2026-12-10",
+      "source": "아주경제",
+      "regions": [],
+      "is_alert": true
     }
   ]
 }
