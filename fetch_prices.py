@@ -143,9 +143,34 @@ def summarize_records(records):
     }
 
 
+def load_existing_history(out_path: str):
+    if not os.path.exists(out_path):
+        return []
+    try:
+        with open(out_path, "r", encoding="utf-8") as f:
+            old_data = json.load(f)
+        if isinstance(old_data.get("history"), list):
+            return [
+                h for h in old_data["history"]
+                if isinstance(h, dict) and h.get("trade_date") and h.get("markets")
+            ]
+        if old_data.get("trade_date") and old_data.get("trade_date") != "데이터 없음" and old_data.get("markets"):
+            return [{
+                "trade_date": old_data["trade_date"],
+                "markets": old_data["markets"],
+            }]
+    except Exception as e:
+        print(f"[WARN] Failed to load existing history: {e}")
+    return []
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
+
+    os.makedirs("data", exist_ok=True)
+    out_path = "data/prices.json"
+    history = load_existing_history(out_path)
 
     now_kst = datetime.now(KST)
     target_date = None
@@ -180,19 +205,31 @@ def main():
                 "corps": corps_summary,
             }
 
+        # 같은 거래일 중복을 제거하고 최신 스냅샷을 병합한 뒤 최대 365일치 유지
+        history = [h for h in history if h.get("trade_date") != target_date]
+        history.append({
+            "trade_date": target_date,
+            "markets": markets_data,
+        })
+        history.sort(key=lambda x: x.get("trade_date", ""))
+        history = history[-365:]
+
     result = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "trade_date": target_date or "데이터 없음",
         "default_market": "210009",
         "default_corp_keyword": "중앙청과",
         "markets": markets_data,
+        "history": history,
     }
 
-    os.makedirs("data", exist_ok=True)
-    with open("data/prices.json", "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved data/prices.json (trade_date={result['trade_date']}, markets={len(markets_data)})")
+    print(
+        f"Saved data/prices.json (trade_date={result['trade_date']}, "
+        f"markets={len(markets_data)}, history_days={len(history)})"
+    )
 
 
 if __name__ == "__main__":
