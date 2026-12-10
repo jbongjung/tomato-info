@@ -1625,10 +1625,39 @@
       </ul>
     </section>
 
-    <!-- Section 5: Tomato Disease & Pest Photo Guide -->
-    <section class="section" id="disease-section">
+    <!-- Section 5: Tomato Seed & Variety Guide (Auto-updated Daily) -->
+    <section class="section" id="seed-section">
       <h2 class="section-title">
         <span class="section-num">5</span>
+        토마토 주요 종자 · 품종별 특징 가이드 (매일 자동 최신화)
+      </h2>
+      <p class="desc-text" id="seed-meta" style="margin-bottom: 12px;">
+        수경재배 하우스용 동양계(찰)·서양계(완숙)·ToBRFV 저항성 종자 카탈로그를 매일 자동 갱신합니다.
+      </p>
+
+      <div class="disease-controls">
+        <div class="cat-tabs" id="seed-cat-tabs">
+          <button type="button" class="cat-tab active" onclick="setSeedCat('전체', this)">전체</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('동양계', this)">동양계 (찰)</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('서양계', this)">서양계 (완숙)</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('ToBRFV 저항성', this)">ToBRFV 저항성</button>
+        </div>
+        <input
+          type="text"
+          id="seed-search"
+          class="disease-search"
+          placeholder="품종·특징 검색 (예: 데프니스, 찰토마토)"
+          oninput="renderSeeds()"
+        />
+      </div>
+
+      <div class="seed-grid" id="seed-grid"></div>
+    </section>
+
+    <!-- Section 6: Tomato Disease & Pest Photo Guide -->
+    <section class="section" id="disease-section">
+      <h2 class="section-title">
+        <span class="section-num">6</span>
         현장 병해충 사진 도감 (농림축산식품부 공공데이터)
       </h2>
       <p class="desc-text" id="disease-meta" style="margin-bottom: 12px;">
@@ -1656,35 +1685,6 @@
           병해충 도감 데이터를 불러오는 중...
         </p>
       </div>
-    </section>
-
-    <!-- Section 6: Tomato Seed & Variety Guide -->
-    <section class="section" id="seed-section">
-      <h2 class="section-title">
-        <span class="section-num">6</span>
-        토마토 주요 종자 · 품종별 특징 가이드
-      </h2>
-      <p class="desc-text" style="margin-bottom: 12px;">
-        수경재배 하우스에서 많이 쓰이는 동양계(찰)·서양계(완숙) 대표 품종과 ToBRFV 저항성 종자 선택 시 핵심 특징을 정리했습니다.
-      </p>
-
-      <div class="disease-controls">
-        <div class="cat-tabs" id="seed-cat-tabs">
-          <button type="button" class="cat-tab active" onclick="setSeedCat('전체', this)">전체</button>
-          <button type="button" class="cat-tab" onclick="setSeedCat('동양계', this)">동양계 (찰)</button>
-          <button type="button" class="cat-tab" onclick="setSeedCat('서양계', this)">서양계 (완숙)</button>
-          <button type="button" class="cat-tab" onclick="setSeedCat('ToBRFV 저항성', this)">ToBRFV 저항성</button>
-        </div>
-        <input
-          type="text"
-          id="seed-search"
-          class="disease-search"
-          placeholder="품종·특징 검색 (예: 데프니스, 찰토마토)"
-          oninput="renderSeeds()"
-        />
-      </div>
-
-      <div class="seed-grid" id="seed-grid"></div>
     </section>
 
     <footer class="footer-meta">
@@ -2863,7 +2863,14 @@
       }
     ];
 
+    let seedItems = [...SEED_VARIETIES];
     let currentSeedCat = '전체';
+
+    function getSeedBadgeClass(cat) {
+      if (cat === 'ToBRFV 저항성') return 'cat-virus';
+      if (cat === '서양계') return 'cat-pest';
+      return 'cat-fungus';
+    }
 
     function setSeedCat(cat, btnEl) {
       currentSeedCat = cat;
@@ -2877,13 +2884,13 @@
       if (!grid) return;
       const q = (document.getElementById('seed-search')?.value || '').trim().toLowerCase();
 
-      const filtered = SEED_VARIETIES.filter((s) => {
+      const filtered = seedItems.filter((s) => {
         const matchCat = currentSeedCat === '전체' || s.category === currentSeedCat;
         const matchQ = !q ||
-          s.name.toLowerCase().includes(q) ||
-          s.meta.toLowerCase().includes(q) ||
-          s.desc.toLowerCase().includes(q) ||
-          s.note.toLowerCase().includes(q);
+          (s.name || '').toLowerCase().includes(q) ||
+          (s.meta || '').toLowerCase().includes(q) ||
+          (s.desc || '').toLowerCase().includes(q) ||
+          (s.note || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
@@ -2895,17 +2902,34 @@
       grid.innerHTML = filtered.map((s) => `
         <div class="seed-card">
           <div class="seed-card-head">
-            <div class="seed-name">${s.name}</div>
-            <span class="disease-badge ${s.badgeClass}">${s.category}</span>
+            <div class="seed-name">${s.link ? `<a href="${s.link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${s.name}</a>` : s.name}</div>
+            <span class="disease-badge ${s.badgeClass || getSeedBadgeClass(s.category)}">${s.category}</span>
           </div>
-          <div class="seed-meta">${s.meta}</div>
-          <div class="seed-desc">${s.desc}</div>
-          <div class="seed-note">${s.note}</div>
+          <div class="seed-meta">${s.meta || ''}</div>
+          <div class="seed-desc">${s.desc || ''}</div>
+          <div class="seed-note">${s.note || ''}</div>
         </div>
       `).join('');
     }
 
-    renderSeeds();
+    fetch('./data/seeds.json?t=' + Date.now())
+      .then((res) => {
+        if (!res.ok) throw new Error('no seeds json');
+        return res.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          seedItems = data.items;
+        }
+        const metaEl = document.getElementById('seed-meta');
+        if (metaEl) {
+          metaEl.textContent = `총 ${seedItems.length}종 카탈로그 · 자동 최신화: ${data.updated_at || todayStr}`;
+        }
+        renderSeeds();
+      })
+      .catch(() => {
+        renderSeeds();
+      });
 
   </script>
 </body>
