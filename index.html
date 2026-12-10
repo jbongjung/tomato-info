@@ -1712,7 +1712,7 @@
         }
       });
 
-      const limit = period === 'weekly' ? 8 : 12;
+      const limit = period === 'weekly' ? 8 : 6;
       return Object.keys(buckets).sort().slice(-limit).map((k) => {
         const b = buckets[k];
         return {
@@ -1744,8 +1744,10 @@
         titleEl.textContent = `주별 (${points.length}주) 5kg 평균 도매가 (${mLabel})`;
         noteEl.textContent = `주차별 거래일 평균 도매가 추이입니다. 매일 오전 8시 시세가 누적될수록 최근 8주 흐름이 자동으로 그려집니다.`;
       } else {
-        titleEl.textContent = `월별 (${points.length}개월) 5kg 평균 도매가 (${mLabel})`;
-        noteEl.textContent = `월별 거래일 평균 도매가 추이입니다. 매일 오전 8시 시세가 누적될수록 최근 12개월 흐름이 자동으로 그려집니다.`;
+        titleEl.textContent = `월별 (최근 ${points.length}/6개월) 5kg 평균 도매가 (${mLabel})`;
+        noteEl.textContent = points.length < 6
+          ? `현재 ${points.length}개월치(${points.map((p) => p.key).join(', ')}) 데이터가 반영되었습니다. 시세 이력이 누적될수록 최대 6개월 추이가 그려집니다.`
+          : `최근 6개월(${points[0].key} ~ ${points[points.length - 1].key}) 월별 5kg 평균가 추이입니다.`;
       }
 
       const allPos = [...eVals, ...wVals].filter((v) => v > 0);
