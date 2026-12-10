@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from statistics import mean
 import requests
@@ -21,6 +22,7 @@ MARKETS = {
 
 EASTERN_KEYWORDS = ["찰토마토", "토마토(일반)", "일반", "동양"]
 WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
+BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "30"))
 
 
 def classify_variety(name: str):
@@ -143,6 +145,34 @@ def summarize_records(records):
     }
 
 
+def build_markets_snapshot(date_str: str):
+    markets_data = {}
+    has_any_item = False
+
+    for code, name in MARKETS.items():
+        items = fetch_market_trades(date_str, code)
+        if items:
+            has_any_item = True
+        print(f"[{date_str}] {name}({code}): {len(items)} items")
+
+        by_corp = {}
+        for item in items:
+            corp_nm = str(item.get("corp_nm", "")).strip() or "기타법인"
+            by_corp.setdefault(corp_nm, []).append(item)
+
+        corps_summary = {"전체": summarize_records(items)}
+        for corp_nm in sorted(by_corp.keys()):
+            corps_summary[corp_nm] = summarize_records(by_corp[corp_nm])
+
+        markets_data[code] = {
+            "name": name,
+            "total_items": len(items),
+            "corps": corps_summary,
+        }
+
+    return markets_data, has_any_item
+
+
 def load_existing_history(out_path: str):
     if not os.path.exists(out_path):
         return []
@@ -164,6 +194,18 @@ def load_existing_history(out_path: str):
     return []
 
 
+def upsert_history(history: list, trade_date: str, markets_data: dict):
+    if not trade_date or not markets_data:
+        return history
+    filtered = [h for h in history if h.get("trade_date") != trade_date]
+    filtered.append({
+        "trade_date": trade_date,
+        "markets": markets_data,
+    })
+    filtered.sort(key=lambda x: x.get("trade_date", ""))
+    return filtered[-365:]
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
@@ -171,6 +213,7 @@ def main():
     os.makedirs("data", exist_ok=True)
     out_path = "data/prices.json"
     history = load_existing_history(out_path)
+    existing_dates = {h.get("trade_date") for h in history}
 
     now_kst = datetime.now(KST)
     target_date = None
@@ -184,35 +227,24 @@ def main():
             break
 
     markets_data = {}
-
     if target_date:
-        for code, name in MARKETS.items():
-            items = fetch_market_trades(target_date, code)
-            print(f"[{target_date}] {name}({code}): {len(items)} items")
+        markets_data, _ = build_markets_snapshot(target_date)
+        history = upsert_history(history, target_date, markets_data)
+        existing_dates.add(target_date)
 
-            by_corp = {}
-            for item in items:
-                corp_nm = str(item.get("corp_nm", "")).strip() or "기타법인"
-                by_corp.setdefault(corp_nm, []).append(item)
-
-            corps_summary = {"전체": summarize_records(items)}
-            for corp_nm in sorted(by_corp.keys()):
-                corps_summary[corp_nm] = summarize_records(by_corp[corp_nm])
-
-            markets_data[code] = {
-                "name": name,
-                "total_items": len(items),
-                "corps": corps_summary,
-            }
-
-        # 같은 거래일 중복을 제거하고 최신 스냅샷을 병합한 뒤 최대 365일치 유지
-        history = [h for h in history if h.get("trade_date") != target_date]
-        history.append({
-            "trade_date": target_date,
-            "markets": markets_data,
-        })
-        history.sort(key=lambda x: x.get("trade_date", ""))
-        history = history[-365:]
+    # 최근 30일 중 아직 history에 없는 날짜 백필 (초기 세팅 및 누락일 보완)
+    for delta in range(1, BACKFILL_DAYS + 1):
+        d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
+        if d in existing_dates:
+            continue
+        # 가락시장에 거래 내역이 있는 날만 전체 시장 조회
+        if not fetch_market_trades(d, "110001"):
+            continue
+        snap_markets, has_items = build_markets_snapshot(d)
+        if has_items:
+            history = upsert_history(history, d, snap_markets)
+            existing_dates.add(d)
+            time.sleep(0.15)
 
     result = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
