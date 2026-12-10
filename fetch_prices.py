@@ -22,7 +22,9 @@ MARKETS = {
 
 EASTERN_KEYWORDS = ["찰토마토", "토마토(일반)", "일반", "동양"]
 WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
-BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "30"))
+BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "180"))
+
+SESSION = requests.Session()
 
 
 def classify_variety(name: str):
@@ -80,7 +82,7 @@ def fetch_market_trades(date_str: str, market_code: str):
         "cond[gds_mclsf_cd::EQ]": "03",
     }
     try:
-        resp = requests.get(API_URL, params=params, timeout=20)
+        resp = SESSION.get(API_URL, params=params, timeout=20)
         resp.raise_for_status()
         payload = resp.json()
         items = (
@@ -145,12 +147,16 @@ def summarize_records(records):
     }
 
 
-def build_markets_snapshot(date_str: str):
+def build_markets_snapshot(date_str: str, cached_garak=None):
     markets_data = {}
     has_any_item = False
 
     for code, name in MARKETS.items():
-        items = fetch_market_trades(date_str, code)
+        if code == "110001" and cached_garak is not None:
+            items = cached_garak
+        else:
+            items = fetch_market_trades(date_str, code)
+
         if items:
             has_any_item = True
         print(f"[{date_str}] {name}({code}): {len(items)} items")
@@ -217,6 +223,7 @@ def main():
 
     now_kst = datetime.now(KST)
     target_date = None
+    target_garak_sample = None
 
     # 최근 7일 중 최신 거래일 탐색 (가락시장 기준)
     for delta in range(0, 7):
@@ -224,27 +231,28 @@ def main():
         sample = fetch_market_trades(d, "110001")
         if sample:
             target_date = d
+            target_garak_sample = sample
             break
 
     markets_data = {}
     if target_date:
-        markets_data, _ = build_markets_snapshot(target_date)
+        markets_data, _ = build_markets_snapshot(target_date, cached_garak=target_garak_sample)
         history = upsert_history(history, target_date, markets_data)
         existing_dates.add(target_date)
 
-    # 최근 30일 중 아직 history에 없는 날짜 백필 (초기 세팅 및 누락일 보완)
+    # 최근 180일(약 6개월) 중 아직 history에 없는 거래일 백필
     for delta in range(1, BACKFILL_DAYS + 1):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
         if d in existing_dates:
             continue
-        # 가락시장에 거래 내역이 있는 날만 전체 시장 조회
-        if not fetch_market_trades(d, "110001"):
+        garak_sample = fetch_market_trades(d, "110001")
+        if not garak_sample:
             continue
-        snap_markets, has_items = build_markets_snapshot(d)
+        snap_markets, has_items = build_markets_snapshot(d, cached_garak=garak_sample)
         if has_items:
             history = upsert_history(history, d, snap_markets)
             existing_dates.add(d)
-            time.sleep(0.15)
+            time.sleep(0.05)
 
     result = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
