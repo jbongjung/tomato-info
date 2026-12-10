@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09 20:17 KST",
-  "new_detected_count": 1,
+  "updated_at": "2026-12-10 09:09 KST",
+  "new_detected_count": 0,
   "stages": [
     {
       "date": "2026.10 중순",
@@ -155,8 +155,8 @@
       ]
     },
     {
-      "date": "2026.12.09 (최신)",
-      "summary": "자동 뉴스 추적 결과 신규 언급 지역(완주)이 감지되었습니다. 하단 최신 기사 링크에서 실제 확진 여부를 확인하세요.",
+      "date": "2026.12.10 (최신)",
+      "summary": "강원도 내 공식 발생은 미확인 상태입니다. 매일 오전 8시 뉴스 RSS를 통해 신규 발생 보도를 자동 추적합니다.",
       "points": [
         {
           "name": "전북 김제",
@@ -213,14 +213,6 @@
           "radius": 15000,
           "type": "confirmed",
           "desc": "충북 확진 보고 (강원 인접)"
-        },
-        {
-          "name": "전북 완주 (뉴스 감지)",
-          "lat": 35.9047,
-          "lng": 127.162,
-          "radius": 13000,
-          "type": "detected",
-          "desc": "[2026-12-09] 완주군, 토마토 바이러스 피해 농가 지원 검토…확산 방지 총력 - 더펜뉴스..."
         }
       ]
     }
@@ -245,28 +237,36 @@
       "is_alert": true
     },
     {
-      "title": "경기 화성서 토마토갈색주름과실바이러스 첫 발생…긴급 방제 돌입 - 경기신문",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XejhPelAzYUdDN1pLN0hfM1pBZWVlN1JsYUJiU1E2X2p2Q2E3SThKaUUxNEJ0Z2F3bkR0MURVdUl1ZWswQ0I3V0tYOVJPS05YMzhXUmtBQmV5eUxHSGZjaFZR?oc=5",
-      "date": "2026-12-07",
-      "source": "경기신문",
+      "title": "경기 화성서 토마토갈색주름과실바이러스 첫 발생…긴급 방제 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xZFVPcWNELWd6TW1jc2oxYmR0UTd2Y2cxNmhDaXpxaDgwN2ZpQnBjVFBLNEdiMjVIblhvNHdabWZUb1V4ZEVMalNGcTkxbnBnMkFOQndjaFdFdw?oc=5",
+      "date": "2026-12-08",
+      "source": "농민신문",
       "regions": [
         "화성"
       ],
       "is_alert": true
     },
     {
-      "title": "토마토 바이러스 피해 농가들 \"손실보상 기준 마련하라\" - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54bTU1TExJVU9WNE1FUjJXSDBwYWQxWlpYRlhrYzQ3LUViREpJSWdMMVR0cFJ4X1ItSlFic2FUNHNLNlRaY0JCUnB4QzJ3M0JjWm45aGRiaFdtc2vSAWBBVV95cUxOUHZmSWFEMEZlYURwcmMwckh6cVAtMmtUWkJGTzAza0dVVVlJZE1hRk9vTDJFUG9KeHRHOXVTX2NXZF9nb3BodnQxVjc1Qy1qSF85TnJUSTRMSWFGWC1yeHQ?oc=5",
-      "date": "2026-12-09",
-      "source": "연합뉴스",
+      "title": "토마토 바이러스 확산 차단·겨울 재해 대비…농촌진흥기관 대응 점검 - 한국영농신문",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZVU2UWFBT2ZYZXlRaF80WllKbWNxdkRRNXNZMkIwTHBJSDRfNzFtc3Rlb3Y5dkhBS2NxdUZpOU9fNERuTlZPUndCUkhuRG5nSUt4T3NoVHUyMWlaUWloaklmZ1FYckNyYl9CRG9n?oc=5",
+      "date": "2026-12-10",
+      "source": "한국영농신문",
       "regions": [],
-      "is_alert": false
+      "is_alert": true
     },
     {
       "title": "토마토 바이러스 피해 농가, 실질적 손실보상 촉구 - 전북도민일보",
       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWHFLUUR3b1o4LWE3LVktLTFPTVR4MmdCb1hNcmlTdl9sMEZWWjFFdTduZFBJQnd3MlZfeGJaMnN3MjVTaXh5ZGZPc3BKZjJpMmZRckxCSmZ0RURwQmRoR291YXBUbXY1RFp4ZmdMcUtndDhOb3NRMnBMMjRKTUtCblBudVlPS1E?oc=5",
       "date": "2026-12-09",
       "source": "전북도민일보",
+      "regions": [],
+      "is_alert": false
+    },
+    {
+      "title": "토마토 바이러스 피해 농가들 \"손실보상 기준 마련하라\" - 매일경제 마켓",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBuazJmWHgxT0M4Rm5VTEY4RWN2Q0p5cWc0V20xY3RGT3JxN0x5b0xncWZDSjUxUHdFc2ZHS2VoekhQZGNRampDd3JhME0zZVVlbXc?oc=5",
+      "date": "2026-12-09",
+      "source": "매일경제 마켓",
       "regions": [],
       "is_alert": false
     },
@@ -279,18 +279,10 @@
       "is_alert": false
     },
     {
-      "title": "겨울빗속 토마토바이러스 방제… 농가 “손실보상 기준, 현실화를” - 경인일보",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1EbWd1SWtqZy1hd2NDTzZVVUFYYWVVblR5NUVDbl9xS29MNUw2TEV2TzhuUGRWUG5WRDRjWGY5QS1YSWNOT0pCZHhZWXEtcExvQWc?oc=5",
+      "title": "유희태 완주군수, 토마토 바이러스 피해 농가 찾아 - 동방일보",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IaXJtczlJUDltelY4cE9TVkliTlBFS0lkRm50TXVNWkRxQ1VVUVlqdkdHVEFBMnJpWTBfU0ZSYkE0ejhISkxtMGN2d0FlTl9DYjZtS2VOaFJ3OEtLQU5IOHl6VXgyaVM3MnVhOVFtZThtbDg?oc=5",
       "date": "2026-12-09",
-      "source": "경인일보",
-      "regions": [],
-      "is_alert": false
-    },
-    {
-      "title": "유희태 완주군수, 토마토 바이러스 피해 농가 현장 방문 - 쿠키뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE94UjBvWUh5T1dLZjRSSG15cWtnWHdnc2lHYnFPQ01RR2JwbFZ5VWtXY0xBZFV2U2pWOE45Tm9SVUxzX1FKV2gydXNMTHJoLVRlQ1ZrdGhac3VXczlrcVA1UGlYdw?oc=5",
-      "date": "2026-12-09",
-      "source": "쿠키뉴스",
+      "source": "동방일보",
       "regions": [
         "완주"
       ],

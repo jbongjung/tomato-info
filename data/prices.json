@@ -1,26 +1,26 @@
 {
-  "updated_at": "2026-12-09 20:17 KST",
-  "trade_date": "2026-12-08",
+  "updated_at": "2026-12-10 09:09 KST",
+  "trade_date": "2026-12-09",
   "default_market": "210009",
   "default_corp_keyword": "중앙청과",
   "markets": {
     "210009": {
       "name": "부산 반여도매시장",
-      "total_items": 11,
+      "total_items": 5,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 8231,
-              "min": 5676,
-              "max": 14500,
-              "count": 7
+              "avg": 8916,
+              "min": 8443,
+              "max": 15200,
+              "count": 5
             },
             "10kg": {
-              "avg": 7950,
-              "min": 7250,
-              "max": 15000,
-              "count": 2
+              "avg": null,
+              "min": null,
+              "max": null,
+              "count": 0
             }
           },
           "western": {
@@ -41,16 +41,16 @@
         "동부청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 8231,
-              "min": 5676,
-              "max": 14500,
-              "count": 7
+              "avg": 8916,
+              "min": 8443,
+              "max": 15200,
+              "count": 5
             },
             "10kg": {
-              "avg": 7950,
-              "min": 7250,
-              "max": 15000,
-              "count": 2
+              "avg": null,
+              "min": null,
+              "max": null,
+              "count": 0
             }
           },
           "western": {
@@ -72,15 +72,15 @@
     },
     "210001": {
       "name": "부산 엄궁도매시장",
-      "total_items": 5,
+      "total_items": 6,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 10560,
-              "min": 10038,
-              "max": 14600,
-              "count": 2
+              "avg": 8731,
+              "min": 7600,
+              "max": 12000,
+              "count": 4
             },
             "10kg": {
               "avg": null,
@@ -91,10 +91,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 7564,
-              "min": 3575,
-              "max": 10500,
-              "count": 3
+              "avg": 4400,
+              "min": 4400,
+              "max": 4400,
+              "count": 1
             },
             "10kg": {
               "avg": null,
@@ -107,10 +107,10 @@
         "부산청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 10560,
-              "min": 10038,
-              "max": 14600,
-              "count": 2
+              "avg": 8731,
+              "min": 7600,
+              "max": 12000,
+              "count": 4
             },
             "10kg": {
               "avg": null,
@@ -121,10 +121,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 7564,
-              "min": 3575,
-              "max": 10500,
-              "count": 3
+              "avg": 4400,
+              "min": 4400,
+              "max": 4400,
+              "count": 1
             },
             "10kg": {
               "avg": null,
@@ -138,21 +138,21 @@
     },
     "110001": {
       "name": "서울 가락도매시장",
-      "total_items": 154,
+      "total_items": 145,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 6416,
+              "avg": 6320,
               "min": 2000,
-              "max": 12000,
-              "count": 127
+              "max": 10000,
+              "count": 115
             },
             "10kg": {
-              "avg": 15673,
-              "min": 2000,
-              "max": 35000,
-              "count": 21
+              "avg": 14113,
+              "min": 4500,
+              "max": 37000,
+              "count": 26
             }
           },
           "western": {
@@ -173,16 +173,16 @@
         "㈜중앙청과": {
           "eastern": {
             "5kg": {
-              "avg": 5797,
+              "avg": 5713,
               "min": 2000,
               "max": 10000,
-              "count": 60
+              "count": 46
             },
             "10kg": {
-              "avg": 10593,
-              "min": 2000,
-              "max": 19000,
-              "count": 9
+              "avg": 14572,
+              "min": 4500,
+              "max": 37000,
+              "count": 20
             }
           },
           "western": {
@@ -203,10 +203,10 @@
         "동화청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 7339,
-              "min": 6111,
+              "avg": 5054,
+              "min": 4429,
               "max": 9000,
-              "count": 4
+              "count": 2
             },
             "10kg": {
               "avg": null,
@@ -233,16 +233,16 @@
         "서울청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 6962,
-              "min": 4000,
+              "avg": 6702,
+              "min": 2000,
               "max": 10000,
-              "count": 59
+              "count": 63
             },
             "10kg": {
-              "avg": 23069,
-              "min": 12000,
-              "max": 35000,
-              "count": 6
+              "avg": 7000,
+              "min": 7000,
+              "max": 7000,
+              "count": 1
             }
           },
           "western": {
@@ -263,16 +263,16 @@
         "한국청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 6725,
-              "min": 3600,
-              "max": 12000,
+              "avg": 7917,
+              "min": 7000,
+              "max": 10000,
               "count": 4
             },
             "10kg": {
-              "avg": 15897,
-              "min": 10800,
-              "max": 23000,
-              "count": 6
+              "avg": 13701,
+              "min": 11000,
+              "max": 24000,
+              "count": 5
             }
           },
           "western": {
@@ -294,21 +294,21 @@
     },
     "110008": {
       "name": "서울 강서도매시장",
-      "total_items": 10,
+      "total_items": 1,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 5764,
-              "min": 3375,
-              "max": 10000,
-              "count": 8
+              "avg": 6000,
+              "min": 6000,
+              "max": 7000,
+              "count": 1
             },
             "10kg": {
-              "avg": 11386,
-              "min": 11386,
-              "max": 20000,
-              "count": 1
+              "avg": null,
+              "min": null,
+              "max": null,
+              "count": 0
             }
           },
           "western": {
@@ -326,19 +326,19 @@
             }
           }
         },
-        "서부청과㈜": {
+        "강서청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 5764,
-              "min": 3375,
-              "max": 10000,
-              "count": 8
+              "avg": 6000,
+              "min": 6000,
+              "max": 7000,
+              "count": 1
             },
             "10kg": {
-              "avg": 11386,
-              "min": 11386,
-              "max": 20000,
-              "count": 1
+              "avg": null,
+              "min": null,
+              "max": null,
+              "count": 0
             }
           },
           "western": {
@@ -360,7 +360,7 @@
     },
     "220001": {
       "name": "대구 북부도매시장",
-      "total_items": 43,
+      "total_items": 42,
       "corps": {
         "전체": {
           "eastern": {
@@ -379,10 +379,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 6897,
-              "min": 2000,
-              "max": 15500,
-              "count": 43
+              "avg": 7291,
+              "min": 2500,
+              "max": 18500,
+              "count": 39
             },
             "10kg": {
               "avg": null,
@@ -409,10 +409,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 6473,
-              "min": 2000,
-              "max": 15500,
-              "count": 25
+              "avg": 7299,
+              "min": 2500,
+              "max": 18500,
+              "count": 16
             },
             "10kg": {
               "avg": null,
@@ -439,10 +439,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 6784,
-              "min": 5800,
-              "max": 9000,
-              "count": 5
+              "avg": 8294,
+              "min": 6100,
+              "max": 13100,
+              "count": 8
             },
             "10kg": {
               "avg": null,
@@ -469,10 +469,10 @@
           },
           "western": {
             "5kg": {
-              "avg": 7756,
-              "min": 5000,
-              "max": 12500,
-              "count": 13
+              "avg": 6746,
+              "min": 3200,
+              "max": 12000,
+              "count": 15
             },
             "10kg": {
               "avg": null,
@@ -486,15 +486,15 @@
     },
     "250001": {
       "name": "대전 오정도매시장",
-      "total_items": 5,
+      "total_items": 2,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 9285,
-              "min": 7140,
-              "max": 12500,
-              "count": 5
+              "avg": 7714,
+              "min": 7220,
+              "max": 12100,
+              "count": 2
             },
             "10kg": {
               "avg": null,
@@ -521,10 +521,10 @@
         "대전청과㈜": {
           "eastern": {
             "5kg": {
-              "avg": 9285,
-              "min": 7140,
-              "max": 12500,
-              "count": 5
+              "avg": 7714,
+              "min": 7220,
+              "max": 12100,
+              "count": 2
             },
             "10kg": {
               "avg": null,
@@ -552,45 +552,15 @@
     },
     "320201": {
       "name": "강원 원주도매시장",
-      "total_items": 5,
+      "total_items": 0,
       "corps": {
         "전체": {
           "eastern": {
             "5kg": {
-              "avg": 7055,
-              "min": 2700,
-              "max": 12600,
-              "count": 5
-            },
-            "10kg": {
               "avg": null,
               "min": null,
               "max": null,
               "count": 0
-            }
-          },
-          "western": {
-            "5kg": {
-              "avg": null,
-              "min": null,
-              "max": null,
-              "count": 0
-            },
-            "10kg": {
-              "avg": null,
-              "min": null,
-              "max": null,
-              "count": 0
-            }
-          }
-        },
-        "합동청과㈜": {
-          "eastern": {
-            "5kg": {
-              "avg": 7055,
-              "min": 2700,
-              "max": 12600,
-              "count": 5
             },
             "10kg": {
               "avg": null,
@@ -616,5 +586,1211 @@
         }
       }
     }
-  }
+  },
+  "history": [
+    {
+      "trade_date": "2026-12-08",
+      "markets": {
+        "210009": {
+          "name": "부산 반여도매시장",
+          "total_items": 11,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8231,
+                  "min": 5676,
+                  "max": 14500,
+                  "count": 7
+                },
+                "10kg": {
+                  "avg": 7950,
+                  "min": 7250,
+                  "max": 15000,
+                  "count": 2
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "동부청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8231,
+                  "min": 5676,
+                  "max": 14500,
+                  "count": 7
+                },
+                "10kg": {
+                  "avg": 7950,
+                  "min": 7250,
+                  "max": 15000,
+                  "count": 2
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "210001": {
+          "name": "부산 엄궁도매시장",
+          "total_items": 5,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 10560,
+                  "min": 10038,
+                  "max": 14600,
+                  "count": 2
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 7564,
+                  "min": 3575,
+                  "max": 10500,
+                  "count": 3
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "부산청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 10560,
+                  "min": 10038,
+                  "max": 14600,
+                  "count": 2
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 7564,
+                  "min": 3575,
+                  "max": 10500,
+                  "count": 3
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "110001": {
+          "name": "서울 가락도매시장",
+          "total_items": 154,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6416,
+                  "min": 2000,
+                  "max": 12000,
+                  "count": 127
+                },
+                "10kg": {
+                  "avg": 15673,
+                  "min": 2000,
+                  "max": 35000,
+                  "count": 21
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "㈜중앙청과": {
+              "eastern": {
+                "5kg": {
+                  "avg": 5797,
+                  "min": 2000,
+                  "max": 10000,
+                  "count": 60
+                },
+                "10kg": {
+                  "avg": 10593,
+                  "min": 2000,
+                  "max": 19000,
+                  "count": 9
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "동화청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7339,
+                  "min": 6111,
+                  "max": 9000,
+                  "count": 4
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "서울청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6962,
+                  "min": 4000,
+                  "max": 10000,
+                  "count": 59
+                },
+                "10kg": {
+                  "avg": 23069,
+                  "min": 12000,
+                  "max": 35000,
+                  "count": 6
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "한국청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6725,
+                  "min": 3600,
+                  "max": 12000,
+                  "count": 4
+                },
+                "10kg": {
+                  "avg": 15897,
+                  "min": 10800,
+                  "max": 23000,
+                  "count": 6
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "110008": {
+          "name": "서울 강서도매시장",
+          "total_items": 10,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 5764,
+                  "min": 3375,
+                  "max": 10000,
+                  "count": 8
+                },
+                "10kg": {
+                  "avg": 11386,
+                  "min": 11386,
+                  "max": 20000,
+                  "count": 1
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "서부청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 5764,
+                  "min": 3375,
+                  "max": 10000,
+                  "count": 8
+                },
+                "10kg": {
+                  "avg": 11386,
+                  "min": 11386,
+                  "max": 20000,
+                  "count": 1
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "220001": {
+          "name": "대구 북부도매시장",
+          "total_items": 43,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 6897,
+                  "min": 2000,
+                  "max": 15500,
+                  "count": 43
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대구중앙청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 6473,
+                  "min": 2000,
+                  "max": 15500,
+                  "count": 25
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대양청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 6784,
+                  "min": 5800,
+                  "max": 9000,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "효성청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 7756,
+                  "min": 5000,
+                  "max": 12500,
+                  "count": 13
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "250001": {
+          "name": "대전 오정도매시장",
+          "total_items": 5,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 9285,
+                  "min": 7140,
+                  "max": 12500,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대전청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 9285,
+                  "min": 7140,
+                  "max": 12500,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "320201": {
+          "name": "강원 원주도매시장",
+          "total_items": 5,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7055,
+                  "min": 2700,
+                  "max": 12600,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "합동청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7055,
+                  "min": 2700,
+                  "max": 12600,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trade_date": "2026-12-09",
+      "markets": {
+        "210009": {
+          "name": "부산 반여도매시장",
+          "total_items": 5,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8916,
+                  "min": 8443,
+                  "max": 15200,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "동부청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8916,
+                  "min": 8443,
+                  "max": 15200,
+                  "count": 5
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "210001": {
+          "name": "부산 엄궁도매시장",
+          "total_items": 6,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8731,
+                  "min": 7600,
+                  "max": 12000,
+                  "count": 4
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 4400,
+                  "min": 4400,
+                  "max": 4400,
+                  "count": 1
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "부산청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 8731,
+                  "min": 7600,
+                  "max": 12000,
+                  "count": 4
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 4400,
+                  "min": 4400,
+                  "max": 4400,
+                  "count": 1
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "110001": {
+          "name": "서울 가락도매시장",
+          "total_items": 145,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6320,
+                  "min": 2000,
+                  "max": 10000,
+                  "count": 115
+                },
+                "10kg": {
+                  "avg": 14113,
+                  "min": 4500,
+                  "max": 37000,
+                  "count": 26
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "㈜중앙청과": {
+              "eastern": {
+                "5kg": {
+                  "avg": 5713,
+                  "min": 2000,
+                  "max": 10000,
+                  "count": 46
+                },
+                "10kg": {
+                  "avg": 14572,
+                  "min": 4500,
+                  "max": 37000,
+                  "count": 20
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "동화청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 5054,
+                  "min": 4429,
+                  "max": 9000,
+                  "count": 2
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "서울청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6702,
+                  "min": 2000,
+                  "max": 10000,
+                  "count": 63
+                },
+                "10kg": {
+                  "avg": 7000,
+                  "min": 7000,
+                  "max": 7000,
+                  "count": 1
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "한국청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7917,
+                  "min": 7000,
+                  "max": 10000,
+                  "count": 4
+                },
+                "10kg": {
+                  "avg": 13701,
+                  "min": 11000,
+                  "max": 24000,
+                  "count": 5
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "110008": {
+          "name": "서울 강서도매시장",
+          "total_items": 1,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6000,
+                  "min": 6000,
+                  "max": 7000,
+                  "count": 1
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "강서청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 6000,
+                  "min": 6000,
+                  "max": 7000,
+                  "count": 1
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "220001": {
+          "name": "대구 북부도매시장",
+          "total_items": 42,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 7291,
+                  "min": 2500,
+                  "max": 18500,
+                  "count": 39
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대구중앙청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 7299,
+                  "min": 2500,
+                  "max": 18500,
+                  "count": 16
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대양청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 8294,
+                  "min": 6100,
+                  "max": 13100,
+                  "count": 8
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "효성청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": 6746,
+                  "min": 3200,
+                  "max": 12000,
+                  "count": 15
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "250001": {
+          "name": "대전 오정도매시장",
+          "total_items": 2,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7714,
+                  "min": 7220,
+                  "max": 12100,
+                  "count": 2
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            },
+            "대전청과㈜": {
+              "eastern": {
+                "5kg": {
+                  "avg": 7714,
+                  "min": 7220,
+                  "max": 12100,
+                  "count": 2
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        },
+        "320201": {
+          "name": "강원 원주도매시장",
+          "total_items": 0,
+          "corps": {
+            "전체": {
+              "eastern": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              },
+              "western": {
+                "5kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                },
+                "10kg": {
+                  "avg": null,
+                  "min": null,
+                  "max": null,
+                  "count": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
