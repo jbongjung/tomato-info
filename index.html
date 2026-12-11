@@ -1991,7 +1991,7 @@
 
       const selected = market.corps[cName];
       document.getElementById('price-meta').textContent =
-        `기준 거래일: ${priceData.trade_date} | ${market.name} · ${cName} (갱신: ${priceData.updated_at})`;
+        `오늘 ${todayStr} · 기준 거래일: ${priceData.trade_date} (최신 정산일) · 갱신: ${priceData.updated_at} · 다음 갱신 오늘 오전 8시`;
 
       const renderBox = (obj) => `
         <strong>5kg 평균:</strong> ${fmt(obj['5kg'].avg)} (최고 ${fmt(obj['5kg'].max)})<br />
@@ -2168,7 +2168,8 @@
         const latestStage = (data.stages && data.stages.length > 0) ? data.stages[data.stages.length - 1] : null;
         if (policyMeta) {
           const upd = data.updated_at || (latestStage && latestStage.date) || todayStr;
-          policyMeta.textContent = `자동 갱신 기준: ${upd} · 최신 보도 및 방역 지침 반영`;
+          const todayNews = (Array.isArray(data.news) ? data.news : []).filter((n) => n.date === todayStr).length;
+          policyMeta.textContent = `오늘 ${todayStr} 기준 · ${todayNews > 0 ? `오늘 신규 보도 ${todayNews}건` : '오늘 신규 보도 없음'} · 마지막 수집 ${upd} · 다음 갱신 오늘 오전 8시`;
         }
         if (policyList && Array.isArray(data.news) && data.news.length > 0) {
           const topNews = data.news.slice(0, 3);
@@ -2253,6 +2254,10 @@
     const lDateInput = document.getElementById('l-date');
     const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     lDateInput.value = todayStr;
+
+    // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
+    const bDateEarly = document.getElementById('briefing-date');
+    if (bDateEarly) bDateEarly.textContent = `오늘 ${todayStr} 기준`;
 
     function isSheetConfigured() {
       return SHEET_API_URL && SHEET_API_URL.startsWith('https://script.google.com/');
@@ -2570,7 +2575,7 @@
           `<strong>🍅 토마토 하우스 관리 팁:</strong> ${tips.join(' ')}`;
 
         const bDate = document.getElementById('briefing-date');
-        if (bDate) bDate.textContent = `${daily.time[0]} 기준`;
+        if (bDate) bDate.textContent = `오늘 ${daily.time[0]} 기준`;
         const bWeather = document.getElementById('briefing-weather');
         if (bWeather) {
           bWeather.innerHTML = `현재 <strong>${cur.temperature_2m.toFixed(1)}°C</strong> (${curInfo.text}, 최저 ${todayMin}° / 최고 ${todayMax}° · 일조 ${todaySunHours}h) — ${tips[0]}`;
@@ -2933,7 +2938,7 @@
         }
         const metaEl = document.getElementById('seed-meta');
         if (metaEl) {
-          metaEl.textContent = `총 ${seedItems.length}종 카탈로그 · 자동 최신화: ${data.updated_at || todayStr}`;
+          metaEl.textContent = `총 ${seedItems.length}종 카탈로그 · 오늘 ${todayStr} 기준 · 마지막 수집: ${data.updated_at || todayStr}`;
         }
         renderSeeds();
       })
