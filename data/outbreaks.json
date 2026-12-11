@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 19:55 KST",
+  "updated_at": "2026-12-11 20:51 KST",
   "new_detected_count": 0,
   "stages": [
     {
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "date": "2026.12.10 (최신)",
+      "date": "2026.12.11 (최신)",
       "summary": "강원도 내 공식 발생은 미확인 상태입니다. 매일 오전 8시 뉴스 RSS를 통해 신규 발생 보도를 자동 추적합니다.",
       "points": [
         {
@@ -219,72 +219,70 @@
   ],
   "news": [
     {
-      "title": "서천군, 토마토갈색주름과실 바이러스 예방 강화 - 국제뉴스",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IOXBXOWotYXNFd2NQU0FhbXRNYUdma3h3SlZBZE5VMmpoYXhadEFQV3FqTjNUOGlxWDBlVTlYTUc0dkpfOE54aXpMUzVlOWtuQjZ6Y20xQU1hMmZ4TkRBNElUQVVqMTZlYTRJS0dR?oc=5",
-      "date": "2026-12-10",
-      "source": "국제뉴스",
+      "title": "토마토갈색주름과실바이러스 피해 농가의 조속한 영농 안정화를 위해 노력하겠습니다. - 대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWk5LdkJhZEFKbHJHZkF1Wlo0U2txejluV1hvZkhBdFVzcUt2LXBQRFo4T09QVjM1WWtBenFTQ28wQ1BvYlVrOHNYWmJCVTNFY1k0Ymo4OGV2a3pIb2tsa0NDNnV1STQ2QnRRZVRES0FPRDBSZVFVeHVlVGhuVGFDMUVueXJCMGV0Wk1aTDFpcw?oc=5",
+      "date": "2026-12-11",
+      "source": "대한민국 정책브리핑",
       "regions": [],
       "is_alert": false
     },
     {
-      "title": "‘공적 방제’ 대상 토마토 바이러스…사람에겐 무해하나 농가엔 타격 - 중부일보",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aQ2pLTWxlR0NJRWhoRnJ4ZHR3WnA5R1E0V0Q4bi1sVW9vVW56Q1NKc2wtY1NOalVsRzlpdVhIajQ5bGNvaWVRVWFZT1VBbDR4WHhXS3Nha1Fvc1Y4TUZQUV8xRmlqOEtlRlZ5eGh4UQ?oc=5",
-      "date": "2026-12-08",
-      "source": "중부일보",
-      "regions": [],
-      "is_alert": false
-    },
-    {
-      "title": "수확의 결실 위협하는 ‘토마토갈색주름과실바이러스’란? [지식용어] - 시선뉴스",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE16Ri1BY2NheFBYZk00Sm5FOWx6aERLMFdiUUQ4eVRNUEkwRXpzQWpjdG1kSGNzcFEtQXk2eXgxVUZqeE1lYmt1TUtMUjlsajNaNlJoRWp5VmFnZEVEbkpYaTlRYllmdGRpcXp1VjBR0gFyQVVfeXFMTnFTaHc4WF9zM3RIak4wRnBfczdwMVE5X280aF9qM1hTZkU4azlWc3RzM2p6UldQWjZnbjhQSkVKOWNXSllvRE80OUxRREJNbE52a2xJZ09NdDZ3LVVmemJxVDE4YTYtLUdSZXdyLXF1WFhR?oc=5",
-      "date": "2026-12-08",
-      "source": "시선뉴스",
-      "regions": [],
-      "is_alert": false
-    },
-    {
-      "title": "경기 화성서 토마토갈색주름과실바이러스 첫 발생…긴급 방제 - 농민신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xZFVPcWNELWd6TW1jc2oxYmR0UTd2Y2cxNmhDaXpxaDgwN2ZpQnBjVFBLNEdiMjVIblhvNHdabWZUb1V4ZEVMalNGcTkxbnBnMkFOQndjaFdFdw?oc=5",
-      "date": "2026-12-08",
+      "title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5",
+      "date": "2026-12-11",
       "source": "농민신문",
-      "regions": [
-        "화성"
-      ],
-      "is_alert": true
-    },
-    {
-      "title": "화성서 ‘토마토 바이러스’ 첫 발생…경기도, 확산 차단 총력 - 기호일보",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE10ZjNvSlVTU1UwWmIxajVUc0FOQUViZUhrX3docTVfR2d3RmE0RlY4b3hNLWRrbDVXOFVaQ01NVFVzelROMl8tUFBEblJHTllDUkNwTXUxdTQ0ckRrMENWZF8wMDNoRVVUc2VubmJMaw?oc=5",
-      "date": "2026-12-07",
-      "source": "기호일보",
-      "regions": [
-        "화성"
-      ],
-      "is_alert": true
-    },
-    {
-      "title": "경기도, 토마토갈색주름과실바이러스 도내 첫 발생…확산 차단 총력 - 비전21뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1pdnliZE9LTEtlTjA3b2pKdTUwM0Q1YXNVYklwQ3V5bEdzSWlwalJ4V1E2Y2FwRkc5b2h4cFFKNGpsYXF3R0VKRG02ZVdZdGdCbk81Q2pJZzRqYWZ1M0t6bw?oc=5",
-      "date": "2026-12-07",
-      "source": "비전21뉴스",
       "regions": [],
       "is_alert": true
     },
     {
-      "title": "경기도서 '토마토 바이러스' 첫 발생…화성 농가 긴급 방제 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Nm8wM2VkbC1Qa2ctaDNtU2JPR0xpNDZjNlFVVFJzd1BwSUVtS3YtczQ3VmN4dWs0T2RnZXZYRUNkOU04UlFQTDRpWmVKY2FuVVA4TncwYU4yNDjSAWBBVV95cUxQTzYzVk4tb0tsR0tPZ2VFV203MWtEM1h0V2E1cjFNYmhLU29RN2xHS0ZHTWFQd3IzZ0tsRkR2V1gzNnFGVmNvd1JUYlpEc0VTd0FFazR4OWJZTGxrS0tLdVM?oc=5",
-      "date": "2026-12-07",
-      "source": "연합뉴스",
+      "title": "진주시, '토마토 갈색주름과실 바이러스' 피해농가와 간담회 - 투데이서경",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pWk8tMjVaTGhyM2gyWEVzaVB2MWpmUnpMUzJSMExjb2E4blZnRjZQSjVyMHM1M0xKSkZBZXlzbGhoXzJqREVZQWhCZDhhRXhlVlR4eDU2QlFaR0NuTEtDazNnU0plQWFpeXc?oc=5",
+      "date": "2026-12-11",
+      "source": "투데이서경",
       "regions": [
-        "화성"
+        "진주"
+      ],
+      "is_alert": false
+    },
+    {
+      "title": "해남서도 토마토 바이러스 확진 나와 - 해남신문",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzdzdsWHAxeldJbmR0bnBGUktYZjNNdWN6bGpWR2V0QzhvLXpndVFBeUlUUkg3NjBsbll1bTIwZWRFQkwyOGZuMlJoYWxXQTd6Q3FsTnQzRzFtZ3N6OE90V21USjNLejhSb3fSAWxBVV95cUxPbkJtV2N4dUk5ZkdpUmQ0c0lGMXRDa2cwWkFGRHA3YlJkcS12NjB4UUZDd0JOV25sR0JpeU1Bek5kczg3ck9XVUx6MHZhWlNORHUtSWdoSG9LYXJPRTZ1cE1HTlNUb1dPZ2l5MHo?oc=5",
+      "date": "2026-12-11",
+      "source": "해남신문",
+      "regions": [],
+      "is_alert": true
+    },
+    {
+      "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
+      "date": "2026-12-11",
+      "source": "강원일보",
+      "regions": [],
+      "is_alert": true
+    },
+    {
+      "title": "토마토 갈색 주름과실바이러스 확산 시설재배농가 비상 - 고성신문",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBnQXdhcS1XSGRlbXhDb3ZRejRnMmlFU2FrbF9KWTMtRkN2QUdSX19GeW11WXZNeVNEMFVfQTJhRkRyUlRpQ0R0dzZHa3lPbzl1aWc3TXh4aF9PZ21Ja3hoZ28wRUp2SWJreE1CWjhXR1A5aGh3dndVVzBhRG4?oc=5",
+      "date": "2026-12-11",
+      "source": "고성신문",
+      "regions": [],
+      "is_alert": true
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 타임뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54Q0pEbEpVcmxoZkU1NVNRX25kWTZLbmpRVjNOWHVmVFlYTnBXcjNOTEJMUFA4UGJnUUY4Y3pRanppMmx1eGowY1VjZ2w4QXVaZWtMWg?oc=5",
+      "date": "2026-12-11",
+      "source": "타임뉴스",
+      "regions": [
+        "함안"
       ],
       "is_alert": true
     },
     {
-      "title": "‘토마토갈색주름과실바이러스’ 경기도내 첫 발생…확산 차단 총력 - 경기일보",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MaHZTSDAtSGpJTl9vZjZidVlKSVFnaTJyQl9uR1dBc2FXbDg4eFB2bnFldDZ2RDRabWdUazQ2QTFRU1llTWotT0JmYXFnYlJvaVJhYlJFV1BDQUk?oc=5",
+      "title": "경기도, 토마토갈색주름과실바이러스 도내 첫 발생…확산 차단 총력 - 경기도뉴스포털",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOank0emJqZ1lFYkF1VC0zR1dYaVdXYUJNMVkyYzU2UVFyVFNWMGNRRjBNeHM5Q0RRQkphNmY4bXJZaVhuOTg1UnpXVzZGUGptVzQ1c0xmSGJmVl8zcXhtVzJmOUg0RjVaTXA5RWp4SjZIT2x4OVM5TU9pTDlIV1NMZm80M2k?oc=5",
       "date": "2026-12-07",
-      "source": "경기일보",
+      "source": "경기도뉴스포털",
       "regions": [],
       "is_alert": true
     }
