@@ -1500,6 +1500,17 @@
     .news-similar a { font-weight:500; font-size:14px; }
     .news-more-btn { width:100%; margin-top:4px; background:#14532d; color:#fff; border:0; border-radius:12px; padding:12px; font-weight:800; cursor:pointer; }
     .news-older[hidden] { display:none; }
+    .news-tools { display:flex; flex-direction:column; gap:10px; margin:0 0 14px; }
+    .news-search { width:100%; box-sizing:border-box; min-height:54px; font-size:16px; padding:12px 14px; border:2px solid #bbf7d0; border-radius:14px; background:#fff; color:#1f2933; }
+    .news-search:focus { outline:3px solid #86efac; border-color:#16a34a; }
+    .news-kind-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .news-kind-btn { flex:1 1 auto; min-height:50px; padding:10px 14px; border-radius:999px; border:2px solid #d1d5db; background:#fff; color:#374151; font-size:15.5px; font-weight:800; cursor:pointer; }
+    .news-kind-btn.active { background:#14532d; border-color:#14532d; color:#fff; }
+    .news-region-row { display:flex; gap:8px; }
+    .news-region-select { flex:1 1 auto; min-width:0; min-height:52px; font-size:16px; padding:10px 12px; border:2px solid #d1d5db; border-radius:14px; background:#fff; color:#1f2933; }
+    .news-reset-btn { flex:0 0 auto; min-height:52px; padding:10px 16px; border-radius:14px; border:2px solid #14532d; background:#f0fdf4; color:#14532d; font-size:15.5px; font-weight:800; cursor:pointer; }
+    .news-result-count { font-size:14.5px; font-weight:700; color:#166534; margin:0; }
+    .news-empty { padding:18px 14px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:14px; color:#92400e; font-size:15.5px; line-height:1.55; }
 
     #news-list li { padding: 12px !important; border-radius: 12px !important; }
     button, .cat-tab, .chart-tab, .fav-btn, .play-btn, .print-btn, .btn-primary, .btn-secondary, .lb-btn, .del-btn {
@@ -2442,6 +2453,21 @@
       <div id="news-box" style="margin-top:14px;">
         <h3 style="font-size:17px; font-weight:800; margin-bottom:4px; color:#1f2933;">📰 최신 바이러스 소식</h3>
         <p style="font-size:13.5px; color:#52606d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다.</p>
+        <div class="news-tools">
+          <input type="search" id="news-search" class="news-search" placeholder="🔍 제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
+          <div class="news-kind-row" role="group" aria-label="소식 종류 필터">
+            <button type="button" class="news-kind-btn active" data-news-kind="all" aria-pressed="true">전체</button>
+            <button type="button" class="news-kind-btn" data-news-kind="detected" aria-pressed="false">🔴 확진·발생</button>
+            <button type="button" class="news-kind-btn" data-news-kind="watch" aria-pressed="false">🟡 예방·차단</button>
+          </div>
+          <div class="news-region-row">
+            <select id="news-region" class="news-region-select" aria-label="지역 필터">
+              <option value="">📍 모든 지역</option>
+            </select>
+            <button type="button" id="news-reset" class="news-reset-btn">초기화</button>
+          </div>
+          <p class="news-result-count" id="news-result-count" role="status" aria-live="polite"></p>
+        </div>
         <div id="news-list">
           <li style="color:#52606d;">최신 기사를 불러오는 중...</li>
         </div>
@@ -3932,7 +3958,7 @@
         ${sim}
       </li>`;
     }
-    function renderNewsByDate(news) {
+    function renderNewsByDate(news, expandAll) {
       const sorted = [...news].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       // 비슷한 보도는 대표 1건 아래로 접기 (같은 날짜 안에서만)
       const groups = [];
@@ -3969,7 +3995,8 @@
       };
       const recent = [], older = [];
       for (const [d, items] of byDate) {
-        (d >= cutoff ? recent : older).push([d, items]);
+        // 검색·필터 중에는 찾은 소식이 접힌 영역에 숨지 않게 전부 펼친다
+        ((expandAll || d >= cutoff) ? recent : older).push([d, items]);
       }
       let html = recent.map(([d, items]) => section(d, items)).join('');
       if (!recent.length && older.length) {
@@ -3985,6 +4012,94 @@
       }
       return html;
     }
+
+    // 최신 바이러스 소식 검색·필터
+    let newsQuery = '', newsKind = 'all', newsRegion = '';
+    function newsFilterActive() { return Boolean(newsQuery || newsKind !== 'all' || newsRegion); }
+    function populateNewsRegions() {
+      const sel = document.getElementById('news-region');
+      if (!sel) return;
+      const counts = new Map();
+      outbreakNews.forEach((n) => [...(n.regions || []), ...(n.provinces || [])]
+        .filter((v, i, arr) => arr.indexOf(v) === i)
+        .forEach((r) => counts.set(r, (counts.get(r) || 0) + 1)));
+      const regions = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+      sel.innerHTML = '<option value="">📍 모든 지역</option>' +
+        regions.map(([r, c]) => `<option value="${escapeHtml(r)}">📍 ${escapeHtml(r)} (${c}건)</option>`).join('');
+      sel.value = regions.some(([r]) => r === newsRegion) ? newsRegion : '';
+      newsRegion = sel.value;
+    }
+    function filteredOutbreakNews() {
+      const tokens = newsQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      return outbreakNews.filter((n) => {
+        if (newsKind !== 'all' && n.kind !== newsKind) return false;
+        const places = [...(n.regions || []), ...(n.provinces || [])];
+        if (newsRegion && !places.includes(newsRegion)) return false;
+        if (tokens.length) {
+          const hay = [n.title || '', n.source || '', n.date || '', ...places].join(' ').toLowerCase();
+          if (!tokens.every((t) => hay.includes(t))) return false;
+        }
+        return true;
+      });
+    }
+    function applyNewsFilter() {
+      const newsList = document.getElementById('news-list');
+      const countEl = document.getElementById('news-result-count');
+      if (!newsList) return;
+      const filtered = filteredOutbreakNews();
+      if (countEl) {
+        countEl.textContent = outbreakNews.length
+          ? (newsFilterActive() ? `전체 ${outbreakNews.length}건 중 ${filtered.length}건이 보여요` : `소식 ${outbreakNews.length}건`)
+          : '';
+      }
+      if (!outbreakNews.length) {
+        newsList.innerHTML = '<p style="color:#52606d;">수집된 최신 기사가 없습니다.</p>';
+        return;
+      }
+      if (!filtered.length) {
+        newsList.innerHTML = '<div class="news-empty">찾는 소식이 없어요. 검색어를 줄이거나 위 <strong>초기화</strong> 버튼을 눌러 전체 소식을 다시 보세요.</div>';
+        return;
+      }
+      newsList.innerHTML = renderNewsByDate(filtered, newsFilterActive());
+      const moreBtn = document.getElementById('news-more-btn');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          const older = document.getElementById('news-older');
+          const open = older.hidden;
+          older.hidden = !open;
+          moreBtn.textContent = open ? '이전 소식 접기' : moreBtn.dataset.label;
+        });
+      }
+    }
+    (function bindNewsTools() {
+      const search = document.getElementById('news-search');
+      if (search) search.addEventListener('input', () => { newsQuery = search.value.trim(); applyNewsFilter(); });
+      document.querySelectorAll('[data-news-kind]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          newsKind = btn.dataset.newsKind;
+          document.querySelectorAll('[data-news-kind]').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          applyNewsFilter();
+        });
+      });
+      const region = document.getElementById('news-region');
+      if (region) region.addEventListener('change', () => { newsRegion = region.value; applyNewsFilter(); });
+      const reset = document.getElementById('news-reset');
+      if (reset) reset.addEventListener('click', () => {
+        newsQuery = ''; newsKind = 'all'; newsRegion = '';
+        if (search) search.value = '';
+        if (region) region.value = '';
+        document.querySelectorAll('[data-news-kind]').forEach((b) => {
+          const on = b.dataset.newsKind === 'all';
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyNewsFilter();
+      });
+    })();
 
     fetch('./data/outbreaks.json?t=' + Date.now())
       .then((res) => {
@@ -4033,21 +4148,8 @@
           bBio.innerHTML = `<strong>강원도 발생 소식 없음</strong> · ${todayNewsCount > 0 ? `오늘 새 소식 ${todayNewsCount}건` : '오늘 새 소식 없음'}${detected ? ` · 뉴스에서 나온 지역 ${detected}곳` : ''}${watch ? ` · 예방 소식 지역 ${watch}곳` : ''}<br />일하는 분이 들어오기 전 보호구를 갈아입고 도구를 구역별로 나누세요.`;
         }
 
-        const newsList = document.getElementById('news-list');
-        if (data.news && data.news.length > 0) {
-          newsList.innerHTML = renderNewsByDate(data.news);
-          const moreBtn = document.getElementById('news-more-btn');
-          if (moreBtn) {
-            moreBtn.addEventListener('click', () => {
-              const older = document.getElementById('news-older');
-              const open = older.hidden;
-              older.hidden = !open;
-              moreBtn.textContent = open ? '이전 소식 접기' : moreBtn.dataset.label;
-            });
-          }
-        } else {
-          newsList.innerHTML = '<p style="color:#52606d;">수집된 최신 기사가 없습니다.</p>';
-        }
+        populateNewsRegions();
+        applyNewsFilter();
       })
       .catch(() => {
         renderTimeline(0);
