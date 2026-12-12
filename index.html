@@ -7,9 +7,9 @@
   <meta name="description" content="무릉토마토 — 영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
   <meta name="theme-color" content="#1b4332" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/toma-wc-favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/toma-wc-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/toma-wc-apple-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/toma-mato-favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/toma-mato-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/toma-mato-apple-180.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1672,15 +1672,15 @@
     .toma-runner {
       position: fixed; left: 0;
       bottom: calc(82px + env(safe-area-inset-bottom));
-      width: 62px; height: 52px; z-index: 950;
+      width: 82px; height: 52px; z-index: 950;
       pointer-events: none; opacity: 0; visibility: hidden;
       /* 토마토와 발자국까지 포함해 화면 밖에 완전히 숨긴다 */
       transform: translateX(-170px);
     }
-    .toma-runner .toma-body { width: 62px; height: 52px; }
+    .toma-runner .toma-body { width: 82px; height: 52px; }
     .toma-runner .toma-sprite {
-      width: 62px; height: 52px;
-      background: url('./icons/toma-run-wc-sprite.png') 0 0 / 248px 52px no-repeat;
+      width: 82px; height: 52px;
+      background: url('./icons/toma-mato-run-sprite.png') 0 0 / 328px 52px no-repeat;
       filter: drop-shadow(0 4px 6px rgba(15,35,25,.35));
     }
     .toma-runner .rolling-tomato {
@@ -1713,7 +1713,7 @@
     .toma-runner.run-left .trail2 { left: auto; right: -18px; }
     @keyframes tomaLegs {
       from { background-position: 0 0; }
-      to { background-position: -248px 0; }
+      to { background-position: -328px 0; }
     }
     @keyframes tomatoRollRight {
       0% { transform: translateY(0) rotate(0deg); }
@@ -2117,7 +2117,7 @@
   <div class="install-banner" id="install-banner" role="dialog" aria-modal="false" aria-label="홈 화면에 앱으로 추가 안내">
     <button type="button" class="install-popup-close" id="install-popup-close" aria-label="설치 안내 닫기">✕</button>
       <div class="install-banner-head">
-        <img class="install-banner-icon" src="./icons/toma-wc-192.png" alt="농장 지킴이 토마" width="192" height="192" />
+        <img class="install-banner-icon" src="./icons/toma-mato-192.png" alt="농장 지킴이 토마와 마토" width="192" height="192" />
         <div>
           <div class="install-banner-title">📱 무릉토마토를 홈 화면에 추가해 보세요</div>
           <p class="install-banner-text" id="install-banner-text">
@@ -2144,15 +2144,15 @@
           <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부</p>
         </div>
         <div class="hero-art">
-          <img src="./icons/toma-wc-512.png" alt="머리에 토마토를 올린 농장 지킴이 토마" width="512" height="512" />
-          <span class="hero-art-caption">🐱 농장 지킴이 토마</span>
+          <img src="./icons/toma-mato-512.png" alt="토마토와 함께 있는 농장 지킴이 토마와 마토" width="512" height="512" />
+          <span class="hero-art-caption">🐱 농장 지킴이 토마와 마토</span>
         </div>
       </div>
       <div class="hero-chips">
         <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
         <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
         <button type="button" class="hero-install-btn" id="install-reopen-btn" hidden aria-label="앱 추가 안내 다시 보기">
-          <img src="./icons/toma-wc-192.png" alt="" width="192" height="192" />앱으로 추가
+          <img src="./icons/toma-mato-192.png" alt="" width="192" height="192" />앱으로 추가
         </button>
       </div>
     </header>
@@ -2264,11 +2264,11 @@
           <div class="wx-wind w1"></div><div class="wx-wind w2"></div>
         </div>
         <div class="toma-weather-face">
-          <img src="./icons/toma-wc-512.png" alt="농장 지킴이 토마" width="512" height="512" />
+          <img src="./icons/toma-mato-512.png" alt="농장 지킴이 토마와 마토" width="512" height="512" />
           <span>🐱 토마</span>
         </div>
         <div class="toma-bubble" role="status">
-          <div class="toma-bubble-title" id="toma-weather-title">토마가 날씨를 보고 있어요</div>
+          <div class="toma-bubble-title" id="toma-weather-title">토마와 마토가 날씨를 보고 있어요</div>
           <div class="toma-bubble-text" id="toma-weather-text">잠시만 기다려 주세요. 오늘 하우스에서 조심할 점을 알려드릴게요.</div>
           <div class="toma-bubble-next" id="toma-weather-next" hidden></div>
         </div>
@@ -2303,7 +2303,7 @@
 
       <div id="hydro-section">
         <div class="house-timeline-title">🕐 오늘 하우스 관리</div>
-        <div class="house-timeline-sub" id="house-timeline-sub">토마가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
+        <div class="house-timeline-sub" id="house-timeline-sub">토마와 마토가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
         <ol class="house-timeline" id="house-timeline"></ol>
         <p class="house-manage-memo"><strong>늘 챙길 것:</strong> 양액·배관·배지를 통해 병원균이 구역 전체로 퍼질 수 있어요. 의심주가 보이면 그 주와 라인의 접촉을 멈추고, 도구와 소독액을 구역별로 나눠 써 주세요.</p>
       </div>
@@ -5646,7 +5646,7 @@
       }).join('');
       if (sub) {
         const dayKind = freezing ? '영하로 추운 날' : rainy ? '비 오는 날' : hot ? '더운 날' : cloudy ? '흐린 날' : windy ? '바람 강한 날' : '맑은 날';
-        sub.textContent = `🐱 토마가 오늘(${dayKind}) 날씨에 맞춰 정리했어요. 해 뜨는 ${fmt(sunrise)}, 해 지는 ${fmt(sunset)} 기준이에요.`;
+        sub.textContent = `🐱 토마와 마토가 오늘(${dayKind}) 날씨에 맞춰 정리했어요. 해 뜨는 ${fmt(sunrise)}, 해 지는 ${fmt(sunset)} 기준이에요.`;
       }
     }
 
@@ -5823,7 +5823,7 @@
         const tomaTitleE = document.getElementById('toma-weather-title');
         const tomaTextE = document.getElementById('toma-weather-text');
         if (tomaTitleE) tomaTitleE.textContent = '🐱 날씨를 못 불러왔어요';
-        if (tomaTextE) tomaTextE.textContent = '인터넷이 잠깐 끊긴 것 같아요. 새로고침하면 토마가 다시 알려드릴게요.';
+        if (tomaTextE) tomaTextE.textContent = '인터넷이 잠깐 끊긴 것 같아요. 새로고침하면 토마와 마토가 다시 알려드릴게요.';
         const fUpdatedE = document.getElementById('forecast-updated');
         if (fUpdatedE) fUpdatedE.textContent = '예보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
         const htSubE = document.getElementById('house-timeline-sub');
