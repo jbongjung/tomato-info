@@ -175,7 +175,7 @@ def add_snapshot(data, date_str, markets_data):
             c_entry = m_entry["corps"].setdefault(corp_name, {"months": {}})
             bucket = c_entry["months"].setdefault(
                 month,
-                {"e_sum": 0, "e_cnt": 0, "w_sum": 0, "w_cnt": 0, "days": 0},
+                {"e_sum": 0, "e_cnt": 0, "w_sum": 0, "w_cnt": 0, "days": 0, "e_sizes": {}, "w_sizes": {}},
             )
             bucket["days"] += 1
             e_avg = summary["eastern"]["5kg"]["avg"]
@@ -186,6 +186,13 @@ def add_snapshot(data, date_str, markets_data):
             if w_avg:
                 bucket["w_sum"] += w_avg
                 bucket["w_cnt"] += 1
+            for prefix, variety in (("e_sizes", "eastern"), ("w_sizes", "western")):
+                sizes = bucket.setdefault(prefix, {})
+                for size_name, z in (summary[variety]["5kg"].get("sizes") or {}).items():
+                    if z.get("avg"):
+                        agg = sizes.setdefault(size_name, {"sum": 0, "cnt": 0})
+                        agg["sum"] += z["avg"]
+                        agg["cnt"] += 1
 
 
 def build_snapshot(date_str, garak_items, sleep_s):

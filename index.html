@@ -4472,10 +4472,13 @@
       document.getElementById('price-meta').textContent =
         `오늘 기준 · 가격 기준일 ${priceData.trade_date} (가장 최근 정산일) · 마지막 확인 ${priceData.updated_at}`;
 
-      const renderBox = (obj) => `
-        <strong>5kg 평균:</strong> ${fmt(obj['5kg'].avg)} (최고 ${fmt(obj['5kg'].max)})<br />
-        <strong>10kg 평균:</strong> ${fmt(obj['10kg'].avg)} (최고 ${fmt(obj['10kg'].max)})
-      `;
+      const renderBox = (obj) => {
+        const sizeLine = (w) => {
+          const entries = Object.entries(obj[w]?.sizes || {}).filter(([, z]) => Number(z?.avg) > 0);
+          return entries.length ? `<br /><strong>${w} 크기별:</strong> ` + entries.map(([n, z]) => `${n} ${fmt(z.avg)}`).join(' · ') : '';
+        };
+        return `<strong>5kg 평균:</strong> ${fmt(obj['5kg'].avg)} (최고 ${fmt(obj['5kg'].max)})${sizeLine('5kg')}<br /><strong>10kg 평균:</strong> ${fmt(obj['10kg'].avg)} (최고 ${fmt(obj['10kg'].max)})${sizeLine('10kg')}`;
+      };
       document.getElementById('eastern-price').innerHTML = renderBox(selected.eastern);
       document.getElementById('western-price').innerHTML = renderBox(selected.western);
       renderPriceTrendChart(mCode, cName, selected);

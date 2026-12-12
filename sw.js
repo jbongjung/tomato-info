@@ -13,7 +13,7 @@
  * 캐시 버전을 올리면 옛 캐시는 활성화 때 지워진다.
  * (페이지와 데이터는 네트워크 우선이라 버전을 안 올려도 최신이 보인다.)
  */
-const CACHE_VERSION = 'v74';
+const CACHE_VERSION = 'v75';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
