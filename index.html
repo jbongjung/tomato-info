@@ -1719,7 +1719,7 @@
       box-sizing: border-box;
       overflow: hidden;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 2px;
       padding: 6px;
       border: 1px solid rgba(255,255,255,.72);
@@ -2610,6 +2610,67 @@
       .briefing-item + .briefing-item{border-top:1px solid var(--hairline);}
     }
 
+
+    /* ===== 농사 일지 · 작업 알람 ===== */
+    .diary-presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+    .diary-preset{min-height:64px;border:1px solid var(--hairline);border-radius:var(--radius-in);
+      background:#fdf9f1;color:var(--text);font-size:17px;font-weight:700;cursor:pointer;padding:10px 8px;line-height:1.35;}
+    .diary-preset small{display:block;font-size:14px;font-weight:600;color:var(--muted);}
+    .diary-preset:active{transform:scale(.97);}
+    .diary-form{display:grid;gap:12px;}
+    .diary-field{display:grid;gap:6px;}
+    .diary-field label{font-size:15px;font-weight:700;color:var(--muted);}
+    .diary-field input,.diary-field select,.diary-field textarea{
+      min-height:54px;font-size:17px;padding:10px 12px;width:100%;font-family:inherit;}
+    .diary-field textarea{min-height:76px;resize:vertical;}
+    .diary-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media (max-width:520px){.diary-row2{grid-template-columns:1fr;}}
+    .diary-big-btn{min-height:58px;width:100%;border:0;border-radius:var(--radius-ctl);
+      background:var(--primary);color:#fff;font-size:18px;font-weight:700;cursor:pointer;}
+    .diary-big-btn:active{transform:scale(.98);}
+    .diary-sub-btn{min-height:52px;width:100%;border:0;border-radius:var(--radius-ctl);
+      background:var(--stem-soft);color:var(--stem-dark);font-size:16.5px;font-weight:700;cursor:pointer;}
+    .diary-check{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;cursor:pointer;}
+    .diary-check input{width:26px;height:26px;accent-color:var(--stem);flex:0 0 auto;}
+    .diary-note{font-size:15px;color:var(--muted);line-height:1.6;}
+    .diary-warn{background:var(--warn-soft,#fef6e7);border:1px solid var(--hairline);
+      border-radius:var(--radius-in);padding:13px 15px;font-size:15.5px;line-height:1.6;}
+    .timer-list{display:grid;gap:10px;margin-top:14px;}
+    .timer-item{display:flex;align-items:center;gap:12px;background:#fdf9f1;
+      border:1px solid var(--hairline);border-radius:var(--radius-in);padding:13px 15px;}
+    .timer-item .t-main{flex:1;min-width:0;}
+    .timer-item .t-label{font-size:17px;font-weight:700;}
+    .timer-item .t-remain{font-size:15.5px;color:var(--primary-dark);font-weight:700;}
+    .timer-cancel{min-height:48px;padding:0 16px;border:0;border-radius:var(--radius-ctl);
+      background:var(--primary-soft);color:var(--primary-dark);font-size:15.5px;font-weight:700;cursor:pointer;flex:0 0 auto;}
+    .diary-kind-chips{display:flex;flex-wrap:wrap;gap:8px;}
+    .diary-kind-chip{min-height:50px;padding:0 16px;border:1px solid var(--hairline);border-radius:999px;
+      background:#fdf9f1;color:var(--text);font-size:16.5px;font-weight:700;cursor:pointer;}
+    .diary-kind-chip.active{background:var(--stem);color:#fff;border-color:var(--stem);}
+    .diary-day{font-size:16px;font-weight:700;color:var(--muted);margin:18px 0 8px;}
+    .diary-entries{background:#fdf9f1;border:1px solid var(--hairline);
+      border-radius:var(--radius-in);overflow:hidden;}
+    .diary-entry{display:flex;gap:12px;padding:14px 15px;align-items:flex-start;}
+    .diary-entry + .diary-entry{border-top:1px solid var(--hairline);}
+    .diary-entry .e-time{font-weight:700;font-size:16px;flex:0 0 auto;padding-top:2px;}
+    .diary-entry .e-main{flex:1;min-width:0;}
+    .diary-entry .e-kind{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;
+      border-radius:999px;background:var(--stem-soft);color:var(--stem-dark);margin-bottom:3px;}
+    .diary-entry .e-memo{font-size:16.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap;}
+    .diary-del{min-height:44px;padding:0 13px;border:0;border-radius:var(--radius-ctl);
+      background:var(--primary-soft);color:var(--primary-dark);font-size:14.5px;font-weight:700;cursor:pointer;flex:0 0 auto;}
+    .diary-empty{font-size:16px;color:var(--muted);padding:16px 4px;}
+    .alarm-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;
+      background:rgba(43,25,18,.55);padding:20px;}
+    .alarm-overlay.show{display:flex;}
+    .alarm-card{background:#fff;border-radius:24px;padding:28px 24px;max-width:420px;width:100%;
+      text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:alarmPulse 1s ease-in-out infinite alternate;}
+    @keyframes alarmPulse{from{transform:scale(1);}to{transform:scale(1.03);}}
+    .alarm-card .a-emoji{font-size:52px;line-height:1.1;}
+    .alarm-card .a-title{font-size:24px;font-weight:800;margin:8px 0 4px;}
+    .alarm-card .a-sub{font-size:16.5px;color:var(--muted);margin-bottom:20px;}
+    @media print{.diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay{display:none !important;}}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2642,7 +2703,7 @@
         <div class="hero-text">
           <p class="hero-greeting" id="hero-greeting">오늘도 좋은 하루예요</p>
           <h1>토마와 마토의 농촌라이프</h1>
-          <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부</p>
+          <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부 · 일지</p>
         </div>
         <div class="hero-art">
           <img src="./icons/toma-mato-512.png" alt="토마토와 함께 있는 농장 지킴이 토마와 마토" width="512" height="512" />
@@ -3507,6 +3568,75 @@
 
     </div>
 
+
+    <div class="tab-panel" id="tab-diary" data-tab-panel="diary" role="tabpanel" aria-label="일지" hidden>
+    <section class="section" id="diary-alarm-section">
+      <h2 class="section-title"><span class="section-num">⏰</span>
+        작업 알람
+      </h2>
+      <p class="desc-text" style="margin-bottom:14px;">작업을 시작할 때 눌러 두면, 확인할 시간이 됐을 때 소리와 진동으로 알려드려요.</p>
+      <div class="diary-presets">
+        <button type="button" class="diary-preset" data-preset-label="물·양액 확인" data-preset-kind="물·양액" data-preset-min="30">💧 물·양액 확인<small>30분 뒤 알람</small></button>
+        <button type="button" class="diary-preset" data-preset-label="환기 확인" data-preset-kind="환기" data-preset-min="60">🌬 환기 확인<small>1시간 뒤 알람</small></button>
+        <button type="button" class="diary-preset" data-preset-label="커튼·블라인드 확인" data-preset-kind="커튼" data-preset-min="30">🪟 커튼 확인<small>30분 뒤 알람</small></button>
+        <button type="button" class="diary-preset" data-preset-label="소독 후 확인" data-preset-kind="소독" data-preset-min="20">🧴 소독 후 확인<small>20분 뒤 알람</small></button>
+      </div>
+      <div class="diary-form">
+        <div class="diary-row2">
+          <div class="diary-field">
+            <label for="alarm-label">어떤 작업을 확인할까요?</label>
+            <select id="alarm-label">
+              <option>물·양액 확인</option>
+              <option>환기 확인</option>
+              <option>커튼·블라인드 확인</option>
+              <option>소독 후 확인</option>
+              <option>수확 확인</option>
+              <option>기타 확인</option>
+            </select>
+          </div>
+          <div class="diary-field">
+            <label for="alarm-minutes">몇 분 뒤에 울릴까요?</label>
+            <input id="alarm-minutes" type="number" inputmode="numeric" min="1" max="1440" value="30" />
+          </div>
+        </div>
+        <div class="diary-field">
+          <label for="alarm-time">또는 울릴 시각을 직접 고르기 (비워 두면 위 분으로 계산)</label>
+          <input id="alarm-time" type="time" />
+        </div>
+        <label class="diary-check"><input type="checkbox" id="alarm-to-diary" checked /> 알람을 켤 때 일지에도 자동으로 적어 두기</label>
+        <button type="button" class="diary-big-btn" id="alarm-start-btn">알람 켜기</button>
+        <button type="button" class="diary-sub-btn" id="alarm-notify-btn">폰 알림 허용하기</button>
+        <p class="diary-note" id="alarm-notify-status"></p>
+        <div class="diary-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요.</div>
+      </div>
+      <div class="timer-list" id="timer-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="diary-section">
+      <h2 class="section-title"><span class="section-num">📔</span>
+        농사 일지
+      </h2>
+      <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 이 폰에만 저장돼요.</p>
+      <div class="diary-form">
+        <div class="diary-field">
+          <label>작업 종류</label>
+          <div class="diary-kind-chips" id="diary-kind-chips" role="group" aria-label="작업 종류 고르기"></div>
+        </div>
+        <div class="diary-field">
+          <label for="diary-when">날짜와 시간</label>
+          <input id="diary-when" type="datetime-local" />
+        </div>
+        <div class="diary-field">
+          <label for="diary-memo">메모 (어떻게 했는지)</label>
+          <textarea id="diary-memo" placeholder="예: 1동 양액 EC 2.4로 공급 시작, 30분 뒤 확인"></textarea>
+        </div>
+        <button type="button" class="diary-big-btn" id="diary-save-btn">일지에 적기</button>
+        <p class="diary-note" id="diary-save-status" aria-live="polite"></p>
+      </div>
+      <div id="diary-list"></div>
+    </section>
+    </div>
+
     <footer class="footer-meta">
       토마와 마토의 농촌라이프 · 날씨와 시세는 자동으로 확인합니다<br />
       <button class="print-btn" style="margin-top:10px;" onclick="window.print()">인쇄 / PDF 저장</button>
@@ -3526,8 +3656,19 @@
     <a href="#price" data-tab="price" role="tab" aria-selected="false"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4v15a1 1 0 0 0 1 1h15"/><path d="m7 15 3.6-4.2 3 2.4L18 7.6"/><path d="M14.8 7.4H18v3.2"/></svg></span><span class="nav-label">시세</span></a>
     <a href="#biosecurity" data-tab="biosecurity" role="tab" aria-selected="false"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.2 19 5.8v5.4c0 4.6-2.9 7.8-7 9.6-4.1-1.8-7-5-7-9.6V5.8Z"/><path d="m9.2 11.8 2 2 3.8-4"/></svg></span><span class="nav-label">방역</span></a>
     <a href="#ledger" data-tab="ledger" role="tab" aria-selected="false"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3.8A1.8 1.8 0 0 1 8.8 2h9.7v20H8.8A1.8 1.8 0 0 1 7 20.2Z"/><path d="M7 18.2h11.5"/><path d="M4.8 6.5H7M4.8 10.5H7M4.8 14.5H7"/><path d="M11.5 7.5h4M11.5 11h4"/></svg></span><span class="nav-label">장부</span></a>
+    <a href="#diary" data-tab="diary" role="tab" aria-selected="false"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.6 1.8"/><path d="M9.5 2.8h5M12 2.8v2.7"/></svg></span><span class="nav-label">일지</span></a>
     <a href="#guide" data-tab="guide" role="tab" aria-selected="false"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6.2C10.2 4.8 7.8 4.2 5 4.2v14.3c2.8 0 5.2.6 7 2 1.8-1.4 4.2-2 7-2V4.2c-2.8 0-5.2.6-7 2Z"/><path d="M12 6.2v14.3"/></svg></span><span class="nav-label">도감</span></a>
   </nav>
+
+
+  <div class="alarm-overlay" id="alarm-overlay" role="alertdialog" aria-label="작업 알람">
+    <div class="alarm-card">
+      <div class="a-emoji">⏰</div>
+      <div class="a-title" id="alarm-overlay-title">확인할 시간이에요</div>
+      <div class="a-sub" id="alarm-overlay-sub"></div>
+      <button type="button" class="diary-big-btn" id="alarm-dismiss-btn">확인했어요</button>
+    </div>
+  </div>
 
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
     <div class="lightbox-stage" onclick="if(event.target === this) closeLightbox()">
@@ -7394,10 +7535,10 @@
         revealEls.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
       }
       /* ===== 탭별 화면 전환 =====
-         하단 메뉴 6개가 각각 하나의 화면이다. 주소 해시(#today 등)와
+         하단 메뉴 7개가 각각 하나의 화면이다. 주소 해시(#today 등)와
          연동해 새로고침·뒤로가기·공유 링크가 동작하고, 옛 섹션 해시
          (#weather-section 등)도 해당 탭을 열어 그 위치로 이동한다. */
-      const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'guide'];
+      const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'diary', 'guide'];
       const SECTION_TO_TAB = {
         'today-briefing': 'today', 'checklist-section': 'today', 'family-photo-section': 'today',
         'weather-section': 'weather', 'hydro-section': 'weather',
@@ -7405,7 +7546,8 @@
         'outbreak-section': 'biosecurity', 'policy-section': 'biosecurity',
         'biosecurity-section': 'biosecurity',
         'disease-section': 'guide', 'seed-section': 'guide',
-        'ledger-section': 'ledger'
+        'ledger-section': 'ledger',
+        'diary-section': 'diary', 'diary-alarm-section': 'diary'
       };
       const tabPanels = {};
       document.querySelectorAll('[data-tab-panel]').forEach((el) => { tabPanels[el.dataset.tabPanel] = el; });
@@ -7716,6 +7858,268 @@
           if (reopenBtn) reopenBtn.hidden = true;
         }
       });
+    })();
+  </script>
+  <script>
+    /* ===== 농사 일지 · 작업 알람 (이 기기에만 저장) ===== */
+    (function initDiaryAlarm() {
+      const DIARY_KEY = 'tomato_diary_v1';
+      const TIMER_KEY = 'tomato_timers_v1';
+      const KINDS = ['물·양액', '환기', '커튼', '소독', '수확', '출하', '기타'];
+      const $ = (id) => document.getElementById(id);
+      const chipsEl = $('diary-kind-chips'), whenEl = $('diary-when'), memoEl = $('diary-memo');
+      const listEl = $('diary-list'), saveStatus = $('diary-save-status');
+      const timerListEl = $('timer-list'), notifyStatus = $('alarm-notify-status');
+      if (!chipsEl || !listEl || !timerListEl) return;
+      let selectedKind = KINDS[0];
+
+      function load(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+      function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+      function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function localInputValue(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+               'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      function fmtClock(ts) { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+
+      /* ----- 일지 ----- */
+      KINDS.forEach((kind) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'diary-kind-chip' + (kind === selectedKind ? ' active' : '');
+        b.textContent = kind; b.setAttribute('aria-pressed', kind === selectedKind ? 'true' : 'false');
+        b.addEventListener('click', () => {
+          selectedKind = kind;
+          chipsEl.querySelectorAll('.diary-kind-chip').forEach((c) => {
+            const on = c.textContent === kind;
+            c.classList.toggle('active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+        chipsEl.appendChild(b);
+      });
+      whenEl.value = localInputValue(new Date());
+
+      function addDiaryEntry(kind, memo, ts) {
+        const entries = load(DIARY_KEY);
+        entries.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                       ts: ts || Date.now(), kind: kind, memo: memo || '' });
+        entries.sort((a, b) => b.ts - a.ts);
+        save(DIARY_KEY, entries.slice(0, 1000));
+        renderDiary();
+      }
+      function dayLabel(ts) {
+        const d = new Date(ts), now = new Date();
+        const startOf = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+        const diff = Math.round((startOf(now) - startOf(d)) / 86400000);
+        const base = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+        if (diff === 0) return '오늘 · ' + base;
+        if (diff === 1) return '어제 · ' + base;
+        return d.getFullYear() + '년 ' + base;
+      }
+      function renderDiary() {
+        const entries = load(DIARY_KEY).sort((a, b) => b.ts - a.ts);
+        if (!entries.length) {
+          listEl.innerHTML = '<p class="diary-empty">아직 적어 둔 일지가 없어요. 위에서 첫 기록을 남겨 보세요.</p>';
+          return;
+        }
+        let html = '', lastDay = '';
+        entries.forEach((e) => {
+          const day = dayLabel(e.ts);
+          if (day !== lastDay) {
+            if (lastDay) html += '</div>';
+            html += '<div class="diary-day">' + esc(day) + '</div><div class="diary-entries">';
+            lastDay = day;
+          }
+          html += '<div class="diary-entry"><span class="e-time">' + fmtClock(e.ts) + '</span>' +
+            '<div class="e-main"><span class="e-kind">' + esc(e.kind) + '</span>' +
+            (e.memo ? '<div class="e-memo">' + esc(e.memo) + '</div>' : '') + '</div>' +
+            '<button type="button" class="diary-del" data-del="' + esc(e.id) + '">삭제</button></div>';
+        });
+        html += '</div>';
+        listEl.innerHTML = html;
+        listEl.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!confirm('이 일지 기록을 지울까요?')) return;
+            save(DIARY_KEY, load(DIARY_KEY).filter((e) => e.id !== btn.dataset.del));
+            renderDiary();
+          });
+        });
+      }
+      $('diary-save-btn').addEventListener('click', () => {
+        const ts = whenEl.value ? new Date(whenEl.value).getTime() : Date.now();
+        addDiaryEntry(selectedKind, memoEl.value.trim(), ts);
+        memoEl.value = '';
+        whenEl.value = localInputValue(new Date());
+        saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ')';
+      });
+      renderDiary();
+
+      /* ----- 알람 소리 ----- */
+      let audioCtx = null, beepTimer = null;
+      function ensureAudio() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+      function beepOnce() {
+        if (!audioCtx) return;
+        [0, 0.28, 0.56].forEach((offset) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 880;
+          const t = audioCtx.currentTime + offset;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.26);
+        });
+      }
+      function startRinging() {
+        ensureAudio(); beepOnce();
+        clearInterval(beepTimer);
+        beepTimer = setInterval(() => {
+          beepOnce();
+          if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+        }, 2200);
+        if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 600]);
+      }
+      function stopRinging() {
+        clearInterval(beepTimer); beepTimer = null;
+        if (navigator.vibrate) navigator.vibrate(0);
+      }
+
+      /* ----- 알림 권한 ----- */
+      function refreshNotifyStatus() {
+        const btn = $('alarm-notify-btn');
+        if (!('Notification' in window)) {
+          notifyStatus.textContent = '이 브라우저는 폰 알림을 지원하지 않아요. 앱 화면 안 알람과 소리·진동으로 알려드려요.';
+          btn.hidden = true; return;
+        }
+        if (Notification.permission === 'granted') {
+          notifyStatus.textContent = '폰 알림이 허용돼 있어요. 시간이 되면 알림도 함께 와요.';
+          btn.hidden = true;
+        } else if (Notification.permission === 'denied') {
+          notifyStatus.textContent = '폰 알림이 막혀 있어요. 폰 설정에서 이 앱의 알림을 허용해 주세요. 소리·진동 알람은 그대로 울려요.';
+          btn.hidden = true;
+        } else {
+          notifyStatus.textContent = '폰 알림을 허용하면 다른 화면을 보고 있을 때도 알려드려요.';
+          btn.hidden = false;
+        }
+      }
+      $('alarm-notify-btn').addEventListener('click', () => {
+        if ('Notification' in window) Notification.requestPermission().then(refreshNotifyStatus).catch(refreshNotifyStatus);
+      });
+      refreshNotifyStatus();
+      function sendNotification(label) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const opts = { body: label + ' — 확인할 시간이에요.', icon: './icons/toma-mato-192.png',
+                       badge: './icons/toma-mato-192.png', tag: 'tomato-alarm', renotify: true,
+                       vibrate: [400, 200, 400] };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready
+            .then((reg) => reg.showNotification('⏰ ' + label, opts))
+            .catch(() => { try { new Notification('⏰ ' + label, opts); } catch (e) {} });
+        } else {
+          try { new Notification('⏰ ' + label, opts); } catch (e) {}
+        }
+      }
+
+      /* ----- 타이머 ----- */
+      let timers = load(TIMER_KEY).filter((t) => t && t.endAt);
+      function persistTimers() { save(TIMER_KEY, timers); }
+      function remainText(ms) {
+        const sec = Math.max(0, Math.round(ms / 1000));
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        if (h > 0) return h + '시간 ' + m + '분 남음';
+        if (m > 0) return m + '분 ' + pad(s) + '초 남음';
+        return s + '초 남음';
+      }
+      function renderTimers() {
+        if (!timers.length) { timerListEl.innerHTML = ''; return; }
+        timerListEl.innerHTML = timers.map((t) =>
+          '<div class="timer-item"><div class="t-main">' +
+          '<div class="t-label">⏰ ' + esc(t.label) + '</div>' +
+          '<div class="t-remain">' + fmtClock(t.endAt) + '에 울려요 · ' + remainText(t.endAt - Date.now()) + '</div></div>' +
+          '<button type="button" class="timer-cancel" data-cancel="' + esc(t.id) + '">취소</button></div>'
+        ).join('');
+        timerListEl.querySelectorAll('[data-cancel]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            timers = timers.filter((t) => t.id !== btn.dataset.cancel);
+            persistTimers(); renderTimers();
+          });
+        });
+      }
+      function fireAlarm(timer, missed) {
+        $('alarm-overlay-title').textContent = timer.label + ', 확인할 시간이에요';
+        $('alarm-overlay-sub').textContent = missed
+          ? '앱이 닫혀 있는 동안 ' + fmtClock(timer.endAt) + ' 알람 시간이 지났어요.'
+          : fmtClock(timer.endAt) + ' 알람이에요. 하우스 상태를 확인해 주세요.';
+        $('alarm-overlay').classList.add('show');
+        startRinging();
+        sendNotification(timer.label);
+      }
+      $('alarm-dismiss-btn').addEventListener('click', () => {
+        $('alarm-overlay').classList.remove('show');
+        stopRinging();
+      });
+      function tick() {
+        const now = Date.now();
+        const due = timers.filter((t) => t.endAt <= now);
+        if (due.length) {
+          timers = timers.filter((t) => t.endAt > now);
+          persistTimers();
+          fireAlarm(due[0], now - due[0].endAt > 60000);
+        }
+        renderTimers();
+      }
+      function startTimer(label, kind, endAt) {
+        ensureAudio();
+        const timer = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                        label: label, endAt: endAt };
+        timers.push(timer);
+        timers.sort((a, b) => a.endAt - b.endAt);
+        persistTimers(); renderTimers();
+        if ($('alarm-to-diary').checked) {
+          const mins = Math.max(1, Math.round((endAt - Date.now()) / 60000));
+          addDiaryEntry(kind || '기타',
+            label.replace(/ 확인$/, '') + ' 시작 · ' + mins + '분 뒤(' + fmtClock(endAt) + ') 확인 알람 켬');
+        }
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().then(refreshNotifyStatus).catch(() => {});
+        }
+      }
+      document.querySelectorAll('.diary-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startTimer(btn.dataset.presetLabel, btn.dataset.presetKind,
+                     Date.now() + Number(btn.dataset.presetMin) * 60000);
+          timerListEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      $('alarm-start-btn').addEventListener('click', () => {
+        const label = $('alarm-label').value;
+        const kindMap = { '물·양액 확인': '물·양액', '환기 확인': '환기',
+          '커튼·블라인드 확인': '커튼', '소독 후 확인': '소독', '수확 확인': '수확' };
+        const timeVal = $('alarm-time').value;
+        let endAt;
+        if (timeVal) {
+          const parts = timeVal.split(':').map(Number);
+          const d = new Date(); d.setHours(parts[0], parts[1], 0, 0);
+          if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+          endAt = d.getTime();
+        } else {
+          const mins = Number($('alarm-minutes').value);
+          if (!mins || mins < 1) { alert('몇 분 뒤에 울릴지 적어 주세요.'); return; }
+          endAt = Date.now() + mins * 60000;
+        }
+        startTimer(label, kindMap[label] || '기타', endAt);
+        $('alarm-time').value = '';
+      });
+      renderTimers();
+      tick();
+      setInterval(tick, 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
     })();
   </script>
 </body>
