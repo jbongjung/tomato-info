@@ -5031,6 +5031,9 @@
         });
       });
       const dateInput = document.getElementById('news-date-input');
+      const kstTodayStr = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      // 칸에는 오늘 날짜를 미리 보여주되, 직접 고르기 전에는 전체 날짜로 본다
+      if (dateInput) dateInput.value = kstTodayStr();
       const syncDateButtons = () => {
         document.querySelectorAll('[data-news-date]').forEach((b) => {
           const on = !newsDatePick && b.dataset.newsDate === newsDate;
@@ -5042,17 +5045,23 @@
         btn.addEventListener('click', () => {
           newsDate = btn.dataset.newsDate;
           newsDatePick = '';
-          if (dateInput) dateInput.value = '';
+          if (dateInput) dateInput.value = kstTodayStr();
           syncDateButtons();
           applyNewsFilter();
         });
       });
-      if (dateInput) dateInput.addEventListener('change', () => {
-        newsDatePick = dateInput.value || '';
-        if (newsDatePick) newsDate = 'all';
-        syncDateButtons();
-        applyNewsFilter();
-      });
+      if (dateInput) {
+        // 미리 채운 오늘 날짜를 그대로 골라도 change가 뜨도록, 고르기 전에는 잠시 비운다
+        dateInput.addEventListener('focus', () => { if (!newsDatePick) dateInput.value = ''; });
+        dateInput.addEventListener('blur', () => { if (!newsDatePick) dateInput.value = kstTodayStr(); });
+        dateInput.addEventListener('change', () => {
+          newsDatePick = dateInput.value || '';
+          if (newsDatePick) newsDate = 'all';
+          else dateInput.value = kstTodayStr();
+          syncDateButtons();
+          applyNewsFilter();
+        });
+      }
       const region = document.getElementById('news-region');
       if (region) region.addEventListener('change', () => { newsRegion = region.value; applyNewsFilter(); });
       const reset = document.getElementById('news-reset');
@@ -5060,7 +5069,7 @@
         newsQuery = ''; newsKind = 'all'; newsRegion = ''; newsDate = 'all'; newsDatePick = '';
         if (search) search.value = '';
         if (region) region.value = '';
-        if (dateInput) dateInput.value = '';
+        if (dateInput) dateInput.value = kstTodayStr();
         syncDateButtons();
         document.querySelectorAll('[data-news-kind]').forEach((b) => {
           const on = b.dataset.newsKind === 'all';
