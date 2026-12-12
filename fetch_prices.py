@@ -103,12 +103,13 @@ GRADE_NAME_ALIASES = {
     "보통": "보통", "중": "보통", "2등급": "보통",
     "4등": "4등", "하": "4등", "3등급": "4등", "5등": "4등", "6등": "4등",
     "7등": "4등", "8등": "4등", "등외": "4등", "기타": "4등", "무등급": "4등",
+    "등급없음": "4등", "없음": "4등", "미상": "4등", ".": "4등", "": "4등",
 }
 
 
 def extract_grade(r: dict):
     for key in ("grd_nm", "grade_nm", "grd_name"):
-        name = str(r.get(key) or "").strip()
+        name = str(r.get(key) or "").replace(" ", "").strip()
         if name and name != ".":
             return GRADE_NAME_ALIASES.get(name, "4등")
     code = str(r.get("grd_cd") or r.get("grade_cd") or "").strip()

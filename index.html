@@ -2855,6 +2855,15 @@
       '보통': ['보통', '중', '2등급'],
       '4등': ['4등', '하', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급']
     };
+    // 어떤 등급명이 와도 버리지 않는다: 알려진 이름은 표기 등급으로,
+    // 빈값·등급없음·알 수 없는 이름은 전부 4등으로 합친다.
+    function normalizePriceGrade(name) {
+      const g = String(name || '').replace(/\s+/g, '').trim();
+      for (const [target, sources] of Object.entries(PRICE_GRADE_ALIASES)) {
+        if (sources.includes(g)) return target;
+      }
+      return '4등';
+    }
 
     function setPriceChartGrade(grade, btnEl) {
       currentPriceChartGrade = grade;
@@ -2865,19 +2874,16 @@
 
     function gradeAvgMap(varietyObj) {
       const grades = varietyObj?.['5kg']?.grades || {};
+      const sums = {}, cnts = {};
+      // 모든 등급 키를 표기 등급으로 접어 넣는다(알 수 없는 이름도 4등으로).
+      Object.entries(grades).forEach(([g, v]) => {
+        const target = normalizePriceGrade(g);
+        const avg = Number(v?.avg) || 0;
+        const c = Number(v?.count) || 0;
+        if (avg > 0) { sums[target] = (sums[target] || 0) + avg * (c || 1); cnts[target] = (cnts[target] || 0) + (c || 1); }
+      });
       const out = {};
-      Object.keys(grades).forEach((g) => { out[g] = Number(grades[g]?.avg) || 0; });
-      // 실제 등급명과 옛 표기를 화면 등급(특/상/보통/4등)으로 합쳐 둔다.
-      const aliasGrade = (target, sources) => {
-        let sum = 0, cnt = 0;
-        sources.forEach((src) => {
-          const avg = Number(grades[src]?.avg) || 0;
-          const c = Number(grades[src]?.count) || 0;
-          if (avg > 0) { sum += avg * (c || 1); cnt += c || 1; }
-        });
-        if (cnt) out[target] = Math.round(sum / cnt);
-      };
-      Object.entries(PRICE_GRADE_ALIASES).forEach(([target, sources]) => aliasGrade(target, sources));
+      Object.keys(sums).forEach((t) => { out[t] = Math.round(sums[t] / cnts[t]); });
       return out;
     }
     const PRICE_SEASON_LABELS = { all: '전체', spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
@@ -3111,12 +3117,11 @@
     }
 
     function hasGradeTradeInHistory(mCode, cName, grade) {
-      const aliases = PRICE_GRADE_ALIASES[grade] || [grade];
       return (priceData.history || []).some((h) => {
         const corp = h.markets?.[mCode]?.corps?.[cName];
         return ['eastern', 'western'].some((vKey) => {
           const grades = corp?.[vKey]?.['5kg']?.grades || {};
-          return aliases.some((g) => Number(grades[g]?.avg) > 0);
+          return Object.entries(grades).some(([g, v]) => normalizePriceGrade(g) === grade && Number(v?.avg) > 0);
         });
       });
     }
@@ -4018,11 +4023,11 @@
       document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
         const grade = row.querySelector('.g-grade').value;
         const priceInput = row.querySelector('.g-price');
-        const candidates = GRADE_CANDIDATES[grade] || [grade];
         let gradeSum = 0, gradeCnt = 0;
-        candidates.forEach((c) => {
-          const avg = Number(grades[c]?.avg) || 0;
-          const cnt = Number(grades[c]?.count) || 0;
+        Object.entries(grades).forEach(([c, v]) => {
+          if (normalizePriceGrade(c) !== grade) return;
+          const avg = Number(v?.avg) || 0;
+          const cnt = Number(v?.count) || 0;
           if (avg > 0) { gradeSum += avg * (cnt || 1); gradeCnt += cnt || 1; }
         });
         if (gradeCnt) {
@@ -4079,11 +4084,7 @@
 
     // 옛 기록과 실제 데이터 등급명을 장부 표기(특/상/보통/4등)로 통일해 보여준다.
     function normalizeLedgerGrade(grade) {
-      const g = String(grade || '').trim();
-      if (g === '1등급') return '상';
-      if (g === '중' || g === '2등급') return '보통';
-      if (['하', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급'].includes(g)) return '4등';
-      return g;
+      return normalizePriceGrade(grade);
     }
 
     function ledgerVarietyName(r) {
