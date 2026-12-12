@@ -2636,7 +2636,40 @@
     .alarm-card .a-emoji{font-size:52px;line-height:1.1;}
     .alarm-card .a-title{font-size:24px;font-weight:800;margin:8px 0 4px;}
     .alarm-card .a-sub{font-size:16.5px;color:var(--muted);margin-bottom:20px;}
-    @media print{.diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay{display:none !important;}}
+    /* 하루 일정 알람 */
+    .schedule-list{display:grid;gap:12px;margin-bottom:16px;}
+    .schedule-item{background:#fdf9f1;border:1px solid var(--hairline);
+      border-radius:var(--radius-in);padding:14px 15px;display:grid;gap:10px;}
+    .schedule-item.off{opacity:.62;}
+    .schedule-top{display:flex;align-items:center;gap:12px;}
+    .schedule-top input[type="time"]{min-height:56px;font-size:22px;font-weight:800;
+      padding:6px 10px;width:150px;flex:0 0 auto;font-family:inherit;}
+    .schedule-label{flex:1;min-width:0;min-height:56px;font-size:18px;font-weight:700;
+      padding:8px 12px;font-family:inherit;}
+    .schedule-toggle{position:relative;flex:0 0 auto;width:68px;height:40px;cursor:pointer;}
+    .schedule-toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
+    .schedule-toggle .track{position:absolute;inset:0;border-radius:999px;background:#d8cbb8;transition:background .2s;}
+    .schedule-toggle .track::after{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;
+      border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s;}
+    .schedule-toggle input:checked + .track{background:var(--stem);}
+    .schedule-toggle input:checked + .track::after{left:32px;}
+    .schedule-toggle input:focus-visible + .track{outline:3px solid var(--primary);outline-offset:2px;}
+    .schedule-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .schedule-row select{min-height:52px;font-size:17px;font-weight:700;padding:8px 12px;font-family:inherit;}
+    .schedule-next{font-size:15.5px;font-weight:700;color:var(--primary-dark);}
+    .schedule-del{min-height:48px;padding:0 16px;border:0;border-radius:var(--radius-ctl);
+      background:var(--primary-soft);color:var(--primary-dark);font-size:15.5px;font-weight:700;cursor:pointer;margin-left:auto;}
+    .weekday-chips{display:flex;gap:6px;flex-wrap:wrap;}
+    .weekday-chip{min-width:48px;min-height:48px;padding:0 8px;border:1px solid var(--hairline);
+      border-radius:999px;background:#fff;color:var(--muted);font-size:16.5px;font-weight:700;cursor:pointer;}
+    .weekday-chip.active{background:var(--stem);color:#fff;border-color:var(--stem);}
+    .schedule-add{border-top:1px solid var(--hairline);padding-top:16px;display:grid;gap:12px;}
+    .schedule-add-title{font-size:17px;font-weight:800;}
+    @media (max-width:520px){
+      .schedule-top{flex-wrap:wrap;}
+      .schedule-label{order:3;flex-basis:100%;}
+    }
+    @media print{.diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay,.schedule-add,.schedule-del{display:none !important;}}
 
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
@@ -3566,6 +3599,41 @@
         <div class="diary-warn" id="alarm-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요. 다른 폰에서 켠 공유 알람은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.</div>
       </div>
       <div class="timer-list" id="timer-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="diary-schedule-section">
+      <h2 class="section-title"><span class="section-num">🗓️</span>
+        하루 일정 알람
+      </h2>
+      <p class="desc-text" style="margin-bottom:14px;">매일 반복되는 하우스 일정을 시계 알람 대신 여기서 켜 두세요. 시간과 요일을 바꾸면 <strong>두 분 폰 모두</strong> 같은 일정으로 울려요. 처음에는 꺼져 있으니, 쓰실 일정만 오른쪽 스위치를 켜 주세요.</p>
+      <div class="schedule-list" id="schedule-list"></div>
+      <div class="schedule-add">
+        <div class="schedule-add-title">새 일정 추가</div>
+        <div class="diary-row2">
+          <div class="diary-field">
+            <label for="schedule-new-label">일정 이름</label>
+            <input id="schedule-new-label" type="text" placeholder="예: 양액 탱크 확인" />
+          </div>
+          <div class="diary-field">
+            <label for="schedule-new-time">울릴 시간</label>
+            <input id="schedule-new-time" type="time" value="09:00" />
+          </div>
+        </div>
+        <div class="schedule-row">
+          <label for="schedule-new-repeat" style="font-size:16px;font-weight:700;">반복</label>
+          <select id="schedule-new-repeat">
+            <option value="daily">매일</option>
+            <option value="weekday">평일 (월~금)</option>
+            <option value="weekend">주말 (토·일)</option>
+            <option value="custom">요일 직접 선택</option>
+            <option value="once">반복 없음 (한 번만)</option>
+          </select>
+          <div class="weekday-chips" id="schedule-new-days" hidden></div>
+        </div>
+        <button type="button" class="diary-big-btn" id="schedule-add-btn">일정 추가하고 켜기</button>
+        <p class="diary-note" id="schedule-sync-status" aria-live="polite"></p>
+        <div class="diary-warn">켜 둔 일정은 <strong>다음 2주치까지 폰에 미리 예약</strong>돼서 앱을 닫거나 화면이 꺼져 있어도 울려요(안드로이드 앱 기준). 다른 폰에서 바꾼 일정은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.</div>
+      </div>
     </section>
 
     <section class="section" id="diary-section">
@@ -5194,7 +5262,7 @@
     function isDiaryRow(r) {
       return !!r && (r.variety === '일지' || String(r.id || '').startsWith('diary_'));
     }
-    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r) && !isDiaryRow(r) && !isAlarmRow(r)); }
+    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r) && !isDiaryRow(r) && !isAlarmRow(r) && !isScheduleRow(r)); }
     function expenseRowsAll() { return ledgerRows.filter(isExpenseRow); }
     function diaryRowsAll() { return ledgerRows.filter(isDiaryRow); }
     /* 공유 알람 예약도 같은 시트에 저장한다.
@@ -5205,7 +5273,15 @@
         String(r.id || '').startsWith('alarm_') || String(r.id || '').startsWith('alarmcancel_'));
     }
     function alarmRowsAll() { return ledgerRows.filter(isAlarmRow); }
-    function ledgerOnlyRows() { return ledgerRows.filter((r) => !isDiaryRow(r) && !isAlarmRow(r)); }
+    /* 하루 일정 알람도 같은 시트에 저장한다.
+       품종='일정알람'(일정) / '일정알람삭제'(삭제 표시), 규격=일정 이름,
+       비고='일정알람|HH:MM|켜짐|반복|요일|한번날짜|수정시각|기기'. 장부에서는 제외한다. */
+    function isScheduleRow(r) {
+      return !!r && (r.variety === '일정알람' || r.variety === '일정알람삭제' ||
+        String(r.id || '').startsWith('sched_') || String(r.id || '').startsWith('scheddel_'));
+    }
+    function scheduleRowsAll() { return ledgerRows.filter(isScheduleRow); }
+    function ledgerOnlyRows() { return ledgerRows.filter((r) => !isDiaryRow(r) && !isAlarmRow(r) && !isScheduleRow(r)); }
 
     // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
     const bDateEarly = document.getElementById('briefing-date');
@@ -6123,6 +6199,7 @@
       configured: isSheetConfigured,
       diaryRows: diaryRowsAll,
       alarmRows: alarmRowsAll,
+      scheduleRows: scheduleRowsAll,
       reload: (silent) => loadLedger(!!silent)
     };
 
@@ -7911,7 +7988,7 @@
         }
       }
       window.addEventListener('tomato-sheet-loaded', (ev) => {
-        if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); processSheetAlarms(); }
+        if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); processSheetAlarms(); processSheetSchedules(); }
         else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여드려요.');
       });
       window.addEventListener('online', () => { if (sheetDiary) sheetDiary.reload(); });
@@ -8251,6 +8328,7 @@
       });
       function tick() {
         const now = Date.now();
+        checkSchedules(now);
         const due = timers.filter((t) => t.endAt <= now);
         if (due.length) {
           timers = timers.filter((t) => t.endAt > now);
@@ -8308,6 +8386,412 @@
         startTimer(label, kindMap[label] || '기타', endAt);
         $('alarm-time').value = '';
       });
+      /* ----- 하루 일정 알람 (매일/평일/주말/요일 선택/한 번만) -----
+         일정은 구글 시트로 공유돼 두 폰이 같은 일정을 본다.
+         켜 둔 일정은 다음 2주치까지 네이티브 알람으로 미리 예약해
+         앱을 닫아도 울리고, 앱을 열 때마다 예약을 다시 채운다. */
+      const SCHEDULE_KEY = 'tomato_schedules_v1';
+      const SCHEDULE_DELETE_KEY = 'tomato_schedule_pending_delete_v1';
+      const SCHEDULE_FIRED_KEY = 'tomato_schedule_fired_v1';
+      const REPEAT_LABELS = { daily: '매일', weekday: '평일 (월~금)', weekend: '주말 (토·일)',
+                              custom: '요일 직접 선택', once: '반복 없음 (한 번만)' };
+      const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+      const scheduleListEl = $('schedule-list');
+      const scheduleStatus = $('schedule-sync-status');
+      const DEFAULT_SCHEDULES = [
+        { id: 'default-curtain-open', label: '해 뜰 무렵 커튼 열기', time: '07:30' },
+        { id: 'default-morning-vent', label: '오전 환기', time: '09:00' },
+        { id: 'default-water-check', label: '물·양액 확인', time: '10:00' },
+        { id: 'default-midday-vent', label: '한낮 환기', time: '13:00' },
+        { id: 'default-afternoon-curtain', label: '오후 커튼 닫기 준비', time: '16:30' },
+        { id: 'default-evening-curtain', label: '저녁 보온커튼 닫기', time: '17:30' }
+      ];
+      let schedules = load(SCHEDULE_KEY).filter((x) => x && x.id && x.time);
+      if (!schedules.length && !load(SCHEDULE_DELETE_KEY).length &&
+          !localStorage.getItem(SCHEDULE_KEY)) {
+        schedules = DEFAULT_SCHEDULES.map((d) => ({ id: d.id, label: d.label, time: d.time,
+          enabled: false, repeat: 'daily', days: [0, 1, 2, 3, 4, 5, 6], onceDate: '',
+          updatedAt: 1, synced: false, origin: deviceId }));
+        save(SCHEDULE_KEY, schedules);
+      }
+      let scheduleSyncing = false;
+      const scheduleNextAt = {}; // id -> 다음 울릴 시각 (앱이 열려 있을 때 울리기용)
+
+      function persistSchedules() { save(SCHEDULE_KEY, schedules); }
+      function setScheduleStatus(text) { if (scheduleStatus) scheduleStatus.textContent = text; }
+      function cleanLabel(t) { return String(t || '').replace(/\|/g, '·').trim() || '일정 확인'; }
+      function dateKey(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+      function repeatDaysOf(sch) {
+        if (sch.repeat === 'weekday') return [1, 2, 3, 4, 5];
+        if (sch.repeat === 'weekend') return [0, 6];
+        if (sch.repeat === 'custom') return (sch.days && sch.days.length) ? sch.days : [1, 2, 3, 4, 5];
+        return [0, 1, 2, 3, 4, 5, 6];
+      }
+      function nextOccurrences(sch, count, fromTs) {
+        const out = [];
+        if (!sch.enabled) return out;
+        const parts = String(sch.time).split(':').map(Number);
+        if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return out;
+        const from = fromTs || Date.now();
+        if (sch.repeat === 'once') {
+          if (!sch.onceDate) return out;
+          const d = new Date(sch.onceDate + 'T' + pad(parts[0]) + ':' + pad(parts[1]) + ':00');
+          if (d.getTime() > from + 2000) out.push(d.getTime());
+          return out;
+        }
+        const days = repeatDaysOf(sch);
+        for (let offset = 0; offset < 370 && out.length < count; offset++) {
+          const d = new Date(from);
+          d.setDate(d.getDate() + offset);
+          d.setHours(parts[0], parts[1], 0, 0);
+          if (d.getTime() <= from + 2000) continue;
+          if (!days.includes(d.getDay())) continue;
+          out.push(d.getTime());
+        }
+        return out;
+      }
+      function refreshOnceDate(sch) {
+        if (sch.repeat !== 'once') { sch.onceDate = ''; return; }
+        const parts = String(sch.time).split(':').map(Number);
+        const d = new Date(); d.setHours(parts[0] || 9, parts[1] || 0, 0, 0);
+        if (d.getTime() <= Date.now() + 2000) d.setDate(d.getDate() + 1);
+        sch.onceDate = dateKey(d);
+      }
+      function nativeScheduleId(id, ts) {
+        const d = new Date(ts);
+        return 'sched_' + id + '_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+      }
+      function cancelNativeSchedule(id) {
+        if (!nativeAlarm) return;
+        try { nativeAlarm.cancelAlarm('sched_' + id); } catch (e) {}
+        for (let offset = -2; offset <= 30; offset++) {
+          const d = new Date(); d.setDate(d.getDate() + offset);
+          try { nativeAlarm.cancelAlarm(nativeScheduleId(id, d.getTime())); } catch (e) {}
+        }
+      }
+      /* 켜진 일정의 다음 2주치를 네이티브 알람으로 미리 예약한다. */
+      function refreshScheduleAlarms() {
+        schedules.forEach((sch) => {
+          cancelNativeSchedule(sch.id);
+          const next = nextOccurrences(sch, 14);
+          scheduleNextAt[sch.id] = next.length ? next[0] : 0;
+          if (nativeAlarm) next.forEach((ts) => {
+            try { nativeAlarm.scheduleAlarm(nativeScheduleId(sch.id, ts), sch.label, ts); } catch (e) {}
+          });
+        });
+      }
+      function scheduleRowPayload(sch) {
+        const now = new Date();
+        return {
+          action: 'add', id: 'sched_' + sch.id,
+          date: dateKey(now), variety: '일정알람', weight: cleanLabel(sch.label),
+          grade: sch.time.replace(':', '시 ') + '분',
+          boxes: 0, price: 0, expense: 0,
+          memo: ['일정알람', sch.time, sch.enabled ? '1' : '0', sch.repeat || 'daily',
+                 repeatDaysOf(sch).join(','), sch.onceDate || '-', sch.updatedAt || 1,
+                 sch.origin || deviceId].join('|')
+        };
+      }
+      function scheduleDeletePayload(item) {
+        const now = new Date();
+        return {
+          action: 'add', id: 'scheddel_' + item.id,
+          date: dateKey(now), variety: '일정알람삭제', weight: item.label || '일정',
+          grade: '삭제', boxes: 0, price: 0, expense: 0,
+          memo: ['일정알람삭제', item.id, item.updatedAt || Date.now()].join('|')
+        };
+      }
+      async function syncSchedules() {
+        if (!sheetDiary || !sheetDiary.configured() || scheduleSyncing) return;
+        scheduleSyncing = true;
+        try {
+          let pending = load(SCHEDULE_DELETE_KEY);
+          for (const item of pending.slice()) {
+            if (item.synced) continue;
+            await postSheet(scheduleDeletePayload(item));
+            try { await postSheet({ action: 'delete', id: 'sched_' + item.id }); } catch (e) {}
+            item.synced = true;
+            save(SCHEDULE_DELETE_KEY, pending);
+          }
+          let changed = false;
+          for (const sch of schedules) {
+            if (sch.synced) continue;
+            try { await postSheet({ action: 'delete', id: 'sched_' + sch.id }); } catch (e) {}
+            await postSheet(scheduleRowPayload(sch));
+            sch.synced = true; changed = true;
+          }
+          if (changed) persistSchedules();
+          const left = schedules.filter((x) => !x.synced).length;
+          setScheduleStatus(left
+            ? '아직 시트에 못 올린 일정이 ' + left + '건 있어요. 인터넷이 되면 자동으로 올라가요.'
+            : '구글 시트로 공유 중이에요. 다른 폰에서도 같은 일정이 울려요.');
+        } catch (err) {
+          setScheduleStatus('지금은 시트에 올리지 못했어요. 일정은 이 폰에 저장돼 있고, 인터넷이 되면 자동으로 다시 올려요.');
+        } finally { scheduleSyncing = false; }
+      }
+      function scheduleFromSheetRow(r) {
+        const parts = String(r.memo || '').split('|');
+        if (parts[0] !== '일정알람' || !/^\d{1,2}:\d{2}$/.test(parts[1] || '')) return null;
+        const t = parts[1].split(':');
+        return {
+          id: String(r.id || '').replace(/^sched_/, ''),
+          label: r.weight || '일정 확인',
+          time: pad(Number(t[0])) + ':' + t[1],
+          enabled: parts[2] === '1',
+          repeat: REPEAT_LABELS[parts[3]] ? parts[3] : 'daily',
+          days: String(parts[4] || '').split(',').map(Number).filter((n) => n >= 0 && n <= 6),
+          onceDate: (parts[5] && parts[5] !== '-') ? parts[5] : '',
+          updatedAt: Number(parts[6]) || 1,
+          synced: true,
+          origin: parts[7] || ''
+        };
+      }
+      /* 시트 일정과 이 폰 일정을 합친다. 마지막으로 바꾼 쪽이 기준이다. */
+      function processSheetSchedules() {
+        if (!sheetDiary || !sheetDiary.scheduleRows) return;
+        const rows = sheetDiary.scheduleRows();
+        const sheetMap = {};
+        const tombMap = {};
+        rows.forEach((r) => {
+          if (r.variety === '일정알람삭제' || String(r.id || '').startsWith('scheddel_')) {
+            const parts = String(r.memo || '').split('|');
+            const id = parts[1] || String(r.id || '').replace(/^scheddel_/, '');
+            const at = Number(parts[2]) || 1;
+            if (id && (!tombMap[id] || at > tombMap[id])) tombMap[id] = at;
+            return;
+          }
+          const sch = scheduleFromSheetRow(r);
+          if (sch && sch.id && (!sheetMap[sch.id] || sch.updatedAt > sheetMap[sch.id].updatedAt)) {
+            sheetMap[sch.id] = sch;
+          }
+        });
+        load(SCHEDULE_DELETE_KEY).forEach((item) => {
+          if (!tombMap[item.id] || item.updatedAt > tombMap[item.id]) tombMap[item.id] = item.updatedAt;
+        });
+        let changed = false;
+        const merged = [];
+        const seen = new Set();
+        schedules.forEach((local) => {
+          seen.add(local.id);
+          const tombAt = tombMap[local.id] || 0;
+          const sheet = sheetMap[local.id];
+          if (tombAt >= local.updatedAt && tombAt >= (sheet ? sheet.updatedAt : 0)) {
+            cancelNativeSchedule(local.id); changed = true; return;
+          }
+          if (sheet && sheet.updatedAt > local.updatedAt) { merged.push(sheet); changed = true; return; }
+          merged.push(local);
+        });
+        Object.values(sheetMap).forEach((sheet) => {
+          if (seen.has(sheet.id)) return;
+          if ((tombMap[sheet.id] || 0) >= sheet.updatedAt) return;
+          merged.push(sheet); changed = true;
+        });
+        if (changed) {
+          schedules = merged;
+          persistSchedules();
+          renderSchedules();
+          refreshScheduleAlarms();
+        }
+        syncSchedules();
+      }
+      function touchSchedule(sch) {
+        sch.updatedAt = Date.now();
+        sch.synced = false;
+        sch.origin = deviceId;
+        persistSchedules();
+        renderSchedules();
+        refreshScheduleAlarms();
+        syncSchedules();
+      }
+      function repeatSummary(sch) {
+        if (sch.repeat === 'custom') {
+          return repeatDaysOf(sch).slice().sort((a, b) => a - b)
+            .map((d) => DAY_NAMES[d]).join('·') + '요일';
+        }
+        if (sch.repeat === 'once') return sch.onceDate ? sch.onceDate + ' 한 번만' : '한 번만';
+        return REPEAT_LABELS[sch.repeat] || '매일';
+      }
+      function nextText(sch) {
+        if (!sch.enabled) return '꺼져 있어요';
+        const next = nextOccurrences(sch, 1);
+        if (!next.length) return '다음 일정이 없어요';
+        const d = new Date(next[0]), now = new Date();
+        const dayDiff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) -
+          new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        const when = dayDiff === 0 ? '오늘' : dayDiff === 1 ? '내일'
+          : (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + DAY_NAMES[d.getDay()] + ')';
+        return '다음 알람: ' + when + ' ' + fmtClock(next[0]) + ' · ' + repeatSummary(sch);
+      }
+      function weekdayChipsHtml(sch) {
+        if (sch.repeat !== 'custom') return '';
+        const days = repeatDaysOf(sch);
+        return '<div class="weekday-chips" role="group" aria-label="요일 고르기">' +
+          DAY_NAMES.map((name, i) =>
+            '<button type="button" class="weekday-chip' + (days.includes(i) ? ' active' : '') +
+            '" data-sched-day="' + i + '" aria-pressed="' + (days.includes(i) ? 'true' : 'false') +
+            '">' + name + '</button>').join('') + '</div>';
+      }
+      function renderSchedules() {
+        if (!scheduleListEl) return;
+        const sorted = schedules.slice().sort((a, b) => a.time.localeCompare(b.time));
+        if (!sorted.length) {
+          scheduleListEl.innerHTML = '<p class="diary-empty">아직 일정이 없어요. 아래에서 새 일정을 추가해 보세요.</p>';
+          return;
+        }
+        scheduleListEl.innerHTML = sorted.map((sch) =>
+          '<div class="schedule-item' + (sch.enabled ? '' : ' off') + '" data-sched="' + esc(sch.id) + '">' +
+            '<div class="schedule-top">' +
+              '<input type="time" data-sched-time value="' + esc(sch.time) + '" aria-label="울릴 시간" />' +
+              '<input type="text" class="schedule-label" data-sched-label value="' + esc(sch.label) + '" aria-label="일정 이름" />' +
+              '<label class="schedule-toggle" aria-label="일정 알람 켜기 끄기">' +
+                '<input type="checkbox" data-sched-enabled' + (sch.enabled ? ' checked' : '') + ' />' +
+                '<span class="track"></span></label>' +
+            '</div>' +
+            '<div class="schedule-row">' +
+              '<select data-sched-repeat aria-label="반복 고르기">' +
+                Object.keys(REPEAT_LABELS).map((key) =>
+                  '<option value="' + key + '"' + (sch.repeat === key ? ' selected' : '') + '>' +
+                  REPEAT_LABELS[key] + '</option>').join('') +
+              '</select>' +
+              weekdayChipsHtml(sch) +
+              '<button type="button" class="schedule-del" data-sched-del>삭제</button>' +
+            '</div>' +
+            '<div class="schedule-next">' + esc(nextText(sch)) + '</div>' +
+          '</div>').join('');
+        scheduleListEl.querySelectorAll('[data-sched]').forEach((itemEl) => {
+          const sch = schedules.find((x) => x.id === itemEl.dataset.sched);
+          if (!sch) return;
+          itemEl.querySelector('[data-sched-enabled]').addEventListener('change', (ev) => {
+            sch.enabled = ev.target.checked;
+            if (sch.enabled) refreshOnceDate(sch);
+            touchSchedule(sch);
+          });
+          itemEl.querySelector('[data-sched-time]').addEventListener('change', (ev) => {
+            if (!ev.target.value) { ev.target.value = sch.time; return; }
+            sch.time = ev.target.value;
+            if (sch.enabled) refreshOnceDate(sch);
+            touchSchedule(sch);
+          });
+          itemEl.querySelector('[data-sched-label]').addEventListener('change', (ev) => {
+            sch.label = cleanLabel(ev.target.value);
+            touchSchedule(sch);
+          });
+          itemEl.querySelector('[data-sched-repeat]').addEventListener('change', (ev) => {
+            sch.repeat = ev.target.value;
+            if (sch.repeat === 'custom' && !(sch.days && sch.days.length)) sch.days = [1, 2, 3, 4, 5];
+            if (sch.enabled || sch.repeat === 'once') refreshOnceDate(sch);
+            touchSchedule(sch);
+          });
+          itemEl.querySelectorAll('[data-sched-day]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const day = Number(chip.dataset.schedDay);
+              let days = repeatDaysOf(sch).slice();
+              days = days.includes(day) ? days.filter((d) => d !== day) : days.concat(day);
+              if (!days.length) { alert('요일을 하나는 골라 주세요.'); return; }
+              sch.days = days.sort((a, b) => a - b);
+              touchSchedule(sch);
+            });
+          });
+          itemEl.querySelector('[data-sched-del]').addEventListener('click', () => {
+            if (!confirm('"' + sch.label + '" 일정을 지울까요? 다른 폰에서도 함께 지워져요.')) return;
+            cancelNativeSchedule(sch.id);
+            schedules = schedules.filter((x) => x.id !== sch.id);
+            const pending = load(SCHEDULE_DELETE_KEY).filter((x) => x.id !== sch.id);
+            pending.push({ id: sch.id, label: sch.label, updatedAt: Date.now(), synced: false });
+            save(SCHEDULE_DELETE_KEY, pending);
+            persistSchedules();
+            renderSchedules();
+            refreshScheduleAlarms();
+            syncSchedules();
+          });
+        });
+      }
+      /* 앱이 열려 있을 때 일정 시간이 되면 화면 알람도 띄운다.
+         한 번만 일정은 울린 뒤 자동으로 꺼진다. */
+      function checkSchedules(now) {
+        let changed = false;
+        schedules.forEach((sch) => {
+          if (!sch.enabled) return;
+          const nextAt = scheduleNextAt[sch.id] || 0;
+          if (!nextAt || now < nextAt) return;
+          const fired = load(SCHEDULE_FIRED_KEY);
+          if (fired[sch.id] !== nextAt && now - nextAt < 120000) {
+            fired[sch.id] = nextAt;
+            save(SCHEDULE_FIRED_KEY, fired);
+            fireAlarm({ label: sch.label, endAt: nextAt }, false);
+          }
+          if (sch.repeat === 'once') {
+            sch.enabled = false;
+            sch.updatedAt = Date.now();
+            sch.synced = false;
+            changed = true;
+          }
+          const next = nextOccurrences(sch, 14, now + 1000);
+          scheduleNextAt[sch.id] = next.length ? next[0] : 0;
+          if (nativeAlarm) {
+            cancelNativeSchedule(sch.id);
+            next.forEach((ts) => {
+              try { nativeAlarm.scheduleAlarm(nativeScheduleId(sch.id, ts), sch.label, ts); } catch (e) {}
+            });
+          }
+        });
+        if (changed) { persistSchedules(); renderSchedules(); syncSchedules(); }
+      }
+      /* 새 일정 추가 폼의 요일 칩 */
+      let addScheduleDays = [1, 2, 3, 4, 5];
+      function renderAddScheduleDays() {
+        const wrap = $('schedule-new-days');
+        if (!wrap) return;
+        wrap.hidden = $('schedule-new-repeat').value !== 'custom';
+        wrap.innerHTML = DAY_NAMES.map((name, i) =>
+          '<button type="button" class="weekday-chip' + (addScheduleDays.includes(i) ? ' active' : '') +
+          '" data-add-day="' + i + '" aria-pressed="' + (addScheduleDays.includes(i) ? 'true' : 'false') +
+          '">' + name + '</button>').join('');
+        wrap.querySelectorAll('[data-add-day]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const day = Number(chip.dataset.addDay);
+            addScheduleDays = addScheduleDays.includes(day)
+              ? addScheduleDays.filter((d) => d !== day) : addScheduleDays.concat(day);
+            if (!addScheduleDays.length) { addScheduleDays = [day]; alert('요일을 하나는 골라 주세요.'); }
+            renderAddScheduleDays();
+          });
+        });
+      }
+      if ($('schedule-new-repeat')) {
+        $('schedule-new-repeat').addEventListener('change', renderAddScheduleDays);
+        renderAddScheduleDays();
+      }
+      if ($('schedule-add-btn')) $('schedule-add-btn').addEventListener('click', () => {
+        const label = cleanLabel($('schedule-new-label').value);
+        const time = $('schedule-new-time').value;
+        if (!$('schedule-new-label').value.trim()) { alert('일정 이름을 적어 주세요.'); return; }
+        if (!time) { alert('울릴 시간을 골라 주세요.'); return; }
+        const sch = {
+          id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          label: label, time: time, enabled: true,
+          repeat: $('schedule-new-repeat').value,
+          days: addScheduleDays.slice().sort((a, b) => a - b),
+          onceDate: '', updatedAt: Date.now(), synced: false, origin: deviceId
+        };
+        refreshOnceDate(sch);
+        schedules.push(sch);
+        $('schedule-new-label').value = '';
+        persistSchedules();
+        renderSchedules();
+        refreshScheduleAlarms();
+        syncSchedules();
+        setScheduleStatus('"' + label + '" 일정을 추가하고 켰어요. 다른 폰에서도 같은 시간에 울려요.');
+      });
+      renderSchedules();
+      refreshScheduleAlarms();
+      /* 시트를 먼저 불러와 합친 뒤에 올린다. 처음 연 폰의 기본 일정이
+         다른 폰에서 바꾼 일정을 덮지 않게 하기 위해서다. */
+      setScheduleStatus(sheetDiary && sheetDiary.configured()
+        ? '다른 폰 일정을 확인하는 중이에요...'
+        : '이 폰에만 저장돼요.');
+
       renderTimers();
       tick();
       setInterval(tick, 1000);
