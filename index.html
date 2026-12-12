@@ -622,6 +622,24 @@
       margin-bottom: 10px;
     }
 
+    .ledger-list-tools {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin: 4px 0 12px;
+    }
+    .ledger-list-tools label { font-weight: 800; color: var(--text); }
+    .ledger-month-filter {
+      min-height: 52px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      border-radius: 12px; background: #ffffff; color: var(--text);
+      font-size: 16px; font-weight: 700;
+    }
+    .ledger-list-count { color: var(--muted); font-size: 15px; font-weight: 700; }
+    .ledger-more-btn {
+      display: block; width: 100%; min-height: 56px; margin-top: 14px;
+      border: 1px solid #bbf7d0; border-radius: 14px; background: #f0fdf4;
+      color: #166534; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    .ledger-more-btn:active { transform: scale(.99); }
+
     @media (max-width: 680px) {
       .ledger-form {
         grid-template-columns: repeat(2, 1fr);
@@ -2575,6 +2593,14 @@
 
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
 
+      <div class="ledger-list-tools">
+        <label for="ledger-month-filter">월별 보기</label>
+        <select class="ledger-month-filter" id="ledger-month-filter" onchange="setLedgerMonthFilter(this.value)">
+          <option value="">전체 기간</option>
+        </select>
+        <span class="ledger-list-count" id="ledger-list-count"></span>
+      </div>
+
       <div class="ledger-table-wrap">
         <table class="ledger-table">
           <thead>
@@ -2595,6 +2621,7 @@
           </tbody>
         </table>
       </div>
+      <button type="button" class="ledger-more-btn" id="ledger-more-btn" onclick="showMoreLedger()" hidden>이전 기록 더 보기</button>
     </section>
 
     </div>
@@ -3587,6 +3614,9 @@
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwNKP1OGAN9amOlOVp1rxuAKihPspJBAeZ-cWcpJjkWCwuT04a_-oH22e3t54oKjixHrg/exec";
 
     let ledgerRows = [];
+    const LEDGER_PAGE_SIZE = 10;
+    let ledgerVisibleCount = LEDGER_PAGE_SIZE;
+    let ledgerMonthFilter = '';
     const lDateInput = document.getElementById('l-date');
     const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     lDateInput.value = todayStr;
@@ -3885,14 +3915,61 @@
       el.innerHTML = '<ul class="ledger-insights">' + items.map((t) => '<li>' + t + '</li>').join('') + '</ul>';
     }
 
+    function setLedgerMonthFilter(month) {
+      ledgerMonthFilter = month || '';
+      ledgerVisibleCount = LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
+    function showMoreLedger() {
+      ledgerVisibleCount += LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
     function renderLedger() {
       const tbody = document.getElementById('ledger-tbody');
+      const sorted = [...ledgerRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      if (!ledgerRows.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="color:#52606d; padding:16px;">저장된 출하 기록이 없습니다.</td></tr>';
+      // 월별 필터 목록 (기록이 있는 달만, 최신 달부터)
+      const monthCounts = new Map();
+      sorted.forEach((r) => {
+        const mk = ledgerMonthKey(r.date);
+        if (mk) monthCounts.set(mk, (monthCounts.get(mk) || 0) + 1);
+      });
+      if (ledgerMonthFilter && !monthCounts.has(ledgerMonthFilter)) ledgerMonthFilter = '';
+      const filterEl = document.getElementById('ledger-month-filter');
+      if (filterEl) {
+        const months = [...monthCounts.keys()].sort().reverse();
+        filterEl.innerHTML = '<option value="">전체 기간</option>' + months.map((mk) => {
+          const label = mk.slice(0, 4) + '년 ' + Number(mk.slice(5, 7)) + '월 (' + monthCounts.get(mk) + '건)';
+          return '<option value="' + mk + '"' + (mk === ledgerMonthFilter ? ' selected' : '') + '>' + label + '</option>';
+        }).join('');
+        filterEl.value = ledgerMonthFilter;
+      }
+
+      const filtered = ledgerMonthFilter
+        ? sorted.filter((r) => ledgerMonthKey(r.date) === ledgerMonthFilter)
+        : sorted;
+      const visible = filtered.slice(0, ledgerVisibleCount);
+
+      const countEl = document.getElementById('ledger-list-count');
+      if (countEl) {
+        countEl.textContent = ledgerMonthFilter
+          ? ledgerMonthFilter.slice(0, 4) + '년 ' + Number(ledgerMonthFilter.slice(5, 7)) + '월 ' + filtered.length + '건 중 ' + visible.length + '건 표시 (전체 ' + ledgerRows.length + '건)'
+          : '전체 ' + ledgerRows.length + '건 중 ' + visible.length + '건 표시';
+      }
+      const moreBtn = document.getElementById('ledger-more-btn');
+      if (moreBtn) {
+        const remaining = filtered.length - visible.length;
+        moreBtn.hidden = remaining <= 0;
+        moreBtn.textContent = '이전 기록 더 보기 (남은 ' + remaining + '건)';
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="color:#52606d; padding:16px;">' +
+          (ledgerRows.length ? '이 달에는 저장된 출하 기록이 없습니다.' : '저장된 출하 기록이 없습니다.') + '</td></tr>';
       } else {
-        const sorted = [...ledgerRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        tbody.innerHTML = sorted.map((r) => {
+        tbody.innerHTML = visible.map((r) => {
           const boxes = Number(r.boxes) || 0;
           const price = Number(r.price) || 0;
           const expense = Number(r.expense) || 0;
@@ -3915,6 +3992,7 @@
         }).join('');
       }
 
+      // 통계는 목록 표시 건수·월 필터와 상관없이 전체 기록 기준으로 계산
       renderLedgerStats();
     }
 
