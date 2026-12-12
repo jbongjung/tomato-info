@@ -2497,6 +2497,7 @@
     .chart-tabs,.cat-tabs,.dilution-modes,.ledger-range-tabs{
       display:flex; flex-wrap:nowrap;
     }
+    #price-size-tabs{display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr));}
     .ledger-period-tabs,.news-kind-row,.news-date-row{display:grid;}
     .chart-tab,.cat-tab,.dilution-mode,.ledger-period-tab,
     .news-kind-btn,.news-date-btn,.ledger-range-tab{
@@ -2938,6 +2939,9 @@
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('상', this)">상</button>
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('보통', this)">보통</button>
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('4등', this)">4등</button>
+        </div>
+        <div class="chart-tabs" id="price-size-tabs" style="margin-bottom:10px;" aria-label="크기 선택">
+          <button type="button" class="chart-tab active" onclick="setPriceChartSize('all', this)">전체 크기</button>
         </div>
         <div class="chart-tabs" id="price-season-tabs" style="display:none; margin-bottom:10px;" aria-label="계절 선택">
           <button type="button" class="chart-tab active" onclick="setPriceChartSeason('all', this)">전체</button>
@@ -3856,6 +3860,7 @@
     let currentPriceChartPeriod = 'daily';
     let currentPriceChartSeason = 'all';
     let currentPriceChartGrade = 'all';
+    let currentPriceChartSize = 'all';
     // 다른 청과 등급 시세 인용 상태. 선택 시장·법인·등급이 바뀌면 자동 해제된다.
     let quotedPriceCorp = null;
     function corpShortLabel(cName) {
@@ -3890,6 +3895,7 @@
           market: marketSelect.value,
           forCorp: corpSelect.value,
           grade: currentPriceChartGrade,
+          size: currentPriceChartSize,
           quoteMarket,
           corp
         };
@@ -3918,9 +3924,51 @@
 
     function setPriceChartGrade(grade, btnEl) {
       currentPriceChartGrade = grade;
+      if (grade !== 'all') currentPriceChartSize = 'all';
       document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       renderPrices();
+    }
+
+    function setPriceChartSize(size, btnEl) {
+      currentPriceChartSize = size;
+      if (size !== 'all') {
+        currentPriceChartGrade = 'all';
+        document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b, i) => b.classList.toggle('active', i === 0));
+      }
+      renderPrices();
+    }
+
+    function sizeAvgMap(varietyObj) {
+      const out = {};
+      Object.entries(varietyObj?.['5kg']?.sizes || {}).forEach(([name, v]) => {
+        const avg = Number(v?.avg) || 0;
+        if (avg > 0) out[name] = Math.round(avg);
+      });
+      return out;
+    }
+
+    function renderPriceSizeTabs() {
+      const box = document.getElementById('price-size-tabs');
+      if (!box || !priceData) return;
+      const found = new Set();
+      const collect = (markets) => Object.values(markets || {}).forEach((market) =>
+        Object.values(market?.corps || {}).forEach((corp) =>
+          ['eastern', 'western'].forEach((vKey) =>
+            Object.keys(sizeAvgMap(corp?.[vKey])).forEach((name) => found.add(name)))));
+      collect(priceData.markets);
+      (priceData.history || []).forEach((h) => collect(h.markets));
+      const preferred = ['특대', '대', '중', '소'];
+      const names = [...found].sort((a, b) => {
+        const ai = preferred.indexOf(a), bi = preferred.indexOf(b);
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        return a.localeCompare(b, 'ko-KR', { numeric: true });
+      });
+      const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      box.innerHTML = [['all', '전체 크기'], ...names.map((n) => [n, n])].map(([value, label]) =>
+        `<button type="button" class="chart-tab${currentPriceChartSize === value ? ' active' : ''}" data-size="${esc(value)}">${esc(label)}</button>`).join('');
+      box.querySelectorAll('.chart-tab').forEach((b) =>
+        b.addEventListener('click', () => setPriceChartSize(b.dataset.size, b)));
     }
 
     function gradeAvgMap(varietyObj) {
@@ -4005,7 +4053,9 @@
                 e5: Number(corps[cKey]?.eastern?.['5kg']?.avg) || 0,
                 w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0,
                 eg: gradeAvgMap(corps[cKey]?.eastern),
-                wg: gradeAvgMap(corps[cKey]?.western)
+                wg: gradeAvgMap(corps[cKey]?.western),
+                es: sizeAvgMap(corps[cKey]?.eastern),
+                ws: sizeAvgMap(corps[cKey]?.western)
               };
             });
           });
@@ -4022,7 +4072,9 @@
             e5: Number(corps[cKey]?.eastern?.['5kg']?.avg) || 0,
             w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0,
             eg: gradeAvgMap(corps[cKey]?.eastern),
-            wg: gradeAvgMap(corps[cKey]?.western)
+            wg: gradeAvgMap(corps[cKey]?.western),
+            es: sizeAvgMap(corps[cKey]?.eastern),
+            ws: sizeAvgMap(corps[cKey]?.western)
           };
           // Keep up to ~10 years in browser fallback so quarterly/yearly can aggregate
           const sortedDates = Object.keys(hist[id]).sort();
@@ -4055,17 +4107,20 @@
           e5: Number(selected.eastern?.['5kg']?.avg) || 0,
           w5: Number(selected.western?.['5kg']?.avg) || 0,
           eg: gradeAvgMap(selected.eastern),
-          wg: gradeAvgMap(selected.western)
+          wg: gradeAvgMap(selected.western),
+          es: sizeAvgMap(selected.eastern),
+          ws: sizeAvgMap(selected.western)
         };
       }
       const grade = currentPriceChartGrade;
-      const gradeValOf = (d, key) => Number(seriesMap[d]?.[key]?.[grade]) || 0;
-      const eValOf = (d) => grade === 'all'
-        ? Number(seriesMap[d]?.e5) || 0
-        : gradeValOf(d, 'eg');
-      const wValOf = (d) => grade === 'all'
-        ? Number(seriesMap[d]?.w5) || 0
-        : gradeValOf(d, 'wg');
+      const size = currentPriceChartSize;
+      const filterValOf = (d, key, value) => Number(seriesMap[d]?.[key]?.[value]) || 0;
+      const eValOf = (d) => size !== 'all'
+        ? filterValOf(d, 'es', size)
+        : grade === 'all' ? Number(seriesMap[d]?.e5) || 0 : filterValOf(d, 'eg', grade);
+      const wValOf = (d) => size !== 'all'
+        ? filterValOf(d, 'ws', size)
+        : grade === 'all' ? Number(seriesMap[d]?.w5) || 0 : filterValOf(d, 'wg', grade);
 
       const allDates = Object.keys(seriesMap).sort();
 
@@ -4147,10 +4202,19 @@
             buckets[bucketKey] = { key: bucketKey, label: bucketLabel, eSum: 0, eCnt: 0, wSum: 0, wCnt: 0, days: 0 };
           }
           const agg = months[month] || {};
-          buckets[bucketKey].eSum += Number(agg.e_sum) || 0;
-          buckets[bucketKey].eCnt += Number(agg.e_cnt) || 0;
-          buckets[bucketKey].wSum += Number(agg.w_sum) || 0;
-          buckets[bucketKey].wCnt += Number(agg.w_cnt) || 0;
+          if (size !== 'all') {
+            const eSize = agg.e_sizes?.[size] || {};
+            const wSize = agg.w_sizes?.[size] || {};
+            buckets[bucketKey].eSum += Number(eSize.sum) || 0;
+            buckets[bucketKey].eCnt += Number(eSize.cnt) || 0;
+            buckets[bucketKey].wSum += Number(wSize.sum) || 0;
+            buckets[bucketKey].wCnt += Number(wSize.cnt) || 0;
+          } else {
+            buckets[bucketKey].eSum += Number(agg.e_sum) || 0;
+            buckets[bucketKey].eCnt += Number(agg.e_cnt) || 0;
+            buckets[bucketKey].wSum += Number(agg.w_sum) || 0;
+            buckets[bucketKey].wCnt += Number(agg.w_cnt) || 0;
+          }
           buckets[bucketKey].days += Number(agg.days) || 0;
         });
       }
@@ -4170,12 +4234,15 @@
       });
     }
 
-    function hasGradeTradeInHistory(mCode, cName, grade) {
+    function hasFilterTradeInHistory(mCode, cName) {
       return (priceData.history || []).some((h) => {
         const corp = h.markets?.[mCode]?.corps?.[cName];
         return ['eastern', 'western'].some((vKey) => {
+          if (currentPriceChartSize !== 'all') {
+            return Number(corp?.[vKey]?.['5kg']?.sizes?.[currentPriceChartSize]?.avg) > 0;
+          }
           const grades = corp?.[vKey]?.['5kg']?.grades || {};
-          return Object.entries(grades).some(([g, v]) => normalizePriceGrade(g) === grade && Number(v?.avg) > 0);
+          return Object.entries(grades).some(([g, v]) => normalizePriceGrade(g) === currentPriceChartGrade && Number(v?.avg) > 0);
         });
       });
     }
@@ -4186,16 +4253,18 @@
       const noteEl = document.getElementById('price-chart-note');
       if (!svg || !selected) return;
 
+      renderPriceSizeTabs();
       const points = buildChartSeries(mCode, cName, selected, currentPriceChartPeriod);
       // 인용은 같은 시장·법인·등급을 볼 때만 유지한다.
       if (quotedPriceCorp && (quotedPriceCorp.market !== mCode
           || quotedPriceCorp.forCorp !== cName
-          || quotedPriceCorp.grade !== currentPriceChartGrade)) {
+          || quotedPriceCorp.grade !== currentPriceChartGrade
+          || (quotedPriceCorp.size || 'all') !== currentPriceChartSize)) {
         quotedPriceCorp = null;
       }
       // 등급 거래 없음은 품종별로 판단한다. 찰토마토만 없고 완숙토마토
       // 기록이 있는 법인을 "거래가 없어요"라고 하면 오해를 준다.
-      const gradeSelected = currentPriceChartGrade !== 'all' && cName !== '전체' && points.length > 0;
+      const gradeSelected = (currentPriceChartGrade !== 'all' || currentPriceChartSize !== 'all') && cName !== '전체' && points.length > 0;
       const eGradeMissing = gradeSelected && !points.some((pt) => pt.e5 > 0);
       const wGradeMissing = gradeSelected && !points.some((pt) => pt.w5 > 0);
       const gradeMissing = eGradeMissing || wGradeMissing;
@@ -4267,7 +4336,7 @@
       }
       const quoteBox = document.getElementById('price-quote-box');
       if (quoteBox) {
-        const gLabel0 = PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade;
+        const gLabel0 = currentPriceChartSize !== 'all' ? `${currentPriceChartSize} 크기` : `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급`;
         const missingText = missingVarietyLabel
           ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 이 법인 기록으로 보여줍니다.`
           : `이 법인에는 ${gLabel0} 거래가 없어요.`;
@@ -4303,7 +4372,7 @@
           const hasQuoted = points.some((pt) => (pt.qe5 || 0) > 0 || (pt.qw5 || 0) > 0);
           quoteBox.className = 'price-quote-box show';
           quoteBox.innerHTML = (hasQuoted
-            ? `<span>점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 등급 시세를 인용해 보여줍니다. 선택한 ${quotedIsOtherMarket ? `시장·법인(${priceData.markets[mCode]?.name || ''} ${corpShortLabel(cName)})` : `법인(${corpShortLabel(cName)})`}의 기록이 아닙니다.${presentVarietyLabel ? ` ${presentVarietyLabel}는 이 법인 기록입니다.` : ''}</span>`
+            ? `<span>점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 시세를 인용해 보여줍니다. 선택한 ${quotedIsOtherMarket ? `시장·법인(${priceData.markets[mCode]?.name || ''} ${corpShortLabel(cName)})` : `법인(${corpShortLabel(cName)})`}의 기록이 아닙니다.${presentVarietyLabel ? ` ${presentVarietyLabel}는 이 법인 기록입니다.` : ''}</span>`
             : `<span>${missingText} ${quotedLabel}도 이 기간에는 ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 거래가 없어 인용할 기록이 없습니다.</span>`)
             + `<button type="button" class="price-quote-btn" data-market="${quotedMarketCode}" data-corp="${quotedPriceCorp.corp}" onclick="toggleQuotedPriceCorp(this)">인용 끄기</button>`
             + quoteListHtml('목록에서 다른 청과 고르기');
@@ -4368,15 +4437,15 @@
         }
       }
 
-      if (currentPriceChartGrade !== 'all') {
-        const gLabel = PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade;
+      if (currentPriceChartGrade !== 'all' || currentPriceChartSize !== 'all') {
+        const gLabel = currentPriceChartSize !== 'all' ? `${currentPriceChartSize} 크기` : `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급`;
         titleEl.textContent = titleEl.textContent.replace('평균 가격', `${gLabel} 평균 가격`);
         const corpLabel = cName.replace(/㈜|\(주\)/g, '');
         const wholeCorpHint = cName === '전체'
           ? ''
-          : ` 법인 선택에서 전체를 고르면 시장 전체 ${gLabel} 등급 시세를 볼 수 있어요.`;
+          : ` 법인 선택에서 전체를 고르면 시장 전체 ${gLabel} 시세를 볼 수 있어요.`;
         if (!points.some((p) => p.e5 > 0 || p.w5 > 0)) {
-          noteEl.textContent = hasGradeTradeInHistory(mCode, cName, currentPriceChartGrade)
+          noteEl.textContent = hasFilterTradeInHistory(mCode, cName)
             ? `선택한 기간에는 이 법인(${corpLabel})에 ${gLabel} 거래가 없어요.${wholeCorpHint}`
             : `이 법인(${corpLabel})에는 ${gLabel} 거래가 없어요.${wholeCorpHint}`;
         } else if (missingVarietyLabel) {
@@ -4386,7 +4455,7 @@
         }
         if (quotedPriceCorp) {
           titleEl.textContent += ` · ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}인용`;
-          noteEl.textContent += ` 점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel} 등급 시세를 인용해 보여줍니다.${quotedIsOtherMarket ? ' 선택한 시장의 기록이 아닙니다.' : ''}`;
+          noteEl.textContent += ` 점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel} 시세를 인용해 보여줍니다.${quotedIsOtherMarket ? ' 선택한 시장의 기록이 아닙니다.' : ''}`;
         }
       }
 
