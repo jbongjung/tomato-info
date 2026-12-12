@@ -1257,7 +1257,7 @@
     <section class="section" id="price-section">
       <h2 class="section-title">
         <span class="section-num">₩</span>
-        전국 공영도매시장 토마토 도매가 (매일 오전 8시 자동 갱신)
+        전국 공영도매시장 토마토 도매가 (4시간마다 자동 갱신)
       </h2>
 
       <div class="filter-bar">
@@ -1310,7 +1310,7 @@
         </div>
         <svg id="price-trend-svg" viewBox="0 0 640 195" role="img" aria-label="토마토 도매가 동향 그래프"></svg>
         <div class="price-chart-note" id="price-chart-note">
-          매일 오전 8시 갱신 시 일별(7일)·주별·월별 평균 추이가 자동으로 누적됩니다.
+          4시간마다 갱신 시 일별(7일)·주별·월별 평균 추이가 자동으로 누적됩니다.
         </div>
       </div>
     </section>
@@ -1916,11 +1916,11 @@
       if (currentPriceChartPeriod === 'daily') {
         titleEl.textContent = `일별 (최근 ${points.length}/7일) 5kg 평균 도매가 (${mLabel})`;
         noteEl.textContent = points.length < 7
-          ? `현재 ${points.length}일치 거래일(${points.map((p) => p.key).join(', ')}) 데이터가 누적되었습니다. 매일 오전 8시 갱신 시 최대 7일 추이가 표시됩니다.`
+          ? `현재 ${points.length}일치 거래일(${points.map((p) => p.key).join(', ')}) 데이터가 누적되었습니다. 4시간마다 갱신 시 최대 7일 추이가 표시됩니다.`
           : `최근 7거래일(${points[0].key} ~ ${points[points.length - 1].key}) 일별 5kg 평균가 추이입니다.`;
       } else if (currentPriceChartPeriod === 'weekly') {
         titleEl.textContent = `주별 (${points.length}주) 5kg 평균 도매가 (${mLabel})`;
-        noteEl.textContent = `주차별 거래일 평균 도매가 추이입니다. 매일 오전 8시 시세가 누적될수록 최근 8주 흐름이 자동으로 그려집니다.`;
+        noteEl.textContent = `주차별 거래일 평균 도매가 추이입니다. 4시간마다 시세가 누적될수록 최근 8주 흐름이 자동으로 그려집니다.`;
       } else {
         titleEl.textContent = `월별 (최근 ${points.length}/6개월) 5kg 평균 도매가 (${mLabel})`;
         noteEl.textContent = points.length < 6
