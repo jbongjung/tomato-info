@@ -18,6 +18,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history so the push step can rebase onto commits
+          # that landed while this run was fetching data.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,8 +43,47 @@ jobs:
         run: python fetch_seeds.py
 
       - name: Commit and push updated data
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update prices, outbreaks & seeds ($(date +'%Y-%m-%d'))" && git push)
+          # Only the files the fetch steps write; never stage the
+          # backfill aggregates or disease data from this workflow.
+          git add data/prices.json data/outbreaks.json data/seeds.json
+          if git diff --cached --quiet; then
+            echo "No data changes to push."
+            exit 0
+          fi
+          git commit -m "Auto update prices, outbreaks & seeds ($(date +'%Y-%m-%d'))"
+          # A manual commit can land while this run is fetching.
+          # Rebase onto it and retry instead of failing on a
+          # non-fast-forward push.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing onto latest main."
+            git fetch origin main
+            if git rebase origin/main; then
+              continue
+            fi
+            # Data conflict: the remote change (e.g. a manual fix to
+            # outbreaks data or fetch code) landed after this run
+            # generated its files, so neither side should blindly
+            # win. Discard the stale generated data, reset to the
+            # latest main, and regenerate with the newest code/data.
+            echo "Data conflict; regenerating on latest main."
+            git rebase --abort
+            git reset --hard origin/main
+            python3 fetch_prices.py
+            python3 fetch_outbreaks.py
+            python3 fetch_seeds.py
+            git add data/prices.json data/outbreaks.json data/seeds.json
+            if git diff --cached --quiet; then
+              echo "No data changes after regeneration."
+              exit 0
+            fi
+            git commit -m "Auto update prices, outbreaks & seeds ($(date +'%Y-%m-%d'))"
+          done
+          git push origin HEAD:main

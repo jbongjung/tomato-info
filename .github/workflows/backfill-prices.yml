@@ -41,6 +41,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history so the push step can rebase onto commits
+          # that landed while this run was fetching data.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -63,4 +67,39 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git add data/price-aggregates.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Backfill price aggregates chunk ($(date +'%Y-%m-%d'))" && git push)
+          if git diff --cached --quiet; then
+            echo "No aggregate changes to push."
+            exit 0
+          fi
+          git commit -m "Backfill price aggregates chunk ($(date +'%Y-%m-%d'))"
+          # A manual commit can land while the chunk is fetching (this
+          # lost run #1's 700 API calls). Rebase onto it and retry
+          # instead of failing on a non-fast-forward push.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); rebasing onto latest main."
+            git fetch origin main
+            if git rebase origin/main; then
+              continue
+            fi
+            # Conflict: only the aggregates file should conflict.
+            # During a rebase --theirs is the commit being replayed,
+            # i.e. this backfill chunk, which wins so the fetched
+            # chunk is not lost. (The concurrency group already
+            # prevents another backfill/update run in parallel.)
+            unmerged="$(git diff --name-only --diff-filter=U)"
+            if [ "$unmerged" != "data/price-aggregates.json" ]; then
+              echo "Unexpected conflicts: $unmerged"
+              git rebase --abort
+              exit 1
+            fi
+            git checkout --theirs -- data/price-aggregates.json
+            git add data/price-aggregates.json
+            if ! GIT_EDITOR=true git rebase --continue; then
+              git rebase --abort || true
+              exit 1
+            fi
+          done
+          git push origin HEAD:main
