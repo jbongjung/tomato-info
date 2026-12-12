@@ -1596,27 +1596,22 @@
     .map-label-toggle { display:flex; justify-content:flex-end; margin:0 0 8px; }
     .map-label-toggle button { background:#14532d; color:#fff; border:0; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer; }
     .map-bubble-wrap { background:transparent; border:0; }
-    .map-bubble { position:relative; width:150px; max-width:42vw; box-sizing:border-box; transform:translate(-50%,calc(-100% - 14px)); background:#fff; border:2px solid #ea580c; border-radius:14px; padding:8px 10px; box-shadow:0 8px 20px rgba(0,0,0,.22); font-size:12.5px; line-height:1.4; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; }
+    .map-bubble-overlay { position:absolute; inset:0; z-index:650; pointer-events:none; overflow:hidden; border-radius:12px; }
+    .map-bubble-overlay svg { position:absolute; inset:0; width:100%; height:100%; }
+    .map-bubble { position:absolute; width:132px; max-width:40vw; box-sizing:border-box; background:rgba(255,255,255,.97); border:2px solid #ea580c; border-radius:14px; padding:7px 9px; box-shadow:0 8px 20px rgba(0,0,0,.22); font-size:12px; line-height:1.38; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; pointer-events:auto; }
+    .map-bubble-overlay.compact .map-bubble { width:112px; font-size:11px; padding:6px 8px; }
+    .map-bubble-overlay.mini .map-bubble { width:104px; }
+    .map-bubble-overlay.mini .map-bubble-title { display:none; }
     .map-bubble.watch { border-color:#ca8a04; }
-    /* 가장자리 지역은 말풍선이 지도 안쪽으로 펼쳐지게 방향 조정 */
-    .map-bubble.align-left { transform:translate(-10%,calc(-100% - 14px)); }
-    .map-bubble.align-right { transform:translate(-90%,calc(-100% - 14px)); }
-    .map-bubble.align-below { transform:translate(-50%,16px); }
-    .map-bubble.align-left.align-below { transform:translate(-10%,16px); }
-    .map-bubble.align-right.align-below { transform:translate(-90%,16px); }
-    .map-bubble::after { content:''; position:absolute; left:50%; bottom:-9px; width:14px; height:14px; background:#fff; border-right:2px solid #ea580c; border-bottom:2px solid #ea580c; transform:translateX(-50%) rotate(45deg); }
-    .map-bubble.watch::after { border-color:#ca8a04; }
-    .map-bubble.align-left::after { left:16%; }
-    .map-bubble.align-right::after { left:84%; }
-    .map-bubble.align-below::after { bottom:auto; top:-9px; border-right:0; border-bottom:0; border-left:2px solid #ea580c; border-top:2px solid #ea580c; }
-    .map-bubble.watch.align-below::after { border-color:#ca8a04; }
     .map-bubble-head { font-weight:900; font-size:13px; margin-bottom:2px; word-break:keep-all; }
     .map-bubble-head .bubble-date { color:#b45309; font-size:11.5px; margin-left:4px; white-space:nowrap; }
     .map-bubble.watch .bubble-date { color:#854d0e; }
-    .map-bubble-title { display:block; font-weight:600; word-break:keep-all; }
+    .map-bubble-title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:600; word-break:keep-all; }
     .map-region-label { display:inline-block; width:max-content; max-width:44vw; transform:translate(-50%,-50%); background:rgba(255,255,255,.96); color:#991b1b; border:1.5px solid #dc2626; font-size:12px; font-weight:900; line-height:1.25; text-align:center; border-radius:999px; padding:3px 8px; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.3); animation:bubble-pop .45s ease both; pointer-events:none; }
     .map-region-label.align-left { transform:translate(-10%,-50%); }
     .map-region-label.align-right { transform:translate(-90%,-50%); }
+    .map-region-label.detected { color:#9a3412; border-color:#ea580c; pointer-events:auto; cursor:pointer; }
+    .map-region-label.watch { color:#854d0e; border-color:#ca8a04; pointer-events:auto; cursor:pointer; }
     @keyframes bubble-pop { 0% { opacity:0; scale:.4; } 60% { opacity:1; scale:1.08; } 100% { opacity:1; scale:1; } }
     .leaflet-popup-content { font-size:14px; line-height:1.5; }
     .leaflet-popup-content a { color:#166534; font-weight:800; }
@@ -3151,6 +3146,7 @@
       if (!size.x || !size.y) return;
       map.fitBounds([[34.3, 126.3], [38.3, 129.9]], { padding: [24, 36], animate: false });
       outbreakMapFitted = true;
+      if (window.layoutMapBubbles) window.layoutMapBubbles();
     };
     window.fitOutbreakMapOnce();
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -3176,6 +3172,92 @@
     let mapLabelsOn = true;
     let outbreakNews = [];
     let currentStageIdx = 0;
+    // 지도 말풍선: 전부 떠 있어도 겹치지 않게 배치 계산 + 연결선
+    let mapBubbleItems = [];
+    let mapBubbleOverlay = null;
+    let mapBubbleSvg = null;
+    let mapBubbleLayoutQueued = false;
+    function ensureMapBubbleOverlay() {
+      if (mapBubbleOverlay) return mapBubbleOverlay;
+      mapBubbleOverlay = document.createElement('div');
+      mapBubbleOverlay.className = 'map-bubble-overlay';
+      mapBubbleOverlay.innerHTML = '<svg aria-hidden="true"></svg>';
+      mapBubbleSvg = mapBubbleOverlay.querySelector('svg');
+      map.getContainer().appendChild(mapBubbleOverlay);
+      return mapBubbleOverlay;
+    }
+    function clearMapBubbles() {
+      mapBubbleItems = [];
+      if (mapBubbleOverlay) mapBubbleOverlay.innerHTML = '<svg aria-hidden="true"></svg>';
+      if (mapBubbleOverlay) mapBubbleSvg = mapBubbleOverlay.querySelector('svg');
+    }
+    function layoutMapBubbles() {
+      if (!mapBubbleOverlay || !mapBubbleItems.length) return;
+      const size = map.getSize();
+      if (!size.x || !size.y) return;
+      mapBubbleOverlay.classList.toggle('compact', mapBubbleItems.length > 6);
+      mapBubbleOverlay.classList.toggle('mini', mapBubbleItems.length > 9);
+      const margin = 6;
+      const boxes = mapBubbleItems.map((item) => {
+        const pt = map.latLngToContainerPoint(item.latlng);
+        const w = item.el.offsetWidth || 132;
+        const h = item.el.offsetHeight || 64;
+        // 지도 중심에서 바깥쪽(바다 쪽 빈 공간)으로 밀어낸 위치에서 시작
+        let dx = pt.x - size.x / 2;
+        let dy = pt.y - size.y / 2;
+        const len = Math.hypot(dx, dy) || 1;
+        dx /= len; dy /= len;
+        const clampX = (cx) => Math.min(Math.max(cx, w / 2 + margin), size.x - w / 2 - margin);
+        const clampY = (cy) => Math.min(Math.max(cy, h / 2 + margin), size.y - h / 2 - margin);
+        return { item, pt, w, h, cx: clampX(pt.x + dx * 84), cy: clampY(pt.y + dy * 66 - 8), clampX, clampY };
+      });
+      // 겹치는 말풍선끼리 밀어내며 분리 (지도 밖으로 나가지 않게 매번 클램프)
+      for (let iter = 0; iter < 90; iter++) {
+        let moved = false;
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i], b = boxes[j];
+            const needX = (a.w + b.w) / 2 + 8;
+            const needY = (a.h + b.h) / 2 + 8;
+            const ox = needX - Math.abs(a.cx - b.cx);
+            const oy = needY - Math.abs(a.cy - b.cy);
+            if (ox <= 0 || oy <= 0) continue;
+            moved = true;
+            if (ox < oy) {
+              const push = ox / 2 + 0.5;
+              const dir = a.cx <= b.cx ? -1 : 1;
+              a.cx = a.clampX(a.cx + dir * push);
+              b.cx = b.clampX(b.cx - dir * push);
+            } else {
+              const push = oy / 2 + 0.5;
+              const dir = a.cy <= b.cy ? -1 : 1;
+              a.cy = a.clampY(a.cy + dir * push);
+              b.cy = b.clampY(b.cy - dir * push);
+            }
+          }
+        }
+        if (!moved) break;
+      }
+      let lines = '';
+      boxes.forEach(({ item, pt, w, h, cx, cy }) => {
+        item.el.style.left = Math.round(cx - w / 2) + 'px';
+        item.el.style.top = Math.round(cy - h / 2) + 'px';
+        const ex = Math.min(Math.max(pt.x, cx - w / 2), cx + w / 2);
+        const ey = Math.min(Math.max(pt.y, cy - h / 2), cy + h / 2);
+        const color = item.type === 'watch' ? '#ca8a04' : '#ea580c';
+        lines += `<line x1="${ex}" y1="${ey}" x2="${pt.x}" y2="${pt.y}" stroke="${color}" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>`
+          + `<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="${color}" stroke="#fff" stroke-width="1.5"/>`;
+      });
+      mapBubbleSvg.setAttribute('viewBox', `0 0 ${size.x} ${size.y}`);
+      mapBubbleSvg.innerHTML = lines;
+    }
+    function queueMapBubbleLayout() {
+      if (mapBubbleLayoutQueued) return;
+      mapBubbleLayoutQueued = true;
+      requestAnimationFrame(() => { mapBubbleLayoutQueued = false; layoutMapBubbles(); });
+    }
+    window.layoutMapBubbles = queueMapBubbleLayout;
+    map.on('move zoom resize', queueMapBubbleLayout);
     function toggleMapLabels() {
       mapLabelsOn = !mapLabelsOn;
       document.getElementById('map-label-btn').textContent = mapLabelsOn ? '💬 말풍선 끄기' : '💬 말풍선 켜기';
@@ -3200,6 +3282,7 @@
       document.getElementById('timeline-date').textContent = stage.date;
       document.getElementById('timeline-log').innerHTML = `<strong>[${escapeHtml(stage.date)}]</strong> ${escapeHtml(stage.summary)}`;
 
+      clearMapBubbles();
       outbreakLayer.clearLayers();
       let bubbleOrder = 0;
       (stage.points || []).forEach((p) => {
@@ -3215,7 +3298,7 @@
           ? `<strong>${escapeHtml(p.name)}</strong><br/>${news.date ? escapeHtml(shortDate(news.date)) + ' · ' : ''}${escapeHtml(news.title)}`
             + (news.link ? `<br/><a href="${escapeHtml(news.link)}" target="_blank" rel="noopener">📰 기사 원문 보기</a>` : '')
           : `<strong>${escapeHtml(p.name)}</strong><br/>${escapeHtml(p.desc || '')}`;
-        L.circle([p.lat, p.lng], {
+        const circle = L.circle([p.lat, p.lng], {
           radius: p.radius || 15000,
           color: st.color,
           fillColor: st.fillColor,
@@ -3223,9 +3306,8 @@
           dashArray: st.dashArray,
           weight: 2,
           className: p.type === 'detected' ? 'map-pulse-detected' : p.type === 'watch' ? 'map-pulse-watch' : ''
-        })
-          .bindPopup(popupHtml)
-          .addTo(outbreakLayer);
+        }).addTo(outbreakLayer);
+        if (!isNews) circle.bindPopup(popupHtml);
 
         if (!mapLabelsOn) return;
         // 가장자리 지역은 말풍선/라벨이 지도 밖으로 나가지 않게 안쪽으로 펼친다.
@@ -3234,18 +3316,20 @@
         if (isNews) {
           const shortTitle = news.title.length > 30 ? news.title.slice(0, 30) + '…' : news.title;
           const regionName = String(p.name || '').replace(/\s*\(.*\)\s*$/, '');
-          const icon = L.divIcon({
-            className: 'map-bubble-wrap',
-            html: `<div class="map-bubble ${p.type} ${alignClass}" style="animation-delay:${(bubbleOrder++ * 0.45).toFixed(2)}s">
-              <div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>
-              <span class="map-bubble-title">${escapeHtml(shortTitle)}</span>
-            </div>`,
-            iconSize: [0, 0],
-            iconAnchor: [0, 14]
+          const overlay = ensureMapBubbleOverlay();
+          const el = document.createElement('div');
+          el.className = `map-bubble ${p.type}`;
+          el.style.animationDelay = (bubbleOrder++ * 0.18).toFixed(2) + 's';
+          el.innerHTML = `<div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>`
+            + `<span class="map-bubble-title">${escapeHtml(shortTitle)}</span>`;
+          el.addEventListener('click', () => {
+            L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
           });
-          L.marker([p.lat, p.lng], { icon, keyboard: false })
-            .bindPopup(popupHtml)
-            .addTo(outbreakLayer);
+          overlay.appendChild(el);
+          mapBubbleItems.push({ el, latlng: L.latLng(p.lat, p.lng), type: p.type });
+          circle.on('click', () => {
+            L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
+          });
         } else {
           const icon = L.divIcon({
             className: 'map-bubble-wrap',
@@ -3256,6 +3340,7 @@
           L.marker([p.lat, p.lng], { icon, interactive: false, keyboard: false }).addTo(outbreakLayer);
         }
       });
+      if (mapLabelsOn && mapBubbleItems.length) layoutMapBubbles();
     }
 
     function togglePlay() {
@@ -5013,7 +5098,7 @@
         // 숨겨진 상태에서 만들어진 지도는 크기를 다시 계산해야 한다.
         if (tab === 'biosecurity' && typeof map !== 'undefined' && map.invalidateSize) {
           setTimeout(() => { map.invalidateSize(); if (window.fitOutbreakMapOnce) window.fitOutbreakMapOnce(); }, 60);
-          setTimeout(() => map.invalidateSize(), 420);
+          setTimeout(() => { map.invalidateSize(); if (window.layoutMapBubbles) window.layoutMapBubbles(); }, 420);
         }
         // 시세 그래프는 처음 보일 때 다시 그려 애니메이션이 보이게 한다.
         if (tab === 'price' && !priceChartShown && typeof priceData !== 'undefined' && priceData) {
