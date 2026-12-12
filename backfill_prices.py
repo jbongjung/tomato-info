@@ -175,7 +175,7 @@ def add_snapshot(data, date_str, markets_data):
             c_entry = m_entry["corps"].setdefault(corp_name, {"months": {}})
             bucket = c_entry["months"].setdefault(
                 month,
-                {"e_sum": 0, "e_cnt": 0, "w_sum": 0, "w_cnt": 0, "days": 0, "e_sizes": {}, "w_sizes": {}},
+                {"e_sum": 0, "e_cnt": 0, "w_sum": 0, "w_cnt": 0, "days": 0, "e_sizes": {}, "w_sizes": {}, "e_grade_size": {}, "w_grade_size": {}},
             )
             bucket["days"] += 1
             e_avg = summary["eastern"]["5kg"]["avg"]
@@ -193,6 +193,15 @@ def add_snapshot(data, date_str, markets_data):
                         agg = sizes.setdefault(normalize_size_name(size_name, 5), {"sum": 0, "cnt": 0})
                         agg["sum"] += z["avg"]
                         agg["cnt"] += 1
+            for prefix, variety in (("e_grade_size", "eastern"), ("w_grade_size", "western")):
+                cross = bucket.setdefault(prefix, {})
+                for grade_name, size_map in (summary[variety]["5kg"].get("grade_size") or {}).items():
+                    grade_bucket = cross.setdefault(grade_name, {})
+                    for size_name, z in (size_map or {}).items():
+                        if z.get("avg"):
+                            agg = grade_bucket.setdefault(normalize_size_name(size_name, 5), {"sum": 0, "cnt": 0})
+                            agg["sum"] += z["avg"]
+                            agg["cnt"] += 1
 
 
 def build_snapshot(date_str, garak_items, sleep_s):

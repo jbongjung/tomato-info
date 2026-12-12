@@ -1522,6 +1522,14 @@
     .briefing-grade-chip { display: inline-flex; align-items: baseline; gap: 5px; background: #fff7e6; border: 1px solid #f3d9a4; border-radius: 999px; padding: 5px 11px; font-size: 15px; }
     .briefing-grade-chip b { color: #92400e; }
     .briefing-grade-chip .grade-none { color: #7a5a4d; font-size: 13.5px; }
+    .briefing-gs-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .briefing-gs-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .briefing-gs-table { border-collapse: collapse; font-size: 14.5px; min-width: 100%; }
+    .briefing-gs-table th, .briefing-gs-table td { border: 1px solid #f3d9a4; padding: 6px 8px; text-align: right; white-space: nowrap; background: #fffdf7; }
+    .briefing-gs-table th { background: #fff7e6; color: #92400e; text-align: center; }
+    .briefing-gs-table th:first-child { text-align: left; }
+    .briefing-gs-table td.gs-none { color: #b8a89f; text-align: center; }
+    .briefing-gs-note { font-size: 14px; color: #7a5a4d; }
     .b-tag-bio { background: #fde8e8; color: #b91c1c; }
 
     /* Tomato Seed & Variety Guide */
@@ -3078,7 +3086,7 @@
         <div class="cmp-list" id="cmp-list"></div>
         <p class="cmp-note">
           기간 평균은 거래 건수가 많은 날에 더 무게를 둬서 계산해요.
-          등급과 크기는 한 번에 하나씩만 골라 비교하고, 해당 기록이 있는 날만 집계해요.
+          등급과 크기를 함께 골라 등급×크기 조합으로 비교하고, 해당 기록이 있는 날만 집계해요.
           거래 건수가 적은 시장은 가격이 크게 출렁일 수 있으니 건수도 함께 봐 주세요.
           운송비와 수수료를 빼고 남는 금액으로 정하시는 게 좋아요.
         </p>
@@ -4164,7 +4172,6 @@
 
     function setPriceChartGrade(grade, btnEl) {
       currentPriceChartGrade = grade;
-      if (grade !== 'all') currentPriceChartSize = 'all';
       document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       renderPrices();
@@ -4172,10 +4179,6 @@
 
     function setPriceChartSize(size, btnEl) {
       currentPriceChartSize = size;
-      if (size !== 'all') {
-        currentPriceChartGrade = 'all';
-        document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b, i) => b.classList.toggle('active', i === 0));
-      }
       renderPrices();
     }
 
@@ -4207,6 +4210,32 @@
       });
       const out = {};
       Object.keys(sums).forEach((t) => { out[t] = Math.round(sums[t] / cnts[t]); });
+      return out;
+    }
+    // 등급×크기 교차 평균 {등급: {크기: 평균가}}. 기존 데이터(교차 없음)는 빈 객체.
+    function gradeSizeAvgMap(varietyObj, weightKey) {
+      const cross = varietyObj?.[weightKey || '5kg']?.grade_size || {};
+      const sums = {}, cnts = {};
+      Object.entries(cross).forEach(([g, sizeMap]) => {
+        const grade = normalizePriceGrade(g);
+        Object.entries(sizeMap || {}).forEach(([name, v]) => {
+          const size = normalizePriceSize(name, weightKey || '5kg');
+          const avg = Number(v?.avg ?? v) || 0;
+          const c = Number(v?.count) || 0;
+          if (avg > 0) {
+            sums[grade] = sums[grade] || {}; cnts[grade] = cnts[grade] || {};
+            sums[grade][size] = (sums[grade][size] || 0) + avg * (c || 1);
+            cnts[grade][size] = (cnts[grade][size] || 0) + (c || 1);
+          }
+        });
+      });
+      const out = {};
+      Object.keys(sums).forEach((grade) => {
+        out[grade] = {};
+        PRICE_SIZE_ORDER.forEach((size) => {
+          if (cnts[grade][size]) out[grade][size] = Math.round(sums[grade][size] / cnts[grade][size]);
+        });
+      });
       return out;
     }
     const PRICE_SEASON_LABELS = { all: '전체', spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
@@ -4279,7 +4308,9 @@
                 eg: gradeAvgMap(corps[cKey]?.eastern),
                 wg: gradeAvgMap(corps[cKey]?.western),
                 es: sizeAvgMap(corps[cKey]?.eastern),
-                ws: sizeAvgMap(corps[cKey]?.western)
+                egs: gradeSizeAvgMap(corps[cKey]?.eastern),
+                ws: sizeAvgMap(corps[cKey]?.western),
+                wgs: gradeSizeAvgMap(corps[cKey]?.western)
               };
             });
           });
@@ -4298,7 +4329,9 @@
             eg: gradeAvgMap(corps[cKey]?.eastern),
             wg: gradeAvgMap(corps[cKey]?.western),
             es: sizeAvgMap(corps[cKey]?.eastern),
-            ws: sizeAvgMap(corps[cKey]?.western)
+                egs: gradeSizeAvgMap(corps[cKey]?.eastern),
+            ws: sizeAvgMap(corps[cKey]?.western),
+                wgs: gradeSizeAvgMap(corps[cKey]?.western)
           };
           // Keep up to ~10 years in browser fallback so quarterly/yearly can aggregate
           const sortedDates = Object.keys(hist[id]).sort();
@@ -4337,17 +4370,21 @@
           eg: gradeAvgMap(selected.eastern),
           wg: gradeAvgMap(selected.western),
           es: sizeAvgMap(selected.eastern),
-          ws: sizeAvgMap(selected.western)
+          ws: sizeAvgMap(selected.western),
+          egs: gradeSizeAvgMap(selected.eastern),
+          wgs: gradeSizeAvgMap(selected.western)
         };
       }
       const grade = currentPriceChartGrade;
       const size = currentPriceChartSize;
       const filterValOf = (d, key, value) => Number(seriesMap[d]?.[key]?.[value]) || 0;
-      const eValOf = (d) => size !== 'all'
-        ? filterValOf(d, 'es', size)
+      const eValOf = (d) => (grade !== 'all' && size !== 'all')
+        ? Number(seriesMap[d]?.egs?.[grade]?.[size]) || 0
+        : size !== 'all' ? filterValOf(d, 'es', size)
         : grade === 'all' ? Number(seriesMap[d]?.e5) || 0 : filterValOf(d, 'eg', grade);
-      const wValOf = (d) => size !== 'all'
-        ? filterValOf(d, 'ws', size)
+      const wValOf = (d) => (grade !== 'all' && size !== 'all')
+        ? Number(seriesMap[d]?.wgs?.[grade]?.[size]) || 0
+        : size !== 'all' ? filterValOf(d, 'ws', size)
         : grade === 'all' ? Number(seriesMap[d]?.w5) || 0 : filterValOf(d, 'wg', grade);
 
       const allDates = Object.keys(seriesMap).sort();
@@ -4406,7 +4443,7 @@
       // skip any month that could overlap the daily series to avoid
       // double-counting: include months before the earliest daily month,
       // plus that month only if coverage ends at/before the earliest date.
-      if (grade === 'all' && (period === 'quarterly' || period === 'yearly') && priceAggregates?.markets) {
+      if ((grade === 'all' || size !== 'all') && (period === 'quarterly' || period === 'yearly') && priceAggregates?.markets) {
         const months = priceAggregates.markets[mCode]?.corps?.[cName]?.months || {};
         const earliestDaily = allDates[0] || '';
         const earliestMonth = earliestDaily.slice(0, 7);
@@ -4430,7 +4467,26 @@
             buckets[bucketKey] = { key: bucketKey, label: bucketLabel, eSum: 0, eCnt: 0, wSum: 0, wCnt: 0, days: 0 };
           }
           const agg = months[month] || {};
-          if (size !== 'all') {
+          if (size !== 'all' && grade !== 'all') {
+            const aggCross = (map) => {
+              let sum = 0, cnt = 0;
+              Object.entries(map || {}).forEach(([g, sizeMap]) => {
+                if (normalizePriceGrade(g) !== grade) return;
+                Object.entries(sizeMap || {}).forEach(([name, z]) => {
+                  if (normalizePriceSize(name, '5kg') !== size) return;
+                  sum += Number(z?.sum) || 0;
+                  cnt += Number(z?.cnt) || 0;
+                });
+              });
+              return { sum, cnt };
+            };
+            const eCross = aggCross(agg.e_grade_size);
+            const wCross = aggCross(agg.w_grade_size);
+            buckets[bucketKey].eSum += eCross.sum;
+            buckets[bucketKey].eCnt += eCross.cnt;
+            buckets[bucketKey].wSum += wCross.sum;
+            buckets[bucketKey].wCnt += wCross.cnt;
+          } else if (size !== 'all') {
             const aggSize = (map) => {
               let sum = 0, cnt = 0;
               Object.entries(map || {}).forEach(([name, z]) => {
@@ -4475,6 +4531,9 @@
       return (priceData.history || []).some((h) => {
         const corp = h.markets?.[mCode]?.corps?.[cName];
         return ['eastern', 'western'].some((vKey) => {
+          if (currentPriceChartGrade !== 'all' && currentPriceChartSize !== 'all') {
+            return Number(gradeSizeAvgMap(corp?.[vKey])?.[currentPriceChartGrade]?.[currentPriceChartSize]) > 0;
+          }
           if (currentPriceChartSize !== 'all') {
             return Number(sizeAvgMap(corp?.[vKey])?.[currentPriceChartSize]) > 0;
           }
@@ -4573,7 +4632,7 @@
       }
       const quoteBox = document.getElementById('price-quote-box');
       if (quoteBox) {
-        const gLabel0 = currentPriceChartSize !== 'all' ? `${priceSizeLabel(currentPriceChartSize)} 크기` : `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급`;
+        const gLabel0 = [currentPriceChartGrade !== 'all' ? `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급` : '', currentPriceChartSize !== 'all' ? `${priceSizeLabel(currentPriceChartSize)} 크기` : ''].filter(Boolean).join(' · ') || '전체 평균';
         const missingText = missingVarietyLabel
           ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 이 법인 기록으로 보여줍니다.`
           : `이 법인에는 ${gLabel0} 거래가 없어요.`;
@@ -4675,7 +4734,7 @@
       }
 
       if (currentPriceChartGrade !== 'all' || currentPriceChartSize !== 'all') {
-        const gLabel = currentPriceChartSize !== 'all' ? `${priceSizeLabel(currentPriceChartSize)} 크기` : `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급`;
+        const gLabel = [currentPriceChartGrade !== 'all' ? `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급` : '', currentPriceChartSize !== 'all' ? `${priceSizeLabel(currentPriceChartSize)} 크기` : ''].filter(Boolean).join(' · ') || '전체 평균';
         titleEl.textContent = titleEl.textContent.replace('평균 가격', `${gLabel} 평균 가격`);
         const corpLabel = cName.replace(/㈜|\(주\)/g, '');
         const wholeCorpHint = cName === '전체'
@@ -4810,6 +4869,19 @@
       if (grade === 'all' && size === 'all') {
         const avg = Number(entry.avg) || 0;
         return avg > 0 ? { avg, count: Number(entry.count) || 0 } : null;
+      }
+      if (grade !== 'all' && size !== 'all') {
+        let sum = 0, cnt = 0;
+        Object.entries(entry.grade_size || {}).forEach(([g, sizeMap]) => {
+          if (normalizePriceGrade(g) !== grade) return;
+          Object.entries(sizeMap || {}).forEach(([name, v]) => {
+            if (normalizePriceSize(name, weightKey) !== size) return;
+            const avg = Number(v?.avg) || 0;
+            const c = Number(v?.count) || 0;
+            if (avg > 0) { sum += avg * (c || 1); cnt += (c || 1); }
+          });
+        });
+        return cnt > 0 ? { avg: Math.round(sum / cnt), count: cnt } : null;
       }
       const bucket = grade !== 'all' ? entry.grades : entry.sizes;
       let sum = 0, cnt = 0;
@@ -4971,11 +5043,7 @@
 
     ['cmp-variety', 'cmp-weight', 'cmp-grade', 'cmp-size'].forEach((id) => {
       document.getElementById(id)?.addEventListener('change', () => {
-        // 등급과 크기는 교차 데이터가 없어 한 번에 하나씩만 비교한다
-        const gradeEl = document.getElementById('cmp-grade');
-        const sizeEl = document.getElementById('cmp-size');
-        if (id === 'cmp-grade' && gradeEl.value !== 'all') sizeEl.value = 'all';
-        if (id === 'cmp-size' && sizeEl.value !== 'all') gradeEl.value = 'all';
+        // 등급×크기 교차 데이터로 둘 다 골라 비교할 수 있다
         renderMarketCompare();
       });
     });
@@ -4992,8 +5060,16 @@
 
       const renderBox = (obj) => {
         const sizeLine = (w) => {
+          const cross = gradeSizeAvgMap(obj, w);
+          const combos = [];
+          ['특', '상', '보통', '4등'].forEach((g) => {
+            PRICE_SIZE_ORDER.forEach((size) => {
+              if (cross[g]?.[size]) combos.push(`${g}·${priceSizeLabel(size)} ${fmt(cross[g][size])}`);
+            });
+          });
+          if (combos.length) return `<br /><strong>${w} 등급×크기:</strong> ` + combos.join(' · ');
           const entries = Object.entries(mappedSizeAvgMap(obj[w]?.sizes, w));
-          return entries.length ? `<br /><strong>${w} 크기별:</strong> ` + entries.map(([n, avg]) => `${priceSizeLabel(n)} ${fmt(avg)}`).join(' · ') : '';
+          return entries.length ? `<br /><strong>${w} 크기별:</strong> ` + entries.map(([n, avg]) => `${priceSizeLabel(n)} ${fmt(avg)}`).join(' · ') + ' <span class="briefing-gs-note">(등급×크기는 다음 수집부터)</span>' : '';
         };
         return `<strong>5kg 평균:</strong> ${fmt(obj['5kg'].avg)} (최고 ${fmt(obj['5kg'].max)})${sizeLine('5kg')}<br /><strong>10kg 평균:</strong> ${fmt(obj['10kg'].avg)} (최고 ${fmt(obj['10kg'].max)})${sizeLine('10kg')}`;
       };
@@ -5026,22 +5102,28 @@
                 : ' · <span class="price-diff-flat">전날과 같아요</span>';
           }
         } catch {}
-        const gradeRows = [['찰토마토', selected.eastern], ['완숙토마토', selected.western]]
+        // 오늘 요약은 등급 행 × 크기 열 교차 표로 보여준다.
+        const gsTables = [['찰토마토', selected.eastern], ['완숙토마토', selected.western]]
           .filter(([, v]) => Number(v?.['5kg']?.avg) > 0)
           .map(([label, v]) => {
-            const gm = gradeAvgMap(v);
-            const chips = ['특', '상', '보통', '4등'].map((g) =>
-              `<span class="briefing-grade-chip"><b>${g}</b>${gm[g] ? fmt(gm[g]) : '<span class="grade-none">거래 없음</span>'}</span>`).join('');
-            return `<div class="briefing-grade-row"><span class="briefing-grade-variety">${label} 등급별</span>${chips}</div>`;
+            const cross = gradeSizeAvgMap(v, '5kg');
+            const sizesPresent = PRICE_SIZE_ORDER.filter((size) =>
+              ['특', '상', '보통', '4등'].some((g) => cross[g]?.[size]));
+            if (!sizesPresent.length) {
+              return `<div class="briefing-gs-note">${label} 등급×크기 조합은 다음 수집부터 채워져요.</div>`;
+            }
+            const head = sizesPresent.map((size) => `<th>${priceSizeLabel(size)}</th>`).join('');
+            const rows = ['특', '상', '보통', '4등'].map((g) => {
+              const cells = sizesPresent.map((size) => cross[g]?.[size]
+                ? `<td>${cross[g][size].toLocaleString('ko-KR')}원</td>`
+                : '<td class="gs-none">-</td>').join('');
+              return `<tr><th>${g}</th>${cells}</tr>`;
+            }).join('');
+            return `<div><div class="briefing-gs-title">${label} 등급×크기 (5kg)</div>`
+              + `<div class="briefing-gs-wrap"><table class="briefing-gs-table">`
+              + `<thead><tr><th>등급＼크기</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
           }).join('');
-        const sizeRows = [['찰토마토', selected.eastern], ['완숙토마토', selected.western]]
-          .filter(([, v]) => Object.keys(sizeAvgMap(v)).length)
-          .map(([label, v]) => {
-            const chips = Object.entries(sizeAvgMap(v))
-              .map(([name, avg]) => `<span class="briefing-grade-chip"><b>${priceSizeLabel(name)}</b>${fmt(avg)}</span>`).join('');
-            return chips ? `<div class="briefing-grade-row"><span class="briefing-grade-variety">${label} 크기별</span>${chips}</div>` : '';
-          }).join('');
-        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gradeRows ? `<div class="briefing-grades">${gradeRows}</div>` : ''}${sizeRows ? `<div class="briefing-grades">${sizeRows}</div>` : ''}`;
+        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gsTables ? `<div class="briefing-grades">${gsTables}</div>` : ''}`;
         const countEl = bPrice.querySelector('[data-count]');
         if (countEl && typeof animateCount === 'function') animateCount(countEl, Number(countEl.dataset.count));
       }
@@ -6140,14 +6222,16 @@
         });
         return best;
       };
-      // 크기 선택 시: 등급×크기 교차 데이터가 없어 모든 등급 행에 크기별 평균가를 채운다.
-      // 선택한 청과에 그 크기 거래가 없으면 인용 버튼일 때만 다른 청과(같은 시장 먼저, 다른 시장 다음)에서 찾는다.
-      const quotedSizePrice = () => {
+      // 크기 선택 시: 등급×크기 교차 평균으로 등급 행마다 채운다.
+      // 교차 기록이 없는 등급은 크기 평균으로, 그것도 없으면 인용 버튼일 때만
+      // 다른 청과(같은 시장 먼저, 다른 시장 다음) 교차/크기 시세를 인용한다.
+      const crossMap = gradeSizeAvgMap(selected[vKey], wKey);
+      const quotedCrossPrice = (grade) => {
         const search = (mktCode, market) => {
           let found = null;
           Object.keys(market?.corps || {}).filter((c) => c !== '전체' && !(mktCode === mCode && c === cName))
             .forEach((corp) => {
-              const avg = Number(mappedSizeAvgMap(market.corps[corp]?.[vKey]?.[wKey]?.sizes, wKey)?.[sizeName]) || 0;
+              const avg = Number(gradeSizeAvgMap(market.corps[corp]?.[vKey], wKey)?.[grade]?.[sizeName]) || 0;
               if (avg > 0 && !found) found = { marketName: market.name, corp, avg };
             });
           return found;
@@ -6160,28 +6244,36 @@
       const quotedSources = [];
       const notes = [];
       if (sizeName) {
-        let fillAvg = sizeAvg;
-        let fillLabel = `${priceSizeLabel(sizeName)} 크기 평균`;
-        if (!fillAvg && useQuote) {
-          const q = quotedSizePrice();
-          if (q) {
-            fillAvg = q.avg;
-            const qLabel = `${q.marketName} ${corpShortLabel(q.corp)}`;
-            quotedSources.push(qLabel);
-            fillLabel = `${qLabel} ${priceSizeLabel(sizeName)} 크기 시세 인용`;
+        let filledAny = false;
+        document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
+          const grade = row.querySelector('.g-grade').value;
+          let fillAvg = Number(crossMap?.[grade]?.[sizeName]) || 0;
+          let fillLabel = `${grade} 등급 · ${priceSizeLabel(sizeName)} 크기 평균`;
+          if (!fillAvg && useQuote) {
+            const q = quotedCrossPrice(grade);
+            if (q) {
+              fillAvg = q.avg;
+              const qLabel = `${q.marketName} ${corpShortLabel(q.corp)}`;
+              if (!quotedSources.includes(qLabel)) quotedSources.push(qLabel);
+              fillLabel = `${qLabel} ${grade} 등급 · ${priceSizeLabel(sizeName)} 크기 시세 인용`;
+            }
           }
-        }
-        if (!fillAvg) {
+          if (!fillAvg && sizeAvg) {
+            fillAvg = sizeAvg;
+            fillLabel = `${priceSizeLabel(sizeName)} 크기 평균 (등급×크기 기록 없어 크기 평균)`;
+          }
+          if (fillAvg) {
+            filledAny = true;
+            row.querySelector('.g-price').value = fillAvg;
+            notes.push(`${grade} ${fillAvg.toLocaleString()}원 (${fillLabel})`);
+          }
+        });
+        if (!filledAny) {
           alert(useQuote
             ? `인용할 수 있는 ${priceSizeLabel(sizeName)} 크기 시세가 없습니다. 크기를 전체 크기로 바꾸거나 다른 시장·청과를 골라 주세요.`
             : `선택한 청과에 ${priceSizeLabel(sizeName)} 크기 거래가 없습니다. '다른 청과 시세 인용해 채우기'를 누르면 다른 청과 ${priceSizeLabel(sizeName)} 크기 시세를 인용해 채워요.`);
           return;
         }
-        document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
-          const grade = row.querySelector('.g-grade').value;
-          row.querySelector('.g-price').value = fillAvg;
-          notes.push(`${grade} ${fillAvg.toLocaleString()}원 (${fillLabel})`);
-        });
       } else document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
         const grade = row.querySelector('.g-grade').value;
         const priceInput = row.querySelector('.g-price');

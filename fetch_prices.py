@@ -248,6 +248,7 @@ def summarize_records(records):
         buckets = {"5kg": ([], []), "10kg": ([], [])}
         grade_buckets = {"5kg": {}, "10kg": {}}
         size_buckets = {"5kg": {}, "10kg": {}}
+        grade_size_buckets = {"5kg": {}, "10kg": {}}
 
         for r in recs:
             price = extract_price(r)
@@ -272,6 +273,9 @@ def summarize_records(records):
             z = size_buckets[wkey].setdefault(size, ([], []))
             z[0].append(price)
             z[1].append(high)
+            gs = grade_size_buckets[wkey].setdefault(grade, {}).setdefault(size, ([], []))
+            gs[0].append(price)
+            gs[1].append(high)
 
         def calc(avgs, highs):
             if not avgs:
@@ -295,6 +299,15 @@ def summarize_records(records):
                 size: calc(*size_buckets[wkey][size])
                 for size in SIZE_ORDER
                 if size in size_buckets[wkey]
+            }
+            # 등급×크기 교차 평균가 (오늘 요약 표·그래프·장부 자동채우기용)
+            entry["grade_size"] = {
+                grade: {
+                    size: calc(*vals[size])
+                    for size in SIZE_ORDER
+                    if size in vals
+                }
+                for grade, vals in sorted(grade_size_buckets[wkey].items())
             }
             result[wkey] = entry
         return result
@@ -406,7 +419,7 @@ def main():
             for corp in (market.get("corps") or {}).values():
                 for variety in ("eastern", "western"):
                     entry5 = corp.get(variety, {}).get("5kg", {}) or {}
-                    if entry5.get("grades") and entry5.get("sizes"):
+                    if entry5.get("grades") and entry5.get("sizes") and entry5.get("grade_size"):
                         return True
         return False
 
