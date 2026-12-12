@@ -2,8 +2,18 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>영월 토마토 하우스 오늘 소식</title>
+  <meta name="description" content="영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
+  <meta name="theme-color" content="#1b4332" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="토마토 하우스" />
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1412,9 +1422,34 @@
       }
       body.anim-ready .reveal { opacity: 1; transform: none; }
     }
+    /* 홈 화면 앱 설치 안내 */
+    .install-banner {
+      display: none;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .install-banner.show { display: block; animation: chart-fade .35s ease; }
+    .install-banner-title { font-size: 17.5px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .install-banner-text { font-size: 15.5px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
+    .install-banner-actions { display: flex; gap: 10px; align-items: stretch; }
+    .install-btn {
+      flex: 1; min-height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+      background: var(--primary); color: #ffffff;
+      font-size: 17px; font-weight: 800; font-family: inherit;
+    }
+    .install-btn:active { transform: scale(.98); }
+    .install-close-btn {
+      min-width: 54px; min-height: 54px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: #ffffff; color: var(--muted); cursor: pointer;
+      font-size: 15px; font-weight: 700; font-family: inherit;
+    }
     @media print {
       body { padding: 0; }
-      .bottom-nav { display: none; }
+      .bottom-nav, .install-banner { display: none !important; }
       body.anim-ready .reveal { opacity: 1; transform: none; }
     }
 
@@ -1457,6 +1492,17 @@
       </ul>
     </section>
 
+    <!-- 홈 화면 앱 설치 안내 (설치 안 된 휴대폰에서만 보임) -->
+    <div class="install-banner" id="install-banner" role="region" aria-label="홈 화면에 앱으로 추가 안내">
+      <div class="install-banner-title">📱 홈 화면에 앱으로 추가해 보세요</div>
+      <p class="install-banner-text" id="install-banner-text">
+        추가하면 휴대폰 첫 화면에 토마토 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
+      </p>
+      <div class="install-banner-actions">
+        <button type="button" class="install-btn" id="install-btn">홈 화면에 앱으로 추가</button>
+        <button type="button" class="install-close-btn" id="install-close-btn" aria-label="설치 안내 닫기">닫기</button>
+      </div>
+    </div>
 
     <section class="section" id="checklist-section">
 <h2 class="section-title"><span class="section-num">✅</span>
@@ -3729,6 +3775,87 @@
       }
     })();
 
+  </script>
+  <script>
+    /* ===== 홈 화면 앱(PWA): 서비스 워커 등록 + 설치 안내 ===== */
+    (function initPwa() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {
+            /* 등록에 실패해도 페이지는 그대로 동작한다 */
+          });
+        });
+      }
+
+      const banner = document.getElementById('install-banner');
+      const installBtn = document.getElementById('install-btn');
+      const closeBtn = document.getElementById('install-close-btn');
+      const bannerText = document.getElementById('install-banner-text');
+      if (!banner || !installBtn || !closeBtn) return;
+
+      // 이미 앱으로 설치해서 열었으면 안내를 보여주지 않는다.
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (isStandalone) return;
+
+      // 닫은 지 14일이 안 지났으면 다시 보여주지 않는다.
+      const DISMISS_KEY = 'tomato-pwa-install-dismissed-at';
+      try {
+        const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
+        if (dismissedAt && Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000) return;
+      } catch (e) { /* localStorage를 못 써도 안내는 보여준다 */ }
+
+      const ua = navigator.userAgent || '';
+      const isIos = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      let deferredPrompt = null;
+
+      function showBanner() { banner.classList.add('show'); }
+      function hideBanner() { banner.classList.remove('show'); }
+
+      closeBtn.addEventListener('click', () => {
+        hideBanner();
+        try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+      });
+
+      window.addEventListener('appinstalled', hideBanner);
+
+      if (isIos) {
+        // 아이폰은 버튼으로 바로 설치가 안 돼서 방법을 글로 안내한다.
+        bannerText.textContent =
+          '아이폰에서는 아래쪽 공유 버튼(⬆️ 네모에 화살표)을 누른 뒤, ' +
+          '"홈 화면에 추가"를 선택하면 첫 화면에 토마토 아이콘이 생겨요.';
+        installBtn.textContent = '알겠어요';
+        installBtn.addEventListener('click', () => closeBtn.click());
+        showBanner();
+        return;
+      }
+
+      // 안드로이드 크롬 등: 브라우저가 설치할 수 있다고 알려주면 버튼을 살린다.
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        showBanner();
+      });
+
+      // 삼성 인터넷 등 설치 신호가 안 오는 안드로이드에서도 방법은 알려준다.
+      if (isAndroid) showBanner();
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) {
+          bannerText.textContent =
+            '오른쪽 위 점 세 개(⋮) 메뉴를 누른 뒤, "앱 설치" 또는 ' +
+            '"홈 화면에 추가"를 선택해 주세요.';
+          return;
+        }
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice.catch(() => null);
+        deferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') hideBanner();
+      });
+    })();
   </script>
 </body>
 </html>
