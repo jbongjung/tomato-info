@@ -946,8 +946,8 @@
     .f-temp-row{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900}
     .f-temp-row .t-min{color:#2563eb;min-width:38px;text-align:right}
     .f-temp-row .t-max{color:#dc2626;min-width:38px}
-    .temp-bar{position:relative;flex:1;height:9px;border-radius:999px;background:#e5ece8;overflow:hidden}
-    .temp-bar-fill{position:absolute;top:0;bottom:0;border-radius:999px;
+    .temp-bar{position:relative;flex:1;min-width:24px;height:9px;border-radius:999px;background:#e5ece8;overflow:hidden}
+    .temp-bar-fill{position:absolute;top:0;bottom:0;min-width:24px;border-radius:999px;
       background:linear-gradient(90deg,#38bdf8,#34d399 45%,#fbbf24 75%,#f97316);
       transform-origin:left center;animation:temp-bar-grow .8s ease both}
     @keyframes temp-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -960,8 +960,14 @@
       .toma-weather-face img{width:78px;height:78px;border-radius:24px}
       .toma-bubble{padding:13px 14px}.toma-bubble-title{font-size:17.5px}.toma-bubble-text{font-size:15.5px}
       .toma-bubble-next{font-size:14.5px}
-      .forecast-day{grid-template-columns:64px 46px 1fr;padding:11px 12px;gap:8px}
+      .forecast-day{grid-template-columns:60px 44px minmax(0,1fr);padding:11px 12px;gap:8px}
       .forecast-day .f-icon{font-size:27px}
+      /* 모바일: 최저/최고 숫자는 첫 줄 양끝, 온도 바는 두 번째 줄 전체 너비 */
+      .f-temp-row{flex-wrap:wrap;row-gap:6px}
+      .f-temp-row .t-min{order:1;min-width:0;text-align:left}
+      .f-temp-row .t-max{order:2;min-width:0;margin-left:auto;text-align:right}
+      .f-temp-row .temp-bar{order:3;flex:1 0 100%;width:100%;min-width:24px;height:10px}
+      .forecast-day .f-meta .f-badge{margin:0 5px 3px 0}
     }
 
     /* Disease & Pest Photo Guide Section */
@@ -3815,10 +3821,10 @@
               <div>
                 <div class="f-temp-row">
                   <span class="t-min">${tMin}°</span>
-                  <div class="temp-bar"><div class="temp-bar-fill" style="left:${left}%;width:${width}%;animation-delay:${(i * 0.07).toFixed(2)}s"></div></div>
-                  <span class="t-max">${tMax}°</span>${badges.join('')}
+                  <div class="temp-bar"><div class="temp-bar-fill" style="left:min(${left}%, calc(100% - 24px));width:${width}%;animation-delay:${(i * 0.07).toFixed(2)}s"></div></div>
+                  <span class="t-max">${tMax}°</span>
                 </div>
-                ${meta ? `<div class="f-meta">${meta}</div>` : ''}
+                ${(badges.length || meta) ? `<div class="f-meta">${badges.join('')}${meta}</div>` : ''}
               </div>
             </div>
           `;
