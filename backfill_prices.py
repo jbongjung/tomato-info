@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Backfill historical tomato wholesale prices into monthly aggregates.
+
+The public-data API key is only available as the GitHub Actions secret
+DATA_GO_KR_API_KEY. This script is therefore meant to run in Actions
+(see .github/workflows/backfill-prices.yml), in resumable chunks bounded
+by --max-calls so a run stays within the data.go.kr daily quota.
+
+Results go to data/price-aggregates.json as monthly sums/counts per
+market/corporation (eastern/western 5kg daily-average prices), which the
+site's quarterly and yearly/seasonal charts merge with the recent daily
+history in data/prices.json. Storing monthly aggregates instead of daily
+snapshots keeps the file small (hundreds of KB instead of tens of MB).
+
+Call pattern (same probe strategy as fetch_prices.py):
+  - 1 call to Seoul Garak market for the date; if it has no trades the
+    day is treated as a non-trading day and skipped.
+  - Otherwise 6 more calls for the other markets (7 total per trading day).
+Pagination is followed if a market/day ever exceeds 1000 rows.
+"""
+
+import argparse
+import json
+import os
+import time
+from datetime import date, datetime, timedelta, timezone
+
+import requests
+
+from fetch_prices import API_KEY, API_URL, MARKETS, summarize_records
+
+KST = timezone(timedelta(hours=9))
+OUT_PATH = "data/price-aggregates.json"
+PRICES_PATH = "data/prices.json"
+SESSION = requests.Session()
+
+
+class ApiError(Exception):
+    def __init__(self, message, fatal=False):
+        super().__init__(message)
+        self.fatal = fatal
+
+
+def fetch_market_trades_counted(date_str, market_code):
+    """Return (items, api_calls). Raises ApiError on API/HTTP errors."""
+    items = []
+    calls = 0
+    page = 1
+    while True:
+        params = {
+            "serviceKey": API_KEY,
+            "returnType": "json",
+            "pageNo": page,
+            "numOfRows": 1000,
+            "cond[trd_clcln_ymd::EQ]": date_str,
+            "cond[whsl_mrkt_cd::EQ]": market_code,
+            "cond[gds_lclsf_cd::EQ]": "08",
+            "cond[gds_mclsf_cd::EQ]": "03",
+        }
+        calls += 1
+        try:
+            resp = SESSION.get(API_URL, params=params, timeout=30)
+        except requests.RequestException as e:
+            raise ApiError(f"request failed: {e}") from e
+        if resp.status_code == 429:
+            raise ApiError("HTTP 429 (rate/quota limit)")
+        if resp.status_code in (401, 403):
+            raise ApiError(f"HTTP {resp.status_code} (auth)", fatal=True)
+        if resp.status_code != 200:
+            raise ApiError(f"HTTP {resp.status_code}")
+        try:
+            payload = resp.json()
+        except ValueError as e:
+            raise ApiError(f"non-JSON response: {resp.text[:200]}") from e
+
+        response = payload.get("response", {})
+        header = response.get("header", {})
+        result_code = str(header.get("resultCode", "00"))
+        if result_code not in ("00", "0"):
+            msg = header.get("resultMsg", "")
+            # 22 = limited number of service requests exceeds (quota),
+            # 30/31/32 = key not registered / expired / IP not allowed.
+            fatal = result_code in ("30", "31", "32")
+            raise ApiError(f"resultCode={result_code} {msg}", fatal=fatal)
+
+        body = response.get("body", {})
+        raw = body.get("items", {}).get("item", [])
+        if isinstance(raw, dict):
+            raw = [raw]
+        elif not isinstance(raw, list):
+            raw = []
+        items.extend(raw)
+
+        total = body.get("totalCount")
+        try:
+            total = int(total)
+        except (TypeError, ValueError):
+            total = len(items)
+        if len(items) >= total or not raw:
+            return items, calls
+        page += 1
+
+
+def load_aggregates():
+    if os.path.exists(OUT_PATH):
+        with open(OUT_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        data.setdefault("markets", {})
+        cov = data.setdefault("coverage", {})
+        cov.setdefault("processed_dates", [])
+        return data
+    return {
+        "updated_at": None,
+        "source": "data.go.kr katSale trades, monthly aggregates of daily 5kg averages",
+        "coverage": {
+            "start": None,
+            "end_exclusive": None,
+            "processed_dates": [],
+        },
+        "markets": {},
+    }
+
+
+def save_aggregates(data):
+    os.makedirs("data", exist_ok=True)
+    data["coverage"]["processed_dates"] = sorted(
+        set(data["coverage"]["processed_dates"])
+    )
+    tmp = OUT_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+    os.replace(tmp, OUT_PATH)
+
+
+def add_snapshot(data, date_str, markets_data):
+    month = date_str[:7]
+    for code, market in markets_data.items():
+        m_entry = data["markets"].setdefault(
+            code, {"name": market["name"], "corps": {}}
+        )
+        m_entry["name"] = market["name"]
+        for corp_name, summary in market["corps"].items():
+            c_entry = m_entry["corps"].setdefault(corp_name, {"months": {}})
+            bucket = c_entry["months"].setdefault(
+                month,
+                {"e_sum": 0, "e_cnt": 0, "w_sum": 0, "w_cnt": 0, "days": 0},
+            )
+            bucket["days"] += 1
+            e_avg = summary["eastern"]["5kg"]["avg"]
+            w_avg = summary["western"]["5kg"]["avg"]
+            if e_avg:
+                bucket["e_sum"] += e_avg
+                bucket["e_cnt"] += 1
+            if w_avg:
+                bucket["w_sum"] += w_avg
+                bucket["w_cnt"] += 1
+
+
+def build_snapshot(date_str, garak_items, sleep_s):
+    """Fetch remaining markets; return (markets_data, api_calls)."""
+    markets_data = {}
+    calls = 0
+    for code, name in MARKETS.items():
+        if code == "110001":
+            items = garak_items
+        else:
+            items, used = fetch_market_trades_counted(date_str, code)
+            calls += used
+            if sleep_s:
+                time.sleep(sleep_s)
+        by_corp = {}
+        for item in items:
+            corp_nm = str(item.get("corp_nm", "")).strip() or "기타법인"
+            by_corp.setdefault(corp_nm, []).append(item)
+        corps_summary = {"전체": summarize_records(items)}
+        for corp_nm in sorted(by_corp):
+            corps_summary[corp_nm] = summarize_records(by_corp[corp_nm])
+        markets_data[code] = {
+            "name": name,
+            "total_items": len(items),
+            "corps": corps_summary,
+        }
+    return markets_data, calls
+
+
+def default_end_date():
+    """Day before the earliest daily history in prices.json."""
+    try:
+        with open(PRICES_PATH, encoding="utf-8") as f:
+            history = json.load(f).get("history", [])
+        dates = sorted(h["trade_date"] for h in history if h.get("trade_date"))
+        if dates:
+            return date.fromisoformat(dates[0]) - timedelta(days=1)
+    except Exception as e:
+        print(f"[WARN] could not read {PRICES_PATH}: {e}")
+    return datetime.now(KST).date() - timedelta(days=1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--start", default=os.environ.get("BACKFILL_START", "2021-01-01"))
+    parser.add_argument(
+        "--end",
+        default=os.environ.get("BACKFILL_END", ""),
+        help="inclusive end date; default: day before earliest prices.json history",
+    )
+    parser.add_argument(
+        "--max-calls",
+        type=int,
+        default=int(os.environ.get("BACKFILL_MAX_CALLS", "700")),
+        help="stop this chunk before exceeding this many API calls",
+    )
+    parser.add_argument("--sleep", type=float, default=0.05)
+    args = parser.parse_args()
+
+    if not API_KEY:
+        raise SystemExit("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
+
+    start = date.fromisoformat(args.start)
+    end = date.fromisoformat(args.end) if args.end else default_end_date()
+    if end < start:
+        print(f"Nothing to backfill: start={start} end={end}")
+        return
+
+    data = load_aggregates()
+    processed = set(data["coverage"]["processed_dates"])
+    total_days = (end - start).days + 1
+    remaining_before = sum(
+        1
+        for i in range(total_days)
+        if (start + timedelta(days=i)).isoformat() not in processed
+    )
+    print(
+        f"Backfill {start}..{end} ({total_days} calendar days), "
+        f"{remaining_before} unprocessed, max_calls={args.max_calls}"
+    )
+    # Rough estimate: ~84% trading days at 7 calls, rest at 1 call.
+    print(f"Estimated total calls for remaining range: ~{round(remaining_before * 6.0)}")
+
+    calls = 0
+    done_this_run = 0
+    trading_days = 0
+    stop_reason = "range complete"
+    current = start
+    while current <= end:
+        date_str = current.isoformat()
+        current += timedelta(days=1)
+        if date_str in processed:
+            continue
+        # Reserve a full trading day's calls so a chunk never half-adds a date.
+        if calls > 0 and calls + 7 > args.max_calls:
+            stop_reason = f"max_calls={args.max_calls} reached"
+            break
+        try:
+            garak_items, used = fetch_market_trades_counted(date_str, "110001")
+            calls += used
+            if args.sleep:
+                time.sleep(args.sleep)
+            if not garak_items:
+                processed.add(date_str)
+                done_this_run += 1
+                continue
+            markets_data, used = build_snapshot(date_str, garak_items, args.sleep)
+            calls += used
+        except ApiError as e:
+            stop_reason = f"API error at {date_str}: {e}"
+            print(f"[STOP] {stop_reason}")
+            if e.fatal and done_this_run == 0:
+                raise SystemExit(stop_reason)
+            break
+        add_snapshot(data, date_str, markets_data)
+        processed.add(date_str)
+        done_this_run += 1
+        trading_days += 1
+        if done_this_run % 50 == 0:
+            print(f"  {date_str}: processed={done_this_run} calls={calls}")
+
+    cov = data["coverage"]
+    cov["processed_dates"] = sorted(processed)
+    in_range = [d for d in processed if start.isoformat() <= d <= end.isoformat()]
+    if in_range:
+        cov["start"] = min(cov.get("start") or in_range[0], in_range[0])
+        # end_exclusive = day after the latest processed date in this range;
+        # the frontend uses it to avoid double-counting daily history.
+        latest = max(in_range)
+        cov["end_exclusive"] = (
+            date.fromisoformat(latest) + timedelta(days=1)
+        ).isoformat()
+    data["updated_at"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    data["last_run"] = {
+        "range": f"{start}..{end}",
+        "api_calls": calls,
+        "processed_this_run": done_this_run,
+        "trading_days_this_run": trading_days,
+        "remaining_unprocessed": remaining_before - done_this_run,
+        "stop_reason": stop_reason,
+    }
+    save_aggregates(data)
+    print(
+        f"Saved {OUT_PATH}: calls={calls} processed={done_this_run} "
+        f"trading={trading_days} remaining={remaining_before - done_this_run} "
+        f"stop={stop_reason}"
+    )
+
+
+if __name__ == "__main__":
+    main()

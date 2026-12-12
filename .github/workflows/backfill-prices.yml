@@ -1,0 +1,66 @@
+name: Backfill Tomato Prices
+
+# Manual, resumable backfill of historical wholesale prices into
+# data/price-aggregates.json (monthly aggregates). Run repeatedly with
+# the same inputs until the log says remaining=0; each run stops before
+# max_calls API calls to stay within the data.go.kr daily quota.
+# Rough call estimate: ~6 calls per calendar day in range
+# (7 per trading day, 1 per non-trading day), so 2021-01-01..2026-06-12
+# is ~12,000 calls total. With the default max_calls=700 that is about
+# 17 runs; raise max_calls only if the API quota allows it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: 'Backfill start date (YYYY-MM-DD)'
+        required: true
+        default: '2021-01-01'
+        type: string
+      end_date:
+        description: 'Backfill end date inclusive (YYYY-MM-DD, blank = day before earliest daily history)'
+        required: false
+        default: ''
+        type: string
+      max_calls:
+        description: 'Max API calls this run (chunk size)'
+        required: true
+        default: '700'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tomato-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Backfill historical prices (one chunk)
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          BACKFILL_START: ${{ inputs.start_date }}
+          BACKFILL_END: ${{ inputs.end_date }}
+          BACKFILL_MAX_CALLS: ${{ inputs.max_calls }}
+        run: python backfill_prices.py
+
+      - name: Commit and push aggregates
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/price-aggregates.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Backfill price aggregates chunk ($(date +'%Y-%m-%d'))" && git push)

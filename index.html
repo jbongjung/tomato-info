@@ -1726,6 +1726,7 @@
     /* ===== 2. 전국 도매시장 & 청과 시세 (부산 중앙청과 기본 고정) ===== */
     const FAV_KEY = 'tomato_fav_market_corp_v1';
     let priceData = null;
+    let priceAggregates = null;
 
     const marketSelect = document.getElementById('market-select');
     const corpSelect = document.getElementById('corp-select');
@@ -1944,7 +1945,44 @@
         }
       });
 
-      const limit = period === 'weekly' ? 8 : period === 'monthly' ? 6 : period === 'quarterly' ? 12 : 10;
+      // Merge monthly backfill aggregates (data/price-aggregates.json) for
+      // quarterly/yearly views. Aggregate months are pre-daily-history, so
+      // skip any month that could overlap the daily series to avoid
+      // double-counting: include months before the earliest daily month,
+      // plus that month only if coverage ends at/before the earliest date.
+      if ((period === 'quarterly' || period === 'yearly') && priceAggregates?.markets) {
+        const months = priceAggregates.markets[mCode]?.corps?.[cName]?.months || {};
+        const earliestDaily = allDates[0] || '';
+        const earliestMonth = earliestDaily.slice(0, 7);
+        const coverageEnd = priceAggregates.coverage?.end_exclusive || '';
+        Object.keys(months).sort().forEach((month) => {
+          if (earliestMonth && month > earliestMonth) return;
+          if (month === earliestMonth && !(coverageEnd && coverageEnd <= earliestDaily)) return;
+          let bucketKey = null;
+          let bucketLabel = null;
+          if (period === 'quarterly') {
+            const q = Math.floor((Number(month.slice(5, 7)) - 1) / 3) + 1;
+            bucketKey = `${month.slice(0, 4)}-Q${q}`;
+            bucketLabel = `${month.slice(2, 4)}년 ${q}분기`;
+          } else {
+            const by = seasonBucketYear(`${month}-01`, currentPriceChartSeason);
+            if (by === null) return;
+            bucketKey = String(by);
+            bucketLabel = `${by}년`;
+          }
+          if (!buckets[bucketKey]) {
+            buckets[bucketKey] = { key: bucketKey, label: bucketLabel, eSum: 0, eCnt: 0, wSum: 0, wCnt: 0, days: 0 };
+          }
+          const agg = months[month] || {};
+          buckets[bucketKey].eSum += Number(agg.e_sum) || 0;
+          buckets[bucketKey].eCnt += Number(agg.e_cnt) || 0;
+          buckets[bucketKey].wSum += Number(agg.w_sum) || 0;
+          buckets[bucketKey].wCnt += Number(agg.w_cnt) || 0;
+          buckets[bucketKey].days += Number(agg.days) || 0;
+        });
+      }
+
+      const limit = period === 'weekly' ? 8 : period === 'monthly' ? 6 : period === 'quarterly' ? 16 : 10;
       return Object.keys(buckets).sort().slice(-limit).map((k) => {
         const b = buckets[k];
         return {
@@ -2102,6 +2140,15 @@
     });
 
     corpSelect.addEventListener('change', renderPrices);
+
+    // Monthly backfill aggregates for quarterly/yearly charts (optional file)
+    fetch('./data/price-aggregates.json?t=' + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        priceAggregates = data;
+        if (priceData) renderPrices();
+      })
+      .catch(() => { priceAggregates = null; });
 
     fetch('./data/prices.json?t=' + Date.now())
       .then((res) => {

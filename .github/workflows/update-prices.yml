@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tomato-data
+  cancel-in-progress: false
+
 jobs:
   update-all:
     runs-on: ubuntu-latest
