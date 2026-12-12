@@ -1709,7 +1709,7 @@
     body.anim-ready .reveal.in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
 
     /* Map news card (above the map) + playback speech bubble */
-    .map-label-toggle { display:flex; justify-content:flex-end; margin:0 0 8px; }
+    .map-label-toggle { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
     .map-label-toggle button { background:#14532d; color:#fff; border:0; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer; }
     .map-news-card { background:#fff7ed; border:2px solid #fdba74; border-radius:16px; padding:14px 16px; margin:0 0 10px; box-shadow:0 8px 20px rgba(154,52,18,.10); }
     .map-news-card.watch { background:#fefce8; border-color:#fde047; }
@@ -2377,7 +2377,7 @@
         <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
-      <div class="map-label-toggle"><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">📰 소식 카드 숨기기</button></div>
+      <div class="map-label-toggle"><button type="button" id="map-region-label-btn" onclick="toggleMapRegionLabels()">🏷️ 지역명 보이기</button><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">📰 소식 카드 숨기기</button></div>
       <div class="map-news-card" id="map-news-card" role="status" aria-live="polite"></div>
       <div id="outbreak-map"></div>
 
@@ -3391,6 +3391,9 @@
     let playTimer = null;
 
     let mapNewsCardOn = true;
+    let mapRegionLabelsOn = false; // 기본은 동그라미만, 지역명은 숨김
+    let mapFlashLabelKey = '';
+    let mapFlashLabelTimer = null;
     let outbreakNews = [];
     let currentStageIdx = 0;
     // 지도 소식: 기본은 지도 위 카드에 최신 소식, 재생 중에만 지역 위치에 말풍선 1개
@@ -3464,6 +3467,11 @@
       requestAnimationFrame(() => { mapBubbleLayoutQueued = false; layoutMapBubbles(); });
     }
     map.on('move zoom resize', queueMapBubbleLayout);
+    function toggleMapRegionLabels() {
+      mapRegionLabelsOn = !mapRegionLabelsOn;
+      document.getElementById('map-region-label-btn').textContent = mapRegionLabelsOn ? '🏷️ 지역명 숨기기' : '🏷️ 지역명 보이기';
+      if (!playTimer) renderTimeline(currentStageIdx);
+    }
     function toggleMapNewsCard() {
       mapNewsCardOn = !mapNewsCardOn;
       document.getElementById('map-label-btn').textContent = mapNewsCardOn ? '📰 소식 카드 숨기기' : '📰 소식 카드 보이기';
@@ -3510,12 +3518,12 @@
           + (date ? `<span class="bubble-date">${escapeHtml(date)}</span>` : '') + `</div>`
           + `<div class="map-news-title">${escapeHtml(entryTitle(entry))}</div>`
           + link
-          + `<div class="map-news-hint">지도에서 다른 지역 이름을 누르면 그 지역 소식이 여기에 보여요</div>`;
+          + `<div class="map-news-hint">지도에서 동그라미를 누르면 지역명과 그 지역 소식이 여기에 보여요</div>`;
       } else {
         card.innerHTML = `<span class="map-bubble-badge">이 시기 확산 상황</span>`
           + `<div class="map-news-head">🦠 ${escapeHtml(stage.date)}</div>`
           + `<div class="map-news-title">${escapeHtml(stage.summary || '')}</div>`
-          + `<div class="map-news-hint">지도에서 지역 이름을 누르면 그 지역 소식이 여기에 보여요</div>`;
+          + `<div class="map-news-hint">지도에서 동그라미를 누르면 지역명과 그 지역 소식이 여기에 보여요</div>`;
       }
       card.classList.remove('swap');
       void card.offsetWidth;
@@ -3554,6 +3562,13 @@
       const selectRegion = (key) => {
         if (playTimer) return; // 재생 중에는 순서대로 보여주는 중이라 클릭 무시
         mapSelectedKey = key;
+        mapFlashLabelKey = key; // 누른 지역명만 잠깐 띄운다
+        if (mapFlashLabelTimer) clearTimeout(mapFlashLabelTimer);
+        mapFlashLabelTimer = setTimeout(() => {
+          mapFlashLabelKey = '';
+          mapFlashLabelTimer = null;
+          if (!playTimer && !mapRegionLabelsOn) renderTimeline(currentStageIdx);
+        }, 2500);
         renderTimeline(currentStageIdx);
       };
       entries.forEach((entry) => {
@@ -3584,8 +3599,11 @@
           iconSize: [0, 0],
           iconAnchor: [0, 0]
         });
-        const labelMarker = L.marker([p.lat, p.lng], { icon: labelIcon, keyboard: false }).addTo(outbreakLayer);
-        labelMarker.on('click', () => selectRegion(entry.key));
+        // 지역명은 기본 숨김: 토글을 켰거나 방금 누른 지역만 표시
+        if (mapRegionLabelsOn || entry.key === mapFlashLabelKey) {
+          const labelMarker = L.marker([p.lat, p.lng], { icon: labelIcon, keyboard: false }).addTo(outbreakLayer);
+          labelMarker.on('click', () => selectRegion(entry.key));
+        }
 
         // 재생 중일 때만 해당 지역 위치에 말풍선 1개
         if (bubbleEntry && entry.key === bubbleEntry.key) {
