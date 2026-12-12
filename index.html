@@ -573,6 +573,45 @@
       background: #f1f5f9;
     }
 
+
+    .ledger-form-title { grid-column: 1 / -1; font-size: 18px; font-weight: 800; color: var(--text); }
+    .ledger-form-help { grid-column: 1 / -1; font-size: 15px; line-height: 1.55; color: var(--muted); margin-top: -6px; }
+    .grade-rows-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+    .grade-rows-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .grade-rows-head strong { font-size: 17px; }
+    .grade-rows-head span { font-size: 14px; color: var(--muted); }
+    .grade-row {
+      display: grid; grid-template-columns: 120px 1fr 1fr auto; gap: 10px; align-items: end;
+      background: #ffffff; border: 1px solid #dbe7df; border-radius: 14px; padding: 12px;
+    }
+    .grade-row .form-field input, .grade-row .form-field select { min-height: 52px; font-size: 17px; }
+    .grade-row-revenue { grid-column: 1 / -1; font-size: 15px; font-weight: 700; color: var(--muted); }
+    .grade-row-revenue strong { color: #1f6f50; font-size: 17px; }
+    .grade-remove-btn {
+      min-height: 52px; min-width: 64px; border: 1px solid #fecaca; border-radius: 10px;
+      background: #fff7f7; color: #b91c1c; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .grade-add-btn {
+      width: 100%; min-height: 54px; border: 2px dashed #86c5a5; border-radius: 14px;
+      background: #f0fdf4; color: #166534; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    .ledger-entry-summary {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      background: #ecfdf5; border: 1px solid #a7e8c5; border-radius: 14px; padding: 14px;
+    }
+    .ledger-entry-summary .sum-item { min-width: 0; }
+    .ledger-entry-summary .sum-label { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .ledger-entry-summary .sum-value { font-size: 20px; font-weight: 900; color: var(--text); overflow-wrap: anywhere; line-height: 1.3; }
+    .ledger-entry-summary .sum-value.profit { color: #166534; }
+    #ledger-submit-btn { min-height: 58px; font-size: 18px; padding: 12px 24px; border-radius: 12px; }
+    #ledger-submit-btn:disabled { opacity: .6; cursor: wait; }
+    @media (max-width: 680px) {
+      .grade-row { grid-template-columns: 1fr 1fr; }
+      .grade-row .grade-field { grid-column: 1 / 2; }
+      .grade-remove-btn { grid-column: 2 / 3; justify-self: end; }
+      .ledger-entry-summary { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .ledger-table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -2572,6 +2611,8 @@
       </div>
 
       <form class="ledger-form" id="ledger-form" onsubmit="submitLedger(event)">
+        <div class="ledger-form-title">📝 오늘 출하 한 번에 기록하기</div>
+        <div class="ledger-form-help">등급마다 상자 수와 단가만 적어 주세요. 없는 등급은 비워 두면 되고, 경비는 아래에 한 번만 적으면 됩니다.</div>
         <div class="form-field">
           <label for="l-date">출하 날짜</label>
           <input type="date" id="l-date" required />
@@ -2591,37 +2632,31 @@
           </select>
         </div>
         <div class="form-field">
-          <label for="l-grade">등급</label>
-          <select id="l-grade">
-            <option value="특">특</option>
-            <option value="상">상</option>
-            <option value="중">중</option>
-            <option value="기타">기타</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="l-boxes">상자 수량</label>
-          <input type="number" id="l-boxes" min="1" placeholder="예: 50" required />
-        </div>
-        <div class="form-field">
-          <label for="l-price">상자당 단가 (원)</label>
-          <input type="number" id="l-price" min="0" placeholder="예: 18000" required />
-        </div>
-        <div class="form-field">
-          <label for="l-expense">경비 합계 (원)</label>
-          <input type="number" id="l-expense" min="0" value="0" placeholder="운송·박스·수수료" />
-        </div>
-        <div class="form-field">
           <label for="l-memo">비고 (출하처 등)</label>
           <input type="text" id="l-memo" placeholder="예: 부산 반여도매시장" />
         </div>
+
+        <div class="grade-rows-wrap">
+          <div class="grade-rows-head">
+            <strong>등급별 수량 · 단가</strong>
+            <span>상자 수를 적은 등급만 저장돼요</span>
+          </div>
+          <div id="grade-rows"></div>
+          <button type="button" class="grade-add-btn" onclick="addGradeRow('기타', true)">＋ 등급 행 추가하기</button>
+        </div>
+
+        <div class="form-field span-2">
+          <label for="l-expense">경비 합계 (원) — 운송·박스·수수료, 한 번만 적어 주세요</label>
+          <input type="number" id="l-expense" min="0" value="0" placeholder="예: 50000" oninput="updateLedgerEntrySummary()" />
+        </div>
+        <div class="ledger-entry-summary" id="ledger-entry-summary" aria-live="polite"></div>
 
         <div class="ledger-actions">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn-secondary" onclick="fillCurrentPrice()">현재 시세 단가 채우기</button>
             <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">엑셀 파일로 저장</button>
           </div>
-          <button type="submit" class="btn-primary" id="ledger-submit-btn">기록 저장</button>
+          <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
         </div>
       </form>
 
@@ -3710,6 +3745,100 @@
       return SHEET_API_URL && SHEET_API_URL.startsWith('https://script.google.com/');
     }
 
+
+    /* ===== 등급별 한 번에 입력 =====
+       시트 구조는 그대로: 등급마다 기존 형식의 행(action:'add')을 만들어 보낸다.
+       경비는 첫 번째로 저장되는 행에만 넣어 한 번만 반영한다. */
+    const LEDGER_GRADE_OPTIONS = ['특', '1등급', '2등급', '상', '중', '기타'];
+
+    function addGradeRow(grade, focusBoxes) {
+      const wrap = document.getElementById('grade-rows');
+      if (!wrap) return null;
+      const row = document.createElement('div');
+      row.className = 'grade-row';
+      const options = LEDGER_GRADE_OPTIONS.map((g) =>
+        '<option value="' + g + '"' + (g === grade ? ' selected' : '') + '>' + g + '</option>').join('');
+      row.innerHTML =
+        '<div class="form-field grade-field"><label>등급</label>' +
+          '<select class="g-grade" aria-label="등급 선택">' + options + '</select></div>' +
+        '<div class="form-field"><label>상자 수량</label>' +
+          '<input type="number" class="g-boxes" min="0" inputmode="numeric" placeholder="예: 50" aria-label="상자 수량" /></div>' +
+        '<div class="form-field"><label>상자당 단가 (원)</label>' +
+          '<input type="number" class="g-price" min="0" inputmode="numeric" placeholder="예: 18000" aria-label="상자당 단가" /></div>' +
+        '<button type="button" class="grade-remove-btn" onclick="removeGradeRow(this)">빼기</button>' +
+        '<div class="grade-row-revenue"></div>';
+      wrap.appendChild(row);
+      updateLedgerEntrySummary();
+      if (focusBoxes) row.querySelector('.g-boxes').focus();
+      return row;
+    }
+
+    function removeGradeRow(btn) {
+      const wrap = document.getElementById('grade-rows');
+      const row = btn.closest('.grade-row');
+      if (!row) return;
+      if (wrap.querySelectorAll('.grade-row').length <= 1) {
+        row.querySelector('.g-boxes').value = '';
+        row.querySelector('.g-price').value = '';
+      } else {
+        row.remove();
+      }
+      updateLedgerEntrySummary();
+    }
+
+    function collectGradeRows() {
+      const rows = [];
+      let partial = null;
+      document.querySelectorAll('#grade-rows .grade-row').forEach((el) => {
+        const boxes = Number(el.querySelector('.g-boxes').value) || 0;
+        const priceRaw = el.querySelector('.g-price').value;
+        const price = Number(priceRaw) || 0;
+        if (boxes <= 0) return; // 비워 둔 등급은 저장하지 않음
+        const item = { el, grade: el.querySelector('.g-grade').value, boxes, price };
+        if (priceRaw === '' || price < 0) { if (!partial) partial = item; return; }
+        rows.push(item);
+      });
+      return { rows, partial };
+    }
+
+    function updateLedgerEntrySummary() {
+      const { rows } = collectGradeRows();
+      let boxes = 0, revenue = 0;
+      document.querySelectorAll('#grade-rows .grade-row').forEach((el) => {
+        const b = Number(el.querySelector('.g-boxes').value) || 0;
+        const p = Number(el.querySelector('.g-price').value) || 0;
+        const revEl = el.querySelector('.grade-row-revenue');
+        if (revEl) {
+          revEl.innerHTML = b > 0
+            ? el.querySelector('.g-grade').value + ' ' + b.toLocaleString() + '상자 × ' + p.toLocaleString() + '원 = <strong>' + (b * p).toLocaleString() + '원</strong>'
+            : '';
+        }
+      });
+      rows.forEach((r) => { boxes += r.boxes; revenue += r.boxes * r.price; });
+      const expense = Number(document.getElementById('l-expense')?.value) || 0;
+      const el = document.getElementById('ledger-entry-summary');
+      if (el) {
+        el.innerHTML =
+          '<div class="sum-item"><div class="sum-label">총 상자 수</div><div class="sum-value">' + boxes.toLocaleString() + '상자</div></div>' +
+          '<div class="sum-item"><div class="sum-label">총 매출</div><div class="sum-value">' + revenue.toLocaleString() + '원</div></div>' +
+          '<div class="sum-item"><div class="sum-label">경비</div><div class="sum-value">' + expense.toLocaleString() + '원</div></div>' +
+          '<div class="sum-item"><div class="sum-label">순수익</div><div class="sum-value profit">' + (revenue - expense).toLocaleString() + '원</div></div>';
+      }
+      return { boxes, revenue, expense, profit: revenue - expense };
+    }
+
+    function initLedgerGradeRows() {
+      const wrap = document.getElementById('grade-rows');
+      if (!wrap || wrap.children.length) return;
+      ['특', '1등급', '2등급'].forEach((g) => addGradeRow(g));
+      const form = document.getElementById('ledger-form');
+      if (form) {
+        form.addEventListener('input', updateLedgerEntrySummary);
+        form.addEventListener('change', updateLedgerEntrySummary);
+      }
+      updateLedgerEntrySummary();
+    }
+
     function fillCurrentPrice() {
       if (!priceData || !priceData.markets) {
         alert('먼저 상단 도매시세가 불러와져야 합니다.');
@@ -3725,7 +3854,9 @@
       const avgPrice = selected[vKey]?.[wKey]?.avg;
 
       if (avgPrice) {
-        document.getElementById('l-price').value = avgPrice;
+        const firstPrice = document.querySelector('#grade-rows .grade-row .g-price');
+        if (firstPrice) firstPrice.value = avgPrice;
+        updateLedgerEntrySummary();
         if (!document.getElementById('l-memo').value) {
           document.getElementById('l-memo').value = `${priceData.markets[mCode].name} ${cName}`;
         }
@@ -4214,37 +4345,94 @@
         return;
       }
 
+      const date = document.getElementById('l-date').value;
+      if (!date) { alert('출하 날짜를 골라 주세요.'); return; }
+      const { rows, partial } = collectGradeRows();
+      if (partial) {
+        alert(partial.grade + ' 등급의 상자당 단가를 적어 주세요.');
+        partial.el.querySelector('.g-price').focus();
+        return;
+      }
+      if (!rows.length) {
+        alert('저장할 등급이 없어요. 등급 행에 상자 수와 단가를 적어 주세요.');
+        const firstBoxes = document.querySelector('#grade-rows .g-boxes');
+        if (firstBoxes) firstBoxes.focus();
+        return;
+      }
+
+      const variety = document.getElementById('l-variety').value;
+      const weight = document.getElementById('l-weight').value;
+      const memo = document.getElementById('l-memo').value.trim();
+      const totals = updateLedgerEntrySummary();
+      const varietyLabel = variety === '동양계' ? '찰토마토' : '완숙토마토';
+      const lines = rows.map((r) =>
+        '· ' + r.grade + ' ' + r.boxes.toLocaleString() + '상자 × ' + r.price.toLocaleString() +
+        '원 = ' + (r.boxes * r.price).toLocaleString() + '원');
+      const confirmText =
+        date + ' ' + varietyLabel + ' ' + weight + ' 출하를 저장할까요?\n\n' +
+        lines.join('\n') + '\n\n' +
+        '총 ' + totals.boxes.toLocaleString() + '상자 · 매출 ' + totals.revenue.toLocaleString() + '원\n' +
+        '경비 ' + totals.expense.toLocaleString() + '원 · 순수익 ' + totals.profit.toLocaleString() + '원' +
+        (memo ? '\n비고: ' + memo : '');
+      if (!confirm(confirmText)) return;
+
       const btn = document.getElementById('ledger-submit-btn');
       btn.disabled = true;
-      btn.textContent = '저장 중...';
-
-      const payload = {
-        action: 'add',
-        id: 'row_' + Date.now(),
-        date: document.getElementById('l-date').value,
-        variety: document.getElementById('l-variety').value,
-        weight: document.getElementById('l-weight').value,
-        grade: document.getElementById('l-grade').value,
-        boxes: Number(document.getElementById('l-boxes').value),
-        price: Number(document.getElementById('l-price').value),
-        expense: Number(document.getElementById('l-expense').value) || 0,
-        memo: document.getElementById('l-memo').value.trim()
-      };
-
+      const saved = [];
       try {
-        await fetch(SHEET_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        document.getElementById('l-boxes').value = '';
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          btn.textContent = '저장 중... (' + (i + 1) + '/' + rows.length + ')';
+          const payload = {
+            action: 'add',
+            id: 'row_' + Date.now() + '_' + i,
+            date,
+            variety,
+            weight,
+            grade: r.grade,
+            boxes: r.boxes,
+            price: r.price,
+            // 경비는 하루 출하 전체에 한 번만: 첫 행에만 넣고 나머지는 0
+            expense: i === 0 ? totals.expense : 0,
+            memo
+          };
+          const res = await fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          saved.push(r);
+        }
+
+        // 저장 완료: 수량과 경비만 비우고 등급·단가는 다음 기록을 위해 남겨 둠
+        rows.forEach((r) => { r.el.querySelector('.g-boxes').value = ''; });
         document.getElementById('l-expense').value = '0';
+        updateLedgerEntrySummary();
         await loadLedger();
+        const statusEl = document.getElementById('ledger-status');
+        if (statusEl) {
+          statusEl.textContent = '✅ ' + date + ' 출하 ' + rows.length + '건(총 ' +
+            totals.boxes.toLocaleString() + '상자) 저장 완료 · 장부 총 ' + ledgerRows.length + '건';
+        }
       } catch (err) {
-        alert('저장 중 오류가 발생했습니다.');
+        // 일부만 저장된 경우: 저장된 행은 폼에서 빼서 다시 저장해도 중복되지 않게 함
+        if (saved.length) {
+          saved.forEach((r) => r.el.remove());
+          if (!document.querySelector('#grade-rows .grade-row')) addGradeRow('특');
+          // 경비는 이미 첫 저장 행에 들어갔으므로 남은 행 재저장 때 다시 넣지 않음
+          document.getElementById('l-expense').value = '0';
+          updateLedgerEntrySummary();
+          await loadLedger();
+          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((r) => r.grade).join(', ') +
+            '\n아직 저장 안 됨: ' + rows.slice(saved.length).map((r) => r.grade).join(', ') +
+            '\n\n남은 등급은 화면에 그대로 두었으니, 인터넷을 확인하고 다시 저장 버튼을 눌러 주세요. 이미 저장된 등급은 빼 두어서 중복되지 않아요.');
+        } else {
+          alert('저장 중 오류가 발생했어요. 아직 아무것도 저장되지 않았으니, 인터넷을 확인하고 다시 눌러 주세요.');
+        }
       } finally {
         btn.disabled = false;
-        btn.textContent = '기록 저장';
+        btn.textContent = '등급별 기록 한 번에 저장';
       }
     }
 
@@ -4284,6 +4472,7 @@
       a.click();
     }
 
+    initLedgerGradeRows();
     loadLedger();
 
     /* ===== 5. 사진 확대/축소 보기 (Lightbox) & 구글 드라이브 랜덤 사진첩 ===== */
