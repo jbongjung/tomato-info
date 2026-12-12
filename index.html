@@ -2040,6 +2040,19 @@
     }
 
     /* Ledger statistics */
+    .ledger-subtabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:6px; margin-bottom:16px;
+      background:rgba(197,34,24,.10); border:1px solid rgba(197,34,24,.18); border-radius:18px; }
+    .ledger-subtabs button { min-height:56px; border:0; border-radius:13px; cursor:pointer; background:transparent;
+      color:var(--muted); font-size:17px; font-weight:900; font-family:inherit; padding:8px 2px;
+      transition:background-color .2s ease, color .2s ease, transform .15s ease; }
+    .ledger-subtabs button:active { transform:scale(.97); }
+    .ledger-subtabs button.active { background:var(--primary); color:#fff; box-shadow:0 6px 16px rgba(120,53,15,.18); }
+    .ledger-panel[hidden] { display:none !important; }
+    .ledger-panel.ledger-in { animation:tabInRight .32s cubic-bezier(.22,1,.36,1); }
+    .ledger-saved-banner { background:var(--stem-soft); border:1.5px solid var(--stem); color:var(--stem-dark);
+      border-radius:14px; padding:14px 16px; font-size:17px; font-weight:900; line-height:1.5; margin-bottom:14px; }
+    .ledger-saved-banner[hidden] { display:none !important; }
+    @media print { .ledger-subtabs{display:none !important;} .ledger-panel{display:block !important;} }
     .ledger-stats { margin-bottom: 18px; }
     .ledger-period-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
     .ledger-period-tab {
@@ -3008,6 +3021,14 @@
         출하·수익 장부
       </h2>
 
+      <div class="ledger-subtabs" role="group" aria-label="장부 화면 선택">
+        <button type="button" class="active" data-ledger-tab="summary" aria-pressed="true" onclick="setLedgerSubTab('summary')">📊 요약</button>
+        <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">📝 기록 입력</button>
+        <button type="button" data-ledger-tab="records" aria-pressed="false" onclick="setLedgerSubTab('records')">📒 기록 보기</button>
+      </div>
+      <div class="ledger-saved-banner" id="ledger-saved-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="ledger-panel" data-ledger-panel="summary">
       <div class="ledger-stats" id="ledger-stats">
         <div class="ledger-period-tabs" role="group" aria-label="통계 기간 선택">
           <button type="button" class="ledger-period-tab active" data-period="month" aria-pressed="true" onclick="setLedgerPeriod('month')">이번 달</button>
@@ -3078,7 +3099,9 @@
           <div id="ledger-insights"></div>
         </div>
       </div>
+      </div>
 
+      <div class="ledger-panel" data-ledger-panel="input" hidden>
       <form class="ledger-form" id="ledger-form" onsubmit="submitLedger(event)">
         <div class="ledger-form-title">📝 오늘 출하 한 번에 기록하기</div>
         <div class="ledger-form-help">등급마다 상자 수와 단가만 적어 주세요. 없는 등급은 비워 두면 되고, 경비는 아래에 한 번만 적으면 됩니다.</div>
@@ -3141,7 +3164,9 @@
           <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
         </div>
       </form>
+      </div>
 
+      <div class="ledger-panel" data-ledger-panel="records" hidden>
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
 
       <div class="ledger-list-tools">
@@ -3198,6 +3223,7 @@
         </table>
       </div>
       <button type="button" class="ledger-more-btn" id="ledger-more-btn" onclick="showMoreLedger()" hidden>이전 기록 더 보기</button>
+      </div>
     </section>
 
     </div>
@@ -4971,6 +4997,27 @@
     /* ===== 장부 통계·요약 (불러온 기록으로 화면에서 계산) ===== */
     let ledgerPeriod = 'month';
 
+    function setLedgerSubTab(tab, keepBanner) {
+      if (!keepBanner) {
+        const banner = document.getElementById('ledger-saved-banner');
+        if (banner) banner.hidden = true;
+      }
+      document.querySelectorAll('[data-ledger-tab]').forEach((b) => {
+        const on = b.dataset.ledgerTab === tab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-ledger-panel]').forEach((panel) => {
+        const on = panel.dataset.ledgerPanel === tab;
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('ledger-in');
+          void panel.offsetWidth;
+          panel.classList.add('ledger-in');
+        }
+      });
+    }
+
     function setLedgerPeriod(period) {
       ledgerPeriod = period;
       document.querySelectorAll('.ledger-period-tab').forEach((btn) => {
@@ -5131,7 +5178,7 @@
 
       const active = months.filter((m) => m.count > 0);
       if (!active.length) {
-        chartEl.innerHTML = '<div class="ledger-stats-empty">아직 출하 기록이 없어요. 아래에서 기록을 저장하면 월별 그래프가 여기에 보여요.</div>';
+        chartEl.innerHTML = '<div class="ledger-stats-empty">아직 출하 기록이 없어요. 위 기록 입력에서 저장하면 월별 그래프가 여기에 보여요.</div>';
         tableEl.innerHTML = '';
         return;
       }
@@ -5518,11 +5565,15 @@
         document.getElementById('l-expense').value = '0';
         updateLedgerEntrySummary();
         await loadLedger();
+        const savedMsg = '✅ ' + date + ' 출하 ' + rows.length + '건(총 ' +
+          totals.boxes.toLocaleString() + '상자) 저장 완료 · 장부 총 ' + ledgerRows.length + '건';
         const statusEl = document.getElementById('ledger-status');
-        if (statusEl) {
-          statusEl.textContent = '✅ ' + date + ' 출하 ' + rows.length + '건(총 ' +
-            totals.boxes.toLocaleString() + '상자) 저장 완료 · 장부 총 ' + ledgerRows.length + '건';
-        }
+        if (statusEl) statusEl.textContent = savedMsg;
+        const banner = document.getElementById('ledger-saved-banner');
+        if (banner) { banner.textContent = savedMsg; banner.hidden = false; }
+        setLedgerSubTab('records', true);
+        const section = document.getElementById('ledger-section');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         // 일부만 저장된 경우: 저장된 행은 폼에서 빼서 다시 저장해도 중복되지 않게 함
         if (saved.length) {
