@@ -2900,15 +2900,16 @@
     function corpShortLabel(cName) {
       return String(cName || '').replace(/㈜|\(주\)/g, '');
     }
-    function findQuoteCorp(mCode, cName, grade) {
+    function findQuoteCorp(mCode, cName, grade, vKeys) {
       const corps = Object.keys(priceData.markets[mCode]?.corps || {})
         .filter((c) => c !== cName && c !== '전체');
+      const keys = vKeys && vKeys.length ? vKeys : ['eastern', 'western'];
       let best = null;
       corps.forEach((corp) => {
         let days = 0;
         (priceData.history || []).forEach((h) => {
           const c = h.markets?.[mCode]?.corps?.[corp];
-          const has = ['eastern', 'western'].some((vKey) =>
+          const has = keys.some((vKey) =>
             Object.entries(c?.[vKey]?.['5kg']?.grades || {})
               .some(([g, v]) => normalizePriceGrade(g) === grade && Number(v?.avg) > 0));
           if (has) days += 1;
@@ -3228,10 +3229,38 @@
           || quotedPriceCorp.grade !== currentPriceChartGrade)) {
         quotedPriceCorp = null;
       }
-      const gradeMissing = currentPriceChartGrade !== 'all' && cName !== '전체'
-        && points.length > 0 && !points.some((pt) => pt.e5 > 0);
-      const quoteCandidate = gradeMissing && !quotedPriceCorp
-        ? findQuoteCorp(mCode, cName, currentPriceChartGrade) : null;
+      // 등급 거래 없음은 품종별로 판단한다. 찰토마토만 없고 완숙토마토
+      // 기록이 있는 법인을 "거래가 없어요"라고 하면 오해를 준다.
+      const gradeSelected = currentPriceChartGrade !== 'all' && cName !== '전체' && points.length > 0;
+      const eGradeMissing = gradeSelected && !points.some((pt) => pt.e5 > 0);
+      const wGradeMissing = gradeSelected && !points.some((pt) => pt.w5 > 0);
+      const gradeMissing = eGradeMissing || wGradeMissing;
+      const missingVarietyKeys = [
+        ...(eGradeMissing ? ['eastern'] : []),
+        ...(wGradeMissing ? ['western'] : [])
+      ];
+      const missingVarietyLabel = eGradeMissing && wGradeMissing ? ''
+        : eGradeMissing ? '찰토마토' : wGradeMissing ? '완숙토마토' : '';
+      const presentVarietyLabel = eGradeMissing && !wGradeMissing ? '완숙토마토'
+        : wGradeMissing && !eGradeMissing ? '찰토마토' : '';
+      // 인용 후보는 지금 보는 기간 안에, 거래 없는 품종의 실제 값이
+      // 있을 때만 고른다. 과거 이력만으로 고르면 버튼을 눌러도
+      // 점선이 안 채워진다(예: 대구 찰토마토 상은 10월 말 이후 거래 없음).
+      let quoteCandidate = null;
+      if (gradeMissing && !quotedPriceCorp) {
+        const pointKeys = new Set(points.map((pt) => pt.key));
+        Object.keys(priceData.markets[mCode]?.corps || {})
+          .filter((c) => c !== cName && c !== '전체')
+          .forEach((corp) => {
+            const qSel = priceData.markets[mCode]?.corps?.[corp] || {};
+            const qPts = buildChartSeries(mCode, corp, qSel, currentPriceChartPeriod);
+            const filled = qPts.filter((qp) => pointKeys.has(qp.key)
+              && ((eGradeMissing && qp.e5 > 0) || (wGradeMissing && qp.w5 > 0))).length;
+            if (filled > 0 && (!quoteCandidate || filled > quoteCandidate.days)) {
+              quoteCandidate = { corp, days: filled };
+            }
+          });
+      }
       const quotedLabel = quotedPriceCorp ? corpShortLabel(quotedPriceCorp.corp) : '';
       if (quotedPriceCorp) {
         // 인용 법인이 최신 스냅샷에 없어도 이력(localStorage)으로 그릴 수 있다.
@@ -3240,24 +3269,35 @@
         const qByKey = {};
         qPoints.forEach((qp) => { qByKey[qp.key] = qp; });
         points.forEach((pt) => {
-          pt.qe5 = qByKey[pt.key]?.e5 || 0;
-          pt.qw5 = qByKey[pt.key]?.w5 || 0;
-          pt.qeCnt = qByKey[pt.key]?.eCnt || 0;
-          pt.qwCnt = qByKey[pt.key]?.wCnt || 0;
+          // 인용은 거래 없는 품종만 그린다. 이 법인 기록이 있는 품종까지
+          // 점선으로 겹치면 어느 기록인지 헷갈린다.
+          pt.qe5 = eGradeMissing ? (qByKey[pt.key]?.e5 || 0) : 0;
+          pt.qw5 = wGradeMissing ? (qByKey[pt.key]?.w5 || 0) : 0;
+          pt.qeCnt = eGradeMissing ? (qByKey[pt.key]?.eCnt || 0) : 0;
+          pt.qwCnt = wGradeMissing ? (qByKey[pt.key]?.wCnt || 0) : 0;
         });
       }
       const quoteBox = document.getElementById('price-quote-box');
       if (quoteBox) {
         const gLabel0 = PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade;
+        const missingText = missingVarietyLabel
+          ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 이 법인 기록으로 보여줍니다.`
+          : `이 법인에는 ${gLabel0} 거래가 없어요.`;
         if (quotedPriceCorp) {
+          const hasQuoted = points.some((pt) => (pt.qe5 || 0) > 0 || (pt.qw5 || 0) > 0);
           quoteBox.className = 'price-quote-box show';
-          quoteBox.innerHTML = `<span>점선은 ${quotedLabel} ${gLabel0} 등급 시세를 인용해 보여줍니다. 선택한 법인(${corpShortLabel(cName)})의 기록이 아닙니다.</span>`
+          quoteBox.innerHTML = (hasQuoted
+            ? `<span>점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 등급 시세를 인용해 보여줍니다. 선택한 법인(${corpShortLabel(cName)})의 기록이 아닙니다.${presentVarietyLabel ? ` ${presentVarietyLabel}는 이 법인 기록입니다.` : ''}</span>`
+            : `<span>${missingText} ${quotedLabel}도 이 기간에는 ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 거래가 없어 인용할 기록이 없습니다.</span>`)
             + `<button type="button" class="price-quote-btn" data-corp="${quotedPriceCorp.corp}" onclick="toggleQuotedPriceCorp(this)">인용 끄기</button>`;
         } else if (quoteCandidate) {
           const candLabel = corpShortLabel(quoteCandidate.corp);
           quoteBox.className = 'price-quote-box show';
-          quoteBox.innerHTML = `<span>이 법인에는 ${gLabel0} 거래가 없어요.</span>`
-            + `<button type="button" class="price-quote-btn" data-corp="${quoteCandidate.corp}" onclick="toggleQuotedPriceCorp(this)">다른 청과 시세 불러오기 (${candLabel} 인용)</button>`;
+          quoteBox.innerHTML = `<span>${missingText}</span>`
+            + `<button type="button" class="price-quote-btn" data-corp="${quoteCandidate.corp}" onclick="toggleQuotedPriceCorp(this)">${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}다른 청과 시세 불러오기 (${candLabel} 인용)</button>`;
+        } else if (gradeMissing) {
+          quoteBox.className = 'price-quote-box show';
+          quoteBox.innerHTML = `<span>${missingText} 같은 시장 다른 청과도 이 기간에는 ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 거래가 없어 인용할 수 없어요. 분기별·연도별로 보면 과거 기록이 보일 수 있습니다.</span>`;
         } else {
           quoteBox.className = 'price-quote-box';
           quoteBox.innerHTML = '';
@@ -3268,7 +3308,7 @@
         legendEl.innerHTML = '<span><span class="legend-dot" style="background:#1f6f50;"></span>찰토마토 5kg</span>'
           + '<span><span class="legend-dot" style="background:#3730a3;"></span>완숙토마토 5kg</span>'
           + (quotedPriceCorp
-            ? `<span style="color:#b45309;"><span class="legend-dot" style="background:#f59e0b;"></span>${quotedLabel} 인용 (점선)</span>`
+            ? `<span style="color:#b45309;"><span class="legend-dot" style="background:#f59e0b;"></span>${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}인용 (점선)</span>`
             : '');
       }
       const eVals = points.map((p) => p.e5);
@@ -3318,12 +3358,14 @@
           noteEl.textContent = hasGradeTradeInHistory(mCode, cName, currentPriceChartGrade)
             ? `선택한 기간에는 이 법인(${corpLabel})에 ${gLabel} 거래가 없어요.${wholeCorpHint}`
             : `이 법인(${corpLabel})에는 ${gLabel} 거래가 없어요.${wholeCorpHint}`;
+        } else if (missingVarietyLabel) {
+          noteEl.textContent += ` ${missingVarietyLabel} ${gLabel} 거래가 없어 비어 있고, ${presentVarietyLabel}는 이 법인 기록입니다.${wholeCorpHint}`;
         } else {
           noteEl.textContent += ` 이 법인에 ${gLabel} 거래가 없는 날은 비어 있습니다.${wholeCorpHint}`;
         }
         if (quotedPriceCorp) {
-          titleEl.textContent += ` · ${quotedLabel} 인용`;
-          noteEl.textContent += ` 점선은 ${quotedLabel} ${gLabel} 등급 시세를 인용해 보여줍니다.`;
+          titleEl.textContent += ` · ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}인용`;
+          noteEl.textContent += ` 점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel} 등급 시세를 인용해 보여줍니다.`;
         }
       }
 
