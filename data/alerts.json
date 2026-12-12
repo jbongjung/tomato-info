@@ -1,6 +1,188 @@
 {
-  "updated_at": "2026-12-12 17:27 KST",
+  "updated_at": "2026-12-12 23:46 KST",
   "gangwon_detected": [],
+  "virus_news": [
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 조속한 영농 안정화를 위해 노력하겠습니다. - 대한민국 정책브리핑",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBEck5ObjQwcHA2YV9LczBmVFFRU2tzcE92cDgtcU9wbzhZbEphMGdVRE13TklESkFSNC0xalZEM3RmUk5HZHFmcWxUMTAzZlB4S1ZiY1BnaEVFZktraGpLMmlrQVVWeUp0dXRsSTRnSQ?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "대한민국 정책브리핑"
+    },
+    {
+      "title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화 - 농민신문",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "경주"
+      ],
+      "source": "농민신문"
+    },
+    {
+      "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "강원일보"
+    },
+    {
+      "title": "해남서도 토마토 바이러스 확진 나와 - 해남신문",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzdzdsWHAxeldJbmR0bnBGUktYZjNNdWN6bGpWR2V0QzhvLXpndVFBeUlUUkg3NjBsbll1bTIwZWRFQkwyOGZuMlJoYWxXQTd6Q3FsTnQzRzFtZ3N6OE90V21USjNLejhSb3fSAWxBVV95cUxPbkJtV2N4dUk5ZkdpUmQ0c0lGMXRDa2cwWkFGRHA3YlJkcS12NjB4UUZDd0JOV25sR0JpeU1Bek5kczg3ck9XVUx6MHZhWlNORHUtSWdoSG9LYXJPRTZ1cE1HTlNUb1dPZ2l5MHo?oc=5",
+      "kind": "detected",
+      "regions": [
+        "해남"
+      ],
+      "source": "해남신문"
+    },
+    {
+      "title": "진주시, '토마토 갈색주름과실 바이러스' 피해농가와 간담회 - 투데이서경",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pWk8tMjVaTGhyM2gyWEVzaVB2MWpmUnpMUzJSMExjb2E4blZnRjZQSjVyMHM1M0xKSkZBZXlzbGhoXzJqREVZQWhCZDhhRXhlVlR4eDU2QlFaR0NuTEtDazNnU0plQWFpeXc?oc=5",
+      "kind": "detected",
+      "regions": [
+        "진주"
+      ],
+      "source": "투데이서경"
+    },
+    {
+      "title": "강원도농기원, 토마토갈색주름과실바이러스 확산 차단 총력 - 농민신문",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zSmlWM0k5dXlIejlHUnZONWlpNEoxd1ByWDlCbm91dGtTNEh1V1huYndQRlBkWFI3M3o4QjFRWGUxMHVDVWpKWFpCYmFfd213b1dHTDhJbV9FUQ?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "농민신문"
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 타임뉴스",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54Q0pEbEpVcmxoZkU1NVNRX25kWTZLbmpRVjNOWHVmVFlYTnBXcjNOTEJMUFA4UGJnUUY4Y3pRanppMmx1eGowY1VjZ2w4QXVaZWtMWg?oc=5",
+      "kind": "watch",
+      "regions": [
+        "함안"
+      ],
+      "source": "타임뉴스"
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 시사코리아저널",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CN1dqYm5CYXM5cjBWUkI2bWE1VXhjY2RYVGtrc01qZWNlTmRMU0V5Tmd3bW1YLU5RQnRwMHk1RV9senJuel9HLWg0c2xzeU1GRkxCdDQzVU05MHkwVUR5MFZzNk15cVZQVVA0?oc=5",
+      "kind": "watch",
+      "regions": [
+        "함안"
+      ],
+      "source": "시사코리아저널"
+    },
+    {
+      "title": "토마토 갈색 주름과실바이러스 확산 시설재배농가 비상 - 고성신문",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBnQXdhcS1XSGRlbXhDb3ZRejRnMmlFU2FrbF9KWTMtRkN2QUdSX19GeW11WXZNeVNEMFVfQTJhRkRyUlRpQ0R0dzZHa3lPbzl1aWc3TXh4aF9PZ21Ja3hoZ28wRUp2SWJreE1CWjhXR1A5aGh3dndVVzBhRG4?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "고성신문"
+    },
+    {
+      "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9palF2bUFXSk5KTEN5NGhDMFZVSEZlc1BHQTNyTkV2d1pCOVNkZjRYUmU5THptdkk4Z050UE9BZC11ZnNoZzV3SURzNl9tX2hOemxDNGZSSVpZbzhDOElqRW00S1dwLWw4SjlHVA?oc=5",
+      "kind": "watch",
+      "regions": [
+        "예천"
+      ],
+      "source": "한국농어민신문"
+    },
+    {
+      "title": "토마토 바이러스, 치료제도 원인도 ‘깜깜’ - 전북중앙",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVV93VjRrT1h4d1RtMUs0b2JFSXFqck4wUWlWaXlDXzRKcEx4S1pRaTg4bDd5T0xzaTlseFhNVExVZ1ZuZlZid3IteHNveTBQU05qdm50WDU4WlZZRXNQMVotaDB1SnfSAWtBVV95cUxPcVFOTUJzU25mSkpIY3RRb0hERlNaNHdUbE1JcFJJQXNQeVN5ZUpPQ2xWa2dxNkgwci1waUZSMEZOTFYxN09YYTdFOG9US0EzWVh3NDVMUHNvdTUwYTZpUmNuMUNXd0h1bFhHNA?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "전북중앙"
+    },
+    {
+      "title": "농진청, 겨울철 기상재해·토마토 바이러스 확산 막기 총력전 - 농축유통신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9pU2E1TndGSm8yOE1aS3l3ajZncEZXakc5RmtOenBpOExRUzFoR2JKbkhJMEhUWDc5eWZXVmlJM1pJa0V4YXRlaU5oS0JtbDZfSjZhTDFNLTV2UHRheWJlZkg4VFAyQ2V1?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "농축유통신문"
+    },
+    {
+      "title": "토마토바이러스 피해 농민 “방역체계 개선·손실보상 현실화하라” - 한국농어민신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UR1doel9Hcm1aVW9DNUp1VTZBa19hRjdYQl9hTmlHT2lialc3VktTS182dG1CbzhwbEJUT1UwRy16ZGdXMEllNnJ1dFFpWWh1WWR0b2xWVGtyMzNKTWRTMkg3MW9ybVN1MVg0eg?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "한국농어민신문"
+    },
+    {
+      "title": "진주시, 토마토 바이러스 피해 농가 대책 추진 - 경남도민일보",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCb3F0RFhWSDJ0UTFLc1BMNGp1WVVfdG44cDdZNTMzaFE2UTRhS1o0YnBZUnpLa3d6NldMSXZYMzZCbjFaWEtIVWJQczlsNU5lNHg3dElWWEdFX1FFOHhfa3pITXFObkZpM3c?oc=5",
+      "kind": "detected",
+      "regions": [
+        "진주"
+      ],
+      "source": "경남도민일보"
+    },
+    {
+      "title": "진주시, 토마토 바이러스 피해농가 지원대책 검토 - 경남뉴스",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55V0lyWFNFNks5OGRXWVV3XzY2UkhpVlQ4NEg1SzVDMGdHVTNfTVBla3FpdU90d0JOaGNoeUVGSE02NTY2eDBhLUN6Y3VZYWRMSWtSUXFQN0pWZWJtSnh6cGU3UkdLOGNm?oc=5",
+      "kind": "detected",
+      "regions": [
+        "진주"
+      ],
+      "source": "경남뉴스"
+    },
+    {
+      "title": "진주시, 토마토 바이러스 피해 농가 경영 안정 총력 - 경남도민신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBaYXhDN20tcW5NN3FoTVM4ZzJMRDFaRVAtVi1SYU8xVkhpODZjVmNqS05ZQUNueWRKcXFLd2hacGV6RXY2OEswUC0tQ29udkFlM2hnNG5DWjBMM25uaWVRb1ExMURPVUpS?oc=5",
+      "kind": "detected",
+      "regions": [
+        "진주"
+      ],
+      "source": "경남도민신문"
+    },
+    {
+      "title": "김명우 의원, 토마토바이러스 피해 지원 촉구 - 담양뉴스",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xQmJVR19Bb1E2SzV2aVRBalNKRzF1Y19mMWM4ZWgzaW1FSnFDeVJKMWRpUkFIR2VzbHRIYXNmTEpFbUtGRHZLcllZWW1SVDhWVDhISUlBZkdFRl9WTk93eFRHc0RtZw?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "담양뉴스"
+    },
+    {
+      "title": "토마토 바이러스 확산 차단·겨울 재해 대비…농촌진흥기관 대응 점검 - 한국영농신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZVU2UWFBT2ZYZXlRaF80WllKbWNxdkRRNXNZMkIwTHBJSDRfNzFtc3Rlb3Y5dkhBS2NxdUZpOU9fNERuTlZPUndCUkhuRG5nSUt4T3NoVHUyMWlaUWloaklmZ1FYckNyYl9CRG9n?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "한국영농신문"
+    },
+    {
+      "title": "‘토마토 바이러스’ 전국 확산, 농가 피해 잇따라 - 한국미래일보",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1xZ2FvajFiVFBvdWswOUdKaF83ZDhfdVNrcGhUWDk3WnpCdk05aE5VdkV3eTQ2WDNmQmhiS3hDd2h0XzNROXdHWHJObEtQYXJJcnFHWTlNYzg0amNYWGtpMGVtbw?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "한국미래일보"
+    },
+    {
+      "title": "서천군, 고추 육묘기 앞두고 ‘토마토갈색주름과실바이러스’ 차단 총력 - 서해신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ubkhvSEJFMXRDN1NkbWQ5Y0xkTEluRXdzU1F0Nk0yOGs2M1l3NFBUTUY4bHNza3VlekNvVGJxdmMzZUVsS3UzNWNCdTA5Rnd0WXJjY2gyb055bmNNc1E?oc=5",
+      "kind": "watch",
+      "regions": [
+        "서천"
+      ],
+      "source": "서해신문"
+    }
+  ],
   "price": {
     "trade_date": "2026-12-11",
     "market": "부산 반여도매시장",

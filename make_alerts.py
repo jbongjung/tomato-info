@@ -24,6 +24,22 @@ def load(path, default):
         return default
 
 
+def virus_news(outbreaks):
+    """신규 바이러스 뉴스 전체(확진·예방 구분). 앱이 처음 본 것만 푸시한다."""
+    items = []
+    for art in outbreaks.get("news", [])[:20]:
+        regions = sorted(set(art.get("regions") or []))
+        items.append({
+            "title": art.get("title", ""),
+            "date": art.get("date", ""),
+            "link": art.get("link", ""),
+            "kind": art.get("kind", ""),
+            "regions": regions,
+            "source": art.get("source", ""),
+        })
+    return items
+
+
 def gangwon_detected_news(outbreaks):
     items = []
     for art in outbreaks.get("news", []):
@@ -84,12 +100,14 @@ def main():
     result = {
         "updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
         "gangwon_detected": gangwon_detected_news(outbreaks),
+        "virus_news": virus_news(outbreaks),
         "price": price_summary(prices),
     }
     os.makedirs("data", exist_ok=True)
     with open("data/alerts.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"Saved data/alerts.json (gangwon={len(result['gangwon_detected'])}, "
+          f"virus_news={len(result['virus_news'])}, "
           f"price_pct={result['price']['pct']})")
 
 
