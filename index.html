@@ -2682,6 +2682,51 @@
     }
     @media print{.diary-subtabs{display:none !important;} .diary-panel{display:block !important;} .diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay,.schedule-add,.schedule-del{display:none !important;}}
 
+    /* ===== 시세: 시장별 시세 / 시장 비교 탭 ===== */
+    .price-subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px;
+      margin-bottom:16px;background:var(--track);border-radius:16px;width:100%;box-sizing:border-box;}
+    .price-subtabs button{min-height:58px;border:0;border-radius:12px;cursor:pointer;background:transparent;
+      color:var(--muted);font-size:17px;font-weight:700;font-family:inherit;padding:8px 2px;min-width:0;
+      transition:background-color .2s ease,color .2s ease,transform .15s ease;}
+    .price-subtabs button:active{transform:scale(.97);}
+    .price-subtabs button.active{background:#fff;color:var(--primary-dark);
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
+    .price-panel[hidden]{display:none !important;}
+    .price-panel.price-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
+    .cmp-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+    .cmp-field{display:grid;gap:6px;}
+    .cmp-field label{font-size:15px;font-weight:700;color:var(--muted);}
+    .cmp-field select{min-height:56px;font-size:17px;font-weight:700;padding:10px 12px;
+      width:100%;font-family:inherit;box-sizing:border-box;}
+    .cmp-summary{font-size:17px;font-weight:700;line-height:1.55;margin-bottom:12px;}
+    .cmp-list{display:grid;gap:10px;}
+    .cmp-row{display:flex;align-items:center;gap:12px;background:#fdf9f1;
+      border:1px solid var(--hairline);border-radius:var(--radius-in);padding:14px 15px;}
+    .cmp-row.top{background:var(--stem-soft);border:2px solid var(--stem);}
+    .cmp-row.none{opacity:.62;}
+    .cmp-rank{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;
+      align-items:center;justify-content:center;background:var(--track);
+      font-size:18px;font-weight:800;color:var(--muted);}
+    .cmp-row.top .cmp-rank{background:var(--stem);color:#fff;}
+    .cmp-main{flex:1;min-width:0;}
+    .cmp-market{font-size:18px;font-weight:800;line-height:1.35;}
+    .cmp-badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;
+      background:var(--stem);color:#fff;vertical-align:2px;margin-left:6px;}
+    .cmp-sub{font-size:15px;color:var(--muted);line-height:1.55;margin-top:2px;}
+    .cmp-price{flex:0 0 auto;text-align:right;font-size:21px;font-weight:800;white-space:nowrap;}
+    .cmp-price small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:2px;}
+    .cmp-go{flex:0 0 auto;min-height:50px;padding:0 14px;border:0;border-radius:var(--radius-ctl);
+      background:var(--primary-soft);color:var(--primary-dark);font-size:15px;font-weight:800;
+      cursor:pointer;font-family:inherit;}
+    .cmp-go:active{transform:scale(.97);}
+    .cmp-note{font-size:15px;color:var(--muted);line-height:1.6;margin-top:14px;}
+    @media (max-width:520px){
+      .cmp-row{flex-wrap:wrap;}
+      .cmp-price{margin-left:56px;text-align:left;}
+      .cmp-go{margin-left:auto;}
+    }
+    @media print{.price-subtabs{display:none !important;} .price-panel{display:block !important;}}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2883,6 +2928,12 @@
         토마토 도매가격
       </h2>
 
+      <div class="price-subtabs" role="group" aria-label="시세 화면 선택">
+        <button type="button" class="active" data-price-tab="market" aria-pressed="true" onclick="setPriceSubTab('market')">시장별 시세</button>
+        <button type="button" data-price-tab="compare" aria-pressed="false" onclick="setPriceSubTab('compare')">시장 비교</button>
+      </div>
+
+      <div class="price-panel" data-price-panel="market">
       <div class="filter-bar">
         <div class="filter-group">
           <label for="market-select">지역</label>
@@ -2956,6 +3007,60 @@
         <div class="price-chart-note" id="price-chart-note">
           기간을 눌러 가격 흐름을 보세요. 아래 표에서 정확한 숫자를 확인할 수 있습니다.
         </div>
+      </div>
+      </div>
+
+      <div class="price-panel" data-price-panel="compare" hidden>
+        <p class="desc-text" style="margin-bottom:14px;">
+          어느 도매시장에 납품하면 좋을지, 시장별 평균가를 높은 순으로 보여드려요.
+        </p>
+        <div class="cmp-controls">
+          <div class="cmp-field">
+            <label for="cmp-variety">품종</label>
+            <select id="cmp-variety">
+              <option value="eastern" selected>찰토마토 (동양계)</option>
+              <option value="western">완숙토마토 (서양계)</option>
+            </select>
+          </div>
+          <div class="cmp-field">
+            <label for="cmp-weight">규격</label>
+            <select id="cmp-weight">
+              <option value="5kg" selected>5kg 상자</option>
+              <option value="10kg">10kg 상자</option>
+            </select>
+          </div>
+          <div class="cmp-field">
+            <label for="cmp-grade">등급</label>
+            <select id="cmp-grade">
+              <option value="all" selected>전체 등급</option>
+              <option value="특">특</option>
+              <option value="상">상</option>
+              <option value="보통">보통</option>
+              <option value="4등">4등</option>
+            </select>
+          </div>
+          <div class="cmp-field">
+            <label for="cmp-size">크기</label>
+            <select id="cmp-size">
+              <option value="all" selected>전체 크기</option>
+              <option value="특대">특대</option>
+              <option value="1">1번</option>
+              <option value="2">2번</option>
+              <option value="3">3번</option>
+              <option value="4">4번</option>
+              <option value="5">5번</option>
+              <option value="6">6번</option>
+              <option value="기타">기타 (크기 표기 없음)</option>
+            </select>
+          </div>
+        </div>
+        <div class="cmp-summary" id="cmp-summary">시세를 불러오는 중입니다.</div>
+        <div class="cmp-list" id="cmp-list"></div>
+        <p class="cmp-note">
+          등급과 크기는 한 번에 하나씩만 골라 비교해요.
+          거래 건수가 적은 시장은 가격이 크게 출렁일 수 있으니 건수도 함께 봐 주세요.
+          운송비와 수수료를 빼고 남는 금액으로 정하시는 게 좋아요.
+        </p>
       </div>
     </section>
 
@@ -4655,6 +4760,139 @@
       }
     }
 
+
+    /* ===== 시세: 시장별 시세 / 시장 비교 탭 ===== */
+    function setPriceSubTab(tab) {
+      document.querySelectorAll('[data-price-tab]').forEach((b) => {
+        const on = b.dataset.priceTab === tab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-price-panel]').forEach((panel) => {
+        const on = panel.dataset.pricePanel === tab;
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('price-in');
+          void panel.offsetWidth;
+          panel.classList.add('price-in');
+        }
+      });
+      if (tab === 'compare') renderMarketCompare();
+    }
+
+    // 한 법인·품종·규격 항목에서 조건(등급 또는 크기)에 맞는 평균가와 거래 건수.
+    // 등급·크기 표기는 기존 맵핑(normalizePriceGrade/Size)으로 접어 합산한다.
+    function compareEntryStats(entry, grade, size, weightKey) {
+      if (!entry) return null;
+      if (grade === 'all' && size === 'all') {
+        const avg = Number(entry.avg) || 0;
+        return avg > 0 ? { avg, count: Number(entry.count) || 0 } : null;
+      }
+      const bucket = grade !== 'all' ? entry.grades : entry.sizes;
+      let sum = 0, cnt = 0;
+      Object.entries(bucket || {}).forEach(([name, v]) => {
+        const target = grade !== 'all'
+          ? normalizePriceGrade(name)
+          : normalizePriceSize(name, weightKey);
+        const wanted = grade !== 'all' ? grade : size;
+        const avg = Number(v?.avg) || 0;
+        const c = Number(v?.count) || 0;
+        if (target === wanted && avg > 0) { sum += avg * (c || 1); cnt += (c || 1); }
+      });
+      return cnt > 0 ? { avg: Math.round(sum / cnt), count: cnt } : null;
+    }
+
+    function renderMarketCompare() {
+      const listEl = document.getElementById('cmp-list');
+      const sumEl = document.getElementById('cmp-summary');
+      if (!listEl || !sumEl) return;
+      if (!priceData?.markets) { sumEl.textContent = '시세를 불러오는 중입니다.'; return; }
+      const variety = document.getElementById('cmp-variety')?.value || 'eastern';
+      const weight = document.getElementById('cmp-weight')?.value || '5kg';
+      const grade = document.getElementById('cmp-grade')?.value || 'all';
+      const size = document.getElementById('cmp-size')?.value || 'all';
+      const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      const rows = Object.entries(priceData.markets).map(([code, market]) => {
+        const corps = market.corps || {};
+        // 시장 평균은 '전체' 법인 기준, 없으면 법인들을 거래 수 가중으로 합산
+        let stats = compareEntryStats(corps['전체']?.[variety]?.[weight], grade, size, weight);
+        let bestCorp = null;
+        let aggSum = 0, aggCnt = 0;
+        Object.entries(corps).forEach(([corpName, corp]) => {
+          if (corpName === '전체') return;
+          const st = compareEntryStats(corp?.[variety]?.[weight], grade, size, weight);
+          if (!st) return;
+          aggSum += st.avg * (st.count || 1);
+          aggCnt += (st.count || 1);
+          if (!bestCorp || st.avg > bestCorp.avg
+              || (st.avg === bestCorp.avg && st.count > bestCorp.count)) {
+            bestCorp = { name: corpName, avg: st.avg, count: st.count };
+          }
+        });
+        if (!stats && aggCnt > 0) stats = { avg: Math.round(aggSum / aggCnt), count: aggCnt };
+        return { code, name: market.name, stats, bestCorp };
+      });
+      const traded = rows.filter((r) => r.stats).sort((a, b) =>
+        b.stats.avg - a.stats.avg || b.stats.count - a.stats.count);
+      const none = rows.filter((r) => !r.stats);
+      const topAvg = traded.length ? traded[0].stats.avg : 0;
+
+      const condLabel = `${variety === 'eastern' ? '찰토마토' : '완숙토마토'} ${weight}`
+        + (grade !== 'all' ? ` · ${grade} 등급` : '')
+        + (size !== 'all' ? ` · ${priceSizeLabel(size)} 크기` : '');
+      sumEl.textContent = traded.length
+        ? `${priceData.trade_date} 기준 ${condLabel} — ${traded[0].name}이(가) 가장 높아요.`
+        : `${priceData.trade_date} 기준 ${condLabel} 거래가 있는 시장이 없어요.`;
+
+      const rowHtml = (r, rank) => {
+        if (!r.stats) {
+          return `<div class="cmp-row none"><div class="cmp-rank">–</div>`
+            + `<div class="cmp-main"><div class="cmp-market">${esc(r.name)}</div>`
+            + `<div class="cmp-sub">이 조건 거래 없음</div></div>`
+            + `<div class="cmp-price">거래 없음</div></div>`;
+        }
+        const diff = topAvg - r.stats.avg;
+        const diffText = rank === 1 ? '가장 높은 가격'
+          : `최고가보다 ${diff.toLocaleString('ko-KR')}원 낮아요`;
+        const bestText = r.bestCorp
+          ? `법인 최고: ${esc(r.bestCorp.name)} ${fmt(r.bestCorp.avg)} (${r.bestCorp.count}건)`
+          : '법인별 기록 없음';
+        return `<div class="cmp-row${rank === 1 ? ' top' : ''}">`
+          + `<div class="cmp-rank">${rank}</div>`
+          + `<div class="cmp-main"><div class="cmp-market">${esc(r.name)}`
+          + `${rank === 1 ? '<span class="cmp-badge">최고가</span>' : ''}</div>`
+          + `<div class="cmp-sub">${bestText}<br />${diffText}</div></div>`
+          + `<div class="cmp-price">${fmt(r.stats.avg)}<small>거래 ${r.stats.count}건</small></div>`
+          + `<button type="button" class="cmp-go" onclick="pickCompareMarket('${esc(r.code)}')">이 시장 보기</button>`
+          + `</div>`;
+      };
+      listEl.innerHTML = traded.map((r, i) => rowHtml(r, i + 1)).join('')
+        + none.map((r) => rowHtml(r, 0)).join('');
+    }
+
+    function pickCompareMarket(code) {
+      if (!priceData?.markets?.[code]) return;
+      marketSelect.value = code;
+      populateCorps(code, null);
+      renderPrices();
+      syncLedgerMarketFromPriceTab();
+      setPriceSubTab('market');
+      document.getElementById('price-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    ['cmp-variety', 'cmp-weight', 'cmp-grade', 'cmp-size'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        // 등급과 크기는 교차 데이터가 없어 한 번에 하나씩만 비교한다
+        const gradeEl = document.getElementById('cmp-grade');
+        const sizeEl = document.getElementById('cmp-size');
+        if (id === 'cmp-grade' && gradeEl.value !== 'all') sizeEl.value = 'all';
+        if (id === 'cmp-size' && sizeEl.value !== 'all') gradeEl.value = 'all';
+        renderMarketCompare();
+      });
+    });
+
     function renderPrices() {
       const mCode = marketSelect.value;
       const cName = corpSelect.value;
@@ -4676,6 +4914,7 @@
       document.getElementById('western-price').innerHTML = renderBox(selected.western);
       renderPriceTrendChart(mCode, cName, selected);
       updateFavBtnState();
+      renderMarketCompare();
 
       const bPrice = document.getElementById('briefing-price');
       if (bPrice) {
