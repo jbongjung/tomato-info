@@ -631,76 +631,90 @@
       }
     }
 
-    /* Family Photo Gallery */
+    /* Family Photo Gallery: warm polaroid album */
     .photo-showcase {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      position: relative; overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(320px 180px at 105% -10%, rgba(251,191,36,.28), rgba(251,191,36,0) 65%),
+        radial-gradient(300px 200px at -10% 110%, rgba(244,114,182,.18), rgba(244,114,182,0) 65%),
+        linear-gradient(145deg, #fffaf0 0%, #fff7ed 48%, #fdf2f8 100%);
+      border: 1px solid #f3ddc2; border-radius: var(--radius);
+      padding: 20px 18px 22px; box-shadow: 0 16px 36px rgba(146,64,14,.12);
       margin-bottom: 20px;
     }
-
+    .photo-showcase::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; opacity: .45; pointer-events: none;
+      background-image: radial-gradient(rgba(217,119,6,.16) 1px, transparent 1.4px);
+      background-size: 18px 18px;
+    }
     .photo-showcase-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      flex-wrap: wrap; margin-bottom: 18px;
     }
-
-    .photo-showcase-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .photo-showcase-title { font-size: 19px; font-weight: 900; color: #7c2d12; }
+    .photo-showcase-sub { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #8a5a44; }
+    .photo-refresh {
+      min-height: 52px; padding: 12px 18px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+      font-size: 16px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(234,88,12,.28);
     }
-
-    .photo-showcase-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .photo-refresh:hover { filter: brightness(1.05); }
+    .photo-refresh:disabled { opacity: .65; cursor: wait; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px 18px; padding: 8px 4px 4px; }
     .photo-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #f1f5f3;
-      cursor: pointer;
-      aspect-ratio: 4 / 3;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      --tilt: -1.6deg; position: relative; border: 0; text-align: left; cursor: pointer;
+      background: #fff; padding: 10px 10px 12px; border-radius: 6px;
+      box-shadow: 0 14px 28px rgba(120,53,15,.18), 0 2px 6px rgba(120,53,15,.12);
+      transform: rotate(var(--tilt)); transition: transform .35s ease, box-shadow .35s ease;
+      animation: photo-in .65s cubic-bezier(.2,1.35,.35,1) both; animation-delay: var(--delay, 0s);
+      font: inherit; min-width: 0;
     }
-
-    .photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
+    .photo-card:nth-child(2) { --tilt: 1.5deg; }
+    .photo-card:nth-child(3) { --tilt: 1.1deg; }
+    .photo-card:nth-child(4) { --tilt: -1.2deg; }
+    .photo-card::before {
+      content: ''; position: absolute; z-index: 2; top: -12px; left: 50%; width: 76px; height: 24px;
+      transform: translateX(-50%) rotate(-3deg); border-radius: 2px;
+      background: rgba(253,224,171,.82); box-shadow: 0 2px 5px rgba(146,64,14,.12);
+      backdrop-filter: blur(1px);
     }
-
-    .photo-card:hover img {
-      transform: scale(1.03);
+    .photo-card:hover, .photo-card:focus-visible {
+      transform: rotate(0deg) translateY(-4px) scale(1.015);
+      box-shadow: 0 20px 38px rgba(120,53,15,.22); outline: 3px solid rgba(245,158,11,.45); outline-offset: 3px;
     }
-
-    .photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 20px 12px 10px;
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.72));
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
+    .photo-frame {
+      display: block; position: relative; overflow: hidden; border-radius: 3px; aspect-ratio: 4 / 3;
+      background: linear-gradient(110deg,#f5e6d3 30%,#fff7ed 48%,#f5e6d3 66%);
+      background-size: 220% 100%; animation: photo-shimmer 1.35s linear infinite;
+    }
+    .photo-frame img {
+      width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 28%;
+      opacity: 0; transform: scale(1.035); transition: opacity .55s ease, transform .7s ease;
+    }
+    .photo-card img.loaded { opacity: 1; transform: scale(1); }
+    .photo-card:hover img.loaded { transform: scale(1.045); }
+    .photo-face-badge {
+      position: absolute; z-index: 2; right: 8px; top: 8px; padding: 4px 8px; border-radius: 999px;
+      background: rgba(255,255,255,.92); color: #9a3412; font-size: 12.5px; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,.16);
+    }
+    .photo-caption { display: block; padding: 11px 4px 2px; color: #5b3427; text-align: center; }
+    .photo-caption strong { display: block; font-size: 15.5px; line-height: 1.35; }
+    .photo-caption span { display: block; margin-top: 3px; font-size: 13.5px; color: #96604c; }
+    @keyframes photo-in {
+      from { opacity: 0; transform: translateY(18px) rotate(calc(var(--tilt) * 2.2)) scale(.96); }
+      to { opacity: 1; transform: translateY(0) rotate(var(--tilt)) scale(1); }
+    }
+    @keyframes photo-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+    @media (max-width: 520px) {
+      .photo-showcase { padding: 18px 13px 20px; }
+      .photo-grid { gap: 20px 12px; }
+      .photo-card { padding: 7px 7px 10px; }
+      .photo-card::before { width: 58px; height: 20px; top: -10px; }
+      .photo-caption strong { font-size: 14px; }
+      .photo-caption span { font-size: 12.5px; }
+      .photo-refresh { width: 100%; }
     }
 
     /* Lightbox Modal with Zoom */
@@ -832,9 +846,6 @@
     }
 
     @media (max-width: 680px) {
-      .photo-grid {
-        grid-template-columns: 1fr;
-      }
       .forecast-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1956,24 +1967,24 @@
       <p class="desc-text" style="margin-top:12px;"><a class="briefing-todo-link" href="#biosecurity-section">소독제와 자세한 방역 방법 보기 ↓</a></p>
     </section>
 
-    <!-- Family Photo Banner (Google Drive Random 2 Photos) -->
-    <details class="photo-details"><summary>🌿 가족 사진 보기</summary><section class="photo-showcase">
+    <!-- Family Photo Album (Google Drive, people-first polaroids) -->
+    <details class="photo-details" id="family-photo-details"><summary>🌿 가족 사진 보기</summary><section class="photo-showcase" aria-label="우리 가족 추억 사진첩">
       <div class="photo-showcase-header">
-        <div class="photo-showcase-title">🌿 우리 가족 추억 사진첩</div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="photo-showcase-sub" id="photo-status">사진을 누르면 확대할 수 있어요</span>
-          <button type="button" class="btn-secondary" style="padding:10px 14px;" onclick="pickRandomPhotos()">🔄 다른 사진</button>
+        <div>
+          <div class="photo-showcase-title">📸 우리 가족 추억 사진첩</div>
+          <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진을 먼저 골라 보여드려요 · 사진을 누르면 크게 볼 수 있어요</span>
         </div>
+        <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">🔄 다른 추억 보기</button>
       </div>
-      <div class="photo-grid" id="family-photo-grid">
-        <div class="photo-card" onclick="openLightbox('./20260204_142123.jpg')">
-          <img src="./20260204_142123.jpg" alt="부모님 따뜻한 식사 시간" loading="lazy" />
-          <div class="photo-caption">언제나 건강하고 행복한 두 분 ❤️</div>
-        </div>
-        <div class="photo-card" onclick="openLightbox('./20260128_113154.jpg')">
-          <img src="./20260128_113154.jpg" alt="가족 여행 추억" loading="lazy" />
-          <div class="photo-caption">함께한 소중한 여행의 순간 🚃</div>
-        </div>
+      <div class="photo-grid" id="family-photo-grid" aria-live="polite">
+        <button type="button" class="photo-card" style="--delay:0s" onclick="openLightbox('./20260204_142123.jpg')" aria-label="가족 사진 크게 보기">
+          <span class="photo-frame"><img src="./20260204_142123.jpg" alt="부모님 따뜻한 식사 시간" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>언제나 건강하고 행복한 두 분 ❤️</strong><span>우리 가족 추억</span></span>
+        </button>
+        <button type="button" class="photo-card" style="--delay:.08s" onclick="openLightbox('./20260128_113154.jpg')" aria-label="가족 여행 사진 크게 보기">
+          <span class="photo-frame"><img src="./20260128_113154.jpg" alt="가족 여행 추억" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>함께한 소중한 여행의 순간 🚃</strong><span>우리 가족 추억</span></span>
+        </button>
       </div>
     </section></details>
 
@@ -3856,20 +3867,183 @@
       zoomLightbox(e.deltaY < 0 ? 0.2 : -0.2);
     }, { passive: false });
 
-    // 구글 드라이브 랜덤 여행 사진 불러오기
+    // 구글 드라이브 가족 사진: 후보를 검사해 인물 사진 우선 표시
     let drivePhotoPool = [];
+    let drivePhotoQueue = [];
+    let shownPhotoKeys = new Set();
+    let photoPicking = false;
+    let photoSlideshowTimer = null;
+    let photoAlbumStarted = false;
+    const PHOTO_SHOW_COUNT = 4;
+    const PHOTO_SCAN_COUNT = 20;
+    const photoFaceCache = new Map();
+    const photoWarmPhrases = [
+      '함께해서 더 따뜻한 순간', '웃음이 머무는 우리 가족 추억',
+      '오래오래 간직하고 싶은 하루', '가족과 함께한 소중한 시간',
+      '사진 속 미소가 참 좋아요', '다시 봐도 마음이 따뜻해져요'
+    ];
 
-    function pickRandomPhotos() {
-      if (drivePhotoPool.length < 2) return;
-      const shuffled = [...drivePhotoPool].sort(() => Math.random() - 0.5);
-      const picked = shuffled.slice(0, 2);
+    function photoKey(photo) {
+      return String(photo.full || photo.thumb || photo.name || '');
+    }
+
+    function shufflePhotos(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prettyPhotoDate(name) {
+      const match = String(name || '').match(/(20\d{2})[-_.]?([01]\d)[-_.]?([0-3]\d)/);
+      if (!match) return '우리 가족 추억';
+      const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+      if (month < 1 || month > 12 || day < 1 || day > 31) return '우리 가족 추억';
+      return `${year}년 ${month}월 ${day}일`;
+    }
+
+    function loadPhotoForFaceCheck(photo) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const timer = setTimeout(() => resolve(null), 6500);
+        img.crossOrigin = 'anonymous';
+        img.decoding = 'async';
+        img.onload = () => { clearTimeout(timer); resolve(img); };
+        img.onerror = () => { clearTimeout(timer); resolve(null); };
+        try {
+          const checkUrl = new URL(photo.thumb);
+          checkUrl.searchParams.set('sz', 'w320');
+          img.src = checkUrl.href;
+        } catch (err) {
+          img.src = photo.thumb;
+        }
+      });
+    }
+
+    async function detectPhotoFaces(photo, detector) {
+      const key = photoKey(photo);
+      if (photoFaceCache.has(key)) return photoFaceCache.get(key);
+      let result = { faces: 0, score: 0, checked: false };
+      try {
+        const img = await loadPhotoForFaceCheck(photo);
+        if (img) {
+          const faces = await detector.detect(img);
+          const imageArea = Math.max(1, img.naturalWidth * img.naturalHeight);
+          const largest = faces.reduce((max, face) => {
+            const box = face.boundingBox || {};
+            return Math.max(max, (box.width || 0) * (box.height || 0) / imageArea);
+          }, 0);
+          result = { faces: faces.length, score: faces.length * 10 + Math.min(5, largest * 20), checked: true };
+        }
+      } catch (err) {
+        // 얼굴 감지가 막힌 브라우저에서는 랜덤 선택으로 자연스럽게 대체한다.
+      }
+      photoFaceCache.set(key, result);
+      return result;
+    }
+
+    async function choosePeopleFirstPhotos() {
+      if (!drivePhotoQueue.length) {
+        drivePhotoQueue = shufflePhotos(drivePhotoPool);
+        shownPhotoKeys.clear();
+      }
+      const candidates = [];
+      while (candidates.length < PHOTO_SCAN_COUNT && drivePhotoQueue.length) {
+        const photo = drivePhotoQueue.shift();
+        if (!shownPhotoKeys.has(photoKey(photo))) candidates.push(photo);
+      }
+      if (candidates.length < PHOTO_SHOW_COUNT) {
+        const rest = shufflePhotos(drivePhotoPool).filter((photo) => !candidates.includes(photo));
+        candidates.push(...rest.slice(0, PHOTO_SCAN_COUNT - candidates.length));
+      }
+
+      let ranked = candidates.map((photo, index) => ({ photo, faces: 0, score: -index / 1000, checked: false }));
+      if ('FaceDetector' in window) {
+        try {
+          const detector = new FaceDetector({ fastMode: true, maxDetectedFaces: 8 });
+          ranked = [];
+          for (let start = 0; start < candidates.length; start += 5) {
+            const batch = candidates.slice(start, start + 5);
+            ranked.push(...await Promise.all(batch.map(async (photo, offset) => {
+              const found = await detectPhotoFaces(photo, detector);
+              return { photo, ...found, score: found.score - (start + offset) / 1000 };
+            })));
+            if (ranked.filter((item) => item.faces > 0).length >= PHOTO_SHOW_COUNT) {
+              ranked.push(...candidates.slice(start + batch.length).map((photo, offset) => ({
+                photo, faces: 0, score: -1 - (start + batch.length + offset) / 1000, checked: false
+              })));
+              break;
+            }
+          }
+        } catch (err) {
+          // 지원하지 않거나 권한/정책으로 막히면 아래 랜덤 순서를 사용한다.
+        }
+      }
+      ranked.sort((a, b) => b.score - a.score);
+      const picked = ranked.slice(0, PHOTO_SHOW_COUNT);
+      // 검사했지만 선택되지 않은 후보는 다음 번에 다시 볼 수 있게 뒤로 돌린다.
+      drivePhotoQueue.push(...ranked.slice(PHOTO_SHOW_COUNT).map((item) => item.photo));
+      picked.forEach((item) => shownPhotoKeys.add(photoKey(item.photo)));
+      return picked;
+    }
+
+    function renderFamilyPhotos(picked) {
       const grid = document.getElementById('family-photo-grid');
-      grid.innerHTML = picked.map((p) => `
-        <div class="photo-card" onclick="openLightbox('${p.full}')">
-          <img src="${p.thumb}" alt="${p.name}" loading="lazy" />
-          <div class="photo-caption">${p.name.replace(/\.[^.]+$/, '')}</div>
-        </div>
-      `).join('');
+      if (!grid || !picked.length) return;
+      grid.innerHTML = picked.map((item, index) => {
+        const photo = item.photo;
+        const date = prettyPhotoDate(photo.name);
+        const phrase = photoWarmPhrases[Math.floor(Math.random() * photoWarmPhrases.length)];
+        const badge = item.faces > 0 ? '<span class="photo-face-badge">😊 인물 사진</span>' : '';
+        return `
+        <button type="button" class="photo-card" style="--delay:${(index * 0.09).toFixed(2)}s"
+          data-full="${escapeHtml(photo.full)}" aria-label="${escapeHtml(date)} 가족 사진 크게 보기">
+          <span class="photo-frame">${badge}<img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(date)} 우리 가족 추억" loading="lazy" decoding="async" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>${escapeHtml(phrase)}</strong><span>${escapeHtml(date)} · 우리 가족 추억</span></span>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.photo-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(card.dataset.full));
+      });
+      const peopleCount = picked.filter((item) => item.faces > 0).length;
+      const status = document.getElementById('photo-status');
+      if (status) {
+        status.textContent = peopleCount
+          ? `인물이 나온 사진 ${peopleCount}장을 먼저 골랐어요 · 사진을 누르면 크게 볼 수 있어요`
+          : `여행 사진 ${drivePhotoPool.length}장 중에서 골랐어요 · 사진을 누르면 크게 볼 수 있어요`;
+      }
+    }
+
+    async function pickRandomPhotos(manual) {
+      if (drivePhotoPool.length < 2 || photoPicking) return;
+      photoPicking = true;
+      const button = document.getElementById('photo-refresh');
+      if (button) { button.disabled = true; button.textContent = '📸 추억 고르는 중…'; }
+      try {
+        renderFamilyPhotos(await choosePeopleFirstPhotos());
+      } finally {
+        photoPicking = false;
+        if (button) { button.disabled = false; button.textContent = '🔄 다른 추억 보기'; }
+      }
+      if (manual) restartPhotoSlideshow();
+    }
+
+    function stopPhotoSlideshow() {
+      if (photoSlideshowTimer) clearInterval(photoSlideshowTimer);
+      photoSlideshowTimer = null;
+    }
+
+    function restartPhotoSlideshow() {
+      stopPhotoSlideshow();
+      const details = document.getElementById('family-photo-details');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!details || !details.open || reduced || document.hidden) return;
+      photoSlideshowTimer = setInterval(() => {
+        const lightboxOpen = document.getElementById('lightbox')?.classList.contains('open');
+        if (!document.hidden && !lightboxOpen) pickRandomPhotos(false);
+      }, 24000);
     }
 
     async function loadDrivePhotos() {
@@ -3878,15 +4052,26 @@
         const res = await fetch(SHEET_API_URL + '?action=photos&t=' + Date.now());
         const json = await res.json();
         if (Array.isArray(json.photos) && json.photos.length >= 2) {
-          drivePhotoPool = json.photos;
-          document.getElementById('photo-status').textContent = `구글 드라이브 여행 사진 ${drivePhotoPool.length}장 중 랜덤 2장`;
-          pickRandomPhotos();
+          drivePhotoPool = json.photos.filter((photo) => photo && photo.thumb && photo.full);
+          drivePhotoQueue = shufflePhotos(drivePhotoPool);
+          if (document.getElementById('family-photo-details')?.open && !photoAlbumStarted) {
+            photoAlbumStarted = true;
+            await pickRandomPhotos(false);
+          }
         }
       } catch (err) {
-        // 드라이브 미설정 시 기본 사진 2장 유지
+        // 드라이브 미설정 시 기본 사진 유지
       }
     }
 
+    document.getElementById('family-photo-details')?.addEventListener('toggle', async (event) => {
+      if (event.target.open && drivePhotoPool.length && !photoAlbumStarted) {
+        photoAlbumStarted = true;
+        await pickRandomPhotos(false);
+      }
+      restartPhotoSlideshow();
+    });
+    document.addEventListener('visibilitychange', restartPhotoSlideshow);
     loadDrivePhotos();
 
     /* ===== 6. 영월 무릉도원면 토마토 농장 실시간 날씨 (Open-Meteo API) ===== */
