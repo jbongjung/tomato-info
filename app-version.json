@@ -1,1 +1,1 @@
-{"apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk", "notes": "알람이 안 울리던 문제와, 새 앱 내려받기 버튼을 눌러도 다운로드가 안 되던 문제를 고쳤어요. 버튼이 안 되면 크롬이나 삼성 인터넷에서 페이지를 열어 맨 위 다운로드 버튼으로 받아 주세요.", "versionCode": 3, "versionName": "1.2"}
+{"apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk", "notes": "소식 푸시 알림이 생겼어요. 강원도 바이러스 확진 소식, 영하·한파 주의, 시세 큰 변동, 새 앱 버전을 앱을 닫아 둬도 알림창으로 알려드려요. 일지 탭에서 받을 소식을 고를 수 있어요.", "versionCode": 4, "versionName": "1.3"}

@@ -39,6 +39,9 @@ jobs:
       - name: Fetch outbreak news & map data
         run: python fetch_outbreaks.py
 
+      - name: Make push alert summary
+        run: python make_alerts.py
+
       - name: Fetch tomato seeds catalog
         run: python fetch_seeds.py
 
@@ -50,7 +53,7 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           # Only the files the fetch steps write; never stage the
           # backfill aggregates or disease data from this workflow.
-          git add data/prices.json data/outbreaks.json data/seeds.json
+          git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json
           if git diff --cached --quiet; then
             echo "No data changes to push."
             exit 0
@@ -78,8 +81,9 @@ jobs:
             git reset --hard origin/main
             python3 fetch_prices.py
             python3 fetch_outbreaks.py
+            python3 make_alerts.py
             python3 fetch_seeds.py
-            git add data/prices.json data/outbreaks.json data/seeds.json
+            git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json
             if git diff --cached --quiet; then
               echo "No data changes after regeneration."
               exit 0

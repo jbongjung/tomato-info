@@ -3624,6 +3624,16 @@
         <div class="diary-warn" id="alarm-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요. 다른 폰에서 켠 공유 알람은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.</div>
       </div>
       <div class="timer-list" id="timer-list" aria-live="polite"></div>
+      <div class="diary-form" id="push-settings" style="margin-top:16px;">
+        <strong style="font-size:18px;">📣 소식 푸시 알림</strong>
+        <p class="desc-text" style="margin:8px 0;">앱을 닫아 둬도 중요한 소식이 오면 알림창으로 알려드려요. 받을 소식만 골라 주세요.</p>
+        <label class="diary-check"><input type="checkbox" data-push-key="virus" checked /> 강원도 바이러스 확진 소식</label>
+        <label class="diary-check"><input type="checkbox" data-push-key="weather" checked /> 영하·한파 주의 날씨</label>
+        <label class="diary-check"><input type="checkbox" data-push-key="price" checked /> 토마토 시세 큰 변동 (10% 이상)</label>
+        <label class="diary-check"><input type="checkbox" data-push-key="version" checked /> 새 앱 버전 소식</label>
+        <button type="button" class="diary-sub-btn" id="push-test-btn" hidden>📣 소식 알림 테스트</button>
+        <p class="diary-note" id="push-settings-note">소식 푸시는 안드로이드 앱에서만 와요. 앱으로 열어 주세요.</p>
+      </div>
     </section>
 
     <section class="section diary-panel" id="diary-schedule-section" data-diary-panel="schedule" hidden>
@@ -8359,6 +8369,27 @@
         if (permBtn && nativeAlarm.openAlarmSettings) {
           permBtn.hidden = false;
           permBtn.addEventListener('click', () => { try { nativeAlarm.openAlarmSettings(); } catch (e) {} });
+        }
+        if (nativeAlarm.getPushSettings && nativeAlarm.setPushSetting) {
+          try {
+            const cur = {};
+            String(nativeAlarm.getPushSettings()).split(',').forEach((kv) => {
+              const [k, v] = kv.split('='); cur[k] = v === '1';
+            });
+            document.querySelectorAll('[data-push-key]').forEach((box) => {
+              box.checked = cur[box.dataset.pushKey] !== false;
+              box.addEventListener('change', () => {
+                try { nativeAlarm.setPushSetting(box.dataset.pushKey, box.checked); } catch (e) {}
+              });
+            });
+            const note = $('push-settings-note');
+            if (note) note.textContent = '켜 둔 소식은 앱을 닫아 둬도 알림창으로 와요. 같은 소식은 한 번만 알려드려요.';
+            const pushTest = $('push-test-btn');
+            if (pushTest && nativeAlarm.testPush) {
+              pushTest.hidden = false;
+              pushTest.addEventListener('click', () => { try { nativeAlarm.testPush(); } catch (e) {} });
+            }
+          } catch (e) {}
         }
         if (nativeAlarm.getAlarmPermissionStatus) {
           try {
