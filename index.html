@@ -8353,11 +8353,25 @@
           note.style.cssText = 'font-size:15px;line-height:1.5;color:#6b4a35;margin-bottom:18px;';
           note.textContent = '날씨·시세 같은 웹 내용은 업데이트 없이 자동으로 최신이에요. ' +
             '이 팝업은 앱 자체가 새로 나왔을 때만 떠요.';
+          const apkUrl = info.apkUrl || 'https://jbongjung.github.io/tomato-info/tomato-app.apk';
           const link = document.createElement('a');
-          link.href = info.apkUrl || './tomato-app.apk';
+          link.href = apkUrl;
           link.textContent = '새 앱 내려받기';
           link.style.cssText = 'display:block;background:#bf2b20;color:#fff;font-size:21px;font-weight:800;' +
             'padding:16px;border-radius:14px;text-decoration:none;margin-bottom:10px;';
+          link.addEventListener('click', (ev) => {
+            /* 앱 안(WebView)에서는 APK 링크가 막혀서, 새 앱은 브리지로
+               외부 브라우저를 열어 받는다. 브리지가 없는 옛 앱에서는
+               아래 안내대로 인터넷 앱에서 직접 받아야 한다. */
+            if (native.openExternalUrl) {
+              ev.preventDefault();
+              try { native.openExternalUrl(apkUrl); } catch (e) {}
+            }
+          });
+          const guide = document.createElement('div');
+          guide.style.cssText = 'font-size:15px;line-height:1.55;color:#6b4a35;margin-bottom:14px;';
+          guide.textContent = '버튼을 눌러도 내려받기가 시작되지 않으면, 크롬이나 삼성 인터넷에서 ' +
+            'jbongjung.github.io/tomato-info 를 열고 맨 위 “안드로이드 앱 다운로드” 버튼을 눌러 주세요.';
           const later = document.createElement('button');
           later.type = 'button';
           later.textContent = '나중에 할게요';
@@ -8367,7 +8381,7 @@
             try { localStorage.setItem(snoozeKey, String(Date.now() + 86400000)); } catch (e) {}
             box.remove();
           });
-          card.append(title, body, note, link, later);
+          card.append(title, body, note, link, guide, later);
           box.appendChild(card);
           document.body.appendChild(box);
         })
