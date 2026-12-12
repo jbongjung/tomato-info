@@ -1341,6 +1341,68 @@
       cursor: pointer;
     }
     .price-quote-btn:hover { background: #fef3c7; }
+    .price-quote-list { flex-basis: 100%; }
+    .price-quote-list > summary {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+    .price-quote-list > summary::-webkit-details-marker { display: none; }
+    .price-quote-list > summary::after { content: '▾'; margin-left: auto; font-size: 18px; }
+    .price-quote-list[open] > summary::after { content: '▴'; }
+    .price-quote-group {
+      margin: 12px 2px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .price-quote-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .price-quote-option {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e5c07b;
+      background: #ffffff;
+      color: #7c2d12;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+    .price-quote-option:hover { background: #fef3c7; }
+    .price-quote-option.selected {
+      border-color: #d97706;
+      background: #fef3c7;
+      box-shadow: inset 0 0 0 1px #d97706;
+    }
+    .price-quote-option .quote-days {
+      flex: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #b45309;
+      white-space: nowrap;
+    }
     .quoted-value { display: block; margin-top: 2px; color: #b45309; font-size: 12px; font-weight: 700; }
 
     /* Today's Briefing Card (Top) */
@@ -3513,32 +3575,38 @@
       // 인용 후보는 지금 보는 기간 안에, 거래 없는 품종의 실제 값이
       // 있을 때만 고른다. 과거 이력만으로 고르면 버튼을 눌러도
       // 점선이 안 채워진다(예: 대구 찰토마토 상은 10월 말 이후 거래 없음).
-      let quoteCandidate = null;
-      if (gradeMissing && !quotedPriceCorp) {
+      // 후보를 전부 모아 목록으로 보여주고, 같은 시장 청과를 먼저,
+      // 다른 시장 청과를 다음에 둔다. 각 그룹 안에서는 거래일이 많은 순.
+      const quoteCandidates = [];
+      if (gradeMissing) {
         const pointKeys = new Set(points.map((pt) => pt.key));
         const considerCorp = (qMCode, corp) => {
           const qSel = priceData.markets[qMCode]?.corps?.[corp] || {};
           const qPts = buildChartSeries(qMCode, corp, qSel, currentPriceChartPeriod);
-          const filled = qPts.filter((qp) => pointKeys.has(qp.key)
-            && ((eGradeMissing && qp.e5 > 0) || (wGradeMissing && qp.w5 > 0))).length;
-          if (filled > 0 && (!quoteCandidate || filled > quoteCandidate.days)) {
-            quoteCandidate = { market: qMCode, corp, days: filled };
-          }
+          let days = 0;
+          qPts.forEach((qp) => {
+            if (!pointKeys.has(qp.key)) return;
+            const eDays = eGradeMissing && qp.e5 > 0 ? (qp.eCnt || 0) : 0;
+            const wDays = wGradeMissing && qp.w5 > 0 ? (qp.wCnt || 0) : 0;
+            days += Math.max(eDays, wDays);
+          });
+          if (days > 0) quoteCandidates.push({ market: qMCode, corp, days });
         };
-        // 같은 시장 청과를 먼저 찾고, 없을 때만 다른 시장 청과를 찾는다.
         Object.keys(priceData.markets[mCode]?.corps || {})
           .filter((c) => c !== cName && c !== '전체')
           .forEach((corp) => considerCorp(mCode, corp));
-        if (!quoteCandidate) {
-          Object.keys(priceData.markets || {})
-            .filter((qMCode) => qMCode !== mCode)
-            .forEach((qMCode) => {
-              Object.keys(priceData.markets[qMCode]?.corps || {})
-                .filter((c) => c !== '전체')
-                .forEach((corp) => considerCorp(qMCode, corp));
-            });
-        }
+        Object.keys(priceData.markets || {})
+          .filter((qMCode) => qMCode !== mCode)
+          .forEach((qMCode) => {
+            Object.keys(priceData.markets[qMCode]?.corps || {})
+              .filter((c) => c !== '전체')
+              .forEach((corp) => considerCorp(qMCode, corp));
+          });
+        quoteCandidates.sort((a, b) =>
+          ((a.market === mCode ? 0 : 1) - (b.market === mCode ? 0 : 1))
+          || (b.days - a.days));
       }
+      const quoteCandidate = quoteCandidates[0] || null;
       const quotedMarketCode = quotedPriceCorp
         ? (quotedPriceCorp.quoteMarket || quotedPriceCorp.market) : mCode;
       const quotedIsOtherMarket = !!quotedPriceCorp && quotedMarketCode !== mCode;
@@ -3568,13 +3636,42 @@
         const missingText = missingVarietyLabel
           ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 이 법인 기록으로 보여줍니다.`
           : `이 법인에는 ${gLabel0} 거래가 없어요.`;
+        // 인용 가능한 청과 목록. 같은 시장 먼저, 다른 시장 다음.
+        // 고르면 그 청과 기록을 점선으로 인용한다(출처 표기 유지).
+        const quoteListHtml = (summaryText) => {
+          if (!quoteCandidates.length) return '';
+          const optionBtn = (cand) => {
+            const isSelected = !!quotedPriceCorp
+              && (quotedPriceCorp.quoteMarket || quotedPriceCorp.market) === cand.market
+              && quotedPriceCorp.corp === cand.corp;
+            const label = `${priceData.markets[cand.market]?.name || ''} ${corpShortLabel(cand.corp)}`.trim();
+            return `<button type="button" class="price-quote-option${isSelected ? ' selected' : ''}"`
+              + ` data-market="${escapeHtml(cand.market)}" data-corp="${escapeHtml(cand.corp)}"`
+              + ` onclick="toggleQuotedPriceCorp(this)" aria-pressed="${isSelected}">`
+              + `<span>${isSelected ? '✓ ' : ''}${escapeHtml(label)} 인용</span>`
+              + `<span class="quote-days">거래 ${cand.days}일</span></button>`;
+          };
+          const sameMarket = quoteCandidates.filter((c) => c.market === mCode);
+          const otherMarket = quoteCandidates.filter((c) => c.market !== mCode);
+          return `<details class="price-quote-list"><summary>${summaryText} (${quoteCandidates.length}곳)</summary>`
+            + (sameMarket.length
+              ? `<div class="price-quote-group">같은 시장 청과</div>`
+                + `<div class="price-quote-options">${sameMarket.map(optionBtn).join('')}</div>`
+              : '')
+            + (otherMarket.length
+              ? `<div class="price-quote-group">다른 시장 청과</div>`
+                + `<div class="price-quote-options">${otherMarket.map(optionBtn).join('')}</div>`
+              : '')
+            + `</details>`;
+        };
         if (quotedPriceCorp) {
           const hasQuoted = points.some((pt) => (pt.qe5 || 0) > 0 || (pt.qw5 || 0) > 0);
           quoteBox.className = 'price-quote-box show';
           quoteBox.innerHTML = (hasQuoted
             ? `<span>점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 등급 시세를 인용해 보여줍니다. 선택한 ${quotedIsOtherMarket ? `시장·법인(${priceData.markets[mCode]?.name || ''} ${corpShortLabel(cName)})` : `법인(${corpShortLabel(cName)})`}의 기록이 아닙니다.${presentVarietyLabel ? ` ${presentVarietyLabel}는 이 법인 기록입니다.` : ''}</span>`
             : `<span>${missingText} ${quotedLabel}도 이 기간에는 ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 거래가 없어 인용할 기록이 없습니다.</span>`)
-            + `<button type="button" class="price-quote-btn" data-market="${quotedMarketCode}" data-corp="${quotedPriceCorp.corp}" onclick="toggleQuotedPriceCorp(this)">인용 끄기</button>`;
+            + `<button type="button" class="price-quote-btn" data-market="${quotedMarketCode}" data-corp="${quotedPriceCorp.corp}" onclick="toggleQuotedPriceCorp(this)">인용 끄기</button>`
+            + quoteListHtml('목록에서 다른 청과 고르기');
         } else if (quoteCandidate) {
           const candIsOtherMarket = quoteCandidate.market !== mCode;
           const candLabel = candIsOtherMarket
@@ -3582,7 +3679,8 @@
             : corpShortLabel(quoteCandidate.corp);
           quoteBox.className = 'price-quote-box show';
           quoteBox.innerHTML = `<span>${missingText}${candIsOtherMarket ? ' 같은 시장에는 인용할 청과가 없어 다른 시장 시세를 인용할 수 있어요.' : ''}</span>`
-            + `<button type="button" class="price-quote-btn" data-market="${quoteCandidate.market}" data-corp="${quoteCandidate.corp}" onclick="toggleQuotedPriceCorp(this)">${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${candIsOtherMarket ? '다른 시장' : '다른 청과'} 시세 불러오기 (${candLabel} 인용)</button>`;
+            + `<button type="button" class="price-quote-btn" data-market="${quoteCandidate.market}" data-corp="${quoteCandidate.corp}" onclick="toggleQuotedPriceCorp(this)">${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${candIsOtherMarket ? '다른 시장' : '다른 청과'} 시세 불러오기 (${candLabel} 인용)</button>`
+            + quoteListHtml('인용 가능한 청과 목록 보기');
         } else if (gradeMissing) {
           quoteBox.className = 'price-quote-box show';
           quoteBox.innerHTML = `<span>${missingText} 다른 시장 청과도 이 기간에는 ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel0} 거래가 없어 인용할 수 없어요. 분기별·연도별로 보면 과거 기록이 보일 수 있습니다.</span>`;
