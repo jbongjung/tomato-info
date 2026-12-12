@@ -623,16 +623,50 @@
     }
 
     .ledger-list-tools {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin: 4px 0 12px;
+      display: flex; flex-direction: column; gap: 10px;
+      margin: 4px 0 12px; padding: 14px;
+      border: 1px solid var(--border); border-radius: 14px; background: #f8faf8;
     }
     .ledger-list-tools label { font-weight: 800; color: var(--text); }
+    .ledger-range-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .ledger-range-tab {
+      min-height: 52px; padding: 8px 2px; border: 1px solid #cbd5e1; border-radius: 12px;
+      background: #ffffff; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer;
+      overflow-wrap: anywhere;
+    }
+    .ledger-range-tab.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .ledger-search-input {
+      width: 100%; min-height: 52px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      border-radius: 12px; background: #ffffff; color: var(--text); font-size: 16px;
+    }
+    .ledger-date-range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; }
+    .ledger-date-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .ledger-date-field label { font-size: 14px; }
+    .ledger-date-input {
+      width: 100%; min-width: 0; min-height: 52px; padding: 10px; border: 1px solid #cbd5e1;
+      border-radius: 12px; background: #ffffff; color: var(--text); font-size: 16px; font-weight: 700;
+    }
+    .ledger-date-sep { padding-bottom: 14px; font-weight: 800; color: var(--muted); }
+    .ledger-month-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ledger-month-filter {
       min-height: 52px; padding: 10px 14px; border: 1px solid #cbd5e1;
       border-radius: 12px; background: #ffffff; color: var(--text);
       font-size: 16px; font-weight: 700;
     }
+    .ledger-filter-reset {
+      min-height: 52px; padding: 10px 16px; border: 1px solid #cbd5e1; border-radius: 12px;
+      background: #ffffff; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer;
+    }
     .ledger-list-count { color: var(--muted); font-size: 15px; font-weight: 700; }
+    .ledger-filter-summary {
+      padding: 10px 12px; border-radius: 12px; background: #eef6f0;
+      color: var(--text); font-size: 15px; font-weight: 700; line-height: 1.6;
+    }
+    @media (max-width: 480px) {
+      .ledger-range-tab { font-size: 13.5px; }
+      .ledger-date-range { grid-template-columns: 1fr; }
+      .ledger-date-sep { display: none; }
+    }
     .ledger-more-btn {
       display: block; width: 100%; min-height: 56px; margin-top: 14px;
       border: 1px solid #bbf7d0; border-radius: 14px; background: #f0fdf4;
@@ -2594,11 +2628,36 @@
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
 
       <div class="ledger-list-tools">
-        <label for="ledger-month-filter">월별 보기</label>
-        <select class="ledger-month-filter" id="ledger-month-filter" onchange="setLedgerMonthFilter(this.value)">
-          <option value="">전체 기간</option>
-        </select>
-        <span class="ledger-list-count" id="ledger-list-count"></span>
+        <div class="ledger-range-tabs" role="group" aria-label="기록 기간 빠른 선택">
+          <button type="button" class="ledger-range-tab active" data-range="all" aria-pressed="true" onclick="setLedgerRange('all')">전체</button>
+          <button type="button" class="ledger-range-tab" data-range="today" aria-pressed="false" onclick="setLedgerRange('today')">오늘</button>
+          <button type="button" class="ledger-range-tab" data-range="week" aria-pressed="false" onclick="setLedgerRange('week')">최근 일주일</button>
+          <button type="button" class="ledger-range-tab" data-range="month" aria-pressed="false" onclick="setLedgerRange('month')">최근 한 달</button>
+          <button type="button" class="ledger-range-tab" data-range="quarter" aria-pressed="false" onclick="setLedgerRange('quarter')">최근 3개월</button>
+        </div>
+        <input type="search" class="ledger-search-input" id="ledger-search-input"
+               placeholder="🔍 품종·규격·출하처로 찾기 (예: 찰토마토, 반여)"
+               aria-label="장부 기록 검색" oninput="setLedgerQuery(this.value)" />
+        <div class="ledger-date-range">
+          <div class="ledger-date-field">
+            <label for="ledger-date-from">시작일</label>
+            <input type="date" class="ledger-date-input" id="ledger-date-from" onchange="setLedgerCustomDate()" />
+          </div>
+          <span class="ledger-date-sep">~</span>
+          <div class="ledger-date-field">
+            <label for="ledger-date-to">종료일</label>
+            <input type="date" class="ledger-date-input" id="ledger-date-to" onchange="setLedgerCustomDate()" />
+          </div>
+        </div>
+        <div class="ledger-month-row">
+          <label for="ledger-month-filter">월별 보기</label>
+          <select class="ledger-month-filter" id="ledger-month-filter" onchange="setLedgerMonthFilter(this.value)">
+            <option value="">전체 기간</option>
+          </select>
+          <button type="button" class="ledger-filter-reset" onclick="resetLedgerFilters()">필터 초기화</button>
+          <span class="ledger-list-count" id="ledger-list-count"></span>
+        </div>
+        <div class="ledger-filter-summary" id="ledger-filter-summary" hidden></div>
       </div>
 
       <div class="ledger-table-wrap">
@@ -3617,6 +3676,10 @@
     const LEDGER_PAGE_SIZE = 10;
     let ledgerVisibleCount = LEDGER_PAGE_SIZE;
     let ledgerMonthFilter = '';
+    let ledgerRange = 'all'; // all | today | week | month | quarter | custom | monthpick
+    let ledgerDateFrom = '';
+    let ledgerDateTo = '';
+    let ledgerQuery = '';
     const lDateInput = document.getElementById('l-date');
     const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     lDateInput.value = todayStr;
@@ -3915,10 +3978,116 @@
       el.innerHTML = '<ul class="ledger-insights">' + items.map((t) => '<li>' + t + '</li>').join('') + '</ul>';
     }
 
-    function setLedgerMonthFilter(month) {
-      ledgerMonthFilter = month || '';
+    function ledgerDateKey(dateStr) {
+      const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(dateStr || ''));
+      return m ? m[1] : '';
+    }
+
+    function shiftLedgerDate(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00Z');
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    // 빠른 구간·직접 구간·월별 보기는 서로 겹치는 기간 조건이라 하나만 켜고,
+    // 검색어는 기간 조건과 함께 적용한다.
+    function setLedgerRange(range) {
+      ledgerRange = range;
+      ledgerMonthFilter = '';
+      ledgerDateFrom = '';
+      ledgerDateTo = '';
+      const fromEl = document.getElementById('ledger-date-from');
+      const toEl = document.getElementById('ledger-date-to');
+      if (fromEl) fromEl.value = '';
+      if (toEl) toEl.value = '';
       ledgerVisibleCount = LEDGER_PAGE_SIZE;
       renderLedger();
+    }
+
+    function setLedgerCustomDate() {
+      const fromEl = document.getElementById('ledger-date-from');
+      const toEl = document.getElementById('ledger-date-to');
+      ledgerDateFrom = fromEl ? fromEl.value : '';
+      ledgerDateTo = toEl ? toEl.value : '';
+      if (ledgerDateFrom && ledgerDateTo && ledgerDateFrom > ledgerDateTo) {
+        const tmp = ledgerDateFrom;
+        ledgerDateFrom = ledgerDateTo;
+        ledgerDateTo = tmp;
+        if (fromEl) fromEl.value = ledgerDateFrom;
+        if (toEl) toEl.value = ledgerDateTo;
+      }
+      ledgerRange = (ledgerDateFrom || ledgerDateTo) ? 'custom' : 'all';
+      ledgerMonthFilter = '';
+      ledgerVisibleCount = LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
+    function setLedgerQuery(query) {
+      ledgerQuery = String(query || '').trim().toLowerCase();
+      ledgerVisibleCount = LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
+    function resetLedgerFilters() {
+      ledgerRange = 'all';
+      ledgerMonthFilter = '';
+      ledgerDateFrom = '';
+      ledgerDateTo = '';
+      ledgerQuery = '';
+      const fromEl = document.getElementById('ledger-date-from');
+      const toEl = document.getElementById('ledger-date-to');
+      const searchEl = document.getElementById('ledger-search-input');
+      if (fromEl) fromEl.value = '';
+      if (toEl) toEl.value = '';
+      if (searchEl) searchEl.value = '';
+      ledgerVisibleCount = LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
+    function setLedgerMonthFilter(month) {
+      ledgerMonthFilter = month || '';
+      if (ledgerMonthFilter) {
+        ledgerRange = 'monthpick';
+        ledgerDateFrom = '';
+        ledgerDateTo = '';
+        const fromEl = document.getElementById('ledger-date-from');
+        const toEl = document.getElementById('ledger-date-to');
+        if (fromEl) fromEl.value = '';
+        if (toEl) toEl.value = '';
+      } else if (ledgerRange === 'monthpick') {
+        ledgerRange = 'all';
+      }
+      ledgerVisibleCount = LEDGER_PAGE_SIZE;
+      renderLedger();
+    }
+
+    function ledgerMatchesFilter(r) {
+      const dk = ledgerDateKey(r.date);
+      if (ledgerRange === 'today') {
+        if (dk !== todayStr) return false;
+      } else if (ledgerRange === 'week' || ledgerRange === 'month' || ledgerRange === 'quarter') {
+        const days = ledgerRange === 'week' ? 6 : ledgerRange === 'month' ? 29 : 89;
+        if (!dk || dk < shiftLedgerDate(todayStr, -days) || dk > todayStr) return false;
+      } else if (ledgerRange === 'custom') {
+        if (!dk) return false;
+        if (ledgerDateFrom && dk < ledgerDateFrom) return false;
+        if (ledgerDateTo && dk > ledgerDateTo) return false;
+      } else if (ledgerRange === 'monthpick') {
+        if (ledgerMonthKey(r.date) !== ledgerMonthFilter) return false;
+      }
+      if (ledgerQuery) {
+        const haystack = [
+          ledgerVarietyName(r), r.variety || '', r.weight || '', r.grade || '',
+          r.memo || '', dk
+        ].join(' ').toLowerCase();
+        const tokens = ledgerQuery.split(/\s+/).filter(Boolean);
+        if (!tokens.every((t) => haystack.includes(t))) return false;
+      }
+      return true;
+    }
+
+    function ledgerFilterActive() {
+      return ledgerRange !== 'all' || !!ledgerQuery;
     }
 
     function showMoreLedger() {
@@ -3936,7 +4105,15 @@
         const mk = ledgerMonthKey(r.date);
         if (mk) monthCounts.set(mk, (monthCounts.get(mk) || 0) + 1);
       });
-      if (ledgerMonthFilter && !monthCounts.has(ledgerMonthFilter)) ledgerMonthFilter = '';
+      if (ledgerMonthFilter && !monthCounts.has(ledgerMonthFilter)) {
+        ledgerMonthFilter = '';
+        if (ledgerRange === 'monthpick') ledgerRange = 'all';
+      }
+      document.querySelectorAll('.ledger-range-tab').forEach((btn) => {
+        const on = btn.dataset.range === ledgerRange;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       const filterEl = document.getElementById('ledger-month-filter');
       if (filterEl) {
         const months = [...monthCounts.keys()].sort().reverse();
@@ -3947,16 +4124,30 @@
         filterEl.value = ledgerMonthFilter;
       }
 
-      const filtered = ledgerMonthFilter
-        ? sorted.filter((r) => ledgerMonthKey(r.date) === ledgerMonthFilter)
-        : sorted;
+      const filtered = sorted.filter(ledgerMatchesFilter);
       const visible = filtered.slice(0, ledgerVisibleCount);
 
       const countEl = document.getElementById('ledger-list-count');
       if (countEl) {
-        countEl.textContent = ledgerMonthFilter
-          ? ledgerMonthFilter.slice(0, 4) + '년 ' + Number(ledgerMonthFilter.slice(5, 7)) + '월 ' + filtered.length + '건 중 ' + visible.length + '건 표시 (전체 ' + ledgerRows.length + '건)'
+        countEl.textContent = ledgerFilterActive()
+          ? '찾은 기록 ' + filtered.length + '건 중 ' + visible.length + '건 표시 (전체 ' + ledgerRows.length + '건)'
           : '전체 ' + ledgerRows.length + '건 중 ' + visible.length + '건 표시';
+      }
+      const summaryEl = document.getElementById('ledger-filter-summary');
+      if (summaryEl) {
+        if (ledgerFilterActive() && filtered.length) {
+          let boxes = 0, revenue = 0, profit = 0;
+          filtered.forEach((r) => {
+            const n = ledgerRowNums(r);
+            boxes += n.boxes; revenue += n.revenue; profit += n.profit;
+          });
+          summaryEl.hidden = false;
+          summaryEl.textContent = '찾은 기록 합계: ' + boxes.toLocaleString() + '상자 · 매출 '
+            + revenue.toLocaleString() + '원 · 순수익 ' + profit.toLocaleString() + '원';
+        } else {
+          summaryEl.hidden = true;
+          summaryEl.textContent = '';
+        }
       }
       const moreBtn = document.getElementById('ledger-more-btn');
       if (moreBtn) {
@@ -3967,7 +4158,7 @@
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:#52606d; padding:16px;">' +
-          (ledgerRows.length ? '이 달에는 저장된 출하 기록이 없습니다.' : '저장된 출하 기록이 없습니다.') + '</td></tr>';
+          (ledgerRows.length ? '조건에 맞는 출하 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 출하 기록이 없습니다.') + '</td></tr>';
       } else {
         tbody.innerHTML = visible.map((r) => {
           const boxes = Number(r.boxes) || 0;
@@ -3992,7 +4183,7 @@
         }).join('');
       }
 
-      // 통계는 목록 표시 건수·월 필터와 상관없이 전체 기록 기준으로 계산
+      // 통계는 목록 표시 건수·필터와 상관없이 전체 기록 기준으로 계산
       renderLedgerStats();
     }
 
