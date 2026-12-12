@@ -1517,21 +1517,21 @@
     }
     .toma-runner .trail1 { left: -4px; }
     .toma-runner .trail2 { left: -18px; bottom: 6px; font-size: 9px; }
-    .toma-runner.run-right { visibility: visible; animation: tomaRunRight 1.8s cubic-bezier(.3,.65,.4,1) both; }
-    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft 1.8s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-right { visibility: visible; animation: tomaRunRight 7.2s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft 7.2s cubic-bezier(.3,.65,.4,1) both; }
     .toma-runner.run-right .toma-body, .toma-runner.run-left .toma-body {
-      animation: tomaBob .36s ease-in-out infinite alternate;
+      animation: tomaBob .72s ease-in-out infinite alternate;
     }
     .toma-runner.run-right .toma-sprite, .toma-runner.run-left .toma-sprite {
-      animation: tomaLegs .36s steps(4) infinite;
+      animation: tomaLegs .72s steps(4) infinite;
     }
     .toma-runner.run-left .toma-sprite { transform: scaleX(-1); }
-    .toma-runner.run-right .rolling-tomato { animation: tomatoRollRight .45s linear infinite; }
+    .toma-runner.run-right .rolling-tomato { animation: tomatoRollRight 1.8s linear infinite; }
     .toma-runner.run-left .rolling-tomato {
       right: auto; left: -34px;
-      animation: tomatoRollLeft .45s linear infinite;
+      animation: tomatoRollLeft 1.8s linear infinite;
     }
-    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail 1.8s ease-out both; }
+    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail 7.2s ease-out both; }
     .toma-runner.run-left .trail1 { left: auto; right: -4px; }
     .toma-runner.run-left .trail2 { left: auto; right: -18px; }
     @keyframes tomaLegs {
@@ -5030,7 +5030,7 @@
           tomaRunner.removeEventListener('animationend', onEnd);
           hideRunner();
         });
-        runnerTimer = setTimeout(hideRunner, 1900);
+        runnerTimer = setTimeout(hideRunner, 7300);
       }
       function bounceNav(tab) {
         const link = navLinks.find((a) => a.dataset.tab === tab);
