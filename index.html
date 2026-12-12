@@ -1537,9 +1537,13 @@
     .news-tools { display:flex; flex-direction:column; gap:10px; margin:0 0 14px; }
     .news-search { width:100%; box-sizing:border-box; min-height:54px; font-size:16px; padding:12px 14px; border:2px solid #bbf7d0; border-radius:14px; background:#fff; color:#1f2933; }
     .news-search:focus { outline:3px solid #86efac; border-color:#16a34a; }
-    .news-kind-row { display:flex; flex-wrap:wrap; gap:8px; }
-    .news-kind-btn { flex:1 1 auto; min-height:50px; padding:10px 14px; border-radius:999px; border:2px solid #d1d5db; background:#fff; color:#374151; font-size:15.5px; font-weight:800; cursor:pointer; }
-    .news-kind-btn.active { background:#14532d; border-color:#14532d; color:#fff; }
+    .news-kind-row, .news-date-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .news-kind-btn, .news-date-btn { flex:1 1 auto; min-height:50px; padding:10px 14px; border-radius:999px; border:2px solid #d1d5db; background:#fff; color:#374151; font-size:15.5px; font-weight:800; cursor:pointer; }
+    .news-kind-btn.active, .news-date-btn.active { background:#14532d; border-color:#14532d; color:#fff; }
+    .news-date-pick-row { display:flex; align-items:center; gap:8px; }
+    .news-date-pick-label { flex:0 0 auto; font-size:15.5px; font-weight:800; color:#374151; }
+    .news-date-input { flex:1 1 auto; min-width:0; min-height:52px; font-size:16px; padding:10px 12px; border:2px solid #d1d5db; border-radius:14px; background:#fff; color:#1f2933; }
+    .news-date-input:focus { outline:3px solid #86efac; border-color:#16a34a; }
     .news-region-row { display:flex; gap:8px; }
     .news-region-select { flex:1 1 auto; min-width:0; min-height:52px; font-size:16px; padding:10px 12px; border:2px solid #d1d5db; border-radius:14px; background:#fff; color:#1f2933; }
     .news-reset-btn { flex:0 0 auto; min-height:52px; padding:10px 16px; border-radius:14px; border:2px solid #14532d; background:#f0fdf4; color:#14532d; font-size:15.5px; font-weight:800; cursor:pointer; }
@@ -2465,6 +2469,17 @@
             <button type="button" class="news-kind-btn active" data-news-kind="all" aria-pressed="true">전체</button>
             <button type="button" class="news-kind-btn" data-news-kind="detected" aria-pressed="false">🔴 확진·발생</button>
             <button type="button" class="news-kind-btn" data-news-kind="watch" aria-pressed="false">🟡 예방·차단</button>
+          </div>
+          <div class="news-date-row" role="group" aria-label="소식 날짜 필터">
+            <button type="button" class="news-date-btn active" data-news-date="all" aria-pressed="true">📅 전체 날짜</button>
+            <button type="button" class="news-date-btn" data-news-date="today" aria-pressed="false">오늘</button>
+            <button type="button" class="news-date-btn" data-news-date="yesterday" aria-pressed="false">어제</button>
+            <button type="button" class="news-date-btn" data-news-date="7d" aria-pressed="false">최근 7일</button>
+            <button type="button" class="news-date-btn" data-news-date="30d" aria-pressed="false">최근 30일</button>
+          </div>
+          <div class="news-date-pick-row">
+            <label class="news-date-pick-label" for="news-date-input">날짜 직접 선택</label>
+            <input type="date" id="news-date-input" class="news-date-input" aria-label="소식 날짜 직접 선택" />
           </div>
           <div class="news-region-row">
             <select id="news-region" class="news-region-select" aria-label="지역 필터">
@@ -4052,8 +4067,20 @@
     }
 
     // 최신 바이러스 소식 검색·필터
-    let newsQuery = '', newsKind = 'all', newsRegion = '';
-    function newsFilterActive() { return Boolean(newsQuery || newsKind !== 'all' || newsRegion); }
+    let newsQuery = '', newsKind = 'all', newsRegion = '', newsDate = 'all', newsDatePick = '';
+    function newsFilterActive() { return Boolean(newsQuery || newsKind !== 'all' || newsRegion || newsDate !== 'all' || newsDatePick); }
+    function newsDateMatches(date) {
+      if (newsDatePick) return date === newsDatePick;
+      if (newsDate === 'all') return true;
+      if (!date) return false;
+      const kstToday = new Date(Date.now() + 9 * 3600 * 1000);
+      const dateStr = (dt) => dt.toISOString().slice(0, 10);
+      if (newsDate === 'today') return date === dateStr(kstToday);
+      if (newsDate === 'yesterday') return date === dateStr(new Date(kstToday.getTime() - 86400000));
+      if (newsDate === '7d') return date >= dateStr(new Date(kstToday.getTime() - 6 * 86400000));
+      if (newsDate === '30d') return date >= dateStr(new Date(kstToday.getTime() - 29 * 86400000));
+      return true;
+    }
     function populateNewsRegions() {
       const sel = document.getElementById('news-region');
       if (!sel) return;
@@ -4070,6 +4097,7 @@
     function filteredOutbreakNews() {
       const tokens = newsQuery.toLowerCase().split(/\s+/).filter(Boolean);
       return outbreakNews.filter((n) => {
+        if (!newsDateMatches(n.date || '')) return false;
         if (newsKind !== 'all' && n.kind !== newsKind) return false;
         const places = [...(n.regions || []), ...(n.provinces || [])];
         if (newsRegion && !places.includes(newsRegion)) return false;
@@ -4123,13 +4151,38 @@
           applyNewsFilter();
         });
       });
+      const dateInput = document.getElementById('news-date-input');
+      const syncDateButtons = () => {
+        document.querySelectorAll('[data-news-date]').forEach((b) => {
+          const on = !newsDatePick && b.dataset.newsDate === newsDate;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      };
+      document.querySelectorAll('[data-news-date]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          newsDate = btn.dataset.newsDate;
+          newsDatePick = '';
+          if (dateInput) dateInput.value = '';
+          syncDateButtons();
+          applyNewsFilter();
+        });
+      });
+      if (dateInput) dateInput.addEventListener('change', () => {
+        newsDatePick = dateInput.value || '';
+        if (newsDatePick) newsDate = 'all';
+        syncDateButtons();
+        applyNewsFilter();
+      });
       const region = document.getElementById('news-region');
       if (region) region.addEventListener('change', () => { newsRegion = region.value; applyNewsFilter(); });
       const reset = document.getElementById('news-reset');
       if (reset) reset.addEventListener('click', () => {
-        newsQuery = ''; newsKind = 'all'; newsRegion = '';
+        newsQuery = ''; newsKind = 'all'; newsRegion = ''; newsDate = 'all'; newsDatePick = '';
         if (search) search.value = '';
         if (region) region.value = '';
+        if (dateInput) dateInput.value = '';
+        syncDateButtons();
         document.querySelectorAll('[data-news-kind]').forEach((b) => {
           const on = b.dataset.newsKind === 'all';
           b.classList.toggle('active', on);
