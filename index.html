@@ -237,14 +237,26 @@
     }
 
     /* Map & Timeline */
+    .map-wrap { position: relative; margin-bottom: 14px; }
     #outbreak-map {
       width: 100%;
       height: 420px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
       z-index: 1;
     }
+    /* 고정 상태에서는 손가락 스크롤이 페이지로 그대로 넘어가게 */
+    #outbreak-map.map-locked, #outbreak-map.map-locked .leaflet-pane { touch-action: pan-y !important; }
+    .map-move-btn {
+      position: absolute; top: 10px; right: 10px; z-index: 700;
+      min-height: 44px; padding: 10px 16px;
+      background: rgba(20, 83, 45, .94); color: #fff;
+      border: 2px solid rgba(255,255,255,.85); border-radius: 999px;
+      font-size: 15px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    }
+    .map-move-btn.unlocked { background: rgba(154, 52, 18, .95); }
+    .map-move-btn:active { transform: scale(.97); }
 
     .timeline-box {
       background: #f9fbfa;
@@ -2573,7 +2585,10 @@
 
       <div class="map-label-toggle"><button type="button" id="map-region-label-btn" onclick="toggleMapRegionLabels()">🏷️ 지역명 보이기</button><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">📰 소식 카드 숨기기</button></div>
       <div class="map-news-card" id="map-news-card" role="status" aria-live="polite"></div>
-      <div id="outbreak-map"></div>
+      <div class="map-wrap">
+        <div id="outbreak-map" class="map-locked"></div>
+        <button type="button" class="map-move-btn" id="map-move-btn" onclick="toggleMapMove()" aria-pressed="false">✋ 지도 움직이기</button>
+      </div>
 
       <div class="timeline-box">
         <div class="timeline-controls">
@@ -3997,15 +4012,45 @@
     ];
 
     const koreaBounds = L.latLngBounds([33.0, 124.5], [38.9, 131.9]);
+    // 처음에는 지도를 고정해 페이지 스크롤이 지도에 걸리지 않게 한다.
+    // "지도 움직이기" 버튼을 눌렀을 때만 드래그/줌을 켠다. 동그라미 탭은 고정 상태에서도 동작한다.
     const map = L.map('outbreak-map', {
+      dragging: false,
+      touchZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
       scrollWheelZoom: false,
-      zoomControl: true,
+      zoomControl: false,
       zoomSnap: 0.25,
       minZoom: 6,
       maxZoom: 15,
       maxBounds: koreaBounds,
       maxBoundsViscosity: 1.0
     }).setView([36.3, 127.9], 6.5);
+    let mapMoveOn = false;
+    window.toggleMapMove = function () {
+      mapMoveOn = !mapMoveOn;
+      const btn = document.getElementById('map-move-btn');
+      const container = map.getContainer();
+      if (mapMoveOn) {
+        map.dragging.enable();
+        map.touchZoom.enable();
+        map.doubleClickZoom.enable();
+        map.scrollWheelZoom.enable();
+        map.zoomControl.addTo(map);
+        container.classList.remove('map-locked');
+        if (btn) { btn.textContent = '🔒 지도 고정하기'; btn.classList.add('unlocked'); btn.setAttribute('aria-pressed', 'true'); }
+      } else {
+        map.dragging.disable();
+        map.touchZoom.disable();
+        map.doubleClickZoom.disable();
+        map.scrollWheelZoom.disable();
+        map.zoomControl.remove();
+        container.classList.add('map-locked');
+        if (btn) { btn.textContent = '✋ 지도 움직이기'; btn.classList.remove('unlocked'); btn.setAttribute('aria-pressed', 'false'); }
+      }
+    };
     // 한국 전체가 여백 있게 보이도록 맞춘다.
     // 방역 탭이 숨겨진 상태에서는 크기가 0이라, 처음 보일 때 한 번만 맞춘다.
     let outbreakMapFitted = false;
