@@ -93,18 +93,25 @@ def extract_weight(r: dict):
     return 0.0
 
 
-# katSale 등급: grd_nm(등급명) / grd_cd(등급코드)
-# 표준 등급 코드표: 10='.'(등급없음), 11='특', 12='상', 13='보통', 14='4등'
-GRADE_CODE_NAMES = {"10": "기타", "11": "특", "12": "상", "13": "보통", "14": "4등"}
+# katSale 실제 등급명: 특/상/중/하/5등/등외/기타/6등/7등/8등 등.
+# 화면·장부는 특/상/중/하로 통일하므로, 하 아래 등급과 옛 표기는 하로 합쳐 저장한다.
+GRADE_CODE_NAMES = {"10": "하", "11": "특", "12": "상", "13": "중", "14": "하"}
+GRADE_NAME_ALIASES = {
+    "특": "특",
+    "상": "상", "1등급": "상",
+    "중": "중", "보통": "중", "2등급": "중",
+    "하": "하", "4등": "하", "3등급": "하", "5등": "하", "6등": "하",
+    "7등": "하", "8등": "하", "등외": "하", "기타": "하", "무등급": "하",
+}
 
 
 def extract_grade(r: dict):
     for key in ("grd_nm", "grade_nm", "grd_name"):
         name = str(r.get(key) or "").strip()
         if name and name != ".":
-            return name
+            return GRADE_NAME_ALIASES.get(name, "하")
     code = str(r.get("grd_cd") or r.get("grade_cd") or "").strip()
-    return GRADE_CODE_NAMES.get(code, "기타")
+    return GRADE_CODE_NAMES.get(code, "하")
 
 
 def fetch_market_trades(date_str: str, market_code: str):
