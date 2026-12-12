@@ -93,6 +93,20 @@ def extract_weight(r: dict):
     return 0.0
 
 
+# katSale 등급: grd_nm(등급명) / grd_cd(등급코드)
+# 표준 등급 코드표: 10='.'(등급없음), 11='특', 12='상', 13='보통', 14='4등'
+GRADE_CODE_NAMES = {"10": "기타", "11": "특", "12": "상", "13": "보통", "14": "4등"}
+
+
+def extract_grade(r: dict):
+    for key in ("grd_nm", "grade_nm", "grd_name"):
+        name = str(r.get(key) or "").strip()
+        if name and name != ".":
+            return name
+    code = str(r.get("grd_cd") or r.get("grade_cd") or "").strip()
+    return GRADE_CODE_NAMES.get(code, "기타")
+
+
 def fetch_market_trades(date_str: str, market_code: str):
     params = {
         "serviceKey": API_KEY,
@@ -147,8 +161,8 @@ def summarize_records(records):
             western_records.append(item)
 
     def summarize_group(recs):
-        avg_5kg, max_5kg = [], []
-        avg_10kg, max_10kg = [], []
+        buckets = {"5kg": ([], []), "10kg": ([], [])}
+        grade_buckets = {"5kg": {}, "10kg": {}}
 
         for r in recs:
             price = extract_price(r)
@@ -158,11 +172,17 @@ def summarize_records(records):
                 continue
 
             if 4.5 <= qty <= 5.5:
-                avg_5kg.append(price)
-                max_5kg.append(high)
+                wkey = "5kg"
             elif 9.5 <= qty <= 10.5:
-                avg_10kg.append(price)
-                max_10kg.append(high)
+                wkey = "10kg"
+            else:
+                continue
+            buckets[wkey][0].append(price)
+            buckets[wkey][1].append(high)
+            grade = extract_grade(r)
+            g = grade_buckets[wkey].setdefault(grade, ([], []))
+            g[0].append(price)
+            g[1].append(high)
 
         def calc(avgs, highs):
             if not avgs:
@@ -174,7 +194,16 @@ def summarize_records(records):
                 "count": len(avgs),
             }
 
-        return {"5kg": calc(avg_5kg, max_5kg), "10kg": calc(avg_10kg, max_10kg)}
+        result = {}
+        for wkey in ("5kg", "10kg"):
+            entry = calc(*buckets[wkey])
+            # 등급별 평균가 (장부 자동채우기용). 기존 avg/min/max/count는 그대로 유지.
+            entry["grades"] = {
+                grade: calc(*vals)
+                for grade, vals in sorted(grade_buckets[wkey].items())
+            }
+            result[wkey] = entry
+        return result
 
     return {
         "eastern": summarize_group(eastern_records),
@@ -194,7 +223,8 @@ def build_markets_snapshot(date_str: str, cached_garak=None):
 
         if items:
             has_any_item = True
-        print(f"[{date_str}] {name}({code}): {len(items)} items")
+        grades_seen = sorted({extract_grade(it) for it in items})
+        print(f"[{date_str}] {name}({code}): {len(items)} items, grades={grades_seen}")
 
         by_corp = {}
         for item in items:
@@ -275,11 +305,28 @@ def main():
         history = upsert_history(history, target_date, markets_data)
         existing_dates.add(target_date)
 
+    # 등급 정보가 없는 과거 history는 회당 제한을 두고 다시 수집해 등급별 가격을 채운다
+    def entry_has_grades(entry):
+        for market in (entry.get("markets") or {}).values():
+            for corp in (market.get("corps") or {}).values():
+                for variety in ("eastern", "western"):
+                    if (corp.get(variety, {}).get("5kg", {}) or {}).get("grades"):
+                        return True
+        return False
+
+    grade_refetch_left = int(os.environ.get("GRADE_REFETCH_PER_RUN", "30"))
+    dates_without_grades = {
+        h["trade_date"] for h in history if not entry_has_grades(h)
+    }
+
     # 최근 180일(약 6개월) 중 아직 history에 없는 거래일 백필
     for delta in range(1, BACKFILL_DAYS + 1):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
         if d in existing_dates:
-            continue
+            if d in dates_without_grades and grade_refetch_left > 0:
+                grade_refetch_left -= 1
+            else:
+                continue
         garak_sample = fetch_market_trades(d, "110001")
         if not garak_sample:
             continue

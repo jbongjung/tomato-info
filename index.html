@@ -2301,6 +2301,12 @@
             <span><span class="legend-dot" style="background:#3730a3;"></span>완숙토마토 5kg</span>
           </div>
         </div>
+        <div class="chart-tabs" id="price-grade-tabs" style="margin-bottom:10px;" aria-label="등급 선택">
+          <button type="button" class="chart-tab active" onclick="setPriceChartGrade('all', this)">전체 평균</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('특', this)">특</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('상', this)">1등급 (상)</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('보통', this)">2등급 (보통)</button>
+        </div>
         <div class="chart-tabs" id="price-season-tabs" style="display:none; margin-bottom:10px;" aria-label="계절 선택">
           <button type="button" class="chart-tab active" onclick="setPriceChartSeason('all', this)">전체</button>
           <button type="button" class="chart-tab" onclick="setPriceChartSeason('spring', this)">봄 (3-5월)</button>
@@ -2658,6 +2664,7 @@
           </div>
           <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
         </div>
+        <div class="ledger-form-help" id="fill-price-note" aria-live="polite"></div>
       </form>
 
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
@@ -2818,9 +2825,25 @@
       }
     }
 
-    const PRICE_HIST_KEY = 'tomato_price_history_v2';
+    const PRICE_HIST_KEY = 'tomato_price_history_v3';
     let currentPriceChartPeriod = 'daily';
     let currentPriceChartSeason = 'all';
+    let currentPriceChartGrade = 'all';
+    const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '1등급 (상)', '보통': '2등급 (보통)' };
+
+    function setPriceChartGrade(grade, btnEl) {
+      currentPriceChartGrade = grade;
+      document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPrices();
+    }
+
+    function gradeAvgMap(varietyObj) {
+      const grades = varietyObj?.['5kg']?.grades || {};
+      const out = {};
+      Object.keys(grades).forEach((g) => { out[g] = Number(grades[g]?.avg) || 0; });
+      return out;
+    }
     const PRICE_SEASON_LABELS = { all: '전체', spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
 
     function setPriceChartPeriod(period, btnEl) {
@@ -2887,7 +2910,9 @@
               hist[id] = hist[id] || {};
               hist[id][d] = {
                 e5: Number(corps[cKey]?.eastern?.['5kg']?.avg) || 0,
-                w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0
+                w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0,
+                eg: gradeAvgMap(corps[cKey]?.eastern),
+                wg: gradeAvgMap(corps[cKey]?.western)
               };
             });
           });
@@ -2902,7 +2927,9 @@
           hist[id] = hist[id] || {};
           hist[id][tradeDate] = {
             e5: Number(corps[cKey]?.eastern?.['5kg']?.avg) || 0,
-            w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0
+            w5: Number(corps[cKey]?.western?.['5kg']?.avg) || 0,
+            eg: gradeAvgMap(corps[cKey]?.eastern),
+            wg: gradeAvgMap(corps[cKey]?.western)
           };
           // Keep up to ~10 years in browser fallback so quarterly/yearly can aggregate
           const sortedDates = Object.keys(hist[id]).sort();
@@ -2931,9 +2958,18 @@
       if (!seriesMap[curDate]) {
         seriesMap[curDate] = {
           e5: Number(selected.eastern?.['5kg']?.avg) || 0,
-          w5: Number(selected.western?.['5kg']?.avg) || 0
+          w5: Number(selected.western?.['5kg']?.avg) || 0,
+          eg: gradeAvgMap(selected.eastern),
+          wg: gradeAvgMap(selected.western)
         };
       }
+      const grade = currentPriceChartGrade;
+      const eValOf = (d) => grade === 'all'
+        ? Number(seriesMap[d]?.e5) || 0
+        : Number(seriesMap[d]?.eg?.[grade]) || 0;
+      const wValOf = (d) => grade === 'all'
+        ? Number(seriesMap[d]?.w5) || 0
+        : Number(seriesMap[d]?.wg?.[grade]) || 0;
 
       const allDates = Object.keys(seriesMap).sort();
 
@@ -2942,10 +2978,10 @@
         return picked.map((d) => ({
           key: d,
           label: d.length >= 10 ? d.slice(5) : d,
-          e5: Number(seriesMap[d]?.e5) || 0,
-          w5: Number(seriesMap[d]?.w5) || 0,
-          eCnt: Number(seriesMap[d]?.e5) > 0 ? 1 : 0,
-          wCnt: Number(seriesMap[d]?.w5) > 0 ? 1 : 0,
+          e5: eValOf(d),
+          w5: wValOf(d),
+          eCnt: eValOf(d) > 0 ? 1 : 0,
+          wCnt: wValOf(d) > 0 ? 1 : 0,
           days: 1
         }));
       }
@@ -2974,8 +3010,8 @@
           buckets[bucketKey] = { key: bucketKey, label: bucketLabel || bucketKey, eSum: 0, eCnt: 0, wSum: 0, wCnt: 0, days: 0 };
         }
         buckets[bucketKey].days += 1;
-        const eVal = Number(seriesMap[d]?.e5) || 0;
-        const wVal = Number(seriesMap[d]?.w5) || 0;
+        const eVal = eValOf(d);
+        const wVal = wValOf(d);
         if (eVal > 0) {
           buckets[bucketKey].eSum += eVal;
           buckets[bucketKey].eCnt += 1;
@@ -2991,7 +3027,7 @@
       // skip any month that could overlap the daily series to avoid
       // double-counting: include months before the earliest daily month,
       // plus that month only if coverage ends at/before the earliest date.
-      if ((period === 'quarterly' || period === 'yearly') && priceAggregates?.markets) {
+      if (grade === 'all' && (period === 'quarterly' || period === 'yearly') && priceAggregates?.markets) {
         const months = priceAggregates.markets[mCode]?.corps?.[cName]?.months || {};
         const earliestDaily = allDates[0] || '';
         const earliestMonth = earliestDaily.slice(0, 7);
@@ -3076,6 +3112,15 @@
           const counts = points.map((p) => `${p.label} ${p.days}거래일`).join(' · ');
           const seasonNote = currentPriceChartSeason === 'winter' ? ' 겨울은 12월이 속한 해로 묶습니다.' : '';
           noteEl.textContent = `${seasonLabel} 기간의 연도별 평균 가격입니다. 거래일 수: ${counts}.${seasonNote} 아직 다 채워지지 않은 해는 일부 기간만 반영됩니다.`;
+        }
+      }
+
+      if (currentPriceChartGrade !== 'all') {
+        const gLabel = PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade;
+        titleEl.textContent = titleEl.textContent.replace('평균 가격', `${gLabel} 평균 가격`);
+        noteEl.textContent += ` 등급별 가격은 새로 모으기 시작해서, 과거 구간은 비어 있을 수 있습니다. 비어 있는 구간은 조금씩 채워집니다.`;
+        if (!points.some((p) => p.e5 > 0 || p.w5 > 0)) {
+          noteEl.textContent = `${gLabel} 등급 가격 기록이 아직 없습니다. 다음 시세 갱신부터 등급별로 쌓입니다.`;
         }
       }
 
@@ -3851,17 +3896,44 @@
 
       const vKey = document.getElementById('l-variety').value === '동양계' ? 'eastern' : 'western';
       const wKey = document.getElementById('l-weight').value;
-      const avgPrice = selected[vKey]?.[wKey]?.avg;
+      const bucket = selected[vKey]?.[wKey];
+      const avgPrice = bucket?.avg;
+      const grades = bucket?.grades || {};
+      // 장부 등급 → 도매시장 등급 표기 (특/상/보통 체계)
+      const GRADE_CANDIDATES = {
+        '특': ['특'],
+        '1등급': ['1등급', '상'],
+        '2등급': ['2등급', '보통', '중'],
+        '상': ['상', '1등급'],
+        '중': ['중', '보통', '2등급'],
+        '기타': ['기타', '4등']
+      };
 
-      if (avgPrice) {
-        const firstPrice = document.querySelector('#grade-rows .grade-row .g-price');
-        if (firstPrice) firstPrice.value = avgPrice;
-        updateLedgerEntrySummary();
-        if (!document.getElementById('l-memo').value) {
-          document.getElementById('l-memo').value = `${priceData.markets[mCode].name} ${cName}`;
-        }
-      } else {
+      if (!avgPrice && !Object.keys(grades).length) {
         alert('선택한 품종/규격의 당일 거래 시세가 없습니다.');
+        return;
+      }
+      const notes = [];
+      document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
+        const grade = row.querySelector('.g-grade').value;
+        const priceInput = row.querySelector('.g-price');
+        const candidates = GRADE_CANDIDATES[grade] || [grade];
+        const hit = candidates.find((c) => grades[c]?.avg);
+        if (hit) {
+          priceInput.value = grades[hit].avg;
+          notes.push(`${grade} ${grades[hit].avg.toLocaleString()}원 (${hit} 등급 평균)`);
+        } else if (avgPrice) {
+          priceInput.value = avgPrice;
+          notes.push(`${grade} ${avgPrice.toLocaleString()}원 (등급 시세 없어 전체 평균)`);
+        }
+      });
+      updateLedgerEntrySummary();
+      if (!document.getElementById('l-memo').value) {
+        document.getElementById('l-memo').value = `${priceData.markets[mCode].name} ${cName}`;
+      }
+      const noteEl = document.getElementById('fill-price-note');
+      if (noteEl) {
+        noteEl.textContent = `현재 시세(${priceData.trade_date} 정산)로 채웠어요: ` + notes.join(' · ');
       }
     }
 
