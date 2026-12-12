@@ -613,6 +613,21 @@
       width: 100%; min-height: 54px; border: 2px dashed #7fae74; border-radius: 14px;
       background: #eaf5e6; color: #2f6b35; font-size: 17px; font-weight: 800; cursor: pointer;
     }
+    .expense-rows-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+    .expense-row {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end;
+      background: #ffffff; border: 1px solid #ead2bd; border-radius: 14px; padding: 12px;
+    }
+    .expense-row .form-field input, .expense-row .form-field select { min-height: 52px; font-size: 17px; }
+    .expense-row .expense-memo-field { grid-column: 1 / -1; }
+    .expense-row-total { grid-column: 1 / -1; font-size: 15px; font-weight: 700; color: var(--muted); }
+    .expense-row-total strong { color: #b91c1c; font-size: 17px; }
+    #expense-submit-btn { min-height: 58px; font-size: 18px; padding: 12px 24px; border-radius: 12px; }
+    #expense-submit-btn:disabled { opacity: .6; cursor: wait; }
+    @media (max-width: 680px) {
+      .expense-row { grid-template-columns: 1fr 1fr; }
+      .expense-row .grade-remove-btn { grid-column: 2 / 3; justify-self: end; }
+    }
     .ledger-price-fill { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
     .ledger-fill-btn {
       width: 100%; min-height: 58px; border: none; border-radius: 14px;
@@ -2055,10 +2070,10 @@
     }
 
     /* Ledger statistics */
-    .ledger-subtabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:6px; margin-bottom:16px;
+    .ledger-subtabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; margin-bottom:16px;
       background:rgba(197,34,24,.10); border:1px solid rgba(197,34,24,.18); border-radius:18px; }
     .ledger-subtabs button { min-height:56px; border:0; border-radius:13px; cursor:pointer; background:transparent;
-      color:var(--muted); font-size:17px; font-weight:900; font-family:inherit; padding:8px 2px;
+      color:var(--muted); font-size:15.5px; font-weight:900; font-family:inherit; padding:8px 1px; overflow-wrap:anywhere;
       transition:background-color .2s ease, color .2s ease, transform .15s ease; }
     .ledger-subtabs button:active { transform:scale(.97); }
     .ledger-subtabs button.active { background:var(--primary); color:#fff; box-shadow:0 6px 16px rgba(120,53,15,.18); }
@@ -3256,7 +3271,8 @@
 
       <div class="ledger-subtabs" role="group" aria-label="장부 화면 선택">
         <button type="button" class="active" data-ledger-tab="summary" aria-pressed="true" onclick="setLedgerSubTab('summary')">요약</button>
-        <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">기록 입력</button>
+        <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">출하 입력</button>
+        <button type="button" data-ledger-tab="expense" aria-pressed="false" onclick="setLedgerSubTab('expense')">경비 입력</button>
         <button type="button" data-ledger-tab="records" aria-pressed="false" onclick="setLedgerSubTab('records')">기록 보기</button>
       </div>
       <div class="ledger-saved-banner" id="ledger-saved-banner" role="status" aria-live="polite" hidden></div>
@@ -3285,7 +3301,7 @@
           <div class="kpi-card highlight">
             <div class="kpi-label">총 경비</div>
             <div class="kpi-value" id="stat-expense">0원</div>
-            <div class="kpi-sub">수수료·운송·박스</div>
+            <div class="kpi-sub">출하 경비 + 경비 기록</div>
           </div>
           <div class="kpi-card safe">
             <div class="kpi-label">순수익</div>
@@ -3327,6 +3343,12 @@
           <div id="ledger-place-table"></div>
         </div>
 
+        <div class="ledger-stats-box" id="ledger-expense-box">
+          <div class="ledger-stats-title">항목별 경비 요약</div>
+          <div class="ledger-stats-sub">선택한 기간 기준이에요. 출하 입력에 적은 경비와 경비 입력 탭 기록을 합쳤어요.</div>
+          <div id="ledger-expense-table"></div>
+        </div>
+
         <div class="ledger-stats-box">
           <div class="ledger-stats-title">한눈에 보는 기록</div>
           <div id="ledger-insights"></div>
@@ -3337,7 +3359,7 @@
       <div class="ledger-panel" data-ledger-panel="input" hidden>
       <form class="ledger-form" id="ledger-form" onsubmit="submitLedger(event)">
         <div class="ledger-form-title">오늘 출하 한 번에 기록하기</div>
-        <div class="ledger-form-help">등급마다 상자 수와 단가만 적어 주세요. 없는 등급은 비워 두면 되고, 경비는 아래에 한 번만 적으면 됩니다.</div>
+        <div class="ledger-form-help">등급마다 상자 수와 단가만 적어 주세요. 없는 등급은 비워 두면 됩니다. 난방·전기·양액 같은 농사 경비는 경비 입력 탭에 따로 적어 주세요.</div>
         <div class="form-field">
           <label for="l-date">출하 날짜</label>
           <input type="date" id="l-date" required />
@@ -3385,7 +3407,7 @@
         </div>
 
         <div class="form-field span-2">
-          <label for="l-expense">경비 합계 (원) — 운송·박스·수수료, 한 번만 적어 주세요</label>
+          <label for="l-expense">출하 경비 합계 (원) — 운송·박스·수수료만, 경비 탭에 적은 건 또 적지 마세요</label>
           <input type="number" id="l-expense" min="0" value="0" placeholder="예: 50000" oninput="updateLedgerEntrySummary()" />
         </div>
         <div class="ledger-entry-summary" id="ledger-entry-summary" aria-live="polite"></div>
@@ -3395,6 +3417,30 @@
             <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">엑셀 파일로 저장</button>
           </div>
           <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
+        </div>
+      </form>
+      </div>
+
+      <div class="ledger-panel" data-ledger-panel="expense" hidden>
+      <form class="ledger-form" id="expense-form" onsubmit="submitExpenses(event)">
+        <div class="ledger-form-title">경비 기록하기</div>
+        <div class="ledger-form-help">난방·전기·양액·인건비처럼 출하와 상관없이 드는 농사 경비를 항목별로 적어 주세요. 행을 추가해 여러 경비를 한 번에 저장할 수 있고, 요약 순수익에 자동으로 반영돼요.</div>
+        <div class="form-field span-2">
+          <label for="e-date">경비 날짜</label>
+          <input type="date" id="e-date" required />
+        </div>
+        <div class="expense-rows-wrap">
+          <div class="grade-rows-head">
+            <strong>경비 항목 · 금액</strong>
+            <span>금액을 적은 행만 저장돼요</span>
+          </div>
+          <div id="expense-rows"></div>
+          <button type="button" class="grade-add-btn" onclick="addExpenseRow('', true)">＋ 경비 행 추가하기</button>
+        </div>
+        <div class="ledger-entry-summary" id="expense-entry-summary" aria-live="polite"></div>
+        <div class="ledger-actions">
+          <span></span>
+          <button type="submit" class="btn-primary" id="expense-submit-btn">경비 한 번에 저장</button>
         </div>
       </form>
       </div>
@@ -3411,7 +3457,7 @@
           <button type="button" class="ledger-range-tab" data-range="quarter" aria-pressed="false" onclick="setLedgerRange('quarter')">최근 3개월</button>
         </div>
         <input type="search" class="ledger-search-input" id="ledger-search-input"
-               placeholder="품종·규격·출하처로 찾기 (예: 찰토마토, 반여)"
+               placeholder="품종·출하처·경비 항목으로 찾기 (예: 찰토마토, 난방)"
                aria-label="장부 기록 검색" oninput="setLedgerQuery(this.value)" />
         <div class="ledger-date-range">
           <div class="ledger-date-field">
@@ -5020,6 +5066,22 @@
     const lDateInput = document.getElementById('l-date');
     const todayStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     lDateInput.value = todayStr;
+    const eDateInput = document.getElementById('e-date');
+    if (eDateInput) eDateInput.value = todayStr;
+
+    /* 경비 기록은 기존 시트 구조를 깨지 않게 같은 행 형식으로 저장한다.
+       품종='경비', 규격=경비 항목, 상자·단가=0, 경비=금액.
+       출하 입력의 경비 합계와 경비 탭 기록은 서로 다른 행이라 중복 계산되지 않는다. */
+    const EXPENSE_CATEGORIES = ['난방·유류', '전기', '양액·비료', '종묘', '농약·소독제',
+      '포장·박스', '운송', '인건비', '시설 수리', '기타'];
+    function isExpenseRow(r) {
+      return !!r && (r.variety === '경비' || String(r.id || '').startsWith('exp_'));
+    }
+    function expenseCategory(r) {
+      return EXPENSE_CATEGORIES.includes(r.weight) ? r.weight : (r.weight || '기타');
+    }
+    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r)); }
+    function expenseRowsAll() { return ledgerRows.filter(isExpenseRow); }
 
     // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
     const bDateEarly = document.getElementById('briefing-date');
@@ -5139,6 +5201,168 @@
         form.addEventListener('change', updateLedgerEntrySummary);
       }
       updateLedgerEntrySummary();
+    }
+
+    /* ===== 경비 입력 (행 추가, 한 번에 저장) ===== */
+    function addExpenseRow(category, focusAmount) {
+      const wrap = document.getElementById('expense-rows');
+      if (!wrap) return null;
+      const row = document.createElement('div');
+      row.className = 'expense-row';
+      const options = EXPENSE_CATEGORIES.map((c) =>
+        '<option value="' + c + '"' + (c === category ? ' selected' : '') + '>' + c + '</option>').join('');
+      row.innerHTML =
+        '<div class="form-field"><label>경비 항목</label>' +
+          '<select class="e-category" aria-label="경비 항목 선택">' + options + '</select></div>' +
+        '<div class="form-field"><label>금액 (원)</label>' +
+          '<input type="number" class="e-amount" min="0" inputmode="numeric" placeholder="예: 120000" aria-label="경비 금액" /></div>' +
+        '<button type="button" class="grade-remove-btn" onclick="removeExpenseRow(this)">빼기</button>' +
+        '<div class="form-field expense-memo-field"><label>메모 (선택)</label>' +
+          '<input type="text" class="e-memo" placeholder="예: 등유 200L, 12월 전기요금" aria-label="경비 메모" /></div>' +
+        '<div class="expense-row-total"></div>';
+      wrap.appendChild(row);
+      updateExpenseEntrySummary();
+      if (focusAmount) row.querySelector('.e-amount').focus();
+      return row;
+    }
+
+    function removeExpenseRow(btn) {
+      const wrap = document.getElementById('expense-rows');
+      const row = btn.closest('.expense-row');
+      if (!row) return;
+      if (wrap.querySelectorAll('.expense-row').length <= 1) {
+        row.querySelector('.e-amount').value = '';
+        row.querySelector('.e-memo').value = '';
+      } else {
+        row.remove();
+      }
+      updateExpenseEntrySummary();
+    }
+
+    function collectExpenseRows() {
+      const rows = [];
+      document.querySelectorAll('#expense-rows .expense-row').forEach((el) => {
+        const amount = Number(el.querySelector('.e-amount').value) || 0;
+        if (amount <= 0) return; // 비워 둔 행은 저장하지 않음
+        rows.push({
+          el,
+          category: el.querySelector('.e-category').value,
+          amount,
+          memo: el.querySelector('.e-memo').value.trim()
+        });
+      });
+      return rows;
+    }
+
+    function updateExpenseEntrySummary() {
+      const rows = collectExpenseRows();
+      document.querySelectorAll('#expense-rows .expense-row').forEach((el) => {
+        const amount = Number(el.querySelector('.e-amount').value) || 0;
+        const totalEl = el.querySelector('.expense-row-total');
+        if (totalEl) {
+          totalEl.innerHTML = amount > 0
+            ? el.querySelector('.e-category').value + ' <strong>' + amount.toLocaleString() + '원</strong>'
+            : '';
+        }
+      });
+      const total = rows.reduce((sum, r) => sum + r.amount, 0);
+      const el = document.getElementById('expense-entry-summary');
+      if (el) {
+        el.innerHTML =
+          '<div class="sum-item"><div class="sum-label">저장할 경비</div><div class="sum-value">' + rows.length + '건</div></div>' +
+          '<div class="sum-item"><div class="sum-label">경비 합계</div><div class="sum-value">' + total.toLocaleString() + '원</div></div>';
+      }
+      return { rows, total };
+    }
+
+    function initExpenseRows() {
+      const wrap = document.getElementById('expense-rows');
+      if (!wrap || wrap.children.length) return;
+      ['난방·유류', '전기', '양액·비료'].forEach((c) => addExpenseRow(c));
+      const form = document.getElementById('expense-form');
+      if (form) {
+        form.addEventListener('input', updateExpenseEntrySummary);
+        form.addEventListener('change', updateExpenseEntrySummary);
+      }
+      updateExpenseEntrySummary();
+    }
+
+    async function submitExpenses(e) {
+      e.preventDefault();
+      if (!isSheetConfigured()) {
+        alert('먼저 index.html의 SHEET_API_URL에 구글 Apps Script 웹 앱 URL을 입력해 주세요.');
+        return;
+      }
+      const date = document.getElementById('e-date').value;
+      if (!date) { alert('경비 날짜를 골라 주세요.'); return; }
+      const { rows, total } = updateExpenseEntrySummary();
+      if (!rows.length) {
+        alert('저장할 경비가 없어요. 경비 행에 금액을 적어 주세요.');
+        const first = document.querySelector('#expense-rows .e-amount');
+        if (first) first.focus();
+        return;
+      }
+      const lines = rows.map((r) =>
+        '· ' + r.category + ' ' + r.amount.toLocaleString() + '원' + (r.memo ? ' (' + r.memo + ')' : ''));
+      if (!confirm(date + ' 경비를 저장할까요?\n\n' + lines.join('\n') +
+        '\n\n합계 ' + total.toLocaleString() + '원')) return;
+
+      const btn = document.getElementById('expense-submit-btn');
+      btn.disabled = true;
+      const saved = [];
+      try {
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          btn.textContent = '저장 중... (' + (i + 1) + '/' + rows.length + ')';
+          const payload = {
+            action: 'add',
+            id: 'exp_' + Date.now() + '_' + i,
+            date,
+            variety: '경비',
+            weight: r.category,
+            grade: '',
+            boxes: 0,
+            price: 0,
+            expense: r.amount,
+            memo: r.memo
+          };
+          const res = await fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          saved.push(r);
+        }
+        rows.forEach((r) => {
+          r.el.querySelector('.e-amount').value = '';
+          r.el.querySelector('.e-memo').value = '';
+        });
+        updateExpenseEntrySummary();
+        await loadLedger();
+        const savedMsg = '✅ ' + date + ' 경비 ' + rows.length + '건(합계 ' +
+          total.toLocaleString() + '원) 저장 완료';
+        const banner = document.getElementById('ledger-saved-banner');
+        if (banner) { banner.textContent = savedMsg; banner.hidden = false; }
+        setLedgerSubTab('records', true);
+        const section = document.getElementById('ledger-section');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        if (saved.length) {
+          saved.forEach((r) => r.el.remove());
+          if (!document.querySelector('#expense-rows .expense-row')) addExpenseRow('기타');
+          updateExpenseEntrySummary();
+          await loadLedger();
+          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((r) => r.category).join(', ') +
+            '\n아직 저장 안 됨: ' + rows.slice(saved.length).map((r) => r.category).join(', ') +
+            '\n\n남은 경비는 화면에 그대로 두었으니, 인터넷을 확인하고 다시 저장 버튼을 눌러 주세요. 이미 저장된 경비는 빼 두어서 중복되지 않아요.');
+        } else {
+          alert('저장 중 오류가 발생했어요. 아직 아무것도 저장되지 않았으니, 인터넷을 확인하고 다시 눌러 주세요.');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '경비 한 번에 저장';
+      }
     }
 
     function fillCurrentPrice(useQuote = false) {
@@ -5306,20 +5530,22 @@
         const d = new Date(Number(curYear), Number(todayStr.slice(5, 7)) - 3, 1);
         fromMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
       }
-      const rows = ledgerRows.filter((r) => {
+      const inPeriod = (r) => {
         const mk = ledgerMonthKey(r.date);
         if (ledgerPeriod === 'all') return true;
         if (!mk) return false;
         if (ledgerPeriod === 'year') return mk.startsWith(curYear);
         return mk >= fromMonth && mk <= curMonth;
-      });
+      };
+      const rows = shipRows().filter(inPeriod);
+      const periodExpenses = expenseRowsAll().filter(inPeriod);
       const labels = {
         month: curYear + '년 ' + Number(todayStr.slice(5, 7)) + '월',
         quarter: '최근 3개월 (' + monthLabel(fromMonth) + ' ~ ' + monthLabel(curMonth) + ')',
         year: curYear + '년 한 해',
         all: '처음 기록부터 지금까지'
       };
-      return { rows, label: labels[ledgerPeriod] || '' };
+      return { rows, expenseRows: periodExpenses, label: labels[ledgerPeriod] || '' };
     }
 
     function won(n) { return Math.round(n).toLocaleString() + '원'; }
@@ -5329,17 +5555,20 @@
     function renderLedgerStats() {
       const noteEl = document.getElementById('ledger-period-note');
       if (!noteEl) return;
-      const { rows, label } = ledgerPeriodRows();
+      const { rows, expenseRows, label } = ledgerPeriodRows();
 
-      let boxes = 0, revenue = 0, expense = 0, profit = 0;
+      let boxes = 0, revenue = 0, expense = 0;
       rows.forEach((r) => {
         const n = ledgerRowNums(r);
-        boxes += n.boxes; revenue += n.revenue; expense += n.expense; profit += n.profit;
+        boxes += n.boxes; revenue += n.revenue; expense += n.expense;
       });
+      // 경비 탭 기록을 출하 경비와 합산 (서로 다른 행이라 중복 없음)
+      expenseRows.forEach((r) => { expense += Number(r.expense) || 0; });
+      const profit = revenue - expense;
 
-      noteEl.textContent = rows.length
-        ? label + ' 기준 · 출하 기록 ' + rows.length + '건'
-        : label + '에는 아직 출하 기록이 없어요.';
+      noteEl.textContent = (rows.length || expenseRows.length)
+        ? label + ' 기준 · 출하 기록 ' + rows.length + '건 · 경비 기록 ' + expenseRows.length + '건'
+        : label + '에는 아직 기록이 없어요.';
       document.getElementById('stat-boxes').textContent = boxes.toLocaleString() + '상자';
       document.getElementById('stat-count').textContent = '출하 ' + rows.length + '번';
       document.getElementById('stat-revenue').textContent = won(revenue);
@@ -5355,7 +5584,37 @@
       if (placeRows.length) {
         renderLedgerGroupTable('ledger-place-table', placeRows, (r) => String(r.memo).trim(), '출하처', true);
       }
+      renderLedgerExpenseTable(rows, expenseRows);
       renderLedgerInsights(rows);
+    }
+
+    function renderLedgerExpenseTable(shipPeriodRows, expensePeriodRows) {
+      const el = document.getElementById('ledger-expense-table');
+      if (!el) return;
+      const groups = new Map();
+      const add = (key, amount) => {
+        if (!(amount > 0)) return;
+        const g = groups.get(key) || { count: 0, amount: 0 };
+        g.count += 1; g.amount += amount;
+        groups.set(key, g);
+      };
+      // 출하 입력에 적은 경비는 운송·박스·수수료 묶음으로 표시
+      shipPeriodRows.forEach((r) => add('출하 경비 (운송·박스·수수료)', Number(r.expense) || 0));
+      expensePeriodRows.forEach((r) => add(expenseCategory(r), Number(r.expense) || 0));
+      if (!groups.size) {
+        el.innerHTML = '<div class="ledger-stats-empty">이 기간에는 경비 기록이 없어요. 경비 입력 탭에서 난방·전기·양액 같은 경비를 적어 주세요.</div>';
+        return;
+      }
+      const total = [...groups.values()].reduce((sum, g) => sum + g.amount, 0);
+      const sorted = [...groups.entries()].sort((a, b) => b[1].amount - a[1].amount);
+      el.innerHTML = '<div class="ledger-stats-table-wrap"><table class="ledger-stats-table"><thead><tr>'
+        + '<th style="width:40%">경비 항목</th><th>건수</th><th>금액</th><th>비중</th></tr></thead><tbody>'
+        + sorted.map(([key, g]) => '<tr><td>' + escapeHtml(key) + '</td>'
+          + '<td>' + g.count + '건</td>'
+          + '<td>' + won(g.amount) + '</td>'
+          + '<td>' + (total ? Math.round(g.amount / total * 100) : 0) + '%</td></tr>').join('')
+        + '<tr><td>합계</td><td></td><td><strong>' + won(total) + '</strong></td><td>100%</td></tr>'
+        + '</tbody></table></div>';
     }
 
     function renderLedgerGroupTable(elId, rows, keyFn, firstCol, showCount) {
@@ -5411,7 +5670,7 @@
 
       const active = months.filter((m) => m.count > 0);
       if (!active.length) {
-        chartEl.innerHTML = '<div class="ledger-stats-empty">아직 출하 기록이 없어요. 위 기록 입력에서 저장하면 월별 그래프가 여기에 보여요.</div>';
+        chartEl.innerHTML = '<div class="ledger-stats-empty">아직 기록이 없어요. 출하 입력이나 경비 입력에서 저장하면 월별 그래프가 여기에 보여요.</div>';
         tableEl.innerHTML = '';
         return;
       }
@@ -5491,8 +5750,8 @@
         items.push('📦 가장 많이 출하한 달: <strong>' + monthLabel(mk) + '</strong> · '
           + g.boxes.toLocaleString() + '상자, 매출 ' + won(g.revenue));
       }
-      if (ledgerRows.length < 3) {
-        items.push('🌱 아직 기록이 ' + ledgerRows.length + '건이에요. 기록이 쌓이면 통계가 더 정확해져요.');
+      if (shipRows().length < 3) {
+        items.push('🌱 아직 출하 기록이 ' + shipRows().length + '건이에요. 기록이 쌓이면 통계가 더 정확해져요.');
       }
       el.innerHTML = '<ul class="ledger-insights">' + items.map((t) => '<li>' + t + '</li>').join('') + '</ul>';
     }
@@ -5597,6 +5856,7 @@
       if (ledgerQuery) {
         const haystack = [
           ledgerVarietyName(r), r.variety || '', r.weight || '', normalizeLedgerGrade(r.grade), r.grade || '',
+          isExpenseRow(r) ? '경비 ' + expenseCategory(r) : '출하',
           r.memo || '', dk
         ].join(' ').toLowerCase();
         const tokens = ledgerQuery.split(/\s+/).filter(Boolean);
@@ -5655,14 +5915,15 @@
       const summaryEl = document.getElementById('ledger-filter-summary');
       if (summaryEl) {
         if (ledgerFilterActive() && filtered.length) {
-          let boxes = 0, revenue = 0, profit = 0;
+          let boxes = 0, revenue = 0, expense = 0, profit = 0;
           filtered.forEach((r) => {
             const n = ledgerRowNums(r);
-            boxes += n.boxes; revenue += n.revenue; profit += n.profit;
+            boxes += n.boxes; revenue += n.revenue; expense += n.expense; profit += n.profit;
           });
           summaryEl.hidden = false;
           summaryEl.textContent = '찾은 기록 합계: ' + boxes.toLocaleString() + '상자 · 매출 '
-            + revenue.toLocaleString() + '원 · 순수익 ' + profit.toLocaleString() + '원';
+            + revenue.toLocaleString() + '원 · 경비 ' + expense.toLocaleString()
+            + '원 · 순수익 ' + profit.toLocaleString() + '원';
         } else {
           summaryEl.hidden = true;
           summaryEl.textContent = '';
@@ -5677,7 +5938,7 @@
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:#63483d; padding:16px;">' +
-          (ledgerRows.length ? '조건에 맞는 출하 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 출하 기록이 없습니다.') + '</td></tr>';
+          (ledgerRows.length ? '조건에 맞는 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 기록이 없습니다.') + '</td></tr>';
       } else {
         tbody.innerHTML = visible.map((r) => {
           const boxes = Number(r.boxes) || 0;
@@ -5685,18 +5946,23 @@
           const expense = Number(r.expense) || 0;
           const revenue = boxes * price;
           const profit = revenue - expense;
+          const isExp = isExpenseRow(r);
+          const kindLabel = isExp
+            ? '경비 · ' + escapeHtml(expenseCategory(r))
+            : escapeHtml((r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || ''))
+              + ' ' + (r.weight || '') + ' (' + normalizeLedgerGrade(r.grade) + ')');
 
           return `
             <tr>
-              <td data-label="날짜">${r.date || ''}</td>
-              <td data-label="품종/규격">${r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || '')} ${r.weight || ''} (${normalizeLedgerGrade(r.grade)})</td>
-              <td data-label="수량"><strong>${boxes.toLocaleString()}상자</strong></td>
-              <td data-label="단가">${price.toLocaleString()}원</td>
-              <td data-label="매출">${revenue.toLocaleString()}원</td>
+              <td data-label="날짜">${escapeHtml(r.date || '')}</td>
+              <td data-label="품종/규격">${kindLabel}</td>
+              <td data-label="수량">${isExp ? '-' : '<strong>' + boxes.toLocaleString() + '상자</strong>'}</td>
+              <td data-label="단가">${isExp ? '-' : price.toLocaleString() + '원'}</td>
+              <td data-label="매출">${isExp ? '-' : revenue.toLocaleString() + '원'}</td>
               <td data-label="경비" style="color:#b91c1c;">${expense.toLocaleString()}원</td>
-              <td data-label="순수익" style="color:#2f6b35; font-weight:700;">${profit.toLocaleString()}원</td>
-              <td data-label="비고">${r.memo || ''}</td>
-              <td data-label="삭제"><button class="del-btn" onclick="deleteLedgerRow('${r.id}')">삭제</button></td>
+              <td data-label="순수익" style="color:${profit < 0 ? '#b91c1c' : '#2f6b35'}; font-weight:700;">${profit.toLocaleString()}원</td>
+              <td data-label="비고">${escapeHtml(r.memo || '')}</td>
+              <td data-label="삭제"><button class="del-btn" onclick="deleteLedgerRow('${r.id}', ${isExp})">삭제</button></td>
             </tr>
           `;
         }).join('');
@@ -5719,7 +5985,7 @@
         const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
         const json = await res.json();
         ledgerRows = Array.isArray(json.rows) ? json.rows : [];
-        statusEl.textContent = `장부 연결 완료 (총 ${ledgerRows.length}건)`;
+        statusEl.textContent = `장부 연결 완료 (출하 ${shipRows().length}건 · 경비 ${expenseRowsAll().length}건)`;
         renderLedger();
       } catch (err) {
         statusEl.textContent = '장부를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
@@ -5799,7 +6065,7 @@
         updateLedgerEntrySummary();
         await loadLedger();
         const savedMsg = '✅ ' + date + ' 출하 ' + rows.length + '건(총 ' +
-          totals.boxes.toLocaleString() + '상자) 저장 완료 · 장부 총 ' + ledgerRows.length + '건';
+          totals.boxes.toLocaleString() + '상자) 저장 완료 · 출하 기록 총 ' + shipRows().length + '건';
         const statusEl = document.getElementById('ledger-status');
         if (statusEl) statusEl.textContent = savedMsg;
         const banner = document.getElementById('ledger-saved-banner');
@@ -5828,8 +6094,8 @@
       }
     }
 
-    async function deleteLedgerRow(id) {
-      if (!confirm('이 출하 기록을 삭제할까요?')) return;
+    async function deleteLedgerRow(id, isExpense) {
+      if (!confirm(isExpense ? '이 경비 기록을 삭제할까요?' : '이 출하 기록을 삭제할까요?')) return;
       try {
         await fetch(SHEET_API_URL, {
           method: 'POST',
@@ -5853,7 +6119,7 @@
         const rev = (Number(r.boxes) || 0) * (Number(r.price) || 0);
         const prof = rev - (Number(r.expense) || 0);
         lines.push([
-          r.date, r.variety, r.weight, normalizeLedgerGrade(r.grade), r.boxes, r.price, rev, r.expense, prof,
+          r.date, r.variety, r.weight, isExpenseRow(r) ? '' : normalizeLedgerGrade(r.grade), r.boxes, r.price, rev, r.expense, prof,
           `"${String(r.memo || '').replace(/"/g, '""')}"`
         ].join(','));
       });
@@ -5865,6 +6131,7 @@
     }
 
     initLedgerGradeRows();
+    initExpenseRows();
     loadLedger();
 
     /* ===== 5. 사진 확대/축소 보기 (Lightbox) & 구글 드라이브 랜덤 사진첩 ===== */
