@@ -2319,8 +2319,8 @@
           <button type="button" class="chart-tab active" onclick="setPriceChartGrade('all', this)">전체 평균</button>
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('특', this)">특</button>
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('상', this)">상</button>
-          <button type="button" class="chart-tab" onclick="setPriceChartGrade('중', this)">중</button>
-          <button type="button" class="chart-tab" onclick="setPriceChartGrade('하', this)">하</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('보통', this)">보통</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('4등', this)">4등</button>
         </div>
         <div class="chart-tabs" id="price-season-tabs" style="display:none; margin-bottom:10px;" aria-label="계절 선택">
           <button type="button" class="chart-tab active" onclick="setPriceChartSeason('all', this)">전체</button>
@@ -2664,7 +2664,7 @@
             <span>상자 수를 적은 등급만 저장돼요</span>
           </div>
           <div id="grade-rows"></div>
-          <button type="button" class="grade-add-btn" onclick="addGradeRow('하', true)">＋ 등급 행 추가하기</button>
+          <button type="button" class="grade-add-btn" onclick="addGradeRow('4등', true)">＋ 등급 행 추가하기</button>
         </div>
 
         <div class="form-field span-2">
@@ -2845,14 +2845,15 @@
     let currentPriceChartPeriod = 'daily';
     let currentPriceChartSeason = 'all';
     let currentPriceChartGrade = 'all';
-    const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '상', '중': '중', '하': '하' };
+    const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '상', '보통': '보통', '4등': '4등' };
     // 실제 katSale 등급명은 특/상/중/하/5등/등외/기타/6등/7등/8등이다.
-    // 화면은 특/상/중/하로 통일하고, 하 아래 등급과 옛 표기는 하로 합친다.
+    // 화면·장부 표기는 특/상/보통/4등으로 두고, 실제 중은 보통으로,
+    // 하·5등·등외·기타·6등 이하는 4등으로 합친다.
     const PRICE_GRADE_ALIASES = {
       '특': ['특'],
       '상': ['상', '1등급'],
-      '중': ['중', '보통', '2등급'],
-      '하': ['하', '4등', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급']
+      '보통': ['보통', '중', '2등급'],
+      '4등': ['4등', '하', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급']
     };
 
     function setPriceChartGrade(grade, btnEl) {
@@ -2866,7 +2867,7 @@
       const grades = varietyObj?.['5kg']?.grades || {};
       const out = {};
       Object.keys(grades).forEach((g) => { out[g] = Number(grades[g]?.avg) || 0; });
-      // 실제 등급명과 옛 표기를 화면 등급(특/상/중/하)으로 합쳐 둔다.
+      // 실제 등급명과 옛 표기를 화면 등급(특/상/보통/4등)으로 합쳐 둔다.
       const aliasGrade = (target, sources) => {
         let sum = 0, cnt = 0;
         sources.forEach((src) => {
@@ -3900,7 +3901,7 @@
     /* ===== 등급별 한 번에 입력 =====
        시트 구조는 그대로: 등급마다 기존 형식의 행(action:'add')을 만들어 보낸다.
        경비는 첫 번째로 저장되는 행에만 넣어 한 번만 반영한다. */
-    const LEDGER_GRADE_OPTIONS = ['특', '상', '중', '하'];
+    const LEDGER_GRADE_OPTIONS = ['특', '상', '보통', '4등'];
 
     function addGradeRow(grade, focusBoxes) {
       const wrap = document.getElementById('grade-rows');
@@ -3981,7 +3982,7 @@
     function initLedgerGradeRows() {
       const wrap = document.getElementById('grade-rows');
       if (!wrap || wrap.children.length) return;
-      ['특', '상', '중', '하'].forEach((g) => addGradeRow(g));
+      ['특', '상', '보통', '4등'].forEach((g) => addGradeRow(g));
       const form = document.getElementById('ledger-form');
       if (form) {
         form.addEventListener('input', updateLedgerEntrySummary);
@@ -4005,8 +4006,8 @@
       const bucket = selected[vKey]?.[wKey];
       const avgPrice = bucket?.avg;
       const grades = bucket?.grades || {};
-      // 장부 등급 = 실제 시세 등급명 (특/상/중/하)으로 통일.
-      // 하 아래 실제 등급(5등·등외·기타 등)은 거래 수로 가중평균해 하로 합친다.
+      // 장부 등급 표기는 특/상/보통/4등으로 유지한다.
+      // 실제 중은 보통으로, 하·5등·등외·기타·6등 이하는 거래 수로 가중평균해 4등으로 합친다.
       const GRADE_CANDIDATES = PRICE_GRADE_ALIASES;
 
       if (!avgPrice && !Object.keys(grades).length) {
@@ -4076,12 +4077,12 @@
       return m ? m[1] + '-' + m[2] : '';
     }
 
-    // 옛 기록 표기를 실제 시세 등급명(특/상/중/하)으로 통일해 보여준다.
+    // 옛 기록과 실제 데이터 등급명을 장부 표기(특/상/보통/4등)로 통일해 보여준다.
     function normalizeLedgerGrade(grade) {
       const g = String(grade || '').trim();
       if (g === '1등급') return '상';
-      if (g === '보통' || g === '2등급') return '중';
-      if (['4등', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급'].includes(g)) return '하';
+      if (g === '중' || g === '2등급') return '보통';
+      if (['하', '3등급', '5등', '6등', '7등', '8등', '등외', '기타', '무등급'].includes(g)) return '4등';
       return g;
     }
 

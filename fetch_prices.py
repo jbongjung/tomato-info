@@ -94,14 +94,15 @@ def extract_weight(r: dict):
 
 
 # katSale 실제 등급명: 특/상/중/하/5등/등외/기타/6등/7등/8등 등.
-# 화면·장부는 특/상/중/하로 통일하므로, 하 아래 등급과 옛 표기는 하로 합쳐 저장한다.
-GRADE_CODE_NAMES = {"10": "하", "11": "특", "12": "상", "13": "중", "14": "하"}
+# 화면·장부 표기는 특/상/보통/4등으로 유지한다.
+# 실제 중은 보통으로, 하·5등·등외·기타·6등 이하는 4등으로 합쳐 저장한다.
+GRADE_CODE_NAMES = {"10": "4등", "11": "특", "12": "상", "13": "보통", "14": "4등"}
 GRADE_NAME_ALIASES = {
     "특": "특",
     "상": "상", "1등급": "상",
-    "중": "중", "보통": "중", "2등급": "중",
-    "하": "하", "4등": "하", "3등급": "하", "5등": "하", "6등": "하",
-    "7등": "하", "8등": "하", "등외": "하", "기타": "하", "무등급": "하",
+    "보통": "보통", "중": "보통", "2등급": "보통",
+    "4등": "4등", "하": "4등", "3등급": "4등", "5등": "4등", "6등": "4등",
+    "7등": "4등", "8등": "4등", "등외": "4등", "기타": "4등", "무등급": "4등",
 }
 
 
@@ -109,9 +110,9 @@ def extract_grade(r: dict):
     for key in ("grd_nm", "grade_nm", "grd_name"):
         name = str(r.get(key) or "").strip()
         if name and name != ".":
-            return GRADE_NAME_ALIASES.get(name, "하")
+            return GRADE_NAME_ALIASES.get(name, "4등")
     code = str(r.get("grd_cd") or r.get("grade_cd") or "").strip()
-    return GRADE_CODE_NAMES.get(code, "하")
+    return GRADE_CODE_NAMES.get(code, "4등")
 
 
 def fetch_market_trades(date_str: str, market_code: str):
