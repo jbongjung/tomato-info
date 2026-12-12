@@ -2579,6 +2579,16 @@
 
 
     /* ===== 농사 일지 · 작업 알람 ===== */
+    .diary-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;
+      margin-bottom:16px;background:var(--track);border-radius:16px;width:100%;box-sizing:border-box;}
+    .diary-subtabs button{min-height:58px;border:0;border-radius:12px;cursor:pointer;background:transparent;
+      color:var(--muted);font-size:16.5px;font-weight:700;font-family:inherit;padding:8px 2px;min-width:0;
+      overflow-wrap:anywhere;transition:background-color .2s ease,color .2s ease,transform .15s ease;}
+    .diary-subtabs button:active{transform:scale(.97);}
+    .diary-subtabs button.active{background:#fff;color:var(--primary-dark);
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
+    .diary-panel[hidden]{display:none !important;}
+    .diary-panel.diary-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
     .diary-presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
     .diary-preset{min-height:64px;border:1px solid var(--hairline);border-radius:var(--radius-in);
       background:#fdf9f1;color:var(--text);font-size:17px;font-weight:700;cursor:pointer;padding:10px 8px;line-height:1.35;}
@@ -2669,7 +2679,7 @@
       .schedule-top{flex-wrap:wrap;}
       .schedule-label{order:3;flex-basis:100%;}
     }
-    @media print{.diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay,.schedule-add,.schedule-del{display:none !important;}}
+    @media print{.diary-subtabs{display:none !important;} .diary-panel{display:block !important;} .diary-presets,.diary-form,.timer-cancel,.diary-del,.alarm-overlay,.schedule-add,.schedule-del{display:none !important;}}
 
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
@@ -3556,7 +3566,12 @@
 
 
     <div class="tab-panel" id="tab-diary" data-tab-panel="diary" role="tabpanel" aria-label="일지" hidden>
-    <section class="section" id="diary-alarm-section">
+    <div class="diary-subtabs" role="group" aria-label="일지 화면 선택">
+      <button type="button" class="active" data-diary-tab="alarm" aria-pressed="true" onclick="setDiarySubTab('alarm')">작업 알람</button>
+      <button type="button" data-diary-tab="schedule" aria-pressed="false" onclick="setDiarySubTab('schedule')">하루 일정</button>
+      <button type="button" data-diary-tab="record" aria-pressed="false" onclick="setDiarySubTab('record')">일지 기록</button>
+    </div>
+    <section class="section diary-panel" id="diary-alarm-section" data-diary-panel="alarm">
       <h2 class="section-title"><span class="section-num">⏰</span>
         작업 알람
       </h2>
@@ -3601,7 +3616,7 @@
       <div class="timer-list" id="timer-list" aria-live="polite"></div>
     </section>
 
-    <section class="section" id="diary-schedule-section">
+    <section class="section diary-panel" id="diary-schedule-section" data-diary-panel="schedule" hidden>
       <h2 class="section-title"><span class="section-num">🗓️</span>
         하루 일정 알람
       </h2>
@@ -3636,7 +3651,7 @@
       </div>
     </section>
 
-    <section class="section" id="diary-section">
+    <section class="section diary-panel" id="diary-section" data-diary-panel="record" hidden>
       <h2 class="section-title"><span class="section-num">📔</span>
         농사 일지
       </h2>
@@ -7861,6 +7876,22 @@
       } catch (e) { deviceId = '폰-unknown'; }
       const KINDS = ['물·양액', '환기', '커튼', '소독', '수확', '출하', '기타'];
       const $ = (id) => document.getElementById(id);
+      window.setDiarySubTab = function (tab) {
+        document.querySelectorAll('[data-diary-tab]').forEach((b) => {
+          const on = b.dataset.diaryTab === tab;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-diary-panel]').forEach((panel) => {
+          const on = panel.dataset.diaryPanel === tab;
+          panel.hidden = !on;
+          if (on) {
+            panel.classList.remove('diary-in');
+            void panel.offsetWidth;
+            panel.classList.add('diary-in');
+          }
+        });
+      };
       const chipsEl = $('diary-kind-chips'), whenEl = $('diary-when'), memoEl = $('diary-memo');
       const listEl = $('diary-list'), saveStatus = $('diary-save-status');
       const syncStatus = $('diary-sync-status');
