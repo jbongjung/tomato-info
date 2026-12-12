@@ -2382,6 +2382,212 @@
     .ledger-search-input, .ledger-date-input, .ledger-month-filter {
       border-color: #c9a68d;
     }
+
+    /* ===== 애플 앱 스타일 정돈: 그룹형 인셋 리스트·세그먼트·헤어라인 =====
+       토마토 빨강/꼭지 초록/크림은 유지하되 채도와 장식을 절제한다.
+       본문 크기·대비·터치 영역(44px+)은 줄이지 않는다. */
+    :root{
+      --bg:#faf3e7; --surface:#ffffff; --text:#2b211c; --muted:#5d463a;
+      --border:rgba(122,84,58,.16); --hairline:rgba(122,84,58,.14);
+      --primary:#bf2b20; --primary-dark:#9c2118; --primary-soft:#fbeae4;
+      --stem:#356b3a; --stem-dark:#27512c; --stem-soft:#e9f2e4;
+      --accent:#bf2b20; --accent-soft:#fbeae4;
+      --shadow:0 1px 2px rgba(90,50,25,.05),0 8px 24px rgba(90,50,25,.05);
+      --radius:20px; --radius-in:14px; --radius-ctl:11px;
+      --track:rgba(122,84,58,.10);
+    }
+    body{
+      background-image:none; background-color:var(--bg);
+      font-size:16.5px; line-height:1.6; letter-spacing:-.01em;
+      font-variant-numeric:tabular-nums;
+    }
+    h1,h2,h3,.section-title,.briefing-title,.forecast-title,
+    .house-timeline-title,.ledger-stats-title,.ledger-form-title,
+    .photo-showcase-title,.dis-name,.toma-bubble-title{
+      font-weight:700; letter-spacing:-.02em; color:var(--text);
+    }
+    /* 카드: 흰 표면 + 헤어라인 + 절제된 그림자 */
+    .section,.briefing-card,.photo-showcase,.summary-box{
+      background:var(--surface); border:1px solid var(--hairline);
+      border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .section{padding:22px 20px; margin-bottom:18px;}
+    .briefing-card{background:var(--surface); border-left:1px solid var(--hairline); padding:20px;}
+    .summary-box{border-left:1px solid var(--hairline);}
+    .section-title{
+      font-size:20px; padding-bottom:14px; margin-bottom:16px;
+      border-bottom:1px solid var(--hairline);
+    }
+    .section-num{
+      width:28px; height:28px; border-radius:9px; border:0;
+      background:var(--primary-soft); color:var(--primary-dark);
+      font-size:14px; font-weight:700;
+    }
+    /* 히어로: 장식 원·떠다니는 애니메이션 제거, 모서리·칩 정돈 */
+    .hero{border-radius:24px; border:0; box-shadow:var(--shadow);}
+    .hero::before,.hero::after{display:none;}
+    .hero-art{animation:none; filter:none;}
+    .hero-art img{border-radius:22%; border:1px solid rgba(255,255,255,.5); box-shadow:0 6px 16px rgba(66,24,16,.25);}
+    .hero h1{font-weight:800; letter-spacing:-.03em;}
+    .hero-date,.hero-place,.hero-chip,.hero-art-caption{
+      border:0; box-shadow:none; font-weight:600;
+      background:rgba(66,24,16,.38);
+    }
+    .hero-chip.alert{background:rgba(191,43,32,.92);}
+    .hero-install-btn{box-shadow:none; border:0; font-weight:700;}
+    /* 배지·태그: 작고 절제되게 */
+    .badge,.briefing-tag,.briefing-date,.news-tag,.news-date-count,
+    .tag-inline,.risk-pill,.disease-badge,.map-bubble-badge,.f-badge,.ht-now-badge{
+      font-size:12.5px; font-weight:600; padding:3px 9px;
+      border-radius:999px; border:0 !important; letter-spacing:0;
+    }
+    .briefing-date{background:var(--primary-soft); color:var(--primary-dark);}
+    .news-tag-detected{background:#fbeae4; color:#9c2118;}
+    .news-tag-watch{background:#f7ecd2; color:#7c5410;}
+    .news-tag-region,.news-date-count{background:var(--stem-soft); color:var(--stem-dark);}
+    /* 그룹형 인셋 리스트: 항목 사이 헤어라인, 개별 테두리 제거 */
+    .briefing-list{gap:0; background:#fdf9f1; border:1px solid var(--hairline);
+      border-radius:var(--radius-in); overflow:hidden;}
+    .briefing-item{background:transparent; border:0; border-radius:0; padding:15px 16px;}
+    .briefing-item + .briefing-item{border-top:1px solid var(--hairline);}
+    @media (min-width:681px){
+      .briefing-item:nth-child(odd){border-right:1px solid var(--hairline);}
+      .briefing-item:nth-child(n+3){border-top:1px solid var(--hairline);}
+      .briefing-item:nth-child(2){border-top:0;}
+    }
+    .checklist{gap:0; background:#fdf9f1; border:1px solid var(--hairline);
+      border-radius:var(--radius-in); overflow:hidden;}
+    .checklist li{background:transparent; border:0; border-radius:0; padding:14px 16px;}
+    .checklist li + li{border-top:1px solid var(--hairline);}
+    .checklist li:hover{background:rgba(53,107,58,.05);}
+    .checklist li.checked{background:rgba(53,107,58,.07);}
+    .news-date-items{gap:0; background:#fdf9f1; border:1px solid var(--hairline);
+      border-radius:var(--radius-in); overflow:hidden;}
+    .news-item,#news-list li{background:transparent !important; border:0 !important;
+      border-radius:0 !important; padding:14px 16px !important;}
+    .news-item + .news-item,#news-list li + li{border-top:1px solid var(--hairline) !important;}
+    .ledger-insights{gap:0; background:#fdf9f1; border:1px solid var(--hairline);
+      border-radius:var(--radius-in); overflow:hidden;}
+    .ledger-insights li{background:transparent; border:0; border-radius:0; padding:13px 16px;}
+    .ledger-insights li + li{border-top:1px solid var(--hairline);}
+    /* 안쪽 카드류: 크림 인셋 + 헤어라인, 두꺼운 왼쪽 띠 제거 */
+    .kpi-card,.compare-card,.path-item,.filter-bar,.timeline-box,
+    .price-chart-box,.ledger-form,.ledger-stats-box,.ledger-entry-summary,
+    .dis-card,.bio-step,.dilution-box,.news-filter-panel,.map-news-card,
+    .forecast-day,.ht-item,.seed-card,.disease-card,.footer-note{
+      background:#fdf9f1; border:1px solid var(--hairline);
+      border-radius:var(--radius-in); box-shadow:none;
+    }
+    .dis-card{border-left:1px solid var(--hairline);}
+    .dis-card.rank1{background:#f2f6ec;} .dis-card.rank2{background:#fdf9f1;}
+    .dis-card.rank3{background:#fdf3f0;}
+    .dis-rank{width:50px; height:50px; font-weight:700;}
+    .dis-rank b{font-size:18px; font-weight:700;}
+    .bio-step-num{width:38px; height:38px; font-size:16px; font-weight:700; background:var(--stem);}
+    .path-icon{border-radius:10px; font-weight:700;}
+    .kpi-card.highlight{background:var(--accent-soft); border-color:var(--hairline);}
+    .kpi-card.safe{background:var(--stem-soft); border-color:var(--hairline);}
+    .kpi-value{font-weight:700; letter-spacing:-.02em;}
+    .forecast-day.today{border:1.5px solid var(--primary); background:#fff;}
+    .map-news-card{box-shadow:none;}
+    .footer-note{background:var(--stem-soft); color:var(--stem-dark);}
+    /* 세그먼트 컨트롤: 회색 트랙 + 흰 선택 알약 */
+    .bio-tabs,.guide-toggle,.ledger-subtabs{
+      background:var(--track); border:0; border-radius:14px; padding:4px; gap:2px;
+    }
+    .bio-tabs button,.guide-toggle button,.ledger-subtabs button{
+      min-height:48px; border-radius:10px; color:var(--muted);
+      font-weight:600; box-shadow:none;
+    }
+    .bio-tabs button.active,.guide-toggle button.active,.ledger-subtabs button.active{
+      background:#fff; color:var(--primary-dark); font-weight:700;
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);
+    }
+    .chart-tabs,.cat-tabs,.dilution-modes,.ledger-period-tabs,
+    .news-kind-row,.news-date-row{
+      background:var(--track); border-radius:12px; padding:3px; gap:2px;
+    }
+    .chart-tabs,.cat-tabs,.dilution-modes{display:inline-flex; flex-wrap:wrap;}
+    .ledger-period-tabs,.news-kind-row,.news-date-row{display:grid;}
+    .chart-tab,.cat-tab,.dilution-mode,.ledger-period-tab,
+    .news-kind-btn,.news-date-btn,.ledger-range-tab{
+      min-height:44px; border:0 !important; border-radius:9px;
+      background:transparent; color:var(--muted); font-weight:600; box-shadow:none;
+    }
+    .chart-tab.active,.cat-tab.active,.dilution-mode.active,
+    .ledger-period-tab.active,.news-kind-btn.active,.news-date-btn.active,
+    .ledger-range-tab.active{
+      background:#fff; color:var(--primary-dark); font-weight:700;
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);
+    }
+    .ledger-range-tabs{display:flex; flex-wrap:wrap; gap:2px;
+      background:var(--track); border-radius:12px; padding:3px;}
+    /* 버튼: 플랫, 일관된 모서리 */
+    button{font-family:inherit;}
+    .btn-primary,.install-btn,.play-btn,.news-more-btn,.ledger-fill-btn{
+      background:var(--primary); color:#fff; border:0;
+      border-radius:var(--radius-ctl); font-weight:700; box-shadow:none;
+    }
+    .btn-secondary,.print-btn,.fav-btn,.news-reset-btn,.photo-refresh,
+    .grade-add-btn,.ledger-quote-btn,.ledger-more-btn,.map-label-toggle button{
+      background:var(--primary-soft); color:var(--primary-dark); border:0;
+      border-radius:var(--radius-ctl); font-weight:600; box-shadow:none;
+    }
+    .grade-add-btn,.ledger-quote-btn,.ledger-more-btn{
+      background:var(--stem-soft); color:var(--stem-dark);
+    }
+    .map-move-btn{
+      background:rgba(255,255,255,.92); color:var(--stem-dark);
+      border:1px solid var(--hairline); font-weight:700;
+      box-shadow:0 4px 14px rgba(90,50,25,.14);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    }
+    .map-move-btn.unlocked{background:rgba(255,255,255,.92); color:var(--primary-dark);}
+    .install-banner{background:#fff; border:1px solid var(--hairline);
+      border-radius:22px; box-shadow:0 16px 40px rgba(90,50,25,.18);}
+    .install-close-btn{border:0; background:var(--track); border-radius:var(--radius-ctl);}
+    /* 입력: 흰 배경 + 헤어라인 + 부드러운 포커스 링 */
+    input,select,textarea{
+      background:#fff; border:1px solid rgba(122,84,58,.28) !important;
+      border-radius:var(--radius-ctl); color:var(--text);
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none; border-color:var(--primary) !important;
+      box-shadow:0 0 0 3px rgba(191,43,32,.16);
+    }
+    button:focus-visible,a:focus-visible,summary:focus-visible{
+      outline:2px solid var(--primary); outline-offset:2px;
+    }
+    .news-search{border-radius:12px;}
+    .dilution-result{border:1px solid var(--hairline); background:#fff; font-weight:700;}
+    /* 표: 헤어라인만, 머리글은 절제 */
+    .price-chart-summary,.ledger-stats-table-wrap,.ledger-table-wrap{
+      border:1px solid var(--hairline); border-radius:var(--radius-in); background:#fff;
+    }
+    .price-chart-summary th,.ledger-stats-table th{
+      background:transparent; color:var(--muted); font-weight:600;
+      border-bottom:1px solid var(--hairline);
+    }
+    .price-chart-summary td,.ledger-stats-table td,.ledger-table td{
+      border-bottom:1px solid var(--hairline);
+    }
+    /* 지도·차트·사진 */
+    #outbreak-map{border:1px solid var(--hairline); border-radius:var(--radius-in);}
+    .map-bubble{border:1px solid var(--hairline); border-radius:14px;
+      box-shadow:0 8px 24px rgba(90,50,25,.16);}
+    .photo-card{--tilt:0deg; border-radius:16px;
+      box-shadow:0 1px 2px rgba(90,50,25,.06),0 10px 24px rgba(90,50,25,.08);}
+    .disease-card:hover{transform:none; box-shadow:var(--shadow);}
+    /* 하단 바: 토마토 활성 유지, 그라데이션만 플랫하게 */
+    .bottom-nav a.active{background:var(--primary);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(191,43,32,.28);}
+    .bottom-nav a .nav-label{font-weight:600;}
+    .bottom-nav a.active .nav-label{font-weight:700;}
+    @media (max-width:680px){
+      .section{padding:18px 16px;}
+      .briefing-item + .briefing-item{border-top:1px solid var(--hairline);}
+    }
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2392,7 +2598,7 @@
       <div class="install-banner-head">
         <img class="install-banner-icon" src="./icons/toma-mato-192.png" alt="농장 지킴이 토마와 마토" width="192" height="192" />
         <div>
-          <div class="install-banner-title">📱 토마와 마토의 농촌라이프를 홈 화면에 추가해 보세요</div>
+          <div class="install-banner-title">토마와 마토의 농촌라이프를 홈 화면에 추가해 보세요</div>
           <p class="install-banner-text" id="install-banner-text">
             추가하면 휴대폰 첫 화면에 토마와 마토 얼굴 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
           </p>
@@ -2433,7 +2639,7 @@
     <!-- Today's Briefing Card (Top Auto-Summary) -->
     <section class="briefing-card" id="today-briefing" aria-label="오늘 한눈에 보기">
       <div class="briefing-header">
-        <div class="briefing-title">📋 오늘 한눈에 보기</div>
+        <div class="briefing-title">오늘 한눈에 보기</div>
         <span class="briefing-date" id="briefing-date">오늘 기준</span>
       </div>
       <ul class="briefing-list">
@@ -2461,10 +2667,10 @@
     <section class="photo-showcase" id="family-photo-section" aria-label="우리 가족 추억 사진첩">
       <div class="photo-showcase-header">
         <div>
-          <div class="photo-showcase-title">📸 우리 가족 추억 사진첩</div>
+          <div class="photo-showcase-title">우리 가족 추억 사진첩</div>
           <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진을 먼저 골라 보여드려요 · 사진을 누르면 크게 볼 수 있어요</span>
         </div>
-        <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">🔄 다른 추억 보기</button>
+        <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">다른 추억 보기</button>
       </div>
       <div class="photo-grid" id="family-photo-grid" aria-live="polite">
         <button type="button" class="photo-card" style="--delay:0s" onclick="openLightbox('./20260204_142123.jpg')" aria-label="가족 사진 크게 보기">
@@ -2479,7 +2685,7 @@
     </section>
 
     <section class="section" id="checklist-section">
-<h2 class="section-title"><span class="section-num">✅</span>
+<h2 class="section-title"><span class="section-num">✓</span>
         오늘 인부 방역 실행 체크리스트 (터치해서 체크)
       </h2>
       <ul class="checklist" id="biosecurity-checklist">
@@ -2575,13 +2781,13 @@
       </div>
 
       <div id="hydro-section">
-        <div class="house-timeline-title">🕐 오늘 하우스 관리</div>
+        <div class="house-timeline-title">오늘 하우스 관리</div>
         <div class="house-timeline-sub" id="house-timeline-sub">토마와 마토가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
         <ol class="house-timeline" id="house-timeline"></ol>
         <p class="house-manage-memo"><strong>늘 챙길 것:</strong> 양액·배관·배지를 통해 병원균이 구역 전체로 퍼질 수 있어요. 의심주가 보이면 그 주와 라인의 접촉을 멈추고, 도구와 소독액을 구역별로 나눠 써 주세요.</p>
       </div>
 
-      <div class="forecast-title">📅 앞으로 일주일 날씨</div>
+      <div class="forecast-title">앞으로 일주일 날씨</div>
       <div class="forecast-updated" id="forecast-updated">최신 예보를 불러오는 중...</div>
       <div class="forecast-grid" id="forecast-grid"></div>
     </section>
@@ -2709,11 +2915,11 @@
         <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
-      <div class="map-label-toggle"><button type="button" id="map-region-label-btn" onclick="toggleMapRegionLabels()">🏷️ 지역명 보이기</button><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">📰 소식 카드 숨기기</button></div>
+      <div class="map-label-toggle"><button type="button" id="map-region-label-btn" onclick="toggleMapRegionLabels()">지역명 보이기</button><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">소식 카드 숨기기</button></div>
       <div class="map-news-card" id="map-news-card" role="status" aria-live="polite"></div>
       <div class="map-wrap">
         <div id="outbreak-map" class="map-locked"></div>
-        <button type="button" class="map-move-btn" id="map-move-btn" onclick="toggleMapMove()" aria-pressed="false">✋ 지도 움직이기</button>
+        <button type="button" class="map-move-btn" id="map-move-btn" onclick="toggleMapMove()" aria-pressed="false">지도 움직이기</button>
       </div>
 
       <div class="timeline-box">
@@ -2726,10 +2932,10 @@
       </div>
 
       <div id="news-box" style="margin-top:14px;">
-        <h3 style="font-size:17px; font-weight:800; margin-bottom:4px; color:#2f211c;">📰 최신 바이러스 소식</h3>
+        <h3 style="font-size:17px; font-weight:800; margin-bottom:4px; color:#2f211c;">최신 바이러스 소식</h3>
         <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다.</p>
         <div class="news-tools">
-          <input type="search" id="news-search" class="news-search" placeholder="🔍 제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
+          <input type="search" id="news-search" class="news-search" placeholder="제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
           <div class="news-filter-panel">
             <div class="news-filter-group">
               <span class="news-filter-label" id="news-kind-label">종류</span>
@@ -2742,7 +2948,7 @@
             <div class="news-filter-group">
               <span class="news-filter-label" id="news-date-label">날짜</span>
               <div class="news-date-row" role="group" aria-labelledby="news-date-label">
-                <button type="button" class="news-date-btn active" data-news-date="all" aria-pressed="true">📅 전체 날짜</button>
+                <button type="button" class="news-date-btn active" data-news-date="all" aria-pressed="true">전체 날짜</button>
                 <button type="button" class="news-date-btn" data-news-date="today" aria-pressed="false">오늘</button>
                 <button type="button" class="news-date-btn" data-news-date="yesterday" aria-pressed="false">어제</button>
                 <button type="button" class="news-date-btn" data-news-date="7d" aria-pressed="false">최근 7일</button>
@@ -2822,10 +3028,10 @@
       </p>
 
       <div class="bio-tabs" role="group" aria-label="방역 안내 종류 선택">
-        <button type="button" class="active" data-bio-tab="choose" aria-pressed="true" onclick="setBioTab('choose', this)">🧴 소독제 고르기</button>
-        <button type="button" data-bio-tab="usage" aria-pressed="false" onclick="setBioTab('usage', this)">🧮 희석계산기</button>
-        <button type="button" data-bio-tab="workers" aria-pressed="false" onclick="setBioTab('workers', this)">🧤 일하는 분 방역</button>
-        <button type="button" data-bio-tab="caution" aria-pressed="false" onclick="setBioTab('caution', this)">⚠️ 주의사항</button>
+        <button type="button" class="active" data-bio-tab="choose" aria-pressed="true" onclick="setBioTab('choose', this)">소독제 고르기</button>
+        <button type="button" data-bio-tab="usage" aria-pressed="false" onclick="setBioTab('usage', this)">희석계산기</button>
+        <button type="button" data-bio-tab="workers" aria-pressed="false" onclick="setBioTab('workers', this)">일하는 분 방역</button>
+        <button type="button" data-bio-tab="caution" aria-pressed="false" onclick="setBioTab('caution', this)">주의사항</button>
       </div>
 
       <div class="bio-panel" data-bio-panel="choose">
@@ -2837,7 +3043,7 @@
 
       <div class="bio-panel" data-bio-panel="usage" hidden>
         <div class="dilution-box">
-          <h3>🧮 희석 계산기</h3>
+          <h3>희석 계산기</h3>
           <p>제품 라벨에 적힌 표기를 골라주세요. 라벨에 "500배"면 배율, "200ppm"이면 ppm, "0.1%"면 %, "물 1L에 2ml"면 ml·L당을 고르면 됩니다.</p>
           <div class="dilution-modes" role="group" aria-label="희석 계산 방식">
             <button type="button" class="dilution-mode active" data-dilution-mode="ratio" onclick="setDilutionMode('ratio')">배율 (배)</button>
@@ -2874,7 +3080,7 @@
           </div>
         </div>
 
-        <h3 style="margin:18px 2px 10px;">🪣 소독제 쓰는 법</h3>
+        <h3 style="margin:18px 2px 10px;">소독제 쓰는 법</h3>
         <div class="bio-steps">
           <div class="bio-step">
             <div class="bio-step-num">1</div>
@@ -2965,8 +3171,8 @@
 
     <div class="tab-panel" id="tab-guide" data-tab-panel="guide" role="tabpanel" aria-label="도감" hidden>
     <div class="guide-toggle" role="group" aria-label="도감 종류 선택">
-      <button type="button" class="active" data-guide="disease" aria-pressed="true">🔍 병해충 도감</button>
-      <button type="button" data-guide="seed" aria-pressed="false">🌰 품종 안내</button>
+      <button type="button" class="active" data-guide="disease" aria-pressed="true">병해충 도감</button>
+      <button type="button" data-guide="seed" aria-pressed="false">품종 안내</button>
     </div>
     <!-- Section 6: Tomato Disease & Pest Photo Guide -->
     <section class="section guide-subpanel" id="disease-section" data-guide-panel="disease">
@@ -3041,9 +3247,9 @@
       </h2>
 
       <div class="ledger-subtabs" role="group" aria-label="장부 화면 선택">
-        <button type="button" class="active" data-ledger-tab="summary" aria-pressed="true" onclick="setLedgerSubTab('summary')">📊 요약</button>
-        <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">📝 기록 입력</button>
-        <button type="button" data-ledger-tab="records" aria-pressed="false" onclick="setLedgerSubTab('records')">📒 기록 보기</button>
+        <button type="button" class="active" data-ledger-tab="summary" aria-pressed="true" onclick="setLedgerSubTab('summary')">요약</button>
+        <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">기록 입력</button>
+        <button type="button" data-ledger-tab="records" aria-pressed="false" onclick="setLedgerSubTab('records')">기록 보기</button>
       </div>
       <div class="ledger-saved-banner" id="ledger-saved-banner" role="status" aria-live="polite" hidden></div>
 
@@ -3091,7 +3297,7 @@
         </div>
 
         <div class="ledger-stats-box">
-          <div class="ledger-stats-title">📊 최근 12개월 월별 매출·순수익</div>
+          <div class="ledger-stats-title">최근 12개월 월별 매출·순수익</div>
           <div class="ledger-stats-sub">막대가 높을수록 그 달에 많이 팔았다는 뜻이에요. 정확한 숫자는 아래 표에서 보세요.</div>
           <div class="ledger-bar-legend">
             <span><span class="swatch" style="background:#e8836b;"></span>매출</span>
@@ -3102,19 +3308,19 @@
         </div>
 
         <div class="ledger-stats-box" id="ledger-variety-box">
-          <div class="ledger-stats-title">🍅 품종·규격·등급별 요약</div>
+          <div class="ledger-stats-title">품종·규격·등급별 요약</div>
           <div class="ledger-stats-sub" id="ledger-variety-sub">선택한 기간 기준이에요.</div>
           <div id="ledger-variety-table"></div>
         </div>
 
         <div class="ledger-stats-box" id="ledger-place-box" hidden>
-          <div class="ledger-stats-title">🚚 출하처별 요약</div>
+          <div class="ledger-stats-title">출하처별 요약</div>
           <div class="ledger-stats-sub">기록의 비고에 적힌 출하처 기준이에요.</div>
           <div id="ledger-place-table"></div>
         </div>
 
         <div class="ledger-stats-box">
-          <div class="ledger-stats-title">💡 한눈에 보는 기록</div>
+          <div class="ledger-stats-title">한눈에 보는 기록</div>
           <div id="ledger-insights"></div>
         </div>
       </div>
@@ -3122,7 +3328,7 @@
 
       <div class="ledger-panel" data-ledger-panel="input" hidden>
       <form class="ledger-form" id="ledger-form" onsubmit="submitLedger(event)">
-        <div class="ledger-form-title">📝 오늘 출하 한 번에 기록하기</div>
+        <div class="ledger-form-title">오늘 출하 한 번에 기록하기</div>
         <div class="ledger-form-help">등급마다 상자 수와 단가만 적어 주세요. 없는 등급은 비워 두면 되고, 경비는 아래에 한 번만 적으면 됩니다.</div>
         <div class="form-field">
           <label for="l-date">출하 날짜</label>
@@ -3197,7 +3403,7 @@
           <button type="button" class="ledger-range-tab" data-range="quarter" aria-pressed="false" onclick="setLedgerRange('quarter')">최근 3개월</button>
         </div>
         <input type="search" class="ledger-search-input" id="ledger-search-input"
-               placeholder="🔍 품종·규격·출하처로 찾기 (예: 찰토마토, 반여)"
+               placeholder="품종·규격·출하처로 찾기 (예: 찰토마토, 반여)"
                aria-label="장부 기록 검색" oninput="setLedgerQuery(this.value)" />
         <div class="ledger-date-range">
           <div class="ledger-date-field">
@@ -4191,7 +4397,7 @@
         map.scrollWheelZoom.enable();
         map.zoomControl.addTo(map);
         container.classList.remove('map-locked');
-        if (btn) { btn.textContent = '🔒 지도 고정하기'; btn.classList.add('unlocked'); btn.setAttribute('aria-pressed', 'true'); }
+        if (btn) { btn.textContent = '지도 고정하기'; btn.classList.add('unlocked'); btn.setAttribute('aria-pressed', 'true'); }
       } else {
         map.dragging.disable();
         map.touchZoom.disable();
@@ -4199,7 +4405,7 @@
         map.scrollWheelZoom.disable();
         map.zoomControl.remove();
         container.classList.add('map-locked');
-        if (btn) { btn.textContent = '✋ 지도 움직이기'; btn.classList.remove('unlocked'); btn.setAttribute('aria-pressed', 'false'); }
+        if (btn) { btn.textContent = '지도 움직이기'; btn.classList.remove('unlocked'); btn.setAttribute('aria-pressed', 'false'); }
       }
     };
     // 한국 전체가 여백 있게 보이도록 맞춘다.
@@ -4312,12 +4518,12 @@
     map.on('move zoom resize', queueMapBubbleLayout);
     function toggleMapRegionLabels() {
       mapRegionLabelsOn = !mapRegionLabelsOn;
-      document.getElementById('map-region-label-btn').textContent = mapRegionLabelsOn ? '🏷️ 지역명 숨기기' : '🏷️ 지역명 보이기';
+      document.getElementById('map-region-label-btn').textContent = mapRegionLabelsOn ? '지역명 숨기기' : '지역명 보이기';
       if (!playTimer) renderTimeline(currentStageIdx);
     }
     function toggleMapNewsCard() {
       mapNewsCardOn = !mapNewsCardOn;
-      document.getElementById('map-label-btn').textContent = mapNewsCardOn ? '📰 소식 카드 숨기기' : '📰 소식 카드 보이기';
+      document.getElementById('map-label-btn').textContent = mapNewsCardOn ? '소식 카드 숨기기' : '소식 카드 보이기';
       const card = document.getElementById('map-news-card');
       if (card) card.style.display = mapNewsCardOn ? '' : 'none';
     }
@@ -4355,7 +4561,7 @@
       if (entry) {
         const date = entry.news && entry.news.date ? shortDate(entry.news.date) : '';
         const link = entry.news && entry.news.link
-          ? `<a class="map-news-link" href="${escapeHtml(entry.news.link)}" target="_blank" rel="noopener">📰 기사 원문 보기</a>` : '';
+          ? `<a class="map-news-link" href="${escapeHtml(entry.news.link)}" target="_blank" rel="noopener">기사 원문 보기</a>` : '';
         card.innerHTML = `<span class="map-bubble-badge">${escapeHtml(badgeText)}</span>`
           + `<div class="map-news-head">${entryEmoji(entry)} ${escapeHtml(entryRegion(entry))}`
           + (date ? `<span class="bubble-date">${escapeHtml(date)}</span>` : '') + `</div>`
@@ -5969,12 +6175,12 @@
       if (drivePhotoPool.length < 2 || photoPicking) return;
       photoPicking = true;
       const button = document.getElementById('photo-refresh');
-      if (button) { button.disabled = true; button.textContent = '📸 추억 고르는 중…'; }
+      if (button) { button.disabled = true; button.textContent = '추억 고르는 중…'; }
       try {
         renderFamilyPhotos(await choosePeopleFirstPhotos());
       } finally {
         photoPicking = false;
-        if (button) { button.disabled = false; button.textContent = '🔄 다른 추억 보기'; }
+        if (button) { button.disabled = false; button.textContent = '다른 추억 보기'; }
       }
       if (manual) restartPhotoSlideshow();
     }
