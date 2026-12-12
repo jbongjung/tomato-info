@@ -1708,14 +1708,28 @@
     body.anim-ready .reveal { opacity: 0; transform: translateY(18px); }
     body.anim-ready .reveal.in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
 
-    /* Map speech bubbles */
+    /* Map news card (above the map) + playback speech bubble */
     .map-label-toggle { display:flex; justify-content:flex-end; margin:0 0 8px; }
     .map-label-toggle button { background:#14532d; color:#fff; border:0; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer; }
+    .map-news-card { background:#fff7ed; border:2px solid #fdba74; border-radius:16px; padding:14px 16px; margin:0 0 10px; box-shadow:0 8px 20px rgba(154,52,18,.10); }
+    .map-news-card.watch { background:#fefce8; border-color:#fde047; }
+    .map-news-card.confirmed { background:#fef2f2; border-color:#fca5a5; }
+    .map-news-card .map-bubble-badge { font-size:12.5px; padding:2px 10px; margin-bottom:6px; }
+    .map-news-card.watch .map-bubble-badge { background:#fff; color:#854d0e; border-color:#fde047; }
+    .map-news-card.confirmed .map-bubble-badge { background:#fff; color:#991b1b; border-color:#fca5a5; }
+    .map-news-head { font-weight:900; font-size:18px; margin-bottom:4px; word-break:keep-all; color:#1f2933; }
+    .map-news-head .bubble-date { color:#b45309; font-size:14px; margin-left:6px; white-space:nowrap; }
+    .map-news-card.watch .bubble-date { color:#854d0e; }
+    .map-news-title { font-size:16px; font-weight:600; line-height:1.55; word-break:keep-all; color:#374151; }
+    .map-news-link { display:inline-block; margin-top:8px; font-weight:900; color:#166534; }
+    .map-news-hint { margin-top:8px; padding-top:8px; border-top:1px dashed rgba(0,0,0,.14); font-size:13px; color:#6b7280; font-weight:700; }
+    .map-news-card.swap { animation:chart-fade .35s ease; }
     .map-bubble-wrap { background:transparent; border:0; }
     .map-bubble-overlay { position:absolute; inset:0; z-index:650; pointer-events:none; overflow:hidden; border-radius:12px; }
     .map-bubble-overlay svg { position:absolute; inset:0; width:100%; height:100%; }
     .map-bubble { position:absolute; width:196px; max-width:62vw; box-sizing:border-box; background:rgba(255,255,255,.98); border:2.5px solid #ea580c; border-radius:16px; padding:10px 12px; box-shadow:0 10px 24px rgba(0,0,0,.25); font-size:13.5px; line-height:1.45; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; pointer-events:auto; }
     .map-bubble.watch { border-color:#ca8a04; }
+    .map-bubble.confirmed { border-color:#dc2626; }
     .map-bubble-badge { display:inline-block; background:#fff7ed; color:#9a3412; border:1px solid #fdba74; border-radius:999px; padding:1px 8px; font-size:11.5px; font-weight:900; margin-bottom:4px; }
     .map-bubble.watch .map-bubble-badge { background:#fefce8; color:#854d0e; border-color:#fde047; }
     .map-bubble-head { font-weight:900; font-size:15.5px; margin-bottom:3px; word-break:keep-all; }
@@ -1723,7 +1737,7 @@
     .map-bubble.watch .bubble-date { color:#854d0e; }
     .map-bubble-title { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-weight:600; word-break:keep-all; }
     .map-bubble-hint { margin-top:6px; padding-top:6px; border-top:1px dashed #e5e7eb; font-size:11.5px; color:#6b7280; font-weight:700; }
-    .map-region-label { display:inline-block; width:max-content; max-width:44vw; transform:translate(-50%,-50%); background:rgba(255,255,255,.96); color:#991b1b; border:1.5px solid #dc2626; font-size:12px; font-weight:900; line-height:1.25; text-align:center; border-radius:999px; padding:3px 8px; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.3); animation:bubble-pop .45s ease both; pointer-events:none; }
+    .map-region-label { display:inline-block; width:max-content; max-width:44vw; transform:translate(-50%,-50%); background:rgba(255,255,255,.96); color:#991b1b; border:1.5px solid #dc2626; font-size:12px; font-weight:900; line-height:1.25; text-align:center; border-radius:999px; padding:3px 8px; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.3); animation:bubble-pop .45s ease both; pointer-events:auto; cursor:pointer; }
     .map-region-label.align-left { transform:translate(-10%,-50%); }
     .map-region-label.align-right { transform:translate(-90%,-50%); }
     .map-region-label.detected { color:#9a3412; border-color:#ea580c; pointer-events:auto; cursor:pointer; }
@@ -2363,13 +2377,14 @@
         <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
-      <div class="map-label-toggle"><button type="button" id="map-label-btn" onclick="toggleMapLabels()">💬 말풍선 끄기</button></div>
+      <div class="map-label-toggle"><button type="button" id="map-label-btn" onclick="toggleMapNewsCard()">📰 소식 카드 숨기기</button></div>
+      <div class="map-news-card" id="map-news-card" role="status" aria-live="polite"></div>
       <div id="outbreak-map"></div>
 
       <div class="timeline-box">
         <div class="timeline-controls">
           <button class="play-btn" id="play-btn" onclick="togglePlay()">▶ 날짜별 확산 보기</button>
-          <input type="range" id="timeline-slider" class="timeline-slider" min="0" max="4" value="4" oninput="renderTimeline(this.value)" />
+          <input type="range" id="timeline-slider" class="timeline-slider" min="0" max="4" value="4" oninput="stopMapPlay(); renderTimeline(this.value)" />
           <span class="timeline-date-badge" id="timeline-date">2026.12 초</span>
         </div>
         <div class="timeline-log" id="timeline-log"></div>
@@ -3344,7 +3359,7 @@
       maxBounds: koreaBounds,
       maxBoundsViscosity: 1.0
     }).setView([36.3, 127.9], 6.5);
-    // 한국 전체가 여백 있게 보이도록 맞춘다. 말풍선이 가장자리에서 잘리지 않게 패딩을 둔다.
+    // 한국 전체가 여백 있게 보이도록 맞춘다.
     // 방역 탭이 숨겨진 상태에서는 크기가 0이라, 처음 보일 때 한 번만 맞춘다.
     let outbreakMapFitted = false;
     window.fitOutbreakMapOnce = function () {
@@ -3353,7 +3368,6 @@
       if (!size.x || !size.y) return;
       map.fitBounds([[34.3, 126.3], [38.3, 129.9]], { padding: [24, 36], animate: false });
       outbreakMapFitted = true;
-      if (window.layoutMapBubbles) window.layoutMapBubbles();
     };
     window.fitOutbreakMapOnce();
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -3376,13 +3390,13 @@
     let outbreakLayer = L.layerGroup().addTo(map);
     let playTimer = null;
 
-    let mapLabelsOn = true;
+    let mapNewsCardOn = true;
     let outbreakNews = [];
     let currentStageIdx = 0;
-    // 지도 말풍선: 뉴스 지역은 작은 라벨만, 전체 말풍선은 가장 최근 소식 1개만 크게 표시
+    // 지도 소식: 기본은 지도 위 카드에 최신 소식, 재생 중에만 지역 위치에 말풍선 1개
     let mapBubbleItems = [];
-    let mapBubbleSelectedKey = '';
-    let mapBubbleStageIdx = -1;
+    let mapSelectedKey = '';
+    let mapStageIdx = -1;
     let mapBubbleOverlay = null;
     let mapBubbleSvg = null;
     let mapBubbleLayoutQueued = false;
@@ -3449,12 +3463,12 @@
       mapBubbleLayoutQueued = true;
       requestAnimationFrame(() => { mapBubbleLayoutQueued = false; layoutMapBubbles(); });
     }
-    window.layoutMapBubbles = queueMapBubbleLayout;
     map.on('move zoom resize', queueMapBubbleLayout);
-    function toggleMapLabels() {
-      mapLabelsOn = !mapLabelsOn;
-      document.getElementById('map-label-btn').textContent = mapLabelsOn ? '💬 말풍선 끄기' : '💬 말풍선 켜기';
-      renderTimeline(currentStageIdx);
+    function toggleMapNewsCard() {
+      mapNewsCardOn = !mapNewsCardOn;
+      document.getElementById('map-label-btn').textContent = mapNewsCardOn ? '📰 소식 카드 숨기기' : '📰 소식 카드 보이기';
+      const card = document.getElementById('map-news-card');
+      if (card) card.style.display = mapNewsCardOn ? '' : 'none';
     }
     function pointNews(p) {
       if (p.news_title) return { title: p.news_title, date: p.news_date || '', link: p.news_link || '' };
@@ -3469,44 +3483,87 @@
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
       return m ? `${+m[2]}월 ${+m[3]}일` : '';
     }
-    function renderTimeline(idx) {
+    function pointEntry(p) {
+      const isNews = p.type === 'detected' || p.type === 'watch';
+      return { p, news: isNews ? pointNews(p) : null, key: `${p.lat}|${p.lng}` };
+    }
+    function entryRegion(entry) {
+      return String(entry.p.name || '').replace(/\s*\(.*\)\s*$/, '');
+    }
+    function entryEmoji(entry) {
+      return entry.p.type === 'detected' ? '🟠' : entry.p.type === 'watch' ? '🟡' : '🔴';
+    }
+    function entryTitle(entry) {
+      return entry.news ? entry.news.title : (entry.p.desc || '');
+    }
+    function updateMapNewsCard(stage, entry, badgeText) {
+      const card = document.getElementById('map-news-card');
+      if (!card) return;
+      card.style.display = mapNewsCardOn ? '' : 'none';
+      card.className = 'map-news-card' + (entry ? ' ' + entry.p.type : '');
+      if (entry) {
+        const date = entry.news && entry.news.date ? shortDate(entry.news.date) : '';
+        const link = entry.news && entry.news.link
+          ? `<a class="map-news-link" href="${escapeHtml(entry.news.link)}" target="_blank" rel="noopener">📰 기사 원문 보기</a>` : '';
+        card.innerHTML = `<span class="map-bubble-badge">${escapeHtml(badgeText)}</span>`
+          + `<div class="map-news-head">${entryEmoji(entry)} ${escapeHtml(entryRegion(entry))}`
+          + (date ? `<span class="bubble-date">${escapeHtml(date)}</span>` : '') + `</div>`
+          + `<div class="map-news-title">${escapeHtml(entryTitle(entry))}</div>`
+          + link
+          + `<div class="map-news-hint">지도에서 다른 지역 이름을 누르면 그 지역 소식이 여기에 보여요</div>`;
+      } else {
+        card.innerHTML = `<span class="map-bubble-badge">이 시기 확산 상황</span>`
+          + `<div class="map-news-head">🦠 ${escapeHtml(stage.date)}</div>`
+          + `<div class="map-news-title">${escapeHtml(stage.summary || '')}</div>`
+          + `<div class="map-news-hint">지도에서 지역 이름을 누르면 그 지역 소식이 여기에 보여요</div>`;
+      }
+      card.classList.remove('swap');
+      void card.offsetWidth;
+      card.classList.add('swap');
+    }
+    // bubbleKey가 있을 때만(재생 중) 지역 위치에 말풍선 1개를 띄운다.
+    // 기본 상태와 재생이 끝난 뒤에는 말풍선 없이 위 소식 카드에만 표시한다.
+    function renderTimeline(idx, bubbleKey) {
       currentStageIdx = Number(idx);
       const stage = outbreakStages[Number(idx)] || outbreakStages[outbreakStages.length - 1];
       document.getElementById('timeline-date').textContent = stage.date;
       document.getElementById('timeline-log').innerHTML = `<strong>[${escapeHtml(stage.date)}]</strong> ${escapeHtml(stage.summary)}`;
 
-      if (Number(idx) !== mapBubbleStageIdx) {
-        mapBubbleStageIdx = Number(idx);
-        mapBubbleSelectedKey = '';
+      if (Number(idx) !== mapStageIdx) {
+        mapStageIdx = Number(idx);
+        mapSelectedKey = '';
       }
       clearMapBubbles();
       outbreakLayer.clearLayers();
       let bubbleOrder = 0;
-      // 전체 말풍선은 가장 최근 뉴스 1개 지역에만. 다른 지역을 누르면 그 지역으로 교체된다.
-      const newsEntries = (stage.points || [])
-        .filter((p) => p.type === 'detected' || p.type === 'watch')
-        .map((p) => ({ p, news: pointNews(p), key: `${p.name}|${p.lat}|${p.lng}` }));
+      const entries = (stage.points || []).map(pointEntry);
+      const newsEntries = entries.filter((e) => e.news);
       const latestEntry = [...newsEntries].sort((a, b) =>
         String(b.news.date || '').localeCompare(String(a.news.date || ''))
         || (a.p.type === b.p.type ? 0 : a.p.type === 'detected' ? -1 : 1))[0] || null;
-      const selectedEntry = newsEntries.find((e) => e.key === mapBubbleSelectedKey) || latestEntry;
-      const selectMapBubble = (key) => {
-        mapBubbleSelectedKey = key;
+      const bubbleEntry = bubbleKey ? entries.find((e) => e.key === bubbleKey) || null : null;
+      const selectedEntry = entries.find((e) => e.key === mapSelectedKey) || latestEntry;
+      if (bubbleEntry) {
+        updateMapNewsCard(stage, bubbleEntry, `${stage.date} 소식`);
+      } else if (selectedEntry) {
+        updateMapNewsCard(stage, selectedEntry,
+          latestEntry && selectedEntry.key === latestEntry.key ? '가장 최근 소식' : '선택한 지역 소식');
+      } else {
+        updateMapNewsCard(stage, null, '');
+      }
+      const selectRegion = (key) => {
+        if (playTimer) return; // 재생 중에는 순서대로 보여주는 중이라 클릭 무시
+        mapSelectedKey = key;
         renderTimeline(currentStageIdx);
       };
-      (stage.points || []).forEach((p) => {
+      entries.forEach((entry) => {
+        const p = entry.p;
         const styleByType = {
           confirmed: { color: '#dc2626', fillColor: '#ef4444', fillOpacity: 0.45, dashArray: null },
           detected: { color: '#ea580c', fillColor: '#fb923c', fillOpacity: 0.35, dashArray: '6, 6' },
           watch: { color: '#a16207', fillColor: '#facc15', fillOpacity: 0.35, dashArray: '4, 6' }
         };
         const st = styleByType[p.type] || styleByType.confirmed;
-        const isNews = p.type === 'detected' || p.type === 'watch';
-        const news = isNews ? pointNews(p) : null;
-        const popupHtml = isNews
-          ? `<strong>${escapeHtml(p.name)}</strong><br/>${news.date ? escapeHtml(shortDate(news.date)) + ' · ' : ''}${escapeHtml(news.title)}`
-            + (news.link ? `<br/><a href="${escapeHtml(news.link)}" target="_blank" rel="noopener">📰 기사 원문 보기</a>` : '')
-          : `<strong>${escapeHtml(p.name)}</strong><br/>${escapeHtml(p.desc || '')}`;
         const circle = L.circle([p.lat, p.lng], {
           radius: p.radius || 15000,
           color: st.color,
@@ -3516,84 +3573,81 @@
           weight: 2,
           className: p.type === 'detected' ? 'map-pulse-detected' : p.type === 'watch' ? 'map-pulse-watch' : ''
         }).addTo(outbreakLayer);
-        if (!isNews) circle.bindPopup(popupHtml);
+        circle.on('click', () => selectRegion(entry.key));
 
-        if (!mapLabelsOn) {
-          if (isNews) circle.bindPopup(popupHtml);
-          return;
-        }
-        // 가장자리 지역은 말풍선/라벨이 지도 밖으로 나가지 않게 안쪽으로 펼친다.
+        // 가장자리 지역은 라벨이 지도 밖으로 나가지 않게 안쪽으로 펼친다.
         const alignClass = (p.lng <= 127.15 ? 'align-left' : p.lng >= 128.35 ? 'align-right' : '')
-          + (isNews && p.lat >= 37.6 ? ' align-below' : '');
-        if (isNews) {
-          const entry = newsEntries.find((e) => e.p === p);
-          const regionName = String(p.name || '').replace(/\s*\(.*\)\s*$/, '');
-          // 모든 뉴스 지역은 작은 지역명 라벨로만 표기하고, 누르면 그 지역 말풍선으로 교체
-          const labelIcon = L.divIcon({
-            className: 'map-bubble-wrap',
-            html: `<div class="map-region-label ${p.type} ${alignClass}" style="animation-delay:${(bubbleOrder++ * 0.1).toFixed(2)}s">${escapeHtml(regionName)}</div>`,
-            iconSize: [0, 0],
-            iconAnchor: [0, 0]
-          });
-          const labelMarker = L.marker([p.lat, p.lng], { icon: labelIcon, keyboard: false }).addTo(outbreakLayer);
-          labelMarker.on('click', () => selectMapBubble(entry.key));
-          circle.on('click', () => selectMapBubble(entry.key));
-          if (selectedEntry && entry.key === selectedEntry.key) {
-            const shortTitle = news.title.length > 46 ? news.title.slice(0, 46) + '…' : news.title;
-            const overlay = ensureMapBubbleOverlay();
-            const el = document.createElement('div');
-            el.className = `map-bubble ${p.type}`;
-            el.innerHTML = `<span class="map-bubble-badge">${latestEntry && entry.key === latestEntry.key ? '가장 최근 소식' : '선택한 지역 소식'}</span>`
-              + `<div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>`
-              + `<span class="map-bubble-title">${escapeHtml(shortTitle)}</span>`
-              + `<div class="map-bubble-hint">다른 지역 이름을 누르면 그 소식이 보여요</div>`;
-            el.addEventListener('click', () => {
-              L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
-            });
-            overlay.appendChild(el);
-            mapBubbleItems.push({ el, latlng: L.latLng(p.lat, p.lng), type: p.type });
-          }
-        } else {
-          const icon = L.divIcon({
-            className: 'map-bubble-wrap',
-            html: `<div class="map-region-label ${alignClass}" style="animation-delay:${(bubbleOrder++ * 0.12).toFixed(2)}s">${escapeHtml(p.name)}</div>`,
-            iconSize: [0, 0],
-            iconAnchor: [0, 0]
-          });
-          L.marker([p.lat, p.lng], { icon, interactive: false, keyboard: false }).addTo(outbreakLayer);
+          + (entry.news && p.lat >= 37.6 ? ' align-below' : '');
+        const labelIcon = L.divIcon({
+          className: 'map-bubble-wrap',
+          html: `<div class="map-region-label ${entry.news ? p.type : ''} ${alignClass}" style="animation-delay:${(bubbleOrder++ * 0.1).toFixed(2)}s">${escapeHtml(entryRegion(entry))}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+        const labelMarker = L.marker([p.lat, p.lng], { icon: labelIcon, keyboard: false }).addTo(outbreakLayer);
+        labelMarker.on('click', () => selectRegion(entry.key));
+
+        // 재생 중일 때만 해당 지역 위치에 말풍선 1개
+        if (bubbleEntry && entry.key === bubbleEntry.key) {
+          const title = entryTitle(entry);
+          const shortTitle = title.length > 46 ? title.slice(0, 46) + '…' : title;
+          const date = entry.news && entry.news.date ? shortDate(entry.news.date) : '';
+          const overlay = ensureMapBubbleOverlay();
+          const el = document.createElement('div');
+          el.className = `map-bubble ${p.type}`;
+          el.innerHTML = `<span class="map-bubble-badge">${escapeHtml(stage.date)}</span>`
+            + `<div class="map-bubble-head">${entryEmoji(entry)} ${escapeHtml(entryRegion(entry))}`
+            + (date ? `<span class="bubble-date">${escapeHtml(date)}</span>` : '') + `</div>`
+            + `<span class="map-bubble-title">${escapeHtml(shortTitle)}</span>`;
+          overlay.appendChild(el);
+          mapBubbleItems.push({ el, latlng: L.latLng(p.lat, p.lng), type: p.type });
         }
       });
-      if (mapLabelsOn && mapBubbleItems.length) layoutMapBubbles();
+      if (mapBubbleItems.length) layoutMapBubbles();
     }
 
+    function stopMapPlay() {
+      if (!playTimer) return;
+      clearTimeout(playTimer);
+      playTimer = null;
+      document.getElementById('play-btn').textContent = '▶ 날짜별 확산 보기';
+    }
     function togglePlay() {
       const btn = document.getElementById('play-btn');
       const slider = document.getElementById('timeline-slider');
       if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-        btn.textContent = '▶ 날짜별 확산 보기';
+        stopMapPlay();
+        renderTimeline(currentStageIdx); // 말풍선 없이 위 카드만
         return;
       }
-
-      let cur = 0;
-      slider.value = cur;
-      renderTimeline(cur);
+      // 단계마다 새로 생긴 지역을 하나씩 순서대로 말풍선으로 보여준다
+      const steps = [];
+      const seen = new Set();
+      outbreakStages.forEach((stage, idx) => {
+        const fresh = (stage.points || []).map(pointEntry).filter((e) => !seen.has(e.key));
+        (stage.points || []).forEach((p) => seen.add(pointEntry(p).key));
+        if (!fresh.length) steps.push({ idx, key: null });
+        else fresh.forEach((e) => steps.push({ idx, key: e.key }));
+      });
+      let i = 0;
       btn.textContent = '■ 정지';
-
-      playTimer = setInterval(() => {
-        cur += 1;
-        if (cur >= outbreakStages.length) {
-          clearInterval(playTimer);
+      const advance = () => {
+        if (i >= steps.length) {
+          // 재생 끝: 말풍선 사라지고 최신 소식이 위 카드에 표시된다
           playTimer = null;
           btn.textContent = '▶ 날짜별 확산 보기';
+          slider.value = outbreakStages.length - 1;
+          mapSelectedKey = '';
+          renderTimeline(outbreakStages.length - 1);
           return;
         }
-        slider.value = cur;
-        renderTimeline(cur);
-      }, 1300);
+        const step = steps[i++];
+        slider.value = step.idx;
+        renderTimeline(step.idx, step.key);
+        playTimer = setTimeout(advance, 1200);
+      };
+      advance();
     }
-
 
     function newsTitleCore(title) {
       return String(title || '').replace(/\s+-\s+[^-]+$/, '').trim();
@@ -5712,7 +5766,7 @@
         // 숨겨진 상태에서 만들어진 지도는 크기를 다시 계산해야 한다.
         if (tab === 'biosecurity' && typeof map !== 'undefined' && map.invalidateSize) {
           setTimeout(() => { map.invalidateSize(); if (window.fitOutbreakMapOnce) window.fitOutbreakMapOnce(); }, 60);
-          setTimeout(() => { map.invalidateSize(); if (window.layoutMapBubbles) window.layoutMapBubbles(); }, 420);
+          setTimeout(() => { map.invalidateSize(); }, 420);
         }
         // 시세 그래프는 처음 보일 때 다시 그려 애니메이션이 보이게 한다.
         if (tab === 'price' && !priceChartShown && typeof priceData !== 'undefined' && priceData) {
