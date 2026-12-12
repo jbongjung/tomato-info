@@ -840,6 +840,130 @@
       }
     }
 
+
+    /* ===== Weather: Toma speech + animated sky ===== */
+    .toma-weather {
+      position:relative; overflow:hidden; isolation:isolate;
+      display:flex; align-items:center; gap:16px;
+      border-radius:22px; padding:18px; margin-bottom:16px;
+      border:1px solid rgba(125,184,222,.45);
+      background:linear-gradient(135deg,#dff3ff 0%,#eef9ff 48%,#fff7dd 100%);
+      box-shadow:0 14px 30px rgba(37,99,235,.13), inset 0 1px 0 rgba(255,255,255,.8);
+      transition:background .6s ease;
+    }
+    .toma-weather[data-weather="cloudy"],.toma-weather[data-weather="fog"]{background:linear-gradient(135deg,#e7edf2,#f4f7f8 55%,#eef3ec)}
+    .toma-weather[data-weather="rain"],.toma-weather[data-weather="storm"]{background:linear-gradient(135deg,#cfe4f5,#e8f2fa 55%,#dfe9e4)}
+    .toma-weather[data-weather="snow"]{background:linear-gradient(135deg,#eef6ff,#ffffff 55%,#e7f2ee)}
+    .wx-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .wx-sun{position:absolute;top:-34px;right:26px;width:104px;height:104px;border-radius:50%;
+      background:radial-gradient(circle,#fff3a6 0 34%,#ffd54d 55%,rgba(255,183,77,0) 72%);
+      opacity:.95;animation:wx-sun-pulse 4.5s ease-in-out infinite}
+    .wx-sun::before{content:"";position:absolute;inset:-22px;border-radius:50%;
+      background:repeating-conic-gradient(from 0deg,rgba(255,193,7,.34) 0 7deg,transparent 7deg 24deg);
+      -webkit-mask:radial-gradient(circle,transparent 55%,#000 56%,#000 72%,transparent 73%);
+              mask:radial-gradient(circle,transparent 55%,#000 56%,#000 72%,transparent 73%);
+      animation:wx-spin 26s linear infinite}
+    @keyframes wx-spin{to{transform:rotate(360deg)}}
+    @keyframes wx-sun-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+    .wx-cloud{position:absolute;width:118px;height:36px;border-radius:999px;background:rgba(255,255,255,.88);
+      box-shadow:28px -13px 0 -6px rgba(255,255,255,.88),58px 2px 0 -10px rgba(255,255,255,.8);
+      opacity:0;animation:wx-drift 17s linear infinite}
+    .wx-cloud.c1{top:20px;left:-130px}.wx-cloud.c2{top:64px;left:-190px;transform:scale(.72);animation-duration:23s;animation-delay:-9s}
+    @keyframes wx-drift{from{margin-left:0}to{margin-left:calc(100% + 260px)}}
+    .wx-rain,.wx-snow{position:absolute;inset:-40px 0 0;opacity:0}
+    .wx-rain{background-image:repeating-linear-gradient(105deg,transparent 0 17px,rgba(59,130,246,.42) 17px 19px,transparent 19px 34px);
+      background-size:120px 120px;animation:wx-rain-fall .65s linear infinite}
+    @keyframes wx-rain-fall{from{background-position:0 -120px}to{background-position:-34px 0}}
+    .wx-snow{background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 3px,transparent 4px),radial-gradient(circle,rgba(255,255,255,.8) 0 2px,transparent 3px);
+      background-size:74px 74px,48px 48px;animation:wx-snow-fall 5.5s linear infinite}
+    @keyframes wx-snow-fall{from{background-position:0 -74px,20px -48px}to{background-position:26px 74px,-8px 48px}}
+    .wx-wind{position:absolute;left:-90px;width:150px;height:26px;opacity:0;
+      border-top:4px solid rgba(71,130,170,.4);border-radius:50%;animation:wx-wind-blow 3.2s ease-in-out infinite}
+    .wx-wind.w1{top:38px}.wx-wind.w2{top:92px;animation-delay:-1.5s;transform:scale(.75)}
+    @keyframes wx-wind-blow{0%{margin-left:0;opacity:0}25%{opacity:1}100%{margin-left:calc(100% + 180px);opacity:0}}
+    .toma-weather[data-weather="cloudy"] .wx-cloud,
+    .toma-weather[data-weather="fog"] .wx-cloud,
+    .toma-weather[data-weather="rain"] .wx-cloud,
+    .toma-weather[data-weather="storm"] .wx-cloud,
+    .toma-weather[data-weather="snow"] .wx-cloud{opacity:.92}
+    .toma-weather[data-weather="rain"] .wx-rain,.toma-weather[data-weather="storm"] .wx-rain{opacity:1}
+    .toma-weather[data-weather="snow"] .wx-snow{opacity:1}
+    .toma-weather[data-weather="rain"] .wx-sun,.toma-weather[data-weather="storm"] .wx-sun,
+    .toma-weather[data-weather="snow"] .wx-sun,.toma-weather[data-weather="fog"] .wx-sun{opacity:.25}
+    .toma-weather[data-windy="1"] .wx-wind{opacity:1}
+    .toma-weather-face{flex:0 0 auto;text-align:center}
+    .toma-weather-face img{width:104px;height:104px;border-radius:30px;object-fit:cover;display:block;
+      border:3px solid rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(27,67,50,.24);
+      animation:toma-bob 3.2s ease-in-out infinite}
+    .toma-weather-face span{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;
+      background:rgba(255,255,255,.78);font-size:13px;font-weight:800;color:var(--primary)}
+    @keyframes toma-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+    .toma-bubble{position:relative;flex:1;min-width:0;background:rgba(255,255,255,.93);
+      border:1.5px solid #cfe5d8;border-radius:20px;padding:15px 17px;
+      box-shadow:0 10px 24px rgba(27,67,50,.12);animation:bubble-float 4s ease-in-out infinite}
+    .toma-bubble::before{content:"";position:absolute;left:-11px;top:42px;width:20px;height:20px;
+      background:inherit;border-left:1.5px solid #cfe5d8;border-bottom:1.5px solid #cfe5d8;transform:rotate(45deg)}
+    @keyframes bubble-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    .toma-bubble-title{font-size:19px;font-weight:900;line-height:1.35;color:var(--primary);margin-bottom:5px}
+    .toma-bubble-text{font-size:16.5px;line-height:1.58;color:#24483a;word-break:keep-all}
+    .toma-bubble-next{margin-top:9px;padding-top:9px;border-top:1px dashed #cfe5d8;
+      font-size:15.5px;font-weight:700;line-height:1.5;color:#8a5a12;word-break:keep-all}
+    .toma-weather[data-mood="cold"] .toma-bubble{border-color:#bcd9f5}.toma-weather[data-mood="cold"] .toma-bubble-title{color:#1d4ed8}
+    .toma-weather[data-mood="hot"] .toma-bubble{border-color:#f5cf9e}.toma-weather[data-mood="hot"] .toma-bubble-title{color:#c2410c}
+    .toma-weather[data-mood="wet"] .toma-bubble{border-color:#a9cdea}.toma-weather[data-mood="wet"] .toma-bubble-title{color:#0369a1}
+    .toma-weather[data-mood="warn"] .toma-bubble{border-color:#f3b8ae}.toma-weather[data-mood="warn"] .toma-bubble-title{color:#b91c1c}
+    .weather-kpi{position:relative;overflow:hidden;border-radius:16px}
+    .weather-kpi .kpi-icon{display:block;font-size:27px;line-height:1.15;margin-bottom:3px}
+    .weather-kpi .kpi-label{font-size:13.5px}.weather-kpi .kpi-value{font-size:21px}.weather-kpi .kpi-sub{font-size:13.5px}
+    .icon-thermo{animation:wx-thermo 2.6s ease-in-out infinite;transform-origin:50% 85%}
+    .icon-sun{display:inline-block;animation:wx-spin 14s linear infinite}
+    .icon-drop{animation:wx-drop 2.2s ease-in-out infinite}
+    .icon-wind{animation:wx-sway 2.8s ease-in-out infinite}
+    @keyframes wx-thermo{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+    @keyframes wx-drop{0%,100%{transform:translateY(-2px)}55%{transform:translateY(4px)}}
+    @keyframes wx-sway{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}
+    /* 7-day forecast: Apple-Weather-like rows */
+    .forecast-title{font-size:18px;font-weight:900;color:var(--text);margin:18px 0 4px}
+    .forecast-updated{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+    .forecast-grid{display:flex;flex-direction:column;gap:8px}
+    .forecast-day{display:grid;grid-template-columns:76px 52px 1fr;align-items:center;gap:10px;
+      text-align:left;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fbfdfc,#f2f8f4);
+      animation:chart-fade .45s ease both}
+    .forecast-day.today{border:2px solid var(--primary);background:linear-gradient(135deg,#e9f7ee,#fff8e6);
+      box-shadow:0 8px 20px rgba(27,67,50,.14)}
+    .forecast-day.cold-day{border-color:#93c5fd;background:linear-gradient(135deg,#eff6ff,#fbfdff)}
+    .forecast-day.rainy-day{border-color:#7dd3fc;background:linear-gradient(135deg,#f0f9ff,#fbfdff)}
+    .forecast-day.hot-day{border-color:#fdba74;background:linear-gradient(135deg,#fff7ed,#fffdf8)}
+    .forecast-day .f-date{font-size:16px;margin:0;line-height:1.3}
+    .forecast-day .f-date small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+    .forecast-day .f-icon{font-size:30px;text-align:center;margin:0}
+    .forecast-day .f-icon small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.3}
+    .f-icon-anim{display:inline-block}
+    .f-icon-anim.sunny{animation:wx-spin 16s linear infinite}
+    .f-icon-anim.cloudy{animation:wx-sway 3.4s ease-in-out infinite}
+    .f-icon-anim.rainy{animation:wx-drop 1.8s ease-in-out infinite}
+    .f-icon-anim.snowy{animation:toma-bob 3.6s ease-in-out infinite}
+    .f-temp-row{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900}
+    .f-temp-row .t-min{color:#2563eb;min-width:38px;text-align:right}
+    .f-temp-row .t-max{color:#dc2626;min-width:38px}
+    .temp-bar{position:relative;flex:1;height:9px;border-radius:999px;background:#e5ece8;overflow:hidden}
+    .temp-bar-fill{position:absolute;top:0;bottom:0;border-radius:999px;
+      background:linear-gradient(90deg,#38bdf8,#34d399 45%,#fbbf24 75%,#f97316);
+      transform-origin:left center;animation:temp-bar-grow .8s ease both}
+    @keyframes temp-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .forecast-day .f-meta{font-size:13.5px;line-height:1.45;margin-top:4px}
+    .f-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:900;margin-left:5px;vertical-align:1px}
+    .f-badge.cold{background:#dbeafe;color:#1d4ed8}.f-badge.rain{background:#e0f2fe;color:#0369a1}
+    .f-badge.hot{background:#ffedd5;color:#c2410c}.f-badge.wind{background:#e7f0e9;color:#2d6a4f}
+    @media (max-width:680px){
+      .toma-weather{gap:11px;padding:14px}
+      .toma-weather-face img{width:78px;height:78px;border-radius:24px}
+      .toma-bubble{padding:13px 14px}.toma-bubble-title{font-size:17.5px}.toma-bubble-text{font-size:15.5px}
+      .toma-bubble-next{font-size:14.5px}
+      .forecast-day{grid-template-columns:64px 46px 1fr;padding:11px 12px;gap:8px}
+      .forecast-day .f-icon{font-size:27px}
+    }
+
     /* Disease & Pest Photo Guide Section */
     .disease-controls {
       display: flex;
@@ -1716,23 +1840,45 @@
         무릉도원면 실시간 기상 정보를 불러오는 중...
       </p>
 
+      <div class="toma-weather" id="toma-weather" data-weather="sunny" data-mood="good" data-windy="0">
+        <div class="wx-sky" aria-hidden="true">
+          <div class="wx-sun"></div>
+          <div class="wx-cloud c1"></div><div class="wx-cloud c2"></div>
+          <div class="wx-rain"></div><div class="wx-snow"></div>
+          <div class="wx-wind w1"></div><div class="wx-wind w2"></div>
+        </div>
+        <div class="toma-weather-face">
+          <img src="./icons/toma-512.png" alt="농장 지킴이 토마" width="512" height="512" />
+          <span>🐱 토마</span>
+        </div>
+        <div class="toma-bubble" role="status">
+          <div class="toma-bubble-title" id="toma-weather-title">토마가 날씨를 보고 있어요</div>
+          <div class="toma-bubble-text" id="toma-weather-text">잠시만 기다려 주세요. 오늘 하우스에서 조심할 점을 알려드릴게요.</div>
+          <div class="toma-bubble-next" id="toma-weather-next" hidden></div>
+        </div>
+      </div>
+
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card weather-kpi">
+          <span class="kpi-icon icon-thermo" aria-hidden="true">🌡️</span>
           <div class="kpi-label">현재 기온 / 날씨</div>
           <div class="kpi-value" id="w-temp">-</div>
           <div class="kpi-sub" id="w-desc">불러오는 중</div>
         </div>
-        <div class="kpi-card safe">
+        <div class="kpi-card safe weather-kpi">
+          <span class="kpi-icon icon-sun" aria-hidden="true">☀️</span>
           <div class="kpi-label">오늘 해 뜬 시간 / 햇빛 세기</div>
           <div class="kpi-value" id="w-sun">-</div>
           <div class="kpi-sub" id="w-rad">-</div>
         </div>
-        <div class="kpi-card highlight">
+        <div class="kpi-card highlight weather-kpi">
+          <span class="kpi-icon icon-drop" aria-hidden="true">💧</span>
           <div class="kpi-label">강수량 / 강수확률</div>
           <div class="kpi-value" id="w-rain">-</div>
           <div class="kpi-sub" id="w-rain-prob">-</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card weather-kpi">
+          <span class="kpi-icon icon-wind" aria-hidden="true">💨</span>
           <div class="kpi-label">습도 / 풍속</div>
           <div class="kpi-value" id="w-humid">-</div>
           <div class="kpi-sub" id="w-wind">-</div>
@@ -1743,6 +1889,8 @@
         <strong>하우스 관리 팁:</strong> 기상 데이터를 분석하고 있습니다...
       </div>
 
+      <div class="forecast-title">📅 앞으로 일주일 날씨</div>
+      <div class="forecast-updated" id="forecast-updated">최신 예보를 불러오는 중...</div>
       <div class="forecast-grid" id="forecast-grid"></div>
     </section>
 
@@ -3424,13 +3572,79 @@
       return { icon: '⛈️', text: '뇌우' };
     }
 
+
+    function weatherKind(code) {
+      if (code === 0) return 'sunny';
+      if (code <= 3) return 'cloudy';
+      if (code <= 48) return 'fog';
+      if (code <= 67 || (code >= 80 && code <= 82)) return 'rain';
+      if (code <= 86) return 'snow';
+      return 'storm';
+    }
+
+    function countUpValue(el, target, decimals, suffix) {
+      if (!el || !isFinite(target)) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { el.textContent = target.toFixed(decimals) + suffix; return; }
+      const start = performance.now(), dur = 750;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // 토마 말풍선: 오늘 가장 조심할 것 하나를 쉬운 말로
+    function tomaWeatherSpeech(o) {
+      const { cur, todayMin, todayMax, todayRain, todaySunHours, kind } = o;
+      const humid = cur.relative_humidity_2m, wind = cur.wind_speed_10m;
+      if (kind === 'storm') return { mood:'warn', title:'⛈️ 천둥·번개가 칠 수 있어요!', text:'하우스 문과 전기를 먼저 살펴봐 주세요. 비닐이 펄럭이지 않게 단단히 닫아 두는 게 좋아요.' };
+      if (kind === 'snow') return { mood:'cold', title:'❄️ 눈이 와요, 지붕을 살펴봐 주세요', text:'눈이 쌓이면 하우스가 무거워져요. 보온커튼과 난방도 함께 점검해 주세요.' };
+      if (todayMin <= 0) return { mood:'cold', title:`🥶 오늘 밤 영하 ${Math.abs(todayMin)}도까지 떨어져요!`, text:'토마토가 추워해요. 보온커튼을 빈틈없이 닫고, 난방기가 잘 도는지 꼭 확인해 주세요.' };
+      if (todayMax >= 32 || cur.temperature_2m >= 30) return { mood:'hot', title:'🥵 오늘은 하우스가 뜨거워져요!', text:'천창을 열어 바람이 통하게 하고, 차광막이 있으면 쳐 주세요. 물 주는 양도 조금 늘려 주세요.' };
+      if (Number(todayRain) >= 3 || kind === 'rain') return { mood:'wet', title:'🌧️ 비가 와서 하우스가 습해져요', text:'습하면 곰팡이병이 생기기 쉬워요. 낮에 잠깐씩 환기해서 물기를 말려 주세요.' };
+      if (wind >= 30) return { mood:'warn', title:'💨 바람이 세게 불어요!', text:'하우스 문과 비닐이 펄럭이지 않게 단단히 닫아 주세요. 느슨한 끈도 조여 주세요.' };
+      if (humid >= 85) return { mood:'wet', title:'💧 습도가 아주 높아요', text:'잎에 물방울이 맺히면 병이 와요. 아침에 환기해서 습기를 빼 주세요.' };
+      if (Number(todaySunHours) < 4) return { mood:'cloudy', title:'☁️ 오늘은 햇빛이 적어요', text:'토마토가 밥을 덜 먹는 날이에요. 물 주는 횟수를 조금 줄이고, 양액을 진하게 주지 마세요.' };
+      if (todayMin <= 5) return { mood:'cold', title:'🧣 밤에 쌀쌀해져요', text:`최저 ${todayMin}도까지 내려가요. 저녁에 보온커튼을 일찍 닫아 주세요.` };
+      if (humid >= 80) return { mood:'wet', title:'🌫️ 습한 편이에요', text:'낮 시간에 환기해서 곰팡이가 생기지 않게 해 주세요.' };
+      return { mood:'good', title:'🍅 오늘은 토마토가 좋아할 날씨예요!', text:'햇빛도 온도도 괜찮아요. 평소대로 환기하고 물 주면 토마토가 쑥쑥 자랄 거예요.' };
+    }
+
+    // 앞으로 일주일 중 가장 주의할 날 한 줄
+    function tomaNextCaution(daily) {
+      const dayNames = ['일','월','화','수','목','금','토'];
+      const when = (i) => i === 1 ? '내일은' : i === 2 ? '모레는' : `${dayNames[new Date(daily.time[i]+'T00:00:00').getDay()]}요일은`;
+      let best = null;
+      for (let i = 1; i < daily.time.length; i++) {
+        const tMin = daily.temperature_2m_min[i], tMax = daily.temperature_2m_max[i];
+        const rain = Number(daily.precipitation_sum[i] || 0);
+        const rainP = daily.precipitation_probability_max[i] ?? 0;
+        const windMax = daily.wind_speed_10m_max ? daily.wind_speed_10m_max[i] : null;
+        const kind = weatherKind(daily.weather_code[i]);
+        const cands = [];
+        if (tMin != null && tMin <= 0) cands.push({ score: 90 - tMin, text: `🥶 ${when(i)} 영하 ${Math.abs(Math.round(tMin))}도까지 떨어져요. 보온 준비를 미리 해 주세요.` });
+        else if (tMin != null && tMin <= 3) cands.push({ score: 55, text: `🧣 ${when(i)} 밤 ${Math.round(tMin)}도로 쌀쌀해요. 보온커튼을 챙겨 주세요.` });
+        if (kind === 'storm') cands.push({ score: 85, text: `⛈️ ${when(i)} 천둥·번개 예보예요. 하우스 문을 단단히 닫아 주세요.` });
+        if (kind === 'snow') cands.push({ score: 80, text: `❄️ ${when(i)} 눈 예보예요. 지붕 눈과 난방을 살펴봐 주세요.` });
+        if (rain >= 10) cands.push({ score: 75, text: `🌧️ ${when(i)} 비가 많이 와요(${rain.toFixed(0)}mm). 환기와 병 예방을 챙겨 주세요.` });
+        else if (rain >= 3 || rainP >= 70) cands.push({ score: 50, text: `🌦️ ${when(i)} 비 소식이 있어요. 습해지지 않게 환기해 주세요.` });
+        if (windMax != null && windMax >= 35) cands.push({ score: 70, text: `💨 ${when(i)} 바람이 세게 불어요. 비닐과 문을 미리 점검해 주세요.` });
+        if (tMax != null && tMax >= 33) cands.push({ score: 65, text: `🥵 ${when(i)} ${Math.round(tMax)}도까지 더워져요. 환기와 차광을 준비해 주세요.` });
+        cands.forEach(c => { if (!best || c.score > best.score) best = c; });
+      }
+      return best ? best.text : '🌱 앞으로 일주일은 큰 걱정 없이 지나갈 것 같아요.';
+    }
+
     async function loadFarmWeather() {
       const url =
         'https://api.open-meteo.com/v1/forecast' +
         '?latitude=37.2725&longitude=128.2585' +
         '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,shortwave_radiation,cloud_cover' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max' +
-        '&timezone=Asia%2FSeoul&forecast_days=5';
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max,wind_speed_10m_max' +
+        '&timezone=Asia%2FSeoul&forecast_days=7';
 
       try {
         const res = await fetch(url);
@@ -3451,16 +3665,16 @@
         document.getElementById('weather-meta').textContent =
           `영월군 무릉도원면 실시간 관측 (최저 ${todayMin}°C / 최고 ${todayMax}°C · 구름 양 ${cur.cloud_cover}% · 현재 햇빛 세기 ${Math.round(cur.shortwave_radiation)}W/m²)`;
 
-        document.getElementById('w-temp').textContent = `${cur.temperature_2m.toFixed(1)}°C`;
+        countUpValue(document.getElementById('w-temp'), cur.temperature_2m, 1, '°C');
         document.getElementById('w-desc').textContent = `${curInfo.icon} ${curInfo.text}`;
 
-        document.getElementById('w-sun').textContent = `${todaySunHours}시간`;
+        countUpValue(document.getElementById('w-sun'), Number(todaySunHours), 1, '시간');
         document.getElementById('w-rad').textContent = `햇빛 세기 ${todayRadSum} MJ/m²`;
 
-        document.getElementById('w-rain').textContent = `${todayRain}mm`;
+        countUpValue(document.getElementById('w-rain'), Number(todayRain), 1, 'mm');
         document.getElementById('w-rain-prob').textContent = `강수확률 ${todayRainProb}%`;
 
-        document.getElementById('w-humid').textContent = `${cur.relative_humidity_2m}%`;
+        countUpValue(document.getElementById('w-humid'), cur.relative_humidity_2m, 0, '%');
         document.getElementById('w-wind').textContent = `풍속 ${cur.wind_speed_10m} km/h`;
 
         // 토마토 하우스 맞춤 관리 팁 자동 생성
@@ -3483,6 +3697,22 @@
         }
         document.getElementById('weather-tip').innerHTML =
           `<strong>🍅 토마토 하우스 관리 팁:</strong> ${tips.join(' ')}`;
+
+        // 토마 말풍선 + 움직이는 하늘
+        const kind = weatherKind(cur.weather_code);
+        const speech = tomaWeatherSpeech({ cur, todayMin, todayMax, todayRain, todaySunHours, kind });
+        const tomaPanel = document.getElementById('toma-weather');
+        if (tomaPanel) {
+          tomaPanel.dataset.weather = kind;
+          tomaPanel.dataset.mood = speech.mood;
+          tomaPanel.dataset.windy = cur.wind_speed_10m >= 25 ? '1' : '0';
+        }
+        const tomaTitle = document.getElementById('toma-weather-title');
+        const tomaText = document.getElementById('toma-weather-text');
+        const tomaNext = document.getElementById('toma-weather-next');
+        if (tomaTitle) tomaTitle.textContent = speech.title;
+        if (tomaText) tomaText.textContent = speech.text;
+        if (tomaNext) { tomaNext.textContent = tomaNextCaution(daily); tomaNext.hidden = false; }
 
         const bDate = document.getElementById('briefing-date');
         if (bDate) bDate.textContent = `오늘 ${daily.time[0]} 기준`;
@@ -3547,37 +3777,67 @@
           todayMin: todayMin
         });
 
-        // 5일 예보 카드 렌더링
+        // 일주일 예보: 온도 범위 바 + 주의할 날 색 구분
         const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
         const fGrid = document.getElementById('forecast-grid');
+        const weekMin = Math.min(...daily.temperature_2m_min.filter(v => v != null));
+        const weekMax = Math.max(...daily.temperature_2m_max.filter(v => v != null));
+        const span = Math.max(1, weekMax - weekMin);
         fGrid.innerHTML = daily.time.map((dateStr, i) => {
           const d = new Date(dateStr + 'T00:00:00');
-          const label = i === 0 ? '오늘' : `${d.getMonth() + 1}/${d.getDate()}(${dayNames[d.getDay()]})`;
+          const label = i === 0 ? '오늘' : i === 1 ? '내일' : `${dayNames[d.getDay()]}요일`;
+          const dateLabel = `${d.getMonth() + 1}월 ${d.getDate()}일`;
           const info = weatherCodeInfo(daily.weather_code[i]);
+          const kind = weatherKind(daily.weather_code[i]);
+          const iconCls = kind === 'sunny' ? 'sunny' : kind === 'rain' || kind === 'storm' ? 'rainy' : kind === 'snow' ? 'snowy' : 'cloudy';
           const tMin = Math.round(daily.temperature_2m_min[i]);
           const tMax = Math.round(daily.temperature_2m_max[i]);
+          const left = ((daily.temperature_2m_min[i] - weekMin) / span * 100).toFixed(1);
+          const width = Math.max(6, (daily.temperature_2m_max[i] - daily.temperature_2m_min[i]) / span * 100).toFixed(1);
           const sunSec = daily.sunshine_duration ? daily.sunshine_duration[i] : null;
-          const sunLabel = (i > 0 && !(sunSec > 0))
-            ? '해 뜬 시간 예보 없음'
-            : `해 뜬 시간 ${((sunSec || 0) / 3600).toFixed(1)}h`;
-          const rainMm = Number(daily.precipitation_sum[i] || 0).toFixed(1);
+          const sunLabel = (sunSec > 0) ? `☀️ 해 뜬 시간 ${(sunSec / 3600).toFixed(1)}시간` : '';
+          const rainMm = Number(daily.precipitation_sum[i] || 0);
           const rainP = daily.precipitation_probability_max[i] ?? 0;
-
+          const rainLabel = (rainMm > 0 || rainP >= 30) ? `🌧️ 비 ${rainMm.toFixed(1)}mm · 올 확률 ${rainP}%` : '';
+          const windMax = daily.wind_speed_10m_max ? daily.wind_speed_10m_max[i] : null;
+          const badges = [];
+          let dayCls = '';
+          if (tMin <= 0) { badges.push('<span class="f-badge cold">🥶 영하 주의</span>'); dayCls = ' cold-day'; }
+          else if (tMin <= 3) badges.push('<span class="f-badge cold">🧣 쌀쌀</span>');
+          if (rainMm >= 3 || rainP >= 70) { badges.push('<span class="f-badge rain">🌧️ 비 주의</span>'); if (!dayCls) dayCls = ' rainy-day'; }
+          if (tMax >= 33) { badges.push('<span class="f-badge hot">🥵 더위 주의</span>'); if (!dayCls) dayCls = ' hot-day'; }
+          if (windMax != null && windMax >= 35) badges.push('<span class="f-badge wind">💨 강풍 주의</span>');
+          const meta = [sunLabel, rainLabel].filter(Boolean).join(' · ');
           return `
-            <div class="forecast-day">
-              <div class="f-date">${label}</div>
-              <div class="f-icon">${info.icon}</div>
-              <div class="f-temp"><span class="t-min">${tMin}°</span> / <span class="t-max">${tMax}°</span></div>
-              <div class="f-meta">
-                ${sunLabel}<br/>
-                강수 ${rainMm}mm (${rainP}%)
+            <div class="forecast-day${i === 0 ? ' today' : ''}${dayCls}" style="animation-delay:${(i * 0.07).toFixed(2)}s">
+              <div class="f-date">${label}<small>${dateLabel}</small></div>
+              <div class="f-icon"><span class="f-icon-anim ${iconCls}">${info.icon}</span><small>${info.text}</small></div>
+              <div>
+                <div class="f-temp-row">
+                  <span class="t-min">${tMin}°</span>
+                  <div class="temp-bar"><div class="temp-bar-fill" style="left:${left}%;width:${width}%;animation-delay:${(i * 0.07).toFixed(2)}s"></div></div>
+                  <span class="t-max">${tMax}°</span>${badges.join('')}
+                </div>
+                ${meta ? `<div class="f-meta">${meta}</div>` : ''}
               </div>
             </div>
           `;
         }).join('');
+        const fUpdated = document.getElementById('forecast-updated');
+        if (fUpdated) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+          fUpdated.textContent = `마지막 확인: 오늘 ${hh}:${mm} · 페이지를 열 때마다 최신 예보로 새로 받아옵니다`;
+        }
       } catch (err) {
         document.getElementById('weather-meta').textContent =
           '날씨 정보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        const tomaTitleE = document.getElementById('toma-weather-title');
+        const tomaTextE = document.getElementById('toma-weather-text');
+        if (tomaTitleE) tomaTitleE.textContent = '🐱 날씨를 못 불러왔어요';
+        if (tomaTextE) tomaTextE.textContent = '인터넷이 잠깐 끊긴 것 같아요. 새로고침하면 토마가 다시 알려드릴게요.';
+        const fUpdatedE = document.getElementById('forecast-updated');
+        if (fUpdatedE) fUpdatedE.textContent = '예보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
       }
     }
 
