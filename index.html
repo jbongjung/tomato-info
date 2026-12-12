@@ -2250,6 +2250,25 @@
     .hero-install-btn img { width: 30px; height: 30px; border-radius: 50%; display: block; }
     .hero-install-btn:active { transform: scale(.97); }
     .hero-install-btn[hidden] { display: none; }
+    /* 안드로이드 앱(APK) 다운로드: 알람이 화면 꺼져도 울리는 앱으로 받는 버튼 */
+    .hero-app-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 8px 18px; border-radius: 999px;
+      font-size: 16px; font-weight: 800; line-height: 1.35; font-family: inherit;
+      color: #ffffff; background: #bf2b20; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,.65);
+      box-shadow: 0 8px 20px rgba(101,45,25,.28);
+      transition: transform .15s ease;
+    }
+    .hero-app-btn:active { transform: scale(.97); }
+    .hero-app-btn[hidden] { display: none; }
+    .hero-app-note {
+      margin: 12px 0 0; padding: 12px 16px; border-radius: 14px;
+      background: rgba(255,248,235,.94); color: #3a2418;
+      font-size: 15.5px; line-height: 1.6; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(101,45,25,.16);
+    }
+    .hero-app-note[hidden] { display: none; }
     @media (max-width: 680px) {
       .hero { padding: 18px 18px 18px; border-radius: 24px; }
       .hero-art { width: 92px; }
@@ -2318,7 +2337,7 @@
     }
     @media print {
       body { padding: 0; }
-      .bottom-nav, .install-banner, .hero-install-btn { display: none !important; }
+      .bottom-nav, .install-banner, .hero-install-btn, .hero-app-btn, .hero-app-note { display: none !important; }
       body.anim-ready .reveal { opacity: 1; transform: none; }
     }
 
@@ -2716,7 +2735,13 @@
         <button type="button" class="hero-install-btn" id="install-reopen-btn" hidden aria-label="앱 추가 안내 다시 보기">
           <img src="./icons/toma-mato-192.png" alt="" width="192" height="192" />앱으로 추가
         </button>
+        <a class="hero-app-btn" id="android-app-download-btn" href="./tomato-app.apk" download hidden>📱 안드로이드 앱 다운로드</a>
       </div>
+      <p class="hero-app-note" id="android-app-download-note" hidden>
+        안드로이드 앱으로 받으면 작업 알람이 <strong>화면이 꺼져 있어도</strong> 소리·진동으로 울려요.
+        위 버튼을 눌러 내려받은 뒤, 내려받은 파일을 열어 설치해 주세요.
+        설치할 때 “알 수 없는 앱 허용”이 뜨면 허용해 주세요.
+      </p>
     </header>
 
     <!-- Today's Briefing Card (Top Auto-Summary) -->
@@ -7757,6 +7782,25 @@
       const bannerText = document.getElementById('install-banner-text');
       const reopenBtn = document.getElementById('install-reopen-btn');
       if (!banner || !installBtn || !closeBtn) return;
+
+      // 안드로이드 앱 안에서 보고 있으면 다운로드 버튼·안내와 설치 팝업을 숨긴다.
+      // 브라우저(아이폰 제외)에서는 다운로드 버튼과 설치 안내를 보여준다.
+      const appDownloadBtn = document.getElementById('android-app-download-btn');
+      const appDownloadNote = document.getElementById('android-app-download-note');
+      const inAndroidApp = !!window.TomatoNative;
+      const uaForApp = navigator.userAgent || '';
+      const isIosForApp = /iPhone|iPad|iPod/i.test(uaForApp) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (inAndroidApp) {
+        if (appDownloadBtn) appDownloadBtn.hidden = true;
+        if (appDownloadNote) appDownloadNote.hidden = true;
+        if (reopenBtn) reopenBtn.hidden = true;
+        return;
+      }
+      if (!isIosForApp) {
+        if (appDownloadBtn) appDownloadBtn.hidden = false;
+        if (appDownloadNote) appDownloadNote.hidden = false;
+      }
 
       // 이미 앱으로 설치해서 열었으면 안내도, 다시 보기 버튼도 보여주지 않는다.
       const isStandalone =
