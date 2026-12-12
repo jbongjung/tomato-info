@@ -2,7 +2,7 @@ name: Update Tomato Prices & Outbreaks
 
 on:
   schedule:
-    - cron: '0 23 * * *'
+    - cron: '17 * / 4 * * *'
   workflow_dispatch:
 
 permissions:
