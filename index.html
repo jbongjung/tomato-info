@@ -2709,10 +2709,10 @@
       font-size:18px;font-weight:800;color:var(--muted);}
     .cmp-row.top .cmp-rank{background:var(--stem);color:#fff;}
     .cmp-main{flex:1;min-width:0;}
-    .cmp-market{font-size:18px;font-weight:800;line-height:1.35;}
+    .cmp-market{font-size:18px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:break-word;}
     .cmp-badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;
       background:var(--stem);color:#fff;vertical-align:2px;margin-left:6px;}
-    .cmp-sub{font-size:15px;color:var(--muted);line-height:1.55;margin-top:2px;}
+    .cmp-sub{font-size:15px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:keep-all;overflow-wrap:break-word;}
     .cmp-price{flex:0 0 auto;text-align:right;font-size:21px;font-weight:800;white-space:nowrap;}
     .cmp-price small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:2px;}
     .cmp-go{flex:0 0 auto;min-height:50px;padding:0 14px;border:0;border-radius:var(--radius-ctl);
@@ -2721,9 +2721,16 @@
     .cmp-go:active{transform:scale(.97);}
     .cmp-note{font-size:15px;color:var(--muted);line-height:1.6;margin-top:14px;}
     @media (max-width:520px){
-      .cmp-row{flex-wrap:wrap;}
-      .cmp-price{margin-left:56px;text-align:left;}
-      .cmp-go{margin-left:auto;}
+      /* 좁은 화면에서는 가격·버튼이 시장명을 한 글자 폭으로 밀어내지 않도록
+         순위+시장명을 첫 줄, 가격+버튼을 둘째 줄로 나눈다. */
+      .cmp-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;
+        grid-template-areas:"rank main main" "price price go";
+        column-gap:12px;row-gap:10px;align-items:center;}
+      .cmp-rank{grid-area:rank;}
+      .cmp-main{grid-area:main;min-width:0;}
+      .cmp-price{grid-area:price;margin-left:0;text-align:left;white-space:nowrap;}
+      .cmp-price small{display:inline;margin-left:6px;}
+      .cmp-go{grid-area:go;margin-left:0;justify-self:end;white-space:nowrap;}
     }
     @media print{.price-subtabs{display:none !important;} .price-panel{display:block !important;}}
 
