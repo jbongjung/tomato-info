@@ -381,6 +381,10 @@ def main():
                         "radius": 13000,
                         "type": "detected",
                         "desc": f"[{art['date']}] {core[:50]}... (뉴스 기반, 공식 확인 필요)",
+                        "region": r,
+                        "news_title": core,
+                        "news_date": art["date"],
+                        "news_link": art["link"],
                     }
             if not added_city:
                 # 시·군 특정 없이 도 단위 발생 보도면, 아직 표시 안 된 도만 큰 원으로 표시
@@ -395,6 +399,10 @@ def main():
                         "radius": 30000,
                         "type": "detected",
                         "desc": f"[{art['date']}] {core[:50]}... (도 단위 보도, 공식 확인 필요)",
+                        "region": prov,
+                        "news_title": core,
+                        "news_date": art["date"],
+                        "news_link": art["link"],
                     }
         elif art["kind"] == "watch":
             for r, (lat, lng, full_name) in coords.items():
@@ -407,6 +415,10 @@ def main():
                     "radius": 12000,
                     "type": "watch",
                     "desc": f"[{art['date']}] 예방·차단 보도 (확진 아님): {core[:50]}...",
+                    "region": r,
+                    "news_title": core,
+                    "news_date": art["date"],
+                    "news_link": art["link"],
                 }
 
     # 같은 지역이 확진 감지로 승격됐으면 watch 중복 제거
@@ -444,7 +456,7 @@ def main():
         "new_detected_count": len(detected_new),
         "new_watch_count": len(watch_new),
         "stages": stages,
-        "news": articles[:12],
+        "news": articles[:40]  # 상한 40건, 매 실행 교체 저장 (누적 아님),
     }
 
     os.makedirs("data", exist_ok=True)

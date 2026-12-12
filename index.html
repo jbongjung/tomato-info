@@ -1348,6 +1348,27 @@
     .photo-showcase-sub, .photo-caption { font-size: 14px; }
     .footer-meta { font-size: 14px; line-height: 1.7; }
     #news-list, #disinfectant-ranking-box { font-size: 15px !important; }
+    /* Virus news by date */
+    #news-list { list-style:none; display:flex; flex-direction:column; gap:14px; font-size:15px; padding:0; margin:0; }
+    .news-date-head { display:flex; align-items:center; gap:8px; margin:2px 0 8px; }
+    .news-date-head strong { font-size:16px; color:#14532d; }
+    .news-date-count { font-size:13px; font-weight:700; color:#166534; background:#dcfce7; border-radius:999px; padding:2px 9px; }
+    .news-date-items { list-style:none; display:flex; flex-direction:column; gap:6px; padding:0; margin:0; }
+    .news-item { padding:12px; background:#f9fbfa; border:1px solid #dfe5e1; border-radius:12px; }
+    .news-item a { color:#1f2933; text-decoration:none; font-weight:650; line-height:1.45; }
+    .news-meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:7px; font-size:13.5px; color:#52606d; }
+    .news-tag { font-size:12.5px; font-weight:800; border-radius:999px; padding:2px 8px; }
+    .news-tag-detected { background:#ffedd5; color:#9a3412; border:1px dashed #f97316; }
+    .news-tag-watch { background:#fef9c3; color:#854d0e; border:1px dashed #eab308; }
+    .news-tag-none { background:#e5e7eb; color:#374151; }
+    .news-tag-region { background:#dcfce7; color:#166534; }
+    .news-similar { margin-top:8px; }
+    .news-similar summary { cursor:pointer; font-size:13.5px; font-weight:700; color:#166534; min-height:32px; display:flex; align-items:center; }
+    .news-similar ul { list-style:none; padding:4px 0 0 12px; margin:0; display:flex; flex-direction:column; gap:6px; border-left:3px solid #bbf7d0; }
+    .news-similar a { font-weight:500; font-size:14px; }
+    .news-more-btn { width:100%; margin-top:4px; background:#14532d; color:#fff; border:0; border-radius:12px; padding:12px; font-weight:800; cursor:pointer; }
+    .news-older[hidden] { display:none; }
+
     #news-list li { padding: 12px !important; border-radius: 12px !important; }
     button, .cat-tab, .chart-tab, .fav-btn, .play-btn, .print-btn, .btn-primary, .btn-secondary, .lb-btn, .del-btn {
       min-height: 44px; font-size: 15px; transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
@@ -1559,6 +1580,24 @@
     /* Reveal on scroll + map pulse */
     body.anim-ready .reveal { opacity: 0; transform: translateY(18px); }
     body.anim-ready .reveal.in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
+
+    /* Map speech bubbles */
+    .map-label-toggle { display:flex; justify-content:flex-end; margin:0 0 8px; }
+    .map-label-toggle button { background:#14532d; color:#fff; border:0; border-radius:999px; padding:8px 16px; font-weight:800; cursor:pointer; }
+    .map-bubble-wrap { background:transparent; border:0; }
+    .map-bubble { position:relative; width:158px; transform:translate(-50%,-100%); background:#fff; border:2px solid #ea580c; border-radius:14px; padding:8px 10px; box-shadow:0 8px 20px rgba(0,0,0,.22); font-size:12px; line-height:1.35; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; }
+    .map-bubble.watch { border-color:#ca8a04; }
+    .map-bubble::after { content:''; position:absolute; left:50%; bottom:-9px; width:14px; height:14px; background:#fff; border-right:2px solid #ea580c; border-bottom:2px solid #ea580c; transform:translateX(-50%) rotate(45deg); }
+    .map-bubble.watch::after { border-color:#ca8a04; }
+    .map-bubble-head { font-weight:900; font-size:13px; margin-bottom:2px; }
+    .map-bubble-head .bubble-date { color:#b45309; font-size:11.5px; margin-left:4px; }
+    .map-bubble.watch .bubble-date { color:#854d0e; }
+    .map-bubble-title { display:block; font-weight:600; word-break:keep-all; }
+    .map-region-label { transform:translate(-50%,-50%); background:rgba(220,38,38,.92); color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.25); animation:bubble-pop .45s ease both; pointer-events:none; }
+    @keyframes bubble-pop { 0% { opacity:0; scale:.4; } 60% { opacity:1; scale:1.08; } 100% { opacity:1; scale:1; } }
+    .leaflet-popup-content { font-size:14px; line-height:1.5; }
+    .leaflet-popup-content a { color:#166534; font-weight:800; }
+
     .map-pulse-detected { animation: map-pulse 2.2s ease-in-out infinite; }
     .map-pulse-watch { animation: map-pulse 2.8s ease-in-out infinite; }
     @keyframes map-pulse {
@@ -2151,6 +2190,7 @@
         <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
+      <div class="map-label-toggle"><button type="button" id="map-label-btn" onclick="toggleMapLabels()">💬 말풍선 끄기</button></div>
       <div id="outbreak-map"></div>
 
       <div class="timeline-box">
@@ -2163,10 +2203,11 @@
       </div>
 
       <div id="news-box" style="margin-top:14px;">
-        <h3 style="font-size:14.5px; font-weight:700; margin-bottom:8px; color:#1f2933;">📰 최신 바이러스 소식</h3>
-        <ul id="news-list" style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13.5px;">
+        <h3 style="font-size:17px; font-weight:800; margin-bottom:4px; color:#1f2933;">📰 최신 바이러스 소식</h3>
+        <p style="font-size:13.5px; color:#52606d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다.</p>
+        <div id="news-list">
           <li style="color:#52606d;">최신 기사를 불러오는 중...</li>
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -3066,12 +3107,35 @@
     let outbreakLayer = L.layerGroup().addTo(map);
     let playTimer = null;
 
+    let mapLabelsOn = true;
+    let outbreakNews = [];
+    let currentStageIdx = 0;
+    function toggleMapLabels() {
+      mapLabelsOn = !mapLabelsOn;
+      document.getElementById('map-label-btn').textContent = mapLabelsOn ? '💬 말풍선 끄기' : '💬 말풍선 켜기';
+      renderTimeline(currentStageIdx);
+    }
+    function pointNews(p) {
+      if (p.news_title) return { title: p.news_title, date: p.news_date || '', link: p.news_link || '' };
+      // 옛 데이터: 지역명으로 뉴스 목록에서 대표 기사 찾기
+      const region = p.region || String(p.name || '').replace(/\s*\(.*\)\s*$/, '').split(' ').pop();
+      const found = outbreakNews.find((n) => (n.regions || []).includes(region) || (n.provinces || []).includes(region));
+      if (found) return { title: newsTitleCore(found.title), date: found.date || '', link: found.link || '' };
+      const m = /^\[(\d{4}-\d{2}-\d{2})\]\s*(?:예방·차단 보도 \(확진 아님\):\s*)?(.+?)(?:\.\.\.|$)/.exec(p.desc || '');
+      return m ? { title: m[2], date: m[1], link: '' } : { title: p.desc || '', date: '', link: '' };
+    }
+    function shortDate(d) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+      return m ? `${+m[2]}월 ${+m[3]}일` : '';
+    }
     function renderTimeline(idx) {
+      currentStageIdx = Number(idx);
       const stage = outbreakStages[Number(idx)] || outbreakStages[outbreakStages.length - 1];
       document.getElementById('timeline-date').textContent = stage.date;
-      document.getElementById('timeline-log').innerHTML = `<strong>[${stage.date}]</strong> ${stage.summary}`;
+      document.getElementById('timeline-log').innerHTML = `<strong>[${escapeHtml(stage.date)}]</strong> ${escapeHtml(stage.summary)}`;
 
       outbreakLayer.clearLayers();
+      let bubbleOrder = 0;
       (stage.points || []).forEach((p) => {
         const styleByType = {
           confirmed: { color: '#dc2626', fillColor: '#ef4444', fillOpacity: 0.45, dashArray: null },
@@ -3079,6 +3143,12 @@
           watch: { color: '#a16207', fillColor: '#facc15', fillOpacity: 0.35, dashArray: '4, 6' }
         };
         const st = styleByType[p.type] || styleByType.confirmed;
+        const isNews = p.type === 'detected' || p.type === 'watch';
+        const news = isNews ? pointNews(p) : null;
+        const popupHtml = isNews
+          ? `<strong>${escapeHtml(p.name)}</strong><br/>${news.date ? escapeHtml(shortDate(news.date)) + ' · ' : ''}${escapeHtml(news.title)}`
+            + (news.link ? `<br/><a href="${escapeHtml(news.link)}" target="_blank" rel="noopener">📰 기사 원문 보기</a>` : '')
+          : `<strong>${escapeHtml(p.name)}</strong><br/>${escapeHtml(p.desc || '')}`;
         L.circle([p.lat, p.lng], {
           radius: p.radius || 15000,
           color: st.color,
@@ -3088,8 +3158,34 @@
           weight: 2,
           className: p.type === 'detected' ? 'map-pulse-detected' : p.type === 'watch' ? 'map-pulse-watch' : ''
         })
-          .bindPopup(`<strong>${p.name}</strong><br/>${p.desc}`)
+          .bindPopup(popupHtml)
           .addTo(outbreakLayer);
+
+        if (!mapLabelsOn) return;
+        if (isNews) {
+          const shortTitle = news.title.length > 30 ? news.title.slice(0, 30) + '…' : news.title;
+          const regionName = String(p.name || '').replace(/\s*\(.*\)\s*$/, '');
+          const icon = L.divIcon({
+            className: 'map-bubble-wrap',
+            html: `<div class="map-bubble ${p.type}" style="animation-delay:${(bubbleOrder++ * 0.45).toFixed(2)}s">
+              <div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>
+              <span class="map-bubble-title">${escapeHtml(shortTitle)}</span>
+            </div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 14]
+          });
+          L.marker([p.lat, p.lng], { icon, keyboard: false })
+            .bindPopup(popupHtml)
+            .addTo(outbreakLayer);
+        } else {
+          const icon = L.divIcon({
+            className: 'map-bubble-wrap',
+            html: `<div class="map-region-label" style="animation-delay:${(bubbleOrder++ * 0.12).toFixed(2)}s">${escapeHtml(p.name)}</div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
+          });
+          L.marker([p.lat, p.lng], { icon, interactive: false, keyboard: false }).addTo(outbreakLayer);
+        }
       });
     }
 
@@ -3121,12 +3217,112 @@
       }, 1300);
     }
 
+
+    function newsTitleCore(title) {
+      return String(title || '').replace(/\s+-\s+[^-]+$/, '').trim();
+    }
+    function newsTokens(title) {
+      return new Set(newsTitleCore(title).replace(/[^0-9A-Za-z가-힣 ]/g, ' ').split(/\s+/).filter((w) => w.length >= 2));
+    }
+    function newsSimilar(a, b) {
+      const ca = newsTitleCore(a.title).replace(/\s+/g, '');
+      const cb = newsTitleCore(b.title).replace(/\s+/g, '');
+      if (!ca || !cb) return false;
+      if (ca === cb) return true;
+      const ra = a.regions || [], rb = b.regions || [];
+      // 지역이 서로 다르면 제목이 비슷해도 다른 사건이므로 묶지 않는다
+      if (ra.length && rb.length && !ra.some((r) => rb.includes(r))) return false;
+      if (ca.includes(cb) || cb.includes(ca)) return true;
+      const ta = newsTokens(a.title), tb = newsTokens(b.title);
+      if (!ta.size || !tb.size) return false;
+      let inter = 0;
+      ta.forEach((w) => { if (tb.has(w)) inter++; });
+      const jaccard = inter / (ta.size + tb.size - inter);
+      const sameRegion = (a.regions || []).some((r) => (b.regions || []).includes(r));
+      return jaccard >= 0.55 || (sameRegion && jaccard >= 0.38);
+    }
+    function newsItemHtml(n, similar) {
+      const kind = n.kind === 'detected'
+        ? '<span class="news-tag news-tag-detected">🔴 발생·확진 소식</span>'
+        : n.kind === 'watch'
+          ? '<span class="news-tag news-tag-watch">🟡 예방·차단 소식</span>'
+          : '<span class="news-tag news-tag-none">소식</span>';
+      const regions = [...(n.regions || []), ...(n.provinces || [])]
+        .filter((v, i, arr) => arr.indexOf(v) === i)
+        .map((r) => `<span class="news-tag news-tag-region">📍 ${escapeHtml(r)}</span>`).join('');
+      const sim = similar && similar.length ? `
+        <details class="news-similar">
+          <summary>비슷한 보도 ${similar.length}건 보기</summary>
+          <ul>${similar.map((m) => `<li><a href="${escapeHtml(m.link || '#')}" target="_blank" rel="noopener">${escapeHtml(m.title || '')}</a>
+            <span class="news-meta">${escapeHtml(m.date || '')}${m.source ? ' · ' + escapeHtml(m.source) : ''}</span></li>`).join('')}</ul>
+        </details>` : '';
+      return `<li class="news-item">
+        <a href="${escapeHtml(n.link || '#')}" target="_blank" rel="noopener">${escapeHtml(n.title || '')}</a>
+        <span class="news-meta">${kind}${regions}<span>${escapeHtml(n.date || '')}${n.source ? ' · ' + escapeHtml(n.source) : ''}</span></span>
+        ${sim}
+      </li>`;
+    }
+    function renderNewsByDate(news) {
+      const sorted = [...news].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      // 비슷한 보도는 대표 1건 아래로 접기 (같은 날짜 안에서만)
+      const groups = [];
+      for (const n of sorted) {
+        const rep = groups.find((g) => g.rep.date === n.date && newsSimilar(g.rep, n));
+        if (rep) rep.similar.push(n);
+        else groups.push({ rep: n, similar: [] });
+      }
+      const byDate = new Map();
+      for (const g of groups) {
+        const d = g.rep.date || '날짜 없음';
+        if (!byDate.has(d)) byDate.set(d, []);
+        byDate.get(d).push(g);
+      }
+      const kstToday = new Date(Date.now() + 9 * 3600 * 1000);
+      const dateStr = (dt) => dt.toISOString().slice(0, 10);
+      const today = dateStr(kstToday);
+      const yesterday = dateStr(new Date(kstToday.getTime() - 86400000));
+      const cutoff = dateStr(new Date(kstToday.getTime() - 2 * 86400000)); // 최근 3일
+      const label = (d) => {
+        if (d === today) return '오늘';
+        if (d === yesterday) return '어제';
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+        if (!m) return d;
+        const dow = '일월화수목금토'[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+        return `${+m[2]}월 ${+m[3]}일 (${dow})`;
+      };
+      const section = (d, items) => {
+        const total = items.reduce((sum, g) => sum + 1 + g.similar.length, 0);
+        return `<section>
+          <div class="news-date-head"><strong>${escapeHtml(label(d))}</strong><span class="news-date-count">${total}건</span></div>
+          <ul class="news-date-items">${items.map((g) => newsItemHtml(g.rep, g.similar)).join('')}</ul>
+        </section>`;
+      };
+      const recent = [], older = [];
+      for (const [d, items] of byDate) {
+        (d >= cutoff ? recent : older).push([d, items]);
+      }
+      let html = recent.map(([d, items]) => section(d, items)).join('');
+      if (!recent.length && older.length) {
+        // 최근 3일 소식이 없으면 가장 최근 날짜만 펼쳐서 보여주기
+        html = section(older[0][0], older[0][1]);
+        older.shift();
+      }
+      if (older.length) {
+        const olderCount = older.reduce((sum, [, items]) => sum + items.reduce((a, g) => a + 1 + g.similar.length, 0), 0);
+        const btnLabel = `이전 소식 ${olderCount}건 전체 보기`;
+        html += `<div class="news-older" id="news-older" hidden>${older.map(([d, items]) => section(d, items)).join('')}</div>
+          <button type="button" class="news-more-btn" id="news-more-btn" data-label="${btnLabel}">${btnLabel}</button>`;
+      }
+      return html;
+    }
+
     fetch('./data/outbreaks.json?t=' + Date.now())
       .then((res) => {
         if (!res.ok) throw new Error('no outbreaks');
         return res.json();
       })
       .then((data) => {
+        outbreakNews = Array.isArray(data.news) ? data.news : [];
         if (data.stages && data.stages.length > 0) {
           outbreakStages = data.stages;
           const slider = document.getElementById('timeline-slider');
@@ -3169,27 +3365,24 @@
 
         const newsList = document.getElementById('news-list');
         if (data.news && data.news.length > 0) {
-          newsList.innerHTML = data.news
-            .map(
-              (n) => `
-              <li style="padding:8px 10px; background:#f9fbfa; border:1px solid #dfe5e1; border-radius:8px;">
-                <a href="${n.link}" target="_blank" rel="noopener" style="color:#1f2933; text-decoration:none; font-weight:600;">
-                  ${n.is_alert ? '🔴 ' : '• '}${n.title}
-                </a>
-                <span style="display:block; font-size:14px; color:#52606d; margin-top:4px;">
-                  ${n.date}${n.source ? ' · ' + n.source : ''}
-                </span>
-              </li>`
-            )
-            .join('');
+          newsList.innerHTML = renderNewsByDate(data.news);
+          const moreBtn = document.getElementById('news-more-btn');
+          if (moreBtn) {
+            moreBtn.addEventListener('click', () => {
+              const older = document.getElementById('news-older');
+              const open = older.hidden;
+              older.hidden = !open;
+              moreBtn.textContent = open ? '이전 소식 접기' : moreBtn.dataset.label;
+            });
+          }
         } else {
-          newsList.innerHTML = '<li style="color:#52606d;">수집된 최신 기사가 없습니다.</li>';
+          newsList.innerHTML = '<p style="color:#52606d;">수집된 최신 기사가 없습니다.</p>';
         }
       })
       .catch(() => {
         renderTimeline(0);
         document.getElementById('news-list').innerHTML =
-          '<li style="color:#52606d;">최신 소식을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</li>';
+          '<p style="color:#52606d;">최신 소식을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
       });
 
     /* ===== 4. 일별 출하·수익 장부 (구글 시트 실시간 연동) ===== */
