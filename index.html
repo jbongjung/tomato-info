@@ -595,6 +595,16 @@
       width: 100%; min-height: 54px; border: 2px dashed #86c5a5; border-radius: 14px;
       background: #f0fdf4; color: #166534; font-size: 17px; font-weight: 800; cursor: pointer;
     }
+    .ledger-price-fill { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
+    .ledger-fill-btn {
+      width: 100%; min-height: 58px; border: none; border-radius: 14px;
+      background: var(--primary); color: #ffffff; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .ledger-fill-btn:hover { background: #17573e; }
+    .ledger-quote-btn {
+      width: 100%; min-height: 50px; border: 1px solid #86c5a5; border-radius: 12px;
+      background: #f0fdf4; color: #166534; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
     .ledger-entry-summary {
       grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
       background: #ecfdf5; border: 1px solid #a7e8c5; border-radius: 14px; padding: 14px;
@@ -2881,8 +2891,22 @@
           </select>
         </div>
         <div class="form-field">
+          <label for="l-market">시장</label>
+          <select id="l-market"></select>
+        </div>
+        <div class="form-field">
+          <label for="l-corp">청과 (법인)</label>
+          <select id="l-corp"></select>
+        </div>
+        <div class="form-field span-2">
           <label for="l-memo">비고 (출하처 등)</label>
           <input type="text" id="l-memo" placeholder="예: 부산 반여도매시장" />
+        </div>
+
+        <div class="ledger-price-fill">
+          <button type="button" class="ledger-fill-btn" onclick="fillCurrentPrice()">현재 시세로 단가 채우기</button>
+          <button type="button" class="ledger-quote-btn" onclick="fillCurrentPrice(true)">다른 청과 시세 인용해 채우기</button>
+          <div class="ledger-form-help" id="fill-price-note" aria-live="polite"></div>
         </div>
 
         <div class="grade-rows-wrap">
@@ -2902,13 +2926,10 @@
 
         <div class="ledger-actions">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" onclick="fillCurrentPrice()">현재 시세 단가 채우기</button>
-            <button type="button" class="btn-secondary" onclick="fillCurrentPrice(true)">다른 청과 시세 인용해 채우기</button>
             <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">엑셀 파일로 저장</button>
           </div>
           <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
         </div>
-        <div class="ledger-form-help" id="fill-price-note" aria-live="polite"></div>
       </form>
 
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
@@ -3022,6 +3043,8 @@
 
     const marketSelect = document.getElementById('market-select');
     const corpSelect = document.getElementById('corp-select');
+    const ledgerMarketSelect = document.getElementById('l-market');
+    const ledgerCorpSelect = document.getElementById('l-corp');
     const favBtn = document.getElementById('fav-btn');
 
     const fmt = (n) => (n ? n.toLocaleString('ko-KR') + '원' : '거래 없음');
@@ -3068,6 +3091,69 @@
         corpSelect.value = match || corps[0];
       }
     }
+
+    /* 장부 폼 시장·청과 선택: 기본값은 시세 탭 선택, 폼에서 직접 바꾸면 그 선택을 유지한다 */
+    let ledgerMarketTouched = false;
+    let ledgerMemoAuto = '';
+
+    function populateLedgerCorps(marketCode, preferredCorp) {
+      const market = priceData?.markets?.[marketCode];
+      ledgerCorpSelect.innerHTML = '';
+      if (!market || !market.corps) return;
+      const corps = Object.keys(market.corps);
+      corps.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        ledgerCorpSelect.appendChild(opt);
+      });
+      if (preferredCorp && corps.includes(preferredCorp)) {
+        ledgerCorpSelect.value = preferredCorp;
+      } else {
+        const kw = priceData.default_corp_keyword || '중앙청과';
+        ledgerCorpSelect.value = corps.find((c) => c.includes(kw)) || corps[0];
+      }
+    }
+
+    function syncLedgerMemo() {
+      const memoEl = document.getElementById('l-memo');
+      const market = priceData?.markets?.[ledgerMarketSelect.value];
+      if (!memoEl || !market || !ledgerCorpSelect.value) return;
+      const next = `${market.name} ${ledgerCorpSelect.value}`;
+      if (!memoEl.value || memoEl.value === ledgerMemoAuto) {
+        memoEl.value = next;
+      } else if (ledgerMemoAuto && memoEl.value.startsWith(ledgerMemoAuto)) {
+        // 자동 채운 출하처 뒤에 붙은 인용 메모 등은 유지하고 앞부분만 교체
+        memoEl.value = next + memoEl.value.slice(ledgerMemoAuto.length);
+      }
+      // 사용자가 직접 쓴 비고는 덮지 않는다
+      ledgerMemoAuto = next;
+    }
+
+    function syncLedgerMarketFromPriceTab() {
+      if (!priceData?.markets || ledgerMarketTouched) return;
+      if (!ledgerMarketSelect.options.length) {
+        Object.keys(priceData.markets).forEach((code) => {
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = priceData.markets[code].name;
+          ledgerMarketSelect.appendChild(opt);
+        });
+      }
+      ledgerMarketSelect.value = marketSelect.value;
+      populateLedgerCorps(ledgerMarketSelect.value, corpSelect.value);
+      syncLedgerMemo();
+    }
+
+    ledgerMarketSelect.addEventListener('change', () => {
+      ledgerMarketTouched = true;
+      populateLedgerCorps(ledgerMarketSelect.value, null);
+      syncLedgerMemo();
+    });
+    ledgerCorpSelect.addEventListener('change', () => {
+      ledgerMarketTouched = true;
+      syncLedgerMemo();
+    });
 
     const PRICE_HIST_KEY = 'tomato_price_history_v3';
     let currentPriceChartPeriod = 'daily';
@@ -3717,9 +3803,13 @@
     marketSelect.addEventListener('change', () => {
       populateCorps(marketSelect.value, null);
       renderPrices();
+      syncLedgerMarketFromPriceTab();
     });
 
-    corpSelect.addEventListener('change', renderPrices);
+    corpSelect.addEventListener('change', () => {
+      renderPrices();
+      syncLedgerMarketFromPriceTab();
+    });
 
     // Monthly backfill aggregates for quarterly/yearly charts (optional file)
     fetch('./data/price-aggregates.json?t=' + Date.now())
@@ -3759,6 +3849,7 @@
         marketSelect.value = initialMarket;
         populateCorps(initialMarket, fav && fav.market === initialMarket ? fav.corp : null);
         renderPrices();
+        syncLedgerMarketFromPriceTab();
       })
       .catch(() => {
         document.getElementById('price-meta').textContent =
@@ -4520,11 +4611,12 @@
         alert('먼저 상단 도매시세가 불러와져야 합니다.');
         return;
       }
-      const mCode = marketSelect.value;
-      const cName = corpSelect.value;
+      const mCode = ledgerMarketSelect.value || marketSelect.value;
+      const cName = ledgerCorpSelect.value || corpSelect.value;
       const selected = priceData.markets[mCode]?.corps?.[cName];
       if (!selected) return;
 
+      const varietyLabel = document.getElementById('l-variety').value === '동양계' ? '찰토마토' : '완숙토마토';
       const vKey = document.getElementById('l-variety').value === '동양계' ? 'eastern' : 'western';
       const wKey = document.getElementById('l-weight').value;
       const bucket = selected[vKey]?.[wKey];
@@ -4588,16 +4680,14 @@
       });
       updateLedgerEntrySummary();
       const memoEl = document.getElementById('l-memo');
-      if (!memoEl.value) {
-        memoEl.value = `${priceData.markets[mCode].name} ${cName}`;
-      }
+      syncLedgerMemo();
       if (quotedSources.length) {
         const quoteMemo = `${quotedSources.join('·')} 등급 시세 인용`;
         if (!memoEl.value.includes(quoteMemo)) memoEl.value += ` · ${quoteMemo}`;
       }
       const noteEl = document.getElementById('fill-price-note');
       if (noteEl) {
-        noteEl.textContent = `현재 시세(${priceData.trade_date} 정산)로 채웠어요: ` + notes.join(' · ');
+        noteEl.textContent = `현재 시세(${priceData.trade_date} 정산 · ${priceData.markets[mCode].name} ${cName} · ${varietyLabel} ${wKey})로 채웠어요: ` + notes.join(' · ');
       }
     }
 
