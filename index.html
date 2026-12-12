@@ -2304,8 +2304,9 @@
         <div class="chart-tabs" id="price-grade-tabs" style="margin-bottom:10px;" aria-label="등급 선택">
           <button type="button" class="chart-tab active" onclick="setPriceChartGrade('all', this)">전체 평균</button>
           <button type="button" class="chart-tab" onclick="setPriceChartGrade('특', this)">특</button>
-          <button type="button" class="chart-tab" onclick="setPriceChartGrade('상', this)">1등급 (상)</button>
-          <button type="button" class="chart-tab" onclick="setPriceChartGrade('보통', this)">2등급 (보통)</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('상', this)">상</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('보통', this)">보통</button>
+          <button type="button" class="chart-tab" onclick="setPriceChartGrade('4등', this)">4등</button>
         </div>
         <div class="chart-tabs" id="price-season-tabs" style="display:none; margin-bottom:10px;" aria-label="계절 선택">
           <button type="button" class="chart-tab active" onclick="setPriceChartSeason('all', this)">전체</button>
@@ -2599,7 +2600,7 @@
         </div>
 
         <div class="ledger-stats-box" id="ledger-variety-box">
-          <div class="ledger-stats-title">🍅 품종·규격별 요약</div>
+          <div class="ledger-stats-title">🍅 품종·규격·등급별 요약</div>
           <div class="ledger-stats-sub" id="ledger-variety-sub">선택한 기간 기준이에요.</div>
           <div id="ledger-variety-table"></div>
         </div>
@@ -2648,7 +2649,7 @@
             <span>상자 수를 적은 등급만 저장돼요</span>
           </div>
           <div id="grade-rows"></div>
-          <button type="button" class="grade-add-btn" onclick="addGradeRow('기타', true)">＋ 등급 행 추가하기</button>
+          <button type="button" class="grade-add-btn" onclick="addGradeRow('4등', true)">＋ 등급 행 추가하기</button>
         </div>
 
         <div class="form-field span-2">
@@ -2829,7 +2830,7 @@
     let currentPriceChartPeriod = 'daily';
     let currentPriceChartSeason = 'all';
     let currentPriceChartGrade = 'all';
-    const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '1등급 (상)', '보통': '2등급 (보통)' };
+    const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '상', '보통': '보통', '4등': '4등' };
 
     function setPriceChartGrade(grade, btnEl) {
       currentPriceChartGrade = grade;
@@ -2842,6 +2843,19 @@
       const grades = varietyObj?.['5kg']?.grades || {};
       const out = {};
       Object.keys(grades).forEach((g) => { out[g] = Number(grades[g]?.avg) || 0; });
+      // 옛 장부 표기(1등급/2등급/3등급)까지 시세 등급명(상/보통/4등)으로 합쳐 둔다.
+      const aliasGrade = (target, sources) => {
+        let sum = 0, cnt = 0;
+        sources.forEach((src) => {
+          const avg = Number(grades[src]?.avg) || 0;
+          const c = Number(grades[src]?.count) || 0;
+          if (avg > 0) { sum += avg * (c || 1); cnt += c || 1; }
+        });
+        if (cnt) out[target] = Math.round(sum / cnt);
+      };
+      aliasGrade('상', ['상', '1등급']);
+      aliasGrade('보통', ['보통', '2등급', '중']);
+      aliasGrade('4등', ['4등', '3등급', '기타']);
       return out;
     }
     const PRICE_SEASON_LABELS = { all: '전체', spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
@@ -3794,7 +3808,7 @@
     /* ===== 등급별 한 번에 입력 =====
        시트 구조는 그대로: 등급마다 기존 형식의 행(action:'add')을 만들어 보낸다.
        경비는 첫 번째로 저장되는 행에만 넣어 한 번만 반영한다. */
-    const LEDGER_GRADE_OPTIONS = ['특', '1등급', '2등급', '상', '중', '기타'];
+    const LEDGER_GRADE_OPTIONS = ['특', '상', '보통', '4등'];
 
     function addGradeRow(grade, focusBoxes) {
       const wrap = document.getElementById('grade-rows');
@@ -3875,7 +3889,7 @@
     function initLedgerGradeRows() {
       const wrap = document.getElementById('grade-rows');
       if (!wrap || wrap.children.length) return;
-      ['특', '1등급', '2등급'].forEach((g) => addGradeRow(g));
+      ['특', '상', '보통', '4등'].forEach((g) => addGradeRow(g));
       const form = document.getElementById('ledger-form');
       if (form) {
         form.addEventListener('input', updateLedgerEntrySummary);
@@ -3899,14 +3913,12 @@
       const bucket = selected[vKey]?.[wKey];
       const avgPrice = bucket?.avg;
       const grades = bucket?.grades || {};
-      // 장부 등급 → 도매시장 등급 표기 (특/상/보통 체계)
+      // 장부 등급 = 시세 데이터 등급명 (특/상/보통/4등)으로 통일
       const GRADE_CANDIDATES = {
         '특': ['특'],
-        '1등급': ['1등급', '상'],
-        '2등급': ['2등급', '보통', '중'],
         '상': ['상', '1등급'],
-        '중': ['중', '보통', '2등급'],
-        '기타': ['기타', '4등']
+        '보통': ['보통', '2등급', '중'],
+        '4등': ['4등', '3등급', '기타']
       };
 
       if (!avgPrice && !Object.keys(grades).length) {
@@ -3921,7 +3933,7 @@
         const hit = candidates.find((c) => grades[c]?.avg);
         if (hit) {
           priceInput.value = grades[hit].avg;
-          notes.push(`${grade} ${grades[hit].avg.toLocaleString()}원 (${hit} 등급 평균)`);
+          notes.push(`${grade} ${grades[hit].avg.toLocaleString()}원 (${grade} 등급 평균)`);
         } else if (avgPrice) {
           priceInput.value = avgPrice;
           notes.push(`${grade} ${avgPrice.toLocaleString()}원 (등급 시세 없어 전체 평균)`);
@@ -3970,9 +3982,19 @@
       return m ? m[1] + '-' + m[2] : '';
     }
 
+    // 옛 기록의 1등급/2등급/3등급 표기를 시세 등급명(상/보통/4등)으로 통일해 보여준다.
+    function normalizeLedgerGrade(grade) {
+      const g = String(grade || '').trim();
+      if (g === '1등급') return '상';
+      if (g === '2등급' || g === '중') return '보통';
+      if (g === '3등급' || g === '기타') return '4등';
+      return g;
+    }
+
     function ledgerVarietyName(r) {
       const v = r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || '품종 없음');
-      return (v + ' ' + (r.weight || '')).trim();
+      const grade = normalizeLedgerGrade(r.grade);
+      return (v + ' ' + (r.weight || '') + (grade ? ' (' + grade + ')' : '')).trim();
     }
 
     function escapeHtml(str) {
@@ -4033,7 +4055,7 @@
       document.getElementById('stat-avg-profit').textContent = boxes ? won(profit / boxes) : '-';
 
       renderLedgerMonthly();
-      renderLedgerGroupTable('ledger-variety-table', rows, (r) => ledgerVarietyName(r), '품종·규격', false);
+      renderLedgerGroupTable('ledger-variety-table', rows, (r) => ledgerVarietyName(r), '품종·규격·등급', false);
       const placeRows = rows.filter((r) => String(r.memo || '').trim());
       document.getElementById('ledger-place-box').hidden = !placeRows.length;
       if (placeRows.length) {
@@ -4280,7 +4302,7 @@
       }
       if (ledgerQuery) {
         const haystack = [
-          ledgerVarietyName(r), r.variety || '', r.weight || '', r.grade || '',
+          ledgerVarietyName(r), r.variety || '', r.weight || '', normalizeLedgerGrade(r.grade), r.grade || '',
           r.memo || '', dk
         ].join(' ').toLowerCase();
         const tokens = ledgerQuery.split(/\s+/).filter(Boolean);
@@ -4373,7 +4395,7 @@
           return `
             <tr>
               <td data-label="날짜">${r.date || ''}</td>
-              <td data-label="품종/규격">${r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || '')} ${r.weight || ''} (${r.grade || ''})</td>
+              <td data-label="품종/규격">${r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || '')} ${r.weight || ''} (${normalizeLedgerGrade(r.grade)})</td>
               <td data-label="수량"><strong>${boxes.toLocaleString()}상자</strong></td>
               <td data-label="단가">${price.toLocaleString()}원</td>
               <td data-label="매출">${revenue.toLocaleString()}원</td>
@@ -4533,7 +4555,7 @@
         const rev = (Number(r.boxes) || 0) * (Number(r.price) || 0);
         const prof = rev - (Number(r.expense) || 0);
         lines.push([
-          r.date, r.variety, r.weight, r.grade, r.boxes, r.price, rev, r.expense, prof,
+          r.date, r.variety, r.weight, normalizeLedgerGrade(r.grade), r.boxes, r.price, rev, r.expense, prof,
           `"${String(r.memo || '').replace(/"/g, '""')}"`
         ].join(','));
       });
