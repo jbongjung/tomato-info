@@ -1805,6 +1805,19 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px rgba(8,38,24,.16);
     }
     .hero-chip.alert { background: rgba(214,48,49,.88); border-color: rgba(255,255,255,.42); }
+    /* 앱 추가 팝업을 다시 여는 버튼 (실수로 닫아도 다시 찾을 수 있게) */
+    .hero-install-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 6px 16px 6px 8px; border-radius: 999px;
+      font-size: 15px; font-weight: 800; line-height: 1.35; font-family: inherit;
+      color: var(--primary); background: #ffffff;
+      border: 1.5px solid rgba(255,255,255,.65); cursor: pointer;
+      box-shadow: 0 8px 20px rgba(8,38,24,.22);
+      transition: transform .15s ease;
+    }
+    .hero-install-btn img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+    .hero-install-btn:active { transform: scale(.97); }
+    .hero-install-btn[hidden] { display: none; }
     @media (max-width: 680px) {
       .hero { padding: 18px 18px 18px; border-radius: 24px; }
       .hero-art { width: 92px; }
@@ -1873,7 +1886,7 @@
     }
     @media print {
       body { padding: 0; }
-      .bottom-nav, .install-banner { display: none !important; }
+      .bottom-nav, .install-banner, .hero-install-btn { display: none !important; }
       body.anim-ready .reveal { opacity: 1; transform: none; }
     }
 
@@ -1919,6 +1932,9 @@
       <div class="hero-chips">
         <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
         <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
+        <button type="button" class="hero-install-btn" id="install-reopen-btn" hidden aria-label="앱 추가 안내 다시 보기">
+          <img src="./icons/toma-192.png" alt="" width="192" height="192" />앱으로 추가
+        </button>
       </div>
     </header>
 
@@ -1997,12 +2013,12 @@
       </div>
       <div class="photo-grid" id="family-photo-grid" aria-live="polite">
         <button type="button" class="photo-card" style="--delay:0s" onclick="openLightbox('./20260204_142123.jpg')" aria-label="가족 사진 크게 보기">
-          <span class="photo-frame"><img src="./20260204_142123.jpg" alt="부모님 따뜻한 식사 시간" loading="lazy" onload="this.classList.add('loaded')" /></span>
-          <span class="photo-caption"><strong>언제나 건강하고 행복한 두 분 ❤️</strong><span>우리 가족 추억</span></span>
+          <span class="photo-frame"><img src="./20260204_142123.jpg" alt="2026년 2월 4일 오후에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>2월의 오후에 찍은 사진</strong><span>2026년 2월 4일 · 오후 2시 21분</span></span>
         </button>
         <button type="button" class="photo-card" style="--delay:.08s" onclick="openLightbox('./20260128_113154.jpg')" aria-label="가족 여행 사진 크게 보기">
-          <span class="photo-frame"><img src="./20260128_113154.jpg" alt="가족 여행 추억" loading="lazy" onload="this.classList.add('loaded')" /></span>
-          <span class="photo-caption"><strong>함께한 소중한 여행의 순간 🚃</strong><span>우리 가족 추억</span></span>
+          <span class="photo-frame"><img src="./20260128_113154.jpg" alt="2026년 1월 28일 낮에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>1월의 낮에 찍은 사진</strong><span>2026년 1월 28일 · 오전 11시 31분</span></span>
         </button>
       </div>
     </section></details>
@@ -3896,11 +3912,7 @@
     const PHOTO_SHOW_COUNT = 4;
     const PHOTO_SCAN_COUNT = 20;
     const photoFaceCache = new Map();
-    const photoWarmPhrases = [
-      '함께해서 더 따뜻한 순간', '웃음이 머무는 우리 가족 추억',
-      '오래오래 간직하고 싶은 하루', '가족과 함께한 소중한 시간',
-      '사진 속 미소가 참 좋아요', '다시 봐도 마음이 따뜻해져요'
-    ];
+    const photoMetaCache = new Map();
 
     function photoKey(photo) {
       return String(photo.full || photo.thumb || photo.name || '');
@@ -3915,12 +3927,115 @@
       return copy;
     }
 
+    function parsePhotoDateTime(name) {
+      const text = String(name || '');
+      const match = text.match(/(20\d{2})[-_.]?([01]\d)[-_.]?([0-3]\d)(?:[-_ ]?([0-2]\d)[:.]?([0-5]\d)(?:[:.]?([0-5]\d))?)?/);
+      if (!match) return null;
+      const info = {
+        year: Number(match[1]), month: Number(match[2]), day: Number(match[3]),
+        hour: match[4] == null ? null : Number(match[4]),
+        minute: match[5] == null ? null : Number(match[5])
+      };
+      if (info.month < 1 || info.month > 12 || info.day < 1 || info.day > 31) return null;
+      if (info.hour != null && info.hour > 23) { info.hour = null; info.minute = null; }
+      return info;
+    }
+
     function prettyPhotoDate(name) {
-      const match = String(name || '').match(/(20\d{2})[-_.]?([01]\d)[-_.]?([0-3]\d)/);
-      if (!match) return '우리 가족 추억';
-      const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
-      if (month < 1 || month > 12 || day < 1 || day > 31) return '우리 가족 추억';
-      return `${year}년 ${month}월 ${day}일`;
+      const info = parsePhotoDateTime(name);
+      if (!info) return '우리 가족 추억';
+      return `${info.year}년 ${info.month}월 ${info.day}일`;
+    }
+
+    function photoTimeLabel(hour) {
+      if (hour == null) return '';
+      if (hour < 5) return '새벽';
+      if (hour < 11) return '아침';
+      if (hour < 14) return '낮';
+      if (hour < 18) return '오후';
+      if (hour < 21) return '저녁';
+      return '밤';
+    }
+
+    function photoTimeText(info) {
+      if (!info || info.hour == null) return '';
+      const ampm = info.hour < 12 ? '오전' : '오후';
+      const hour12 = info.hour % 12 === 0 ? 12 : info.hour % 12;
+      return info.minute == null
+        ? `${ampm} ${hour12}시쯤`
+        : `${ampm} ${hour12}시 ${info.minute}분`;
+    }
+
+    // 사진 파일명(날짜·시간)과 실제 픽셀(밝기·색감), 얼굴 수로만 캡션을 만든다.
+    // 장소나 상황처럼 사진에서 알 수 없는 내용은 지어내지 않는다.
+    function captionForPhoto(item) {
+      const info = parsePhotoDateTime(item.photo.name);
+      const meta = item.meta || null;
+      const monthText = info ? `${info.month}월` : '';
+      const timeText = info ? photoTimeLabel(info.hour) : '';
+      const when = [monthText, timeText ? `의 ${timeText}` : ''].join('');
+      let title = '';
+      if (item.checked && item.faces >= 5) title = `${item.faces}명이 모인${when ? ' ' + when : ' 사진'}`;
+      else if (item.checked && item.faces === 4) title = `넷이 함께한${when ? ' ' + when : ' 날'}`;
+      else if (item.checked && item.faces === 3) title = `셋이 함께한${when ? ' ' + when : ' 날'}`;
+      else if (item.checked && item.faces === 2) title = `둘이 함께 찍은${when ? ' ' + when : ' 사진'}`;
+      else if (item.checked && item.faces === 1) title = `한 명이 나온${when ? ' ' + when : ' 사진'}`;
+      else if (meta && meta.blueTop > 0.25) title = '파란 하늘이 넓게 나온 사진';
+      else if (meta && meta.green > 0.30) title = '초록이 가득한 사진';
+      else if (meta && meta.brightness > 0.72) title = '햇살이 밝게 들어온 사진';
+      else if (meta && meta.brightness < 0.32) title = '빛이 은은한 사진';
+      else if (meta && meta.warm > 0.35) title = '따뜻한 색감이 도는 사진';
+      else if (when) title = `${when}에 찍은 사진`;
+      else if (info) title = `${info.month}월에 찍은 사진`;
+      else title = '우리 가족 사진';
+
+      const facts = [];
+      if (info) facts.push(prettyPhotoDate(item.photo.name));
+      const clock = photoTimeText(info);
+      if (clock) facts.push(clock);
+      if (meta && meta.blueTop > 0.25 && !title.includes('하늘')) facts.push('파란 하늘');
+      else if (meta && meta.green > 0.30 && !title.includes('초록')) facts.push('초록 풍경');
+      if (meta && meta.orientation === 'portrait') facts.push('세로 사진');
+      else if (meta && meta.orientation === 'landscape') facts.push('가로 사진');
+      return { title, sub: facts.length ? facts.join(' · ') : '우리 가족 추억' };
+    }
+
+    // 작은 썸네일을 캔버스에 그려 밝기·색감·가로세로만 계산한다.
+    function analyzePhotoMeta(img) {
+      try {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return null;
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        let lum = 0, blueTop = 0, blueTopCount = 0, green = 0, warm = 0, count = 0;
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const i = (y * size + x) * 4;
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            lum += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+            if (y < size * 0.4) {
+              blueTopCount++;
+              if (b > 110 && b > r + 25 && b >= g) blueTop++;
+            }
+            if (g > 80 && g > r + 18 && g > b + 10) green++;
+            if (r > 110 && r > b + 35) warm++;
+            count++;
+          }
+        }
+        return {
+          brightness: lum / count,
+          blueTop: blueTopCount ? blueTop / blueTopCount : 0,
+          green: green / count,
+          warm: warm / count,
+          orientation: img.naturalWidth > img.naturalHeight * 1.08 ? 'landscape'
+            : img.naturalHeight > img.naturalWidth * 1.08 ? 'portrait' : 'square'
+        };
+      } catch (err) {
+        return null; // 캔버스가 막히면 날짜·시간 캡션만 쓴다.
+      }
     }
 
     function loadPhotoForFaceCheck(photo) {
@@ -3944,22 +4059,32 @@
     async function detectPhotoFaces(photo, detector) {
       const key = photoKey(photo);
       if (photoFaceCache.has(key)) return photoFaceCache.get(key);
-      let result = { faces: 0, score: 0, checked: false };
+      let result = { faces: 0, score: 0, checked: false, meta: photoMetaCache.get(key) || null };
       try {
         const img = await loadPhotoForFaceCheck(photo);
         if (img) {
-          const faces = await detector.detect(img);
+          if (!result.meta) {
+            result.meta = analyzePhotoMeta(img);
+            if (result.meta) photoMetaCache.set(key, result.meta);
+          }
+          const faces = detector ? await detector.detect(img) : [];
           const imageArea = Math.max(1, img.naturalWidth * img.naturalHeight);
           const largest = faces.reduce((max, face) => {
             const box = face.boundingBox || {};
             return Math.max(max, (box.width || 0) * (box.height || 0) / imageArea);
           }, 0);
-          result = { faces: faces.length, score: faces.length * 10 + Math.min(5, largest * 20), checked: true };
+          result = {
+            faces: faces.length,
+            score: faces.length * 10 + Math.min(5, largest * 20),
+            checked: !!detector,
+            meta: result.meta
+          };
         }
       } catch (err) {
         // 얼굴 감지가 막힌 브라우저에서는 랜덤 선택으로 자연스럽게 대체한다.
       }
-      photoFaceCache.set(key, result);
+      // 얼굴 검사를 안 한 결과는 캐시하지 않는다 (다음에 검사할 기회를 남긴다).
+      if (detector) photoFaceCache.set(key, result);
       return result;
     }
 
@@ -3978,7 +4103,7 @@
         candidates.push(...rest.slice(0, PHOTO_SCAN_COUNT - candidates.length));
       }
 
-      let ranked = candidates.map((photo, index) => ({ photo, faces: 0, score: -index / 1000, checked: false }));
+      let ranked = candidates.map((photo, index) => ({ photo, faces: 0, score: -index / 1000, checked: false, meta: null }));
       if ('FaceDetector' in window) {
         try {
           const detector = new FaceDetector({ fastMode: true, maxDetectedFaces: 8 });
@@ -3991,7 +4116,7 @@
             })));
             if (ranked.filter((item) => item.faces > 0).length >= PHOTO_SHOW_COUNT) {
               ranked.push(...candidates.slice(start + batch.length).map((photo, offset) => ({
-                photo, faces: 0, score: -1 - (start + batch.length + offset) / 1000, checked: false
+                photo, faces: 0, score: -1 - (start + batch.length + offset) / 1000, checked: false, meta: null
               })));
               break;
             }
@@ -4002,6 +4127,13 @@
       }
       ranked.sort((a, b) => b.score - a.score);
       const picked = ranked.slice(0, PHOTO_SHOW_COUNT);
+      // 캡션용 색감 정보가 없는 선택 사진은 썸네일만 가볍게 분석한다.
+      await Promise.all(picked.map(async (item) => {
+        if (!item.meta) {
+          const found = await detectPhotoFaces(item.photo, null);
+          item.meta = found.meta;
+        }
+      }));
       // 검사했지만 선택되지 않은 후보는 다음 번에 다시 볼 수 있게 뒤로 돌린다.
       drivePhotoQueue.push(...ranked.slice(PHOTO_SHOW_COUNT).map((item) => item.photo));
       picked.forEach((item) => shownPhotoKeys.add(photoKey(item.photo)));
@@ -4013,14 +4145,14 @@
       if (!grid || !picked.length) return;
       grid.innerHTML = picked.map((item, index) => {
         const photo = item.photo;
-        const date = prettyPhotoDate(photo.name);
-        const phrase = photoWarmPhrases[Math.floor(Math.random() * photoWarmPhrases.length)];
-        const badge = item.faces > 0 ? '<span class="photo-face-badge">😊 인물 사진</span>' : '';
+        const caption = captionForPhoto(item);
+        const badge = item.faces > 0
+          ? `<span class="photo-face-badge">😊 ${item.faces}명</span>` : '';
         return `
         <button type="button" class="photo-card" style="--delay:${(index * 0.09).toFixed(2)}s"
-          data-full="${escapeHtml(photo.full)}" aria-label="${escapeHtml(date)} 가족 사진 크게 보기">
-          <span class="photo-frame">${badge}<img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(date)} 우리 가족 추억" loading="lazy" decoding="async" onload="this.classList.add('loaded')" /></span>
-          <span class="photo-caption"><strong>${escapeHtml(phrase)}</strong><span>${escapeHtml(date)} · 우리 가족 추억</span></span>
+          data-full="${escapeHtml(photo.full)}" aria-label="${escapeHtml(caption.title)} 크게 보기">
+          <span class="photo-frame">${badge}<img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(caption.title)}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>${escapeHtml(caption.title)}</strong><span>${escapeHtml(caption.sub)}</span></span>
         </button>`;
       }).join('');
       grid.querySelectorAll('.photo-card').forEach((card) => {
@@ -4918,19 +5050,23 @@
       const closeBtn = document.getElementById('install-close-btn');
       const popupCloseBtn = document.getElementById('install-popup-close');
       const bannerText = document.getElementById('install-banner-text');
+      const reopenBtn = document.getElementById('install-reopen-btn');
       if (!banner || !installBtn || !closeBtn) return;
 
-      // 이미 앱으로 설치해서 열었으면 안내를 보여주지 않는다.
+      // 이미 앱으로 설치해서 열었으면 안내도, 다시 보기 버튼도 보여주지 않는다.
       const isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
       if (isStandalone) return;
+      if (reopenBtn) reopenBtn.hidden = false;
 
-      // 닫은 지 14일이 안 지났으면 다시 보여주지 않는다.
+      // 닫은 지 14일이 안 지났으면 자동으로 다시 띄우지 않는다.
+      // (헤더의 "앱으로 추가" 버튼을 누르면 그때는 바로 다시 뜬다.)
       const DISMISS_KEY = 'tomato-pwa-install-dismissed-at';
+      let dismissedRecently = false;
       try {
         const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
-        if (dismissedAt && Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000) return;
+        dismissedRecently = !!(dismissedAt && Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000);
       } catch (e) { /* localStorage를 못 써도 안내는 보여준다 */ }
 
       const ua = navigator.userAgent || '';
@@ -4940,13 +5076,24 @@
       let deferredPrompt = null;
 
       let showTimer = null;
-      function showBanner() {
+      function showBanner(immediate) {
+        if (banner.classList.contains('show')) return;
+        if (immediate) {
+          // 버튼을 눌러 다시 여는 경우: 기다리지 않고 바로 보여준다.
+          if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+          banner.classList.add('show');
+          return;
+        }
+        // 자동으로 뜰 때는, 최근에 닫았으면 띄우지 않는다.
+        if (dismissedRecently || showTimer) return;
         // 페이지를 열고 1.2초 뒤 상단에서 부드럽게 내려온다.
-        if (banner.classList.contains('show') || showTimer) return;
         showTimer = setTimeout(() => {
           showTimer = null;
           banner.classList.add('show');
         }, 1200);
+      }
+      if (reopenBtn) {
+        reopenBtn.addEventListener('click', () => showBanner(true));
       }
       function hideBanner() {
         if (showTimer) { clearTimeout(showTimer); showTimer = null; }
@@ -4955,6 +5102,7 @@
 
       closeBtn.addEventListener('click', () => {
         hideBanner();
+        dismissedRecently = true;
         try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
       });
 
@@ -4963,7 +5111,10 @@
         if (event.key === 'Escape' && banner.classList.contains('show')) closeBtn.click();
       });
 
-      window.addEventListener('appinstalled', hideBanner);
+      window.addEventListener('appinstalled', () => {
+        hideBanner();
+        if (reopenBtn) reopenBtn.hidden = true;
+      });
 
       if (isIos) {
         // 아이폰은 버튼으로 바로 설치가 안 돼서 방법을 글로 안내한다.
@@ -4988,15 +5139,19 @@
 
       installBtn.addEventListener('click', async () => {
         if (!deferredPrompt) {
-          bannerText.textContent =
-            '오른쪽 위 점 세 개(⋮) 메뉴를 누른 뒤, "앱 설치" 또는 ' +
-            '"홈 화면에 추가"를 선택해 주세요.';
+          bannerText.textContent = isAndroid
+            ? '오른쪽 위 점 세 개(⋮) 메뉴를 누른 뒤, "앱 설치" 또는 ' +
+              '"홈 화면에 추가"를 선택해 주세요.'
+            : '브라우저 메뉴에서 "앱 설치" 또는 "홈 화면에 추가"를 선택해 주세요.';
           return;
         }
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice.catch(() => null);
         deferredPrompt = null;
-        if (choice && choice.outcome === 'accepted') hideBanner();
+        if (choice && choice.outcome === 'accepted') {
+          hideBanner();
+          if (reopenBtn) reopenBtn.hidden = true;
+        }
       });
     })();
   </script>
