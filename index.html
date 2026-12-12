@@ -3557,8 +3557,11 @@
           <input id="alarm-time" type="time" />
         </div>
         <label class="diary-check"><input type="checkbox" id="alarm-to-diary" checked /> 알람을 켤 때 일지에도 자동으로 적어 두기</label>
+        <label class="diary-check" id="alarm-clock-check-wrap" hidden><input type="checkbox" id="alarm-to-clock" /> 갤럭시 시계 알람에도 함께 등록하기 (취소는 시계 앱에서 해야 해요)</label>
         <button type="button" class="diary-big-btn" id="alarm-start-btn">알람 켜기</button>
         <button type="button" class="diary-sub-btn" id="alarm-notify-btn">폰 알림 허용하기</button>
+        <button type="button" class="diary-sub-btn" id="alarm-test-btn" hidden>🔔 알람 테스트 (10초 뒤 울려요)</button>
+        <button type="button" class="diary-sub-btn" id="alarm-perm-btn" hidden>알람 권한 확인·허용하기</button>
         <p class="diary-note" id="alarm-notify-status"></p>
         <div class="diary-warn" id="alarm-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요. 다른 폰에서 켠 공유 알람은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.</div>
       </div>
@@ -8063,6 +8066,26 @@
         const nb = $('alarm-notify-btn');
         if (nb) nb.hidden = true;
         if (notifyStatus) notifyStatus.textContent = '폰 알람으로 울려요. 앱을 닫아도 괜찮아요.';
+        const clockWrap = $('alarm-clock-check-wrap');
+        if (clockWrap && nativeAlarm.createClockAlarm) clockWrap.hidden = false;
+        const testBtn = $('alarm-test-btn');
+        if (testBtn && nativeAlarm.testAlarm) {
+          testBtn.hidden = false;
+          testBtn.addEventListener('click', () => { try { nativeAlarm.testAlarm(); } catch (e) {} });
+        }
+        const permBtn = $('alarm-perm-btn');
+        if (permBtn && nativeAlarm.openAlarmSettings) {
+          permBtn.hidden = false;
+          permBtn.addEventListener('click', () => { try { nativeAlarm.openAlarmSettings(); } catch (e) {} });
+        }
+        if (nativeAlarm.getAlarmPermissionStatus) {
+          try {
+            const st = String(nativeAlarm.getAlarmPermissionStatus()).split(',');
+            if (st.some((v) => v !== '1') && warn) {
+              warn.innerHTML = '⚠️ <strong>알람 권한이 아직 다 허용되지 않았어요.</strong> 아래 [알람 권한 확인·허용하기]를 눌러 알림·전체화면 알림·배터리 절전 제외를 허용해 주세요. 허용 전에는 화면이 꺼졌을 때 안 울릴 수 있어요.';
+            }
+          } catch (e) {}
+        }
       }
       let timers = load(TIMER_KEY).filter((t) => t && t.endAt);
       timers.forEach((t) => {
@@ -8245,6 +8268,10 @@
         timers.sort((a, b) => a.endAt - b.endAt);
         persistTimers(); renderTimers();
         if (nativeAlarm) { try { nativeAlarm.scheduleAlarm(timer.id, timer.label, timer.endAt); } catch (e) {} }
+        const clockCheck = $('alarm-to-clock');
+        if (nativeAlarm && nativeAlarm.createClockAlarm && clockCheck && clockCheck.checked) {
+          try { nativeAlarm.createClockAlarm(timer.label, timer.endAt); } catch (e) {}
+        }
         uploadSharedAlarm(timer).catch(() => {});
         if ($('alarm-to-diary').checked) {
           const mins = Math.max(1, Math.round((endAt - Date.now()) / 60000));
