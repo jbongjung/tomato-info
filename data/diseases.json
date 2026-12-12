@@ -31,7 +31,7 @@
   },
   {
     "name": "꽃노랑총채벌레",
-    "category": "곰팡이·세균",
+    "category": "해충",
     "image": "./diseases/d_06.jpg",
     "source_file": "꽃노랑총채벌레 토마토 잎 뒷면 피해(잎).jpg"
   },
@@ -49,7 +49,7 @@
   },
   {
     "name": "대만총채벌레",
-    "category": "곰팡이·세균",
+    "category": "해충",
     "image": "./diseases/d_09.jpg",
     "source_file": "토마토 피해(열매).jpg"
   },
