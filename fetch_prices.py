@@ -116,6 +116,15 @@ def extract_grade(r: dict):
     return GRADE_CODE_NAMES.get(code, "4등")
 
 
+def extract_size(r: dict):
+    for key in ("sz_nm", "size_nm", "sz_name"):
+        name = str(r.get(key) or "").strip()
+        if name and name != ".":
+            return name
+    code = str(r.get("sz_cd") or r.get("size_cd") or "").strip()
+    return code or "크기없음"
+
+
 def fetch_market_trades(date_str: str, market_code: str):
     params = {
         "serviceKey": API_KEY,
@@ -172,6 +181,7 @@ def summarize_records(records):
     def summarize_group(recs):
         buckets = {"5kg": ([], []), "10kg": ([], [])}
         grade_buckets = {"5kg": {}, "10kg": {}}
+        size_buckets = {"5kg": {}, "10kg": {}}
 
         for r in recs:
             price = extract_price(r)
@@ -192,6 +202,10 @@ def summarize_records(records):
             g = grade_buckets[wkey].setdefault(grade, ([], []))
             g[0].append(price)
             g[1].append(high)
+            size = extract_size(r)
+            z = size_buckets[wkey].setdefault(size, ([], []))
+            z[0].append(price)
+            z[1].append(high)
 
         def calc(avgs, highs):
             if not avgs:
@@ -210,6 +224,10 @@ def summarize_records(records):
             entry["grades"] = {
                 grade: calc(*vals)
                 for grade, vals in sorted(grade_buckets[wkey].items())
+            }
+            entry["sizes"] = {
+                size: calc(*vals)
+                for size, vals in sorted(size_buckets[wkey].items())
             }
             result[wkey] = entry
         return result
@@ -233,7 +251,8 @@ def build_markets_snapshot(date_str: str, cached_garak=None):
         if items:
             has_any_item = True
         grades_seen = sorted({extract_grade(it) for it in items})
-        print(f"[{date_str}] {name}({code}): {len(items)} items, grades={grades_seen}")
+        sizes_seen = sorted({extract_size(it) for it in items})
+        print(f"[{date_str}] {name}({code}): {len(items)} items, grades={grades_seen}, sizes={sizes_seen}")
 
         by_corp = {}
         for item in items:
@@ -319,7 +338,8 @@ def main():
         for market in (entry.get("markets") or {}).values():
             for corp in (market.get("corps") or {}).values():
                 for variety in ("eastern", "western"):
-                    if (corp.get(variety, {}).get("5kg", {}) or {}).get("grades"):
+                    entry5 = corp.get(variety, {}).get("5kg", {}) or {}
+                    if entry5.get("grades") and entry5.get("sizes"):
                         return True
         return False
 

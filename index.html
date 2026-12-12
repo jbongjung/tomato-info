@@ -4512,7 +4512,14 @@
               `<span class="briefing-grade-chip"><b>${g}</b>${gm[g] ? fmt(gm[g]) : '<span class="grade-none">거래 없음</span>'}</span>`).join('');
             return `<div class="briefing-grade-row"><span class="briefing-grade-variety">${label} 등급별</span>${chips}</div>`;
           }).join('');
-        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gradeRows ? `<div class="briefing-grades">${gradeRows}</div>` : ''}`;
+        const sizeRows = [['찰토마토', selected.eastern], ['완숙토마토', selected.western]]
+          .filter(([, v]) => v?.['5kg']?.sizes && Object.keys(v['5kg'].sizes).length)
+          .map(([label, v]) => {
+            const chips = Object.entries(v['5kg'].sizes).filter(([, z]) => Number(z?.avg) > 0)
+              .map(([name, z]) => `<span class="briefing-grade-chip"><b>${name}</b>${fmt(z.avg)}</span>`).join('');
+            return chips ? `<div class="briefing-grade-row"><span class="briefing-grade-variety">${label} 크기별</span>${chips}</div>` : '';
+          }).join('');
+        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gradeRows ? `<div class="briefing-grades">${gradeRows}</div>` : ''}${sizeRows ? `<div class="briefing-grades">${sizeRows}</div>` : ''}`;
         const countEl = bPrice.querySelector('[data-count]');
         if (countEl && typeof animateCount === 'function') animateCount(countEl, Number(countEl.dataset.count));
       }
