@@ -1275,6 +1275,36 @@
       margin-top: 8px;
     }
 
+    .price-quote-box {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border: 1px dashed #d97706;
+      border-radius: 10px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .price-quote-box.show { display: flex; }
+    .price-quote-btn {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .price-quote-btn:hover { background: #fef3c7; }
+    .quoted-value { display: block; margin-top: 2px; color: #b45309; font-size: 12px; font-weight: 700; }
+
     /* Today's Briefing Card (Top) */
     .briefing-card {
       background: linear-gradient(180deg, #ffffff 0%, #f4faf6 100%);
@@ -2328,7 +2358,7 @@
               <button type="button" class="chart-tab" onclick="setPriceChartPeriod('yearly', this)">년도별</button>
             </div>
           </div>
-          <div class="price-chart-legend">
+          <div class="price-chart-legend" id="price-chart-legend">
             <span><span class="legend-dot" style="background:#1f6f50;"></span>찰토마토 5kg</span>
             <span><span class="legend-dot" style="background:#3730a3;"></span>완숙토마토 5kg</span>
           </div>
@@ -2347,6 +2377,7 @@
           <button type="button" class="chart-tab" onclick="setPriceChartSeason('autumn', this)">가을 (9-11월)</button>
           <button type="button" class="chart-tab" onclick="setPriceChartSeason('winter', this)">겨울 (12-2월)</button>
         </div>
+        <div class="price-quote-box" id="price-quote-box" aria-live="polite"></div>
         <svg id="price-trend-svg" viewBox="0 0 640 210" role="img" aria-label="토마토 도매가 동향 그래프"></svg>
         <div class="price-chart-summary" id="price-chart-summary" aria-label="그래프 숫자 표"></div>
         <div class="price-chart-note" id="price-chart-note">
@@ -2694,6 +2725,7 @@
         <div class="ledger-actions">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn-secondary" onclick="fillCurrentPrice()">현재 시세 단가 채우기</button>
+            <button type="button" class="btn-secondary" onclick="fillCurrentPrice(true)">다른 청과 시세 인용해 채우기</button>
             <button type="button" class="btn-secondary" onclick="exportLedgerCSV()">엑셀 파일로 저장</button>
           </div>
           <button type="submit" class="btn-primary" id="ledger-submit-btn">등급별 기록 한 번에 저장</button>
@@ -2863,6 +2895,42 @@
     let currentPriceChartPeriod = 'daily';
     let currentPriceChartSeason = 'all';
     let currentPriceChartGrade = 'all';
+    // 다른 청과 등급 시세 인용 상태. 선택 시장·법인·등급이 바뀌면 자동 해제된다.
+    let quotedPriceCorp = null;
+    function corpShortLabel(cName) {
+      return String(cName || '').replace(/㈜|\(주\)/g, '');
+    }
+    function findQuoteCorp(mCode, cName, grade) {
+      const corps = Object.keys(priceData.markets[mCode]?.corps || {})
+        .filter((c) => c !== cName && c !== '전체');
+      let best = null;
+      corps.forEach((corp) => {
+        let days = 0;
+        (priceData.history || []).forEach((h) => {
+          const c = h.markets?.[mCode]?.corps?.[corp];
+          const has = ['eastern', 'western'].some((vKey) =>
+            Object.entries(c?.[vKey]?.['5kg']?.grades || {})
+              .some(([g, v]) => normalizePriceGrade(g) === grade && Number(v?.avg) > 0));
+          if (has) days += 1;
+        });
+        if (days > 0 && (!best || days > best.days)) best = { corp, days };
+      });
+      return best;
+    }
+    function toggleQuotedPriceCorp(btnEl) {
+      const corp = btnEl?.dataset?.corp || '';
+      if (quotedPriceCorp && quotedPriceCorp.corp === corp) {
+        quotedPriceCorp = null;
+      } else if (corp) {
+        quotedPriceCorp = {
+          market: marketSelect.value,
+          forCorp: corpSelect.value,
+          grade: currentPriceChartGrade,
+          corp
+        };
+      }
+      renderPrices();
+    }
     const PRICE_GRADE_LABELS = { all: '전체 평균', '특': '특', '상': '상', '보통': '보통', '4등': '4등' };
     // 실제 katSale 등급명은 특/상/중/하/5등/등외/기타/6등/7등/8등이다.
     // 화면·장부 표기는 특/상/보통/4등으로 두고, 실제 중은 보통으로,
@@ -3154,8 +3222,59 @@
       if (!svg || !selected) return;
 
       const points = buildChartSeries(mCode, cName, selected, currentPriceChartPeriod);
+      // 인용은 같은 시장·법인·등급을 볼 때만 유지한다.
+      if (quotedPriceCorp && (quotedPriceCorp.market !== mCode
+          || quotedPriceCorp.forCorp !== cName
+          || quotedPriceCorp.grade !== currentPriceChartGrade)) {
+        quotedPriceCorp = null;
+      }
+      const gradeMissing = currentPriceChartGrade !== 'all' && cName !== '전체'
+        && points.length > 0 && !points.some((pt) => pt.e5 > 0);
+      const quoteCandidate = gradeMissing && !quotedPriceCorp
+        ? findQuoteCorp(mCode, cName, currentPriceChartGrade) : null;
+      const quotedLabel = quotedPriceCorp ? corpShortLabel(quotedPriceCorp.corp) : '';
+      if (quotedPriceCorp) {
+        // 인용 법인이 최신 스냅샷에 없어도 이력(localStorage)으로 그릴 수 있다.
+        const qSelected = priceData.markets[mCode]?.corps?.[quotedPriceCorp.corp] || {};
+        const qPoints = buildChartSeries(mCode, quotedPriceCorp.corp, qSelected, currentPriceChartPeriod);
+        const qByKey = {};
+        qPoints.forEach((qp) => { qByKey[qp.key] = qp; });
+        points.forEach((pt) => {
+          pt.qe5 = qByKey[pt.key]?.e5 || 0;
+          pt.qw5 = qByKey[pt.key]?.w5 || 0;
+          pt.qeCnt = qByKey[pt.key]?.eCnt || 0;
+          pt.qwCnt = qByKey[pt.key]?.wCnt || 0;
+        });
+      }
+      const quoteBox = document.getElementById('price-quote-box');
+      if (quoteBox) {
+        const gLabel0 = PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade;
+        if (quotedPriceCorp) {
+          quoteBox.className = 'price-quote-box show';
+          quoteBox.innerHTML = `<span>점선은 ${quotedLabel} ${gLabel0} 등급 시세를 인용해 보여줍니다. 선택한 법인(${corpShortLabel(cName)})의 기록이 아닙니다.</span>`
+            + `<button type="button" class="price-quote-btn" data-corp="${quotedPriceCorp.corp}" onclick="toggleQuotedPriceCorp(this)">인용 끄기</button>`;
+        } else if (quoteCandidate) {
+          const candLabel = corpShortLabel(quoteCandidate.corp);
+          quoteBox.className = 'price-quote-box show';
+          quoteBox.innerHTML = `<span>이 법인에는 ${gLabel0} 거래가 없어요.</span>`
+            + `<button type="button" class="price-quote-btn" data-corp="${quoteCandidate.corp}" onclick="toggleQuotedPriceCorp(this)">다른 청과 시세 불러오기 (${candLabel} 인용)</button>`;
+        } else {
+          quoteBox.className = 'price-quote-box';
+          quoteBox.innerHTML = '';
+        }
+      }
+      const legendEl = document.getElementById('price-chart-legend');
+      if (legendEl) {
+        legendEl.innerHTML = '<span><span class="legend-dot" style="background:#1f6f50;"></span>찰토마토 5kg</span>'
+          + '<span><span class="legend-dot" style="background:#3730a3;"></span>완숙토마토 5kg</span>'
+          + (quotedPriceCorp
+            ? `<span style="color:#b45309;"><span class="legend-dot" style="background:#f59e0b;"></span>${quotedLabel} 인용 (점선)</span>`
+            : '');
+      }
       const eVals = points.map((p) => p.e5);
       const wVals = points.map((p) => p.w5);
+      const qeVals = points.map((p) => p.qe5 || 0);
+      const qwVals = points.map((p) => p.qw5 || 0);
       const mLabel = `${priceData.markets[mCode].name} · ${cName}`;
 
       if (currentPriceChartPeriod === 'daily') {
@@ -3202,9 +3321,13 @@
         } else {
           noteEl.textContent += ` 이 법인에 ${gLabel} 거래가 없는 날은 비어 있습니다.${wholeCorpHint}`;
         }
+        if (quotedPriceCorp) {
+          titleEl.textContent += ` · ${quotedLabel} 인용`;
+          noteEl.textContent += ` 점선은 ${quotedLabel} ${gLabel} 등급 시세를 인용해 보여줍니다.`;
+        }
       }
 
-      const allPos = [...eVals, ...wVals].filter((v) => v > 0);
+      const allPos = [...eVals, ...wVals, ...qeVals, ...qwVals].filter((v) => v > 0);
       const rawMax = allPos.length ? Math.max(...allPos) : 20000;
       const rawMin = allPos.length ? Math.min(...allPos) : 0;
       const yMax = Math.ceil((rawMax * 1.05) / 1000) * 1000 || 20000;
@@ -3241,14 +3364,14 @@
         gSvg += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="13" fill="#334e68" font-weight="700">${p.label}</text>`;
       });
 
-      const drawSeries = (vals, color, offsetY, seriesLabel, cntKey, otherVals) => {
+      const drawSeries = (vals, color, offsetY, seriesLabel, cntKey, otherVals, opts = {}) => {
         const pts = vals.map((v, idx) => ({ x: xAt(idx), y: yAt(v), v, idx }));
         // Connect only consecutive positive values so missing periods stay empty.
         let segment = [];
         const flushSegment = () => {
           if (segment.length >= 2) {
             const poly = segment.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            gSvg += `<polyline class="chart-line" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />`;
+            gSvg += `<polyline class="chart-line" fill="none" stroke="${color}" stroke-width="${opts.dash ? 2.5 : 3}"${opts.dash ? ' stroke-dasharray="7,5"' : ''} stroke-linecap="round" stroke-linejoin="round" points="${poly}" />`;
           }
           segment = [];
         };
@@ -3261,7 +3384,8 @@
           const point = points[p.idx];
           const cnt = point && point[cntKey] ? point[cntKey] : 0;
           const tip = `${point ? point.label : ''} ${seriesLabel} 평균 ${p.v.toLocaleString('ko-KR')}원${cnt ? ` (${cnt}거래일)` : ''}`;
-          gSvg += `<circle class="chart-point" style="animation-delay:${(p.idx * 45)}ms" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="${color}"><title>${tip}</title></circle>`;
+          gSvg += `<circle class="chart-point" style="animation-delay:${(p.idx * 45)}ms" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${opts.dash ? 4 : 5}" fill="${opts.dash ? '#ffffff' : color}" stroke="${color}" stroke-width="2"><title>${tip}</title></circle>`;
+          if (opts.hideLabels) return;
           const other = otherVals ? otherVals[p.idx] : 0;
           const close = other > 0 && Math.abs(p.v - other) < span * 0.09;
           const dy = close ? (offsetY < 0 ? -15 : 23) : offsetY;
@@ -3271,6 +3395,10 @@
         });
       };
 
+      if (quotedPriceCorp) {
+        drawSeries(qeVals, '#d97706', -10, `${quotedLabel} 인용 찰토마토 5kg`, 'qeCnt', qwVals, { dash: true, hideLabels: true });
+        drawSeries(qwVals, '#db2777', 18, `${quotedLabel} 인용 완숙토마토 5kg`, 'qwCnt', qeVals, { dash: true, hideLabels: true });
+      }
       drawSeries(eVals, '#1f6f50', -10, '찰토마토 5kg', 'eCnt', wVals);
       drawSeries(wVals, '#3730a3', 18, '완숙토마토 5kg', 'wCnt', eVals);
       svg.innerHTML = gSvg;
@@ -3279,7 +3407,7 @@
       svg.classList.add('chart-fade');
       const summaryEl = document.getElementById('price-chart-summary');
       if (summaryEl) {
-        const rows = points.slice(-8).map((p) => `<tr><td>${p.label}</td><td>${p.e5 ? p.e5.toLocaleString('ko-KR') + '원' : '기록 없음'}</td><td>${p.w5 ? p.w5.toLocaleString('ko-KR') + '원' : '기록 없음'}</td><td>${p.days}일</td></tr>`).join('');
+        const rows = points.slice(-8).map((p) => `<tr><td>${p.label}</td><td>${p.e5 ? p.e5.toLocaleString('ko-KR') + '원' : '기록 없음'}${quotedPriceCorp && p.qe5 ? `<span class="quoted-value">${quotedLabel} 인용 ${p.qe5.toLocaleString('ko-KR')}원</span>` : ''}</td><td>${p.w5 ? p.w5.toLocaleString('ko-KR') + '원' : '기록 없음'}${quotedPriceCorp && p.qw5 ? `<span class="quoted-value">${quotedLabel} 인용 ${p.qw5.toLocaleString('ko-KR')}원</span>` : ''}</td><td>${p.days}일</td></tr>`).join('');
         summaryEl.innerHTML = points.length
           ? `<table><thead><tr><th>기간</th><th>찰토마토 5kg</th><th>완숙토마토 5kg</th><th>거래일</th></tr></thead><tbody>${rows}</tbody></table>`
           : '';
@@ -4021,7 +4149,7 @@
       updateLedgerEntrySummary();
     }
 
-    function fillCurrentPrice() {
+    function fillCurrentPrice(useQuote = false) {
       if (!priceData || !priceData.markets) {
         alert('먼저 상단 도매시세가 불러와져야 합니다.');
         return;
@@ -4046,7 +4174,7 @@
       }
       const gradeAvgFrom = (gradeMap, grade) => {
         let sum = 0, cnt = 0;
-        Object.entries(gradeMap).forEach(([c, v]) => {
+        Object.entries(gradeMap || {}).forEach(([c, v]) => {
           if (normalizePriceGrade(c) !== grade) return;
           const avg = Number(v?.avg) || 0;
           const n = Number(v?.count) || 0;
@@ -4054,6 +4182,17 @@
         });
         return cnt ? Math.round(sum / cnt) : 0;
       };
+      // 등급 거래가 없을 때 같은 시장의 다른 청과 등급 시세를 인용한다(출처 표기 필수).
+      const quotedGradePrice = (grade) => {
+        const corps = priceData.markets[mCode]?.corps || {};
+        let best = null;
+        Object.keys(corps).filter((c) => c !== cName && c !== '전체').forEach((corp) => {
+          const avg = gradeAvgFrom(corps[corp]?.[vKey]?.[wKey]?.grades, grade);
+          if (avg > 0 && !best) best = { corp, avg };
+        });
+        return best;
+      };
+      const quotedSources = [];
       const notes = [];
       document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
         const grade = row.querySelector('.g-grade').value;
@@ -4064,16 +4203,31 @@
           notes.push(`${grade} ${gradeAvg.toLocaleString()}원 (${grade} 등급 평균)`);
           return;
         }
+        if (useQuote) {
+          const q = quotedGradePrice(grade);
+          if (q) {
+            priceInput.value = q.avg;
+            const qLabel = corpShortLabel(q.corp);
+            if (!quotedSources.includes(qLabel)) quotedSources.push(qLabel);
+            notes.push(`${grade} ${q.avg.toLocaleString()}원 (${qLabel} ${grade} 등급 시세 인용)`);
+            return;
+          }
+        }
         if (avgPrice) {
           priceInput.value = avgPrice;
-          const corpLabel = cName.replace(/㈜|\(주\)/g, '');
+          const corpLabel = corpShortLabel(cName);
           const avgLabel = cName === '전체' ? '시장 전체 평균' : `${corpLabel} 전체 평균`;
           notes.push(`${grade} ${avgPrice.toLocaleString()}원 (${grade} 등급 시세 없어 ${avgLabel})`);
         }
       });
       updateLedgerEntrySummary();
-      if (!document.getElementById('l-memo').value) {
-        document.getElementById('l-memo').value = `${priceData.markets[mCode].name} ${cName}`;
+      const memoEl = document.getElementById('l-memo');
+      if (!memoEl.value) {
+        memoEl.value = `${priceData.markets[mCode].name} ${cName}`;
+      }
+      if (quotedSources.length) {
+        const quoteMemo = `${quotedSources.join('·')} 등급 시세 인용`;
+        if (!memoEl.value.includes(quoteMemo)) memoEl.value += ` · ${quoteMemo}`;
       }
       const noteEl = document.getElementById('fill-price-note');
       if (noteEl) {
