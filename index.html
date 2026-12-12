@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>영월 토마토 하우스 오늘 소식</title>
-  <meta name="description" content="영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
+  <title>무릉토마토 | 영월 무릉도원면 토마토 농장 오늘 소식</title>
+  <meta name="description" content="무릉토마토 — 영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
   <meta name="theme-color" content="#1b4332" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
@@ -13,7 +13,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="토마토 하우스" />
+  <meta name="apple-mobile-web-app-title" content="무릉토마토" />
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1422,6 +1422,112 @@
       }
       body.anim-ready .reveal { opacity: 1; transform: none; }
     }
+
+    /* ===== Hero: app-style gradient header (무릉토마토) ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 28px;
+      padding: 20px 22px 20px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      background:
+        radial-gradient(420px 240px at 108% -18%, rgba(255,183,77,.55), rgba(255,183,77,0) 62%),
+        radial-gradient(360px 260px at -12% 112%, rgba(116,198,157,.5), rgba(116,198,157,0) 64%),
+        linear-gradient(128deg, #0f2e21 0%, #1b4332 34%, #2d6a4f 64%, #40916c 88%, #588157 112%);
+      background-size: 160% 160%, 160% 160%, 190% 190%;
+      background-position: 0% 0%, 100% 100%, 0% 50%;
+      box-shadow: 0 20px 44px rgba(18,52,36,.30), inset 0 1px 0 rgba(255,255,255,.28);
+      animation: hero-gradient 16s ease-in-out infinite alternate;
+    }
+    @keyframes hero-gradient {
+      from { background-position: 0% 0%, 100% 100%, 0% 50%; }
+      to   { background-position: 70% 30%, 30% 70%, 100% 50%; }
+    }
+    /* soft leaf-light circles */
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 84% 18%, rgba(255,255,255,.20) 0 34px, rgba(255,255,255,0) 35px),
+        radial-gradient(circle at 94% 58%, rgba(255,255,255,.12) 0 52px, rgba(255,255,255,0) 53px),
+        radial-gradient(circle at 6% 88%, rgba(255,255,255,.10) 0 44px, rgba(255,255,255,0) 45px),
+        radial-gradient(circle at 46% -14%, rgba(255,255,255,.10) 0 58px, rgba(255,255,255,0) 59px);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      right: -70px; bottom: -96px; width: 230px; height: 230px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,112,67,.38), rgba(255,112,67,0) 68%);
+    }
+    .hero-top {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .hero-date, .hero-place {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; line-height: 1.35; color: #ffffff;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .hero-main { display: flex; align-items: center; gap: 10px; }
+    .hero-text { flex: 1 1 auto; min-width: 0; }
+    .hero-greeting {
+      font-size: 16px; font-weight: 700; color: #ffe8c2;
+      letter-spacing: -.01em; margin-bottom: 2px;
+      text-shadow: 0 1px 10px rgba(0,0,0,.18);
+    }
+    .hero h1 {
+      font-size: clamp(36px, 10vw, 48px);
+      font-weight: 900; line-height: 1.12; letter-spacing: -.035em;
+      margin: 0 0 8px; color: #ffffff;
+      text-shadow: 0 3px 18px rgba(6,32,20,.35);
+    }
+    .hero-sub {
+      font-size: 15.5px; font-weight: 600; line-height: 1.55;
+      color: rgba(255,255,255,.92);
+    }
+    .hero-art {
+      flex: 0 0 auto; width: 118px; max-width: 32vw;
+      filter: drop-shadow(0 16px 20px rgba(8,38,24,.38));
+      animation: hero-float 5.5s ease-in-out infinite;
+    }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+    @keyframes hero-float {
+      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+      50% { transform: translateY(-8px) rotate(1.4deg); }
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #ffffff;
+      background: rgba(255,255,255,.17);
+      border: 1px solid rgba(255,255,255,.30);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px rgba(8,38,24,.16);
+    }
+    .hero-chip.alert { background: rgba(214,48,49,.88); border-color: rgba(255,255,255,.42); }
+    @media (max-width: 680px) {
+      .hero { padding: 18px 18px 18px; border-radius: 24px; }
+      .hero-art { width: 92px; }
+      .hero-sub { font-size: 15px; }
+      .hero-date, .hero-place { font-size: 13.5px; padding: 5px 11px; }
+      .hero-chip { font-size: 14px; padding: 7px 12px; }
+    }
+    @media (max-width: 360px) {
+      .hero-art { width: 76px; }
+      .hero h1 { font-size: 33px; }
+    }
+    @media print {
+      .hero { animation: none; box-shadow: none; }
+      .hero-art { animation: none; }
+    }
+
     /* 홈 화면 앱 설치 안내 */
     .install-banner {
       display: none;
@@ -1458,12 +1564,54 @@
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badge-row">
-        <span class="badge alert">토마토 바이러스 주의</span>
-        <span class="badge">강원 영월군 무릉도원면</span>
+      <div class="hero-top">
+        <span class="hero-date" id="hero-date">오늘</span>
+        <span class="hero-place">📍 강원 영월 무릉도원면</span>
       </div>
-      <h1>🍅 영월 토마토 하우스 오늘 소식</h1>
-      <p>무릉도원면 날씨 · 부산 반여도매시장 시세 · 방역 체크 · 출하장부</p>
+      <div class="hero-main">
+        <div class="hero-text">
+          <p class="hero-greeting" id="hero-greeting">오늘도 좋은 하루예요</p>
+          <h1>무릉토마토</h1>
+          <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 160 150" role="presentation" focusable="false">
+            <defs>
+              <radialGradient id="heroTomatoBody" cx="34%" cy="28%" r="82%">
+                <stop offset="0%" stop-color="#ff9e7d" />
+                <stop offset="38%" stop-color="#f45b3c" />
+                <stop offset="78%" stop-color="#d62828" />
+                <stop offset="100%" stop-color="#a4161a" />
+              </radialGradient>
+              <radialGradient id="heroTomatoSmall" cx="34%" cy="28%" r="82%">
+                <stop offset="0%" stop-color="#ffb59d" />
+                <stop offset="55%" stop-color="#f27059" />
+                <stop offset="100%" stop-color="#c1121f" />
+              </radialGradient>
+              <linearGradient id="heroLeaf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#95d5b2" />
+                <stop offset="100%" stop-color="#2d6a4f" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="82" cy="138" rx="46" ry="8" fill="rgba(6,32,20,.28)" />
+            <circle cx="118" cy="102" r="30" fill="url(#heroTomatoSmall)" />
+            <ellipse cx="107" cy="90" rx="9" ry="6" fill="rgba(255,255,255,.55)" transform="rotate(-24 107 90)" />
+            <path d="M118 74c-3-8 2-14 9-17-1 7-3 12-6 16 6-4 13-5 19-2-5 5-12 8-19 7-5 3-12 2-17-2 5-3 10-3 14-2z" fill="url(#heroLeaf)" />
+            <circle cx="70" cy="88" r="50" fill="url(#heroTomatoBody)" />
+            <ellipse cx="50" cy="66" rx="16" ry="10" fill="rgba(255,255,255,.58)" transform="rotate(-26 50 66)" />
+            <ellipse cx="92" cy="112" rx="18" ry="9" fill="rgba(120,10,10,.18)" transform="rotate(-18 92 112)" />
+            <path d="M70 42c-2-12 5-22 16-27-1 10-4 18-9 24 8-7 19-10 29-7-6 8-16 13-27 13-7 5-18 5-26-1 6-4 12-5 17-2z" fill="url(#heroLeaf)" />
+            <path d="M70 44c-8-5-18-6-27-2 7 7 17 10 27 8 3 4 9 4 13 0-4-4-9-6-13-6z" fill="#40916c" opacity=".92" />
+            <path d="M74 40c1-9 6-16 14-20" fill="none" stroke="#1b4332" stroke-width="5" stroke-linecap="round" />
+            <path d="M24 34c8-10 20-14 31-11-5 10-15 16-27 17-3 0-6-3-4-6z" fill="rgba(149,213,178,.9)" />
+            <path d="M132 34c7 3 11 10 12 18-8-1-15-6-18-13-1-4 2-7 6-5z" fill="rgba(149,213,178,.75)" />
+          </svg>
+        </div>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
+        <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
+      </div>
     </header>
 
     <!-- Today's Briefing Card (Top Auto-Summary) -->
@@ -1494,12 +1642,12 @@
 
     <!-- 홈 화면 앱 설치 안내 (설치 안 된 휴대폰에서만 보임) -->
     <div class="install-banner" id="install-banner" role="region" aria-label="홈 화면에 앱으로 추가 안내">
-      <div class="install-banner-title">📱 홈 화면에 앱으로 추가해 보세요</div>
+      <div class="install-banner-title">📱 무릉토마토를 홈 화면에 추가해 보세요</div>
       <p class="install-banner-text" id="install-banner-text">
-        추가하면 휴대폰 첫 화면에 토마토 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
+        추가하면 휴대폰 첫 화면에 무릉토마토 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
       </p>
       <div class="install-banner-actions">
-        <button type="button" class="install-btn" id="install-btn">홈 화면에 앱으로 추가</button>
+        <button type="button" class="install-btn" id="install-btn">무릉토마토 앱으로 추가</button>
         <button type="button" class="install-close-btn" id="install-close-btn" aria-label="설치 안내 닫기">닫기</button>
       </div>
     </div>
@@ -2063,7 +2211,7 @@
     </section>
 
     <footer class="footer-meta">
-      영월 토마토 하우스 오늘 소식 · 날씨와 시세는 자동으로 확인합니다<br />
+      무릉토마토 · 날씨와 시세는 자동으로 확인합니다<br />
       <button class="print-btn" style="margin-top:10px;" onclick="window.print()">인쇄 / PDF 저장</button>
     </footer>
   </div>
@@ -2776,6 +2924,24 @@
     // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
     const bDateEarly = document.getElementById('briefing-date');
     if (bDateEarly) bDateEarly.textContent = `오늘 ${todayStr} 기준`;
+
+    // 히어로 헤더: KST 날짜와 시간대 인사말
+    (function setHeroDateGreeting() {
+      const kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+      const dayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const heroDate = document.getElementById('hero-date');
+      if (heroDate) {
+        heroDate.textContent = `${kstNow.getUTCMonth() + 1}월 ${kstNow.getUTCDate()}일 ${dayNames[kstNow.getUTCDay()]}`;
+      }
+      const hour = kstNow.getUTCHours();
+      const greeting = hour < 5 ? '늦은 밤이에요, 푹 쉬세요'
+        : hour < 10 ? '좋은 아침이에요'
+        : hour < 17 ? '오늘도 좋은 하루예요'
+        : hour < 22 ? '오늘 하루도 수고 많으셨어요'
+        : '늦은 밤이에요, 푹 쉬세요';
+      const heroGreeting = document.getElementById('hero-greeting');
+      if (heroGreeting) heroGreeting.textContent = greeting;
+    })();
 
     function isSheetConfigured() {
       return SHEET_API_URL && SHEET_API_URL.startsWith('https://script.google.com/');
