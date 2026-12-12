@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
