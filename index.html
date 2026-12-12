@@ -1991,7 +1991,7 @@
 
       const selected = market.corps[cName];
       document.getElementById('price-meta').textContent =
-        `오늘 ${todayStr} · 기준 거래일: ${priceData.trade_date} (최신 정산일) · 갱신: ${priceData.updated_at} · 다음 갱신 오늘 오전 8시`;
+        `오늘 ${todayStr} · 기준 거래일: ${priceData.trade_date} (최신 정산일) · 갱신: ${priceData.updated_at} · 4시간마다 자동 갱신`;
 
       const renderBox = (obj) => `
         <strong>5kg 평균:</strong> ${fmt(obj['5kg'].avg)} (최고 ${fmt(obj['5kg'].max)})<br />
@@ -2169,7 +2169,7 @@
         if (policyMeta) {
           const upd = data.updated_at || (latestStage && latestStage.date) || todayStr;
           const todayNews = (Array.isArray(data.news) ? data.news : []).filter((n) => n.date === todayStr).length;
-          policyMeta.textContent = `오늘 ${todayStr} 기준 · ${todayNews > 0 ? `오늘 신규 보도 ${todayNews}건` : '오늘 신규 보도 없음'} · 마지막 수집 ${upd} · 다음 갱신 오늘 오전 8시`;
+          policyMeta.textContent = `오늘 ${todayStr} 기준 · ${todayNews > 0 ? `오늘 신규 보도 ${todayNews}건` : '오늘 신규 보도 없음'} · 마지막 수집 ${upd} · 4시간마다 자동 갱신`;
         }
         if (policyList && Array.isArray(data.news) && data.news.length > 0) {
           const topNews = data.news.slice(0, 3);
