@@ -3527,7 +3527,7 @@
       <h2 class="section-title"><span class="section-num">⏰</span>
         작업 알람
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">작업을 시작할 때 눌러 두면, 확인할 시간이 됐을 때 소리와 진동으로 알려드려요.</p>
+      <p class="desc-text" style="margin-bottom:14px;">작업을 시작할 때 눌러 두면, 확인할 시간이 됐을 때 소리와 진동으로 알려드려요. <strong>공유 알람</strong>이라 한 폰에서 켜면 다른 폰에서도 함께 울려요.</p>
       <div class="diary-presets">
         <button type="button" class="diary-preset" data-preset-label="물·양액 확인" data-preset-kind="물·양액" data-preset-min="30">💧 물·양액 확인<small>30분 뒤 알람</small></button>
         <button type="button" class="diary-preset" data-preset-label="환기 확인" data-preset-kind="환기" data-preset-min="60">🌬 환기 확인<small>1시간 뒤 알람</small></button>
@@ -3560,7 +3560,7 @@
         <button type="button" class="diary-big-btn" id="alarm-start-btn">알람 켜기</button>
         <button type="button" class="diary-sub-btn" id="alarm-notify-btn">폰 알림 허용하기</button>
         <p class="diary-note" id="alarm-notify-status"></p>
-        <div class="diary-warn" id="alarm-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요.</div>
+        <div class="diary-warn" id="alarm-warn">⚠️ 알람은 <strong>앱을 열어 두거나 홈 화면 앱으로 실행 중일 때</strong> 울려요. 앱을 완전히 닫으면 울리지 않을 수 있으니, 중요한 작업은 앱을 켜 둔 채로 두세요. 다른 폰에서 켠 공유 알람은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.</div>
       </div>
       <div class="timer-list" id="timer-list" aria-live="polite"></div>
     </section>
@@ -5191,10 +5191,18 @@
     function isDiaryRow(r) {
       return !!r && (r.variety === '일지' || String(r.id || '').startsWith('diary_'));
     }
-    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r) && !isDiaryRow(r)); }
+    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r) && !isDiaryRow(r) && !isAlarmRow(r)); }
     function expenseRowsAll() { return ledgerRows.filter(isExpenseRow); }
     function diaryRowsAll() { return ledgerRows.filter(isDiaryRow); }
-    function ledgerOnlyRows() { return ledgerRows.filter((r) => !isDiaryRow(r)); }
+    /* 공유 알람 예약도 같은 시트에 저장한다.
+       품종='공유알람'(예약) / '공유알람취소'(취소 표시), 규격=작업명,
+       비고='공유알람|울릴시각(epoch ms)|만든 기기'. 장부에서는 제외한다. */
+    function isAlarmRow(r) {
+      return !!r && (r.variety === '공유알람' || r.variety === '공유알람취소' ||
+        String(r.id || '').startsWith('alarm_') || String(r.id || '').startsWith('alarmcancel_'));
+    }
+    function alarmRowsAll() { return ledgerRows.filter(isAlarmRow); }
+    function ledgerOnlyRows() { return ledgerRows.filter((r) => !isDiaryRow(r) && !isAlarmRow(r)); }
 
     // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
     const bDateEarly = document.getElementById('briefing-date');
@@ -6085,7 +6093,7 @@
       renderLedgerStats();
     }
 
-    async function loadLedger() {
+    async function loadLedger(silent) {
       const statusEl = document.getElementById('ledger-status');
       if (!isSheetConfigured()) {
         statusEl.textContent = '※ 구글 시트 웹 앱 URL이 아직 연결되지 않았습니다. (index.html의 SHEET_API_URL에 URL을 입력해 주세요)';
@@ -6093,7 +6101,7 @@
         return;
       }
 
-      statusEl.textContent = '장부를 불러오는 중입니다...';
+      if (!silent) statusEl.textContent = '장부를 불러오는 중입니다...';
       try {
         const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
         const json = await res.json();
@@ -6102,7 +6110,7 @@
         renderLedger();
         window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: true } }));
       } catch (err) {
-        statusEl.textContent = '장부를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        if (!silent) statusEl.textContent = '장부를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
         window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: false } }));
       }
     }
@@ -6111,7 +6119,8 @@
       url: SHEET_API_URL,
       configured: isSheetConfigured,
       diaryRows: diaryRowsAll,
-      reload: loadLedger
+      alarmRows: alarmRowsAll,
+      reload: (silent) => loadLedger(!!silent)
     };
 
     async function submitLedger(e) {
@@ -7750,6 +7759,16 @@
       const DIARY_KEY = 'tomato_diary_v1';
       const DIARY_DELETE_KEY = 'tomato_diary_pending_delete_v1';
       const TIMER_KEY = 'tomato_timers_v1';
+      const ALARM_CANCEL_KEY = 'tomato_alarm_pending_cancel_v1';
+      /* 공유 알람에서 어느 폰이 켰는지 구분하는 기기 표시 */
+      let deviceId = '';
+      try {
+        deviceId = localStorage.getItem('tomato_device_id_v1') || '';
+        if (!deviceId) {
+          deviceId = '폰-' + Math.random().toString(36).slice(2, 7);
+          localStorage.setItem('tomato_device_id_v1', deviceId);
+        }
+      } catch (e) { deviceId = '폰-unknown'; }
       const KINDS = ['물·양액', '환기', '커튼', '소독', '수확', '출하', '기타'];
       const $ = (id) => document.getElementById(id);
       const chipsEl = $('diary-kind-chips'), whenEl = $('diary-when'), memoEl = $('diary-memo');
@@ -7889,7 +7908,7 @@
         }
       }
       window.addEventListener('tomato-sheet-loaded', (ev) => {
-        if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); }
+        if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); processSheetAlarms(); }
         else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여드려요.');
       });
       window.addEventListener('online', () => { if (sheetDiary) sheetDiary.reload(); });
@@ -8040,16 +8059,136 @@
       const nativeAlarm = (window.TomatoNative && TomatoNative.scheduleAlarm) ? TomatoNative : null;
       if (nativeAlarm) {
         const warn = $('alarm-warn');
-        if (warn) warn.innerHTML = '🔔 안드로이드 앱 알람이 연결돼 있어요. <strong>화면이 꺼져 있거나 앱을 닫아도</strong> 시간이 되면 소리·진동으로 울려요.';
+        if (warn) warn.innerHTML = '🔔 안드로이드 앱 알람이 연결돼 있어요. <strong>화면이 꺼져 있거나 앱을 닫아도</strong> 시간이 되면 소리·진동으로 울려요. 다른 폰에서 켠 공유 알람은 <strong>이 폰에서 앱을 한 번 열어야</strong> 예약이 잡혀요.';
         const nb = $('alarm-notify-btn');
         if (nb) nb.hidden = true;
         if (notifyStatus) notifyStatus.textContent = '폰 알람으로 울려요. 앱을 닫아도 괜찮아요.';
       }
       let timers = load(TIMER_KEY).filter((t) => t && t.endAt);
+      timers.forEach((t) => {
+        if (!t.sharedId) { t.sharedId = t.id; t.shared = true; t.synced = false; t.origin = t.origin || deviceId; }
+      });
       if (nativeAlarm) timers.forEach((t) => {
         if (t.endAt > Date.now()) { try { nativeAlarm.scheduleAlarm(t.id, t.label, t.endAt); } catch (e) {} }
       });
       function persistTimers() { save(TIMER_KEY, timers); }
+
+      /* ----- 공유 알람 (구글 시트) -----
+         한 폰에서 켜면 시트에 예약 행을 올리고, 다른 폰은 앱이 열려 있을 때
+         주기적으로 시트를 확인해 미래 알람을 이 폰에도 예약한다.
+         취소하면 취소 표시 행을 올려 다른 폰 예약도 함께 취소된다.
+         이미 지난 알람은 새로 예약하지 않고, 같은 알람은 한 번만 예약한다. */
+      let alarmSyncing = false;
+      const alarmCleanupTried = new Set();
+      function alarmRowPayload(t) {
+        const d = new Date(t.endAt);
+        return {
+          action: 'add', id: 'alarm_' + t.sharedId,
+          date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
+          variety: '공유알람', weight: t.label,
+          grade: d.getHours() + '시 ' + pad(d.getMinutes()) + '분',
+          boxes: 0, price: 0, expense: 0,
+          memo: '공유알람|' + t.endAt + '|' + (t.origin || deviceId)
+        };
+      }
+      function alarmCancelPayload(t) {
+        const d = new Date(t.endAt || Date.now());
+        return {
+          action: 'add', id: 'alarmcancel_' + t.sharedId,
+          date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
+          variety: '공유알람취소', weight: t.label || '확인',
+          grade: d.getHours() + '시 ' + pad(d.getMinutes()) + '분',
+          boxes: 0, price: 0, expense: 0,
+          memo: t.sharedId
+        };
+      }
+      async function uploadSharedAlarm(t) {
+        if (!sheetDiary || !sheetDiary.configured() || t.synced) return;
+        await postSheet(alarmRowPayload(t));
+        t.synced = true; persistTimers(); renderTimers();
+      }
+      async function syncSharedAlarms() {
+        if (!sheetDiary || !sheetDiary.configured() || alarmSyncing) return;
+        alarmSyncing = true;
+        try {
+          // 오프라인 때 취소한 알람의 취소 표시 먼저 올리기
+          let pending = load(ALARM_CANCEL_KEY);
+          for (const item of pending.slice()) {
+            await postSheet(alarmCancelPayload(item));
+            try { await postSheet({ action: 'delete', id: 'alarm_' + item.sharedId }); } catch (e) {}
+            pending = pending.filter((x) => x.sharedId !== item.sharedId);
+            save(ALARM_CANCEL_KEY, pending);
+          }
+          for (const t of timers.slice()) {
+            if (t.shared && !t.synced && t.endAt > Date.now()) await uploadSharedAlarm(t);
+          }
+        } catch (err) {
+          /* 인터넷이 되면 다음 확인 때 다시 올린다 */
+        } finally { alarmSyncing = false; }
+      }
+      function removeLocalTimer(id) {
+        if (nativeAlarm) { try { nativeAlarm.cancelAlarm(id); } catch (e) {} }
+        timers = timers.filter((t) => t.id !== id);
+        persistTimers(); renderTimers();
+      }
+      async function cancelTimer(t) {
+        removeLocalTimer(t.id);
+        if (!t.sharedId || !sheetDiary || !sheetDiary.configured()) return;
+        try {
+          await postSheet(alarmCancelPayload(t));
+          try { await postSheet({ action: 'delete', id: 'alarm_' + t.sharedId }); } catch (e) {}
+        } catch (err) {
+          const pending = load(ALARM_CANCEL_KEY);
+          if (!pending.some((x) => x.sharedId === t.sharedId)) {
+            pending.push({ sharedId: t.sharedId, label: t.label, endAt: t.endAt });
+            save(ALARM_CANCEL_KEY, pending);
+          }
+        }
+      }
+      function processSheetAlarms() {
+        if (!sheetDiary || !sheetDiary.alarmRows) return;
+        const rows = sheetDiary.alarmRows();
+        const cancelled = new Set();
+        rows.forEach((r) => {
+          if (r.variety === '공유알람취소' || String(r.id || '').startsWith('alarmcancel_')) {
+            cancelled.add(String(r.memo || String(r.id || '').replace(/^alarmcancel_/, '')));
+          }
+        });
+        // 다른 폰에서 취소한 알람은 이 폰 예약도 취소
+        timers.slice().forEach((t) => {
+          if (t.sharedId && cancelled.has(t.sharedId)) removeLocalTimer(t.id);
+        });
+        let adoptedAny = false;
+        rows.forEach((r) => {
+          if (r.variety === '공유알람취소' || String(r.id || '').startsWith('alarmcancel_')) return;
+          const sharedId = String(r.id || '').replace(/^alarm_/, '');
+          if (!sharedId || cancelled.has(sharedId)) return;
+          const parts = String(r.memo || '').split('|');
+          const endAt = Number(parts[1]);
+          const origin = parts[2] || '';
+          if (!endAt) return;
+          if (endAt <= Date.now() + 3000) {
+            // 이미 지난 알람은 울리지 않게 예약하지 않는다. 오래된 행은 정리.
+            if (endAt < Date.now() - 3600000 && !alarmCleanupTried.has(r.id)) {
+              alarmCleanupTried.add(r.id);
+              postSheet({ action: 'delete', id: r.id }).catch(() => {});
+            }
+            return;
+          }
+          const existing = timers.find((t) => t.sharedId === sharedId);
+          if (existing) { if (!existing.synced) { existing.synced = true; persistTimers(); } return; }
+          const timer = { id: sharedId, sharedId: sharedId, label: r.weight || '확인',
+                          endAt: endAt, shared: true, synced: true, origin: origin,
+                          adopted: origin !== deviceId };
+          timers.push(timer); adoptedAny = true;
+          if (nativeAlarm) { try { nativeAlarm.scheduleAlarm(timer.id, timer.label, timer.endAt); } catch (e) {} }
+        });
+        if (adoptedAny) {
+          timers.sort((a, b) => a.endAt - b.endAt);
+          persistTimers(); renderTimers();
+        }
+        syncSharedAlarms();
+      }
       function remainText(ms) {
         const sec = Math.max(0, Math.round(ms / 1000));
         const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -8059,17 +8198,19 @@
       }
       function renderTimers() {
         if (!timers.length) { timerListEl.innerHTML = ''; return; }
-        timerListEl.innerHTML = timers.map((t) =>
-          '<div class="timer-item"><div class="t-main">' +
+        timerListEl.innerHTML = timers.map((t) => {
+          const originText = t.adopted ? '다른 폰에서 켠 공유 알람'
+            : (t.synced ? '공유 알람 · 다른 폰에도 울려요' : '공유 알람 올리는 중이에요');
+          return '<div class="timer-item"><div class="t-main">' +
           '<div class="t-label">⏰ ' + esc(t.label) + '</div>' +
-          '<div class="t-remain">' + fmtClock(t.endAt) + '에 울려요 · ' + remainText(t.endAt - Date.now()) + '</div></div>' +
-          '<button type="button" class="timer-cancel" data-cancel="' + esc(t.id) + '">취소</button></div>'
-        ).join('');
+          '<div class="t-remain">' + fmtClock(t.endAt) + '에 울려요 · ' + remainText(t.endAt - Date.now()) + '</div>' +
+          '<div class="t-remain">' + originText + '</div></div>' +
+          '<button type="button" class="timer-cancel" data-cancel="' + esc(t.id) + '">취소</button></div>';
+        }).join('');
         timerListEl.querySelectorAll('[data-cancel]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (nativeAlarm) { try { nativeAlarm.cancelAlarm(btn.dataset.cancel); } catch (e) {} }
-            timers = timers.filter((t) => t.id !== btn.dataset.cancel);
-            persistTimers(); renderTimers();
+            const t = timers.find((x) => x.id === btn.dataset.cancel);
+            if (t) cancelTimer(t);
           });
         });
       }
@@ -8097,12 +8238,14 @@
       }
       function startTimer(label, kind, endAt) {
         ensureAudio();
-        const timer = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-                        label: label, endAt: endAt };
+        const newId = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+        const timer = { id: newId, sharedId: newId, label: label, endAt: endAt,
+                        shared: true, synced: false, origin: deviceId, adopted: false };
         timers.push(timer);
         timers.sort((a, b) => a.endAt - b.endAt);
         persistTimers(); renderTimers();
         if (nativeAlarm) { try { nativeAlarm.scheduleAlarm(timer.id, timer.label, timer.endAt); } catch (e) {} }
+        uploadSharedAlarm(timer).catch(() => {});
         if ($('alarm-to-diary').checked) {
           const mins = Math.max(1, Math.round((endAt - Date.now()) / 60000));
           addDiaryEntry(kind || '기타',
@@ -8141,6 +8284,11 @@
       renderTimers();
       tick();
       setInterval(tick, 1000);
+      /* 공유 알람: 앱이 열려 있는 동안 30초마다 시트를 확인해
+         다른 폰에서 켠 알람을 예약하고, 취소된 알람을 지운다. */
+      setInterval(() => {
+        if (!document.hidden && sheetDiary) sheetDiary.reload(true);
+      }, 30000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
     })();
 
