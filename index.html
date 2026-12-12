@@ -1465,6 +1465,7 @@
       <div class="map-legend">
         <span><span class="legend-dot" style="background:#dc2626;"></span>공식 확진 지역</span>
         <span><span class="legend-dot" style="background:#f97316; border:1px dashed #9a3412;"></span>뉴스 자동 감지 지역</span>
+        <span><span class="legend-dot" style="background:#facc15; border:1px dashed #a16207;"></span>예방·차단 보도 지역 (확진 아님)</span>
         <span><span class="legend-dot" style="background:#16a34a;"></span>영월 무릉도원면</span>
       </div>
 
@@ -2236,13 +2237,18 @@
 
       outbreakLayer.clearLayers();
       (stage.points || []).forEach((p) => {
-        const isDetected = p.type === 'detected';
+        const styleByType = {
+          confirmed: { color: '#dc2626', fillColor: '#ef4444', fillOpacity: 0.45, dashArray: null },
+          detected: { color: '#ea580c', fillColor: '#fb923c', fillOpacity: 0.35, dashArray: '6, 6' },
+          watch: { color: '#a16207', fillColor: '#facc15', fillOpacity: 0.35, dashArray: '4, 6' }
+        };
+        const st = styleByType[p.type] || styleByType.confirmed;
         L.circle([p.lat, p.lng], {
           radius: p.radius || 15000,
-          color: isDetected ? '#ea580c' : '#dc2626',
-          fillColor: isDetected ? '#fb923c' : '#ef4444',
-          fillOpacity: isDetected ? 0.35 : 0.45,
-          dashArray: isDetected ? '6, 6' : null,
+          color: st.color,
+          fillColor: st.fillColor,
+          fillOpacity: st.fillOpacity,
+          dashArray: st.dashArray,
           weight: 2
         })
           .bindPopup(`<strong>${p.name}</strong><br/>${p.desc}`)
