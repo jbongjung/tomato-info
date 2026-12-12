@@ -873,20 +873,17 @@
     }
 
     /* Farm Weather Section */
-    .weather-tip {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid #2563eb;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: #1e3a8a;
-      margin-bottom: 14px;
+    .house-manage-memo {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #713f12;
+      margin: 12px 0 4px;
     }
-
-    .weather-tip strong {
-      color: #1d4ed8;
-    }
+    .house-manage-memo strong { color: #92400e; }
 
     .forecast-grid {
       display: grid;
@@ -1089,6 +1086,8 @@
       font-size:12.5px;font-weight:900;vertical-align:1px}
     .ht-head{font-size:17.5px;font-weight:900;color:var(--text);line-height:1.35;margin:2px 0 3px}
     .ht-desc{font-size:15.5px;line-height:1.55;color:#3d4a42}
+    .ht-caution{margin-top:8px;padding:8px 11px;border-radius:10px;background:#fff7ed;
+      border:1.5px solid #fed7aa;color:#9a3412;font-size:14.5px;font-weight:700;line-height:1.5}
     .ht-item.past{opacity:.45;filter:saturate(.55)}
     .ht-item.now{border:2.5px solid var(--primary);background:linear-gradient(135deg,#e9f7ee,#fff8e6);
       box-shadow:0 10px 24px rgba(27,67,50,.18)}
@@ -1480,7 +1479,6 @@
     #weather-section { order: 3; }
     #price-section { order: 4; }
     #outbreak-section { order: 5; }
-    #hydro-section { order: 6; }
     #biosecurity-section { order: 7; }
     #ledger-section { order: 8; }
     #policy-section { order: 9; }
@@ -1499,7 +1497,7 @@
     .compare-header h3, .path-body h3, .seed-name { font-size: 17px; }
     .tag-inline, .risk-pill, .disease-badge { font-size: 13px; padding: 3px 9px; }
     .map-legend, .price-chart-legend { font-size: 14px; }
-    .timeline-log, .weather-tip { font-size: 15.5px; }
+    .timeline-log { font-size: 15.5px; }
     .forecast-day { font-size: 14px; padding: 12px 6px; }
     .forecast-day .f-temp { font-size: 15px; }
     .forecast-day .f-meta { font-size: 13px; }
@@ -2303,49 +2301,16 @@
         </div>
       </div>
 
-      <div class="weather-tip" id="weather-tip">
-        <strong>하우스 관리 팁:</strong> 기상 데이터를 분석하고 있습니다...
+      <div id="hydro-section">
+        <div class="house-timeline-title">🕐 오늘 하우스 관리</div>
+        <div class="house-timeline-sub" id="house-timeline-sub">토마가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
+        <ol class="house-timeline" id="house-timeline"></ol>
+        <p class="house-manage-memo"><strong>늘 챙길 것:</strong> 양액·배관·배지를 통해 병원균이 구역 전체로 퍼질 수 있어요. 의심주가 보이면 그 주와 라인의 접촉을 멈추고, 도구와 소독액을 구역별로 나눠 써 주세요.</p>
       </div>
-
-
-      <div class="house-timeline-title">🕐 오늘 시간대별 하우스 관리</div>
-      <div class="house-timeline-sub" id="house-timeline-sub">토마가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
-      <ol class="house-timeline" id="house-timeline"></ol>
 
       <div class="forecast-title">📅 앞으로 일주일 날씨</div>
       <div class="forecast-updated" id="forecast-updated">최신 예보를 불러오는 중...</div>
       <div class="forecast-grid" id="forecast-grid"></div>
-    </section>
-
-    <!-- Section 2: Auto-synced Hydroponic Greenhouse Advice -->
-    <section class="section" id="hydro-section">
-      <h2 class="section-title">
-        <span class="section-num">🌱</span>
-        오늘 하우스 관리
-      </h2>
-      <p class="desc-text" id="hydro-meta" style="margin-bottom: 12px;">
-        오늘 무릉도원면 기상과 수경재배 기준을 반영해 관리 포인트를 정리했습니다.
-      </p>
-      <div class="compare-grid" id="hydro-grid">
-        <div class="compare-card low">
-          <div class="compare-header">
-            <h3>양액과 배지 깨끗하게 쓰기</h3>
-            <span class="risk-pill low">확산 주의</span>
-          </div>
-          <p id="hydro-hygiene-text">
-            수경재배는 양액·배관·배지를 통해 병원균이나 바이러스가 구역 전체로 빠르게 퍼질 수 있으므로, 의심주가 보이면 해당 주·라인의 접촉을 멈추고 도구와 소독액을 분리 사용해 서로 옮겨 붙는 오염을 막아야 합니다.
-          </p>
-        </div>
-        <div class="compare-card high" style="background:#f8f9ff; border-color:#cfd8f7;">
-          <div class="compare-header">
-            <h3>오늘 물 주는 양 조절</h3>
-            <span class="risk-pill" style="background:#e0e7ff; color:#3730a3;" id="hydro-env-badge">실시간 연동</span>
-          </div>
-          <p id="hydro-env-text">
-            오늘 일조·온도·습도 조건을 불러오는 중입니다...
-          </p>
-        </div>
-      </div>
     </section>
 
     </div>
@@ -5548,7 +5513,7 @@
         return v.length ? Math.min(...v) : null;
       };
 
-      const { todayMin, todayMax, todayRain, todaySunHours } = o;
+      const { todayMin, todayMax, todayRain, todaySunHours, curHumid } = o;
       const sunH = Number(todaySunHours);
       const rainy = Number(todayRain) >= 3 || (maxOf(rows, 'rainP') ?? 0) >= 70;
       const cloudy = !rainy && (sunH < 4 || (avg(range(9, 16), 'cloud') ?? 0) >= 70);
@@ -5571,7 +5536,10 @@
           ? `밤사이 영하 ${Math.abs(todayMin)}도까지 떨어져요. 커튼은 열지 말고 난방기가 잘 도는지, 하우스 안에 찬바람 새는 곳은 없는지 살펴봐 주세요.`
           : chilly
             ? `최저 ${todayMin}도로 쌀쌀해요. 해 뜨기 전까지 커튼을 닫아 온기를 지켜 주세요.`
-            : '해 뜨기 전까지는 커튼을 닫아 두고, 잎에 물방울이 맺혔는지만 가볍게 살펴봐 주세요.'
+            : '해 뜨기 전까지는 커튼을 닫아 두고, 잎에 물방울이 맺혔는지만 가볍게 살펴봐 주세요.',
+        caution: freezing
+          ? '야간 영하권이에요. 하우스 밤 온도가 10~13°C 아래로 떨어지지 않게 난방을 꼭 점검해 주세요.'
+          : chilly ? '밤 기온이 내려가요. 하우스 밤 온도 10~13°C를 지키도록 보온에 신경 써 주세요.' : ''
       });
       // 아침 해 뜰 무렵
       const openAt = sunrise + (freezing ? 1 : chilly ? 0.5 : 0.25);
@@ -5584,7 +5552,9 @@
           : `${fmt(openAt)}쯤 커튼을 열어 햇빛을 들여 주세요. `)
           + (morningHumid != null && morningHumid >= 80
             ? `아침 습도가 ${Math.round(morningHumid)}%로 높아요. 천창을 조금 열어 습한 공기를 빼 주면 곰팡이 예방에 좋아요.`
-            : '천창을 조금 열어 밤사이 습한 공기를 빼 주세요.')
+            : '천창을 조금 열어 밤사이 습한 공기를 빼 주세요.'),
+        caution: (morningHumid != null && morningHumid >= 80) || rainy || (curHumid != null && curHumid >= 80)
+          ? '다습한 날이에요. 잿빛곰팡이병·잎곰팡이병이 오기 쉬우니 낮 환기와 제습을 꼭 챙겨 주세요.' : ''
       });
       // 오전 물·양액
       const waterAt = rainy || cloudy ? 10 : 9;
@@ -5596,7 +5566,10 @@
           ? '비 오는 날은 토마토가 물을 덜 먹어요. 양액 횟수를 줄이고, 진하게 주지 마세요. 배지가 축축하면 한 번 건너뛰어도 돼요.'
           : cloudy
             ? `햇빛이 적은 날(해 뜬 시간 ${todaySunHours}시간)이라 물 먹는 양이 줄어요. 평소보다 횟수를 줄여 과습을 피하세요.`
-            : '햇빛이 좋아지는 시간이에요. 양액을 나눠서 주고, 배지에서 물이 적당히 빠져나오는지 확인해 주세요.'
+            : '햇빛이 좋아지는 시간이에요. 양액을 나눠서 주고, 배지에서 물이 적당히 빠져나오는지 확인해 주세요.',
+        caution: rainy || cloudy
+          ? '해 뜬 시간이 적어 광합성이 떨어지는 날이에요. 관수 횟수를 평소보다 줄여 과습을 피하세요.'
+          : sunH >= 6 ? '햇빛이 좋은 날이에요. 물 먹는 양이 늘 수 있으니 배지가 마르지 않는지 살펴봐 주세요.' : ''
       });
       // 한낮
       items.push({
@@ -5610,7 +5583,11 @@
             : rainy
               ? '비가 와도 낮에는 잠깐씩 환기해서 습기를 빼 주세요. 잎이 젖은 채로 밤을 맞으면 병이 와요. '
               : '천창을 열어 하우스 온도가 너무 오르지 않게 조절해 주세요. 차광은 오늘은 필요 없어 보여요. ')
-          + (windy ? '바람이 세니 천창은 조금만 열고 비닐이 펄럭이지 않게 해 주세요.' : '')
+          + (windy ? '바람이 세니 천창은 조금만 열고 비닐이 펄럭이지 않게 해 주세요.' : ''),
+        caution: windy
+          ? '바람이 강한 날이에요. 천창을 활짝 열면 비닐이 상할 수 있으니 조금씩만 열어 주세요.'
+          : hot || strongSun ? '한낮 과열 주의예요. 환기와 차광으로 잎이 타지 않게 해 주세요.'
+          : rainy ? '잎이 젖은 채로 밤을 맞으면 병이 와요. 낮에 습기를 꼭 빼 주세요.' : ''
       });
       // 오후 양액 마감
       const lastWater = rainy || cloudy ? 15 : 16.5;
@@ -5620,7 +5597,8 @@
         head: `${fmt(lastWater)}까지 양액 마감`,
         desc: rainy || cloudy
           ? '해가 약한 날은 양액을 일찍 마감해야 밤에 배지가 과습해지지 않아요. 마감 뒤에는 물 주지 마세요.'
-          : '마지막 양액은 해 지기 2~3시간 전에 끝내 주세요. 그래야 밤사이 잎과 배지가 적당히 말라 병이 안 와요.'
+          : '마지막 양액은 해 지기 2~3시간 전에 끝내 주세요. 그래야 밤사이 잎과 배지가 적당히 말라 병이 안 와요.',
+        caution: rainy || cloudy ? '늦게까지 물을 주면 밤사이 배지가 과습해져 뿌리와 병에 좋지 않아요.' : ''
       });
       // 저녁
       const closeAt = sunset - (freezing || chilly ? 1.5 : 1);
@@ -5630,7 +5608,8 @@
         head: '환기 닫고 보온커튼 닫기',
         desc: freezing || chilly
           ? `밤에 ${freezing ? '영하' : todayMin + '도'}까지 떨어지니 해 지기 전에 일찍 닫아 온기를 가둬 주세요. 닫기 전에 습한 공기는 한 번 빼 주면 좋아요.`
-          : '해 지기 전에 천창을 닫고 보온커튼을 쳐서 낮의 온기를 지켜 주세요.'
+          : '해 지기 전에 천창을 닫고 보온커튼을 쳐서 낮의 온기를 지켜 주세요.',
+        caution: freezing || chilly ? '닫는 게 늦으면 밤 온도가 확 떨어져요. 해 지기 전에 미리 닫아 주세요.' : ''
       });
       // 밤
       items.push({
@@ -5639,7 +5618,9 @@
         head: freezing ? '난방 켜고 온도 확인' : '커튼 닫고 습도만 확인',
         desc: freezing
           ? `밤 최저 ${nightMin != null ? Math.round(nightMin) : todayMin}도 예보예요. 난방이 끊기지 않게 연료와 작동을 확인하고, 자기 전에 한 번 더 살펴봐 주세요.`
-          : '보온커튼을 닫은 채로 두고, 하우스 안이 너무 습하지 않은지만 확인하면 돼요. 오늘도 수고하셨어요.'
+          : '보온커튼을 닫은 채로 두고, 하우스 안이 너무 습하지 않은지만 확인하면 돼요. 오늘도 수고하셨어요.',
+        caution: freezing
+          ? '양액 온도가 갑자기 떨어지거나 결로로 습기가 차면 곰팡이병이 와요. 난방과 습기를 함께 살펴봐 주세요.' : ''
       });
 
       // 지금 시간(KST) 강조
@@ -5659,6 +5640,7 @@
             <div class="ht-time">${it.time}<span class="ht-now-badge">지금</span></div>
             <div class="ht-head">${it.head}</div>
             <div class="ht-desc">${it.desc}</div>
+            ${it.caution ? `<div class="ht-caution">⚠️ 주의: ${it.caution}</div>` : ''}
           </div>
         </li>`;
       }).join('');
@@ -5726,8 +5708,6 @@
         if (tips.length === 0) {
           tips.push('평이한 기상 상태입니다. 오전 환기와 적정 양액 관수를 평소대로 유지해 주세요.');
         }
-        document.getElementById('weather-tip').innerHTML =
-          `<strong>🍅 토마토 하우스 관리 팁:</strong> ${tips.join(' ')}`;
 
         // 토마 말풍선 + 움직이는 하늘
         const kind = weatherKind(cur.weather_code);
@@ -5744,37 +5724,13 @@
         if (tomaTitle) tomaTitle.textContent = speech.title;
         if (tomaText) tomaText.textContent = speech.text;
         if (tomaNext) { tomaNext.textContent = tomaNextCaution(daily); tomaNext.hidden = false; }
-        renderHouseTimeline(data, { todayMin, todayMax, todayRain, todaySunHours });
+        renderHouseTimeline(data, { todayMin, todayMax, todayRain, todaySunHours, curHumid: cur.relative_humidity_2m });
 
         const bDate = document.getElementById('briefing-date');
         if (bDate) bDate.textContent = `오늘 ${daily.time[0]} 기준`;
         const bWeather = document.getElementById('briefing-weather');
         if (bWeather) {
           bWeather.innerHTML = `현재 <strong>${cur.temperature_2m.toFixed(1)}°C</strong> (${curInfo.text}, 최저 ${todayMin}° / 최고 ${todayMax}° · 해 뜬 시간 ${todaySunHours}h) — ${tips[0]}`;
-        }
-
-        // 2번 카드: 매일 날씨·일조·습도·최저기온 기반 수경재배 관리 포인트 자동 갱신
-        const hydroMeta = document.getElementById('hydro-meta');
-        const hydroBadge = document.getElementById('hydro-env-badge');
-        const hydroEnvText = document.getElementById('hydro-env-text');
-        if (hydroMeta) {
-          hydroMeta.textContent =
-            `오늘 기준 · 무릉도원면 최저 ${todayMin}°C / 최고 ${todayMax}°C · 해 뜬 시간 ${todaySunHours}시간 · 습도 ${cur.relative_humidity_2m}%`;
-        }
-        if (hydroBadge && hydroEnvText) {
-          if (todayMin <= 2) {
-            hydroBadge.textContent = '저온·보온 주의';
-            hydroEnvText.innerHTML = `최저기온 <strong>${todayMin}°C</strong>로 저온 위험이 있습니다. 야간 보온·난방 균형을 유지하고, 수경 양액 온도 급강하와 결로·습기 정체로 인한 곰팡이병을 함께 점검하세요.`;
-          } else if (cur.relative_humidity_2m >= 80 || Number(todayRain) >= 3) {
-            hydroBadge.textContent = '다습·환기 주의';
-            hydroEnvText.innerHTML = `습도 <strong>${cur.relative_humidity_2m}%</strong>(강수 ${todayRain}mm)로 다습 환경입니다. 잿빛곰팡이·잎곰팡이 예방을 위해 낮 시간 환기·제습을 챙기고, 해 뜬 시간 부족 시 과습이 되지 않도록 관수량을 조절하세요.`;
-          } else if (Number(todaySunHours) < 4) {
-            hydroBadge.textContent = '해 뜬 시간 부족·관수 조절';
-            hydroEnvText.innerHTML = `오늘 해 뜬 시간이 <strong>${todaySunHours}시간</strong>(햇빛 세기 ${todayRadSum} MJ/m²)으로 짧은 편입니다. 광합성 저하에 맞춰 관수 횟수·량을 줄여 배지 과습을 피하고 생육 밸런스를 유지하세요.`;
-          } else {
-            hydroBadge.textContent = '해 뜬 시간 양호·환기 체크';
-            hydroEnvText.innerHTML = `오늘 해 뜬 시간은 <strong>${todaySunHours}시간</strong>(햇빛 세기 ${todayRadSum} MJ/m²)으로 양호합니다. 광합성에 유리한 날이지만 한낮 하우스 과열과 양액 잎에서 물이 나가는 양 변화에 맞춰 환기와 양액 주는 양을 조절하세요.`;
-          }
         }
 
         // 4번 카드: 오늘 기상(습도·강수·기온·일조)에 맞춘 인부 예방 방역·소독제 추천·체크리스트 자동으로 확인
@@ -5871,7 +5827,7 @@
         const fUpdatedE = document.getElementById('forecast-updated');
         if (fUpdatedE) fUpdatedE.textContent = '예보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
         const htSubE = document.getElementById('house-timeline-sub');
-        if (htSubE) htSubE.textContent = '날씨를 못 불러와 시간대별 가이드를 만들지 못했어요. 새로고침해 주세요.';
+        if (htSubE) htSubE.textContent = '날씨를 못 불러와 오늘 하우스 관리 가이드를 만들지 못했어요. 새로고침해 주세요.';
       }
     }
 
