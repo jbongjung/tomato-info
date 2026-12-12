@@ -3005,6 +3005,9 @@
       return hist;
     }
 
+    // 등급 그래프에서 법인에 해당 등급 거래가 없어 시장 전체로 대체했는지 표시
+    let priceChartGradeFallbackUsed = false;
+
     function buildChartSeries(mCode, cName, selected, period) {
       const id = `${mCode}__${cName}`;
       let hist = {};
@@ -3014,6 +3017,9 @@
         hist = {};
       }
       const seriesMap = { ...(hist[id] || {}) };
+      // 선택한 법인에 등급 거래가 없는 날은 같은 시장 전체 법인 기준으로 대체한다.
+      // (예: 부산 반여 동부청과는 찰토마토가 전부 상 등급뿐이라 특이 비어 있다)
+      const overallMap = cName === '전체' ? {} : { ...(hist[`${mCode}__전체`] || {}) };
       const curDate = priceData.trade_date || todayStr;
       if (!seriesMap[curDate]) {
         seriesMap[curDate] = {
@@ -3023,15 +3029,34 @@
           wg: gradeAvgMap(selected.western)
         };
       }
+      if (cName !== '전체' && !overallMap[curDate]) {
+        const overall = priceData.markets?.[mCode]?.corps?.['전체'];
+        if (overall) {
+          overallMap[curDate] = {
+            e5: Number(overall.eastern?.['5kg']?.avg) || 0,
+            w5: Number(overall.western?.['5kg']?.avg) || 0,
+            eg: gradeAvgMap(overall.eastern),
+            wg: gradeAvgMap(overall.western)
+          };
+        }
+      }
       const grade = currentPriceChartGrade;
+      priceChartGradeFallbackUsed = false;
+      const gradeValOf = (d, key) => {
+        const own = Number(seriesMap[d]?.[key]?.[grade]) || 0;
+        if (own > 0) return own;
+        const fallback = Number(overallMap[d]?.[key]?.[grade]) || 0;
+        if (fallback > 0) priceChartGradeFallbackUsed = true;
+        return fallback;
+      };
       const eValOf = (d) => grade === 'all'
         ? Number(seriesMap[d]?.e5) || 0
-        : Number(seriesMap[d]?.eg?.[grade]) || 0;
+        : gradeValOf(d, 'eg');
       const wValOf = (d) => grade === 'all'
         ? Number(seriesMap[d]?.w5) || 0
-        : Number(seriesMap[d]?.wg?.[grade]) || 0;
+        : gradeValOf(d, 'wg');
 
-      const allDates = Object.keys(seriesMap).sort();
+      const allDates = [...new Set([...Object.keys(seriesMap), ...Object.keys(overallMap)])].sort();
 
       if (period === 'daily') {
         const picked = allDates.slice(-7);
@@ -3192,6 +3217,9 @@
           noteEl.textContent = hasGradeTradeInHistory(mCode, cName, currentPriceChartGrade)
             ? `선택한 기간에는 ${mLabel}에 ${gLabel} 등급 거래가 없어요. 다른 기간이나 전체 평균을 보세요.`
             : `이 시장(${mLabel})에는 ${gLabel} 등급 거래가 없어요. 전체 평균이나 다른 시장·법인을 보세요.`;
+        } else if (priceChartGradeFallbackUsed) {
+          const corpLabel = cName.replace(/㈜|\(주\)/g, '');
+          noteEl.textContent += ` ${corpLabel}에는 ${gLabel} 거래가 없는 날이 있어, 그날은 시장 전체 기준으로 보여줍니다.`;
         } else {
           noteEl.textContent += ` 이 시장·법인에 ${gLabel} 등급 거래가 없는 날은 비어 있습니다.`;
         }
@@ -4033,25 +4061,39 @@
       // 실제 중은 보통으로, 하·5등·등외·기타·6등 이하는 거래 수로 가중평균해 4등으로 합친다.
       const GRADE_CANDIDATES = PRICE_GRADE_ALIASES;
 
-      if (!avgPrice && !Object.keys(grades).length) {
+      // 선택한 법인에 등급 거래가 없으면 같은 시장 전체 법인 등급 시세로 대체한다.
+      const overallGrades = cName === '전체'
+        ? {}
+        : (priceData.markets[mCode]?.corps?.['전체']?.[vKey]?.[wKey]?.grades || {});
+      if (!avgPrice && !Object.keys(grades).length && !Object.keys(overallGrades).length) {
         alert('선택한 품종/규격의 당일 거래 시세가 없습니다.');
         return;
       }
+      const gradeAvgFrom = (gradeMap, grade) => {
+        let sum = 0, cnt = 0;
+        Object.entries(gradeMap).forEach(([c, v]) => {
+          if (normalizePriceGrade(c) !== grade) return;
+          const avg = Number(v?.avg) || 0;
+          const n = Number(v?.count) || 0;
+          if (avg > 0) { sum += avg * (n || 1); cnt += n || 1; }
+        });
+        return cnt ? Math.round(sum / cnt) : 0;
+      };
       const notes = [];
       document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
         const grade = row.querySelector('.g-grade').value;
         const priceInput = row.querySelector('.g-price');
-        let gradeSum = 0, gradeCnt = 0;
-        Object.entries(grades).forEach(([c, v]) => {
-          if (normalizePriceGrade(c) !== grade) return;
-          const avg = Number(v?.avg) || 0;
-          const cnt = Number(v?.count) || 0;
-          if (avg > 0) { gradeSum += avg * (cnt || 1); gradeCnt += cnt || 1; }
-        });
-        if (gradeCnt) {
-          const gradeAvg = Math.round(gradeSum / gradeCnt);
+        const gradeAvg = gradeAvgFrom(grades, grade);
+        if (gradeAvg) {
           priceInput.value = gradeAvg;
           notes.push(`${grade} ${gradeAvg.toLocaleString()}원 (${grade} 등급 평균)`);
+          return;
+        }
+        const fallbackAvg = gradeAvgFrom(overallGrades, grade);
+        if (fallbackAvg) {
+          priceInput.value = fallbackAvg;
+          const corpLabel = cName.replace(/㈜|\(주\)/g, '');
+          notes.push(`${grade} ${fallbackAvg.toLocaleString()}원 (${corpLabel}에 ${grade} 거래 없어 시장 전체 ${grade} 평균)`);
         } else if (avgPrice) {
           priceInput.value = avgPrice;
           notes.push(`${grade} ${avgPrice.toLocaleString()}원 (등급 시세 없어 전체 평균)`);
