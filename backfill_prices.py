@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import requests
 
-from fetch_prices import API_KEY, API_URL, MARKETS, mask_secrets, summarize_records
+from fetch_prices import API_KEY, API_URL, MARKETS, mask_secrets, normalize_size_name, summarize_records
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = "data/price-aggregates.json"
@@ -190,7 +190,7 @@ def add_snapshot(data, date_str, markets_data):
                 sizes = bucket.setdefault(prefix, {})
                 for size_name, z in (summary[variety]["5kg"].get("sizes") or {}).items():
                     if z.get("avg"):
-                        agg = sizes.setdefault(size_name, {"sum": 0, "cnt": 0})
+                        agg = sizes.setdefault(normalize_size_name(size_name, 5), {"sum": 0, "cnt": 0})
                         agg["sum"] += z["avg"]
                         agg["cnt"] += 1
 

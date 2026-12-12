@@ -116,13 +116,79 @@ def extract_grade(r: dict):
     return GRADE_CODE_NAMES.get(code, "4등")
 
 
-def extract_size(r: dict):
+# 토마토 크기 표기는 시장마다 특대/대/중/소, 상자당 개수, 코드 등으로
+# 섞여 들어온다. 화면·장부 기준인 특대·특·1·2·3·4·5·6·기타로 통일한다.
+# 대는 특, 중은 중과에 해당하는 3, 소는 소과가 시작되는 5로 본다.
+# 개수 표기는 5kg 상자 기준으로 환산한다(개수가 많을수록 작은 크기).
+# 5kg 기준 대략 특대 16개 이하, 특 17~19개, 1번 20~22개, 2번 23~28개,
+# 3번 29~33개, 4번 34~37개, 5번 38~42개, 6번 43개 이상으로 나눈다.
+SIZE_ORDER = ["특대", "특", "1", "2", "3", "4", "5", "6", "기타"]
+SIZE_NAME_ALIASES = {
+    "특대": "특대", "특대과": "특대", "왕특대": "특대", "왕특대과": "특대",
+    "특": "특", "특과": "특", "대": "특", "대과": "특",
+    "중대": "1", "중대과": "1",
+    "중": "3", "중과": "3",
+    "중소": "4", "중소과": "4",
+    "소": "5", "소과": "5",
+    "극소": "6", "극소과": "6", "꼬마": "6",
+}
+
+
+def normalize_size_name(name, weight_kg=None):
+    text = str(name or "").replace(" ", "").strip()
+    if not text or text == ".":
+        return "기타"
+    if text in SIZE_ORDER:
+        return text
+    if text in SIZE_NAME_ALIASES:
+        return SIZE_NAME_ALIASES[text]
+
+    # "1번", "2호"처럼 번호로 적힌 크기는 그 번호를 그대로 쓴다.
+    m = re.fullmatch(r"([1-6])(?:번|호|등급)?", text)
+    if m:
+        return m.group(1)
+    # "1~2번" 같은 범위 표기는 작은 번호 쪽(큰 크기)으로 대표한다.
+    m = re.fullmatch(r"([1-6])[~\-–]([1-6])(?:번|호)?", text)
+    if m:
+        return m.group(1)
+
+    # "11개"처럼 상자당 개수만 적힌 표기. 괄호가 붙은 특수 표기
+    # (예: 1개(내,뿌리))는 개수로 보지 않고 기타로 보낸다.
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)개", text)
+    if m:
+        count = float(m.group(1))
+        weight = to_float(weight_kg)
+        if weight > 0:
+            count = count * 5.0 / weight
+        if count <= 16:
+            return "특대"
+        if count <= 19:
+            return "특"
+        if count <= 22:
+            return "1"
+        if count <= 28:
+            return "2"
+        if count <= 33:
+            return "3"
+        if count <= 37:
+            return "4"
+        if count <= 42:
+            return "5"
+        return "6"
+
+    # 100 같은 코드, 기타·혼합·알 수 없는 표기는 기타로 합친다.
+    return "기타"
+
+
+def extract_size(r: dict, weight_kg=None):
+    if weight_kg is None:
+        weight_kg = extract_weight(r)
     for key in ("sz_nm", "size_nm", "sz_name"):
         name = str(r.get(key) or "").strip()
         if name and name != ".":
-            return name
+            return normalize_size_name(name, weight_kg)
     code = str(r.get("sz_cd") or r.get("size_cd") or "").strip()
-    return code or "크기없음"
+    return normalize_size_name(code, weight_kg)
 
 
 def fetch_market_trades(date_str: str, market_code: str):
@@ -202,7 +268,7 @@ def summarize_records(records):
             g = grade_buckets[wkey].setdefault(grade, ([], []))
             g[0].append(price)
             g[1].append(high)
-            size = extract_size(r)
+            size = extract_size(r, qty)
             z = size_buckets[wkey].setdefault(size, ([], []))
             z[0].append(price)
             z[1].append(high)
@@ -226,8 +292,9 @@ def summarize_records(records):
                 for grade, vals in sorted(grade_buckets[wkey].items())
             }
             entry["sizes"] = {
-                size: calc(*vals)
-                for size, vals in sorted(size_buckets[wkey].items())
+                size: calc(*size_buckets[wkey][size])
+                for size in SIZE_ORDER
+                if size in size_buckets[wkey]
             }
             result[wkey] = entry
         return result
@@ -251,7 +318,7 @@ def build_markets_snapshot(date_str: str, cached_garak=None):
         if items:
             has_any_item = True
         grades_seen = sorted({extract_grade(it) for it in items})
-        sizes_seen = sorted({extract_size(it) for it in items})
+        sizes_seen = [z for z in SIZE_ORDER if z in {extract_size(it) for it in items}]
         print(f"[{date_str}] {name}({code}): {len(items)} items, grades={grades_seen}, sizes={sizes_seen}")
 
         by_corp = {}
