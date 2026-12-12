@@ -1396,7 +1396,7 @@
       box-sizing: border-box;
       overflow: hidden;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 0;
       padding: 5px 3px;
       border: 1px solid rgba(31,111,80,.18); border-radius: 20px;
@@ -1415,8 +1415,8 @@
       display: block; min-width: 0; max-width: 100%;
       overflow: hidden; text-align: center; white-space: nowrap;
     }
-    .bottom-nav a .nav-icon { font-size: 18px; line-height: 1.15; }
-    .bottom-nav a .nav-label { font-size: 13px; line-height: 1.25; }
+    .bottom-nav a .nav-icon { font-size: 17px; line-height: 1.15; }
+    .bottom-nav a .nav-label { font-size: 12.5px; line-height: 1.25; }
     .bottom-nav a:active { transform: scale(.96); }
     .bottom-nav a.active { background: var(--primary); color: #fff; }
     @media (max-width: 380px) {
@@ -1427,13 +1427,13 @@
         padding: 4px 2px; border-radius: 18px;
       }
       .bottom-nav a { min-height: 50px; padding: 0; font-size: 12px; border-radius: 12px; }
-      .bottom-nav a .nav-icon { font-size: 16px; }
-      .bottom-nav a .nav-label { font-size: 12px; }
-    }
-    @media (max-width: 320px) {
-      .bottom-nav a { min-height: 48px; font-size: 11.5px; }
       .bottom-nav a .nav-icon { font-size: 15px; }
       .bottom-nav a .nav-label { font-size: 11.5px; }
+    }
+    @media (max-width: 320px) {
+      .bottom-nav a { min-height: 48px; font-size: 11px; }
+      .bottom-nav a .nav-icon { font-size: 14px; }
+      .bottom-nav a .nav-label { font-size: 11px; }
     }
 
 
@@ -1452,7 +1452,7 @@
     }
     .bottom-nav a.active .nav-icon { transform: scale(1.12); }
     .bottom-nav a .nav-icon { transition: transform .18s ease; }
-    .bottom-nav a.bounce .nav-icon { animation: navBounce .42s cubic-bezier(.28,1.6,.4,1); }
+    .bottom-nav a.bounce .nav-icon { animation: navBounce .55s cubic-bezier(.28,1.6,.4,1); }
     @keyframes navBounce {
       0% { transform: translateY(0) scale(1); }
       35% { transform: translateY(-7px) scale(1.25) rotate(-6deg); }
@@ -1462,54 +1462,78 @@
     /* 탭을 바꿀 때 토마가 하단 메뉴 위를 달려간다 */
     .toma-runner {
       position: fixed; left: 0;
-      bottom: calc(82px + env(safe-area-inset-bottom));
-      width: 62px; height: 62px; z-index: 950;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      width: 124px; z-index: 950;
       pointer-events: none; opacity: 0; visibility: hidden;
-      /* 발자국(왼쪽 -44px)까지 포함해 화면 밖에 완전히 숨긴다 */
-      transform: translateX(-160px);
+      /* 발자국까지 포함해 화면 밖에 완전히 숨긴다 */
+      transform: translateX(-230px);
     }
     .toma-runner img {
-      width: 100%; height: 100%; display: block; object-fit: cover;
-      border-radius: 50%; border: 3px solid #ffffff;
-      box-shadow: 0 8px 22px rgba(15,35,25,.30);
+      width: 100%; height: auto; display: block;
+      filter: drop-shadow(0 8px 12px rgba(15,35,25,.35));
     }
     .toma-runner .toma-trail {
-      position: absolute; bottom: -4px; font-size: 17px; opacity: 0;
+      position: absolute; bottom: -6px; font-size: 21px; opacity: 0;
+      text-shadow: 0 2px 6px rgba(15,35,25,.35);
     }
-    .toma-runner .trail1 { left: -22px; }
-    .toma-runner .trail2 { left: -44px; bottom: 8px; font-size: 15px; }
-    .toma-runner.run-right { visibility: visible; animation: tomaRunRight .42s ease-in-out both; }
-    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft .42s ease-in-out both; }
-    .toma-runner.run-right img, .toma-runner.run-left img { animation: tomaBob .14s ease-in-out infinite alternate; }
-    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail .42s ease-out both; }
-    .toma-runner.run-left .trail1 { left: auto; right: -22px; }
-    .toma-runner.run-left .trail2 { left: auto; right: -44px; }
+    .toma-runner .trail1 { left: -8px; }
+    .toma-runner .trail2 { left: -36px; bottom: 12px; font-size: 18px; }
+    .toma-runner.run-right { visibility: visible; animation: tomaRunRight .9s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft .9s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-right img { animation: tomaBob .22s ease-in-out infinite alternate; }
+    .toma-runner.run-left img { animation: tomaBobLeft .22s ease-in-out infinite alternate; }
+    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail .9s ease-out both; }
+    .toma-runner.run-left .trail1 { left: auto; right: -8px; }
+    .toma-runner.run-left .trail2 { left: auto; right: -36px; }
     @keyframes tomaRunRight {
-      0% { opacity: 0; visibility: visible; transform: translateX(-160px); }
-      14% { opacity: 1; }
-      82% { opacity: 1; }
+      0% { opacity: 0; visibility: visible; transform: translateX(-230px); }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
       /* 발자국이 왼쪽으로 -44px까지 나가므로 그만큼 더 보내야
          오른쪽 가장자리에 잔상(🍅 등)이 걸치지 않는다 */
-      100% { opacity: 0; visibility: hidden; transform: translateX(calc(100vw + 140px)); }
+      100% { opacity: 0; visibility: hidden; transform: translateX(calc(100vw + 190px)); }
     }
     @keyframes tomaRunLeft {
-      0% { opacity: 0; visibility: visible; transform: translateX(calc(100vw + 140px)); }
-      14% { opacity: 1; }
-      82% { opacity: 1; }
-      100% { opacity: 0; visibility: hidden; transform: translateX(-160px); }
+      0% { opacity: 0; visibility: visible; transform: translateX(calc(100vw + 190px)); }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; transform: translateX(-230px); }
     }
     @keyframes tomaBob {
       from { transform: translateY(0) rotate(-3deg); }
-      to { transform: translateY(-7px) rotate(3deg); }
+      to { transform: translateY(-12px) rotate(3deg); }
+    }
+    @keyframes tomaBobLeft {
+      from { transform: translateY(0) rotate(3deg) scaleX(-1); }
+      to { transform: translateY(-12px) rotate(-3deg) scaleX(-1); }
     }
     @keyframes tomaTrail {
-      0% { opacity: 0; visibility: visible; transform: translateY(0) scale(.6); }
-      35% { opacity: .95; }
-      100% { opacity: 0; visibility: hidden; transform: translateY(-12px) scale(1.15); }
+      0% { opacity: 0; visibility: visible; transform: translateY(0) scale(.7); }
+      25% { opacity: 1; }
+      70% { opacity: .95; }
+      100% { opacity: 0; visibility: hidden; transform: translateY(-16px) scale(1.25); }
     }
+    /* 도감 탭: 병해충 / 품종 토글 */
+    .guide-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 6px; margin-bottom: 14px;
+      background: rgba(31,111,80,.10); border: 1px solid rgba(31,111,80,.18);
+      border-radius: 18px;
+    }
+    .guide-toggle button {
+      min-height: 52px; border: 0; border-radius: 13px; cursor: pointer;
+      background: transparent; color: var(--muted);
+      font-size: 16px; font-weight: 800; font-family: inherit;
+      transition: background-color .2s ease, color .2s ease, transform .15s ease;
+    }
+    .guide-toggle button:active { transform: scale(.97); }
+    .guide-toggle button.active { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(15,35,25,.18); }
+    .guide-subpanel.guide-in { animation: tabInRight .32s cubic-bezier(.22,1,.36,1); }
     @media print {
       .tab-panel { display: block !important; animation: none !important; }
       .toma-runner { display: none !important; }
+      .guide-toggle { display: none !important; }
+      #disease-section, #seed-section { display: block !important; }
     }
 
     /* Chart summary: exact numbers without hovering */
@@ -2229,8 +2253,15 @@
 
     </section>
 
+    </div>
+
+    <div class="tab-panel" id="tab-guide" data-tab-panel="guide" role="tabpanel" aria-label="도감" hidden>
+    <div class="guide-toggle" role="group" aria-label="도감 종류 선택">
+      <button type="button" class="active" data-guide="disease" aria-pressed="true">🔍 병해충 도감</button>
+      <button type="button" data-guide="seed" aria-pressed="false">🌰 품종 안내</button>
+    </div>
     <!-- Section 6: Tomato Disease & Pest Photo Guide -->
-    <section class="section" id="disease-section">
+    <section class="section guide-subpanel" id="disease-section" data-guide-panel="disease">
       <h2 class="section-title">
         <span class="section-num">🔍</span>
         병해충 사진 도감
@@ -2263,7 +2294,7 @@
     </section>
 
     <!-- Section 5: Tomato Seed & Variety Guide (Auto-updated Daily) -->
-    <section class="section" id="seed-section">
+    <section class="section guide-subpanel" id="seed-section" data-guide-panel="seed">
       <h2 class="section-title">
         <span class="section-num">🌰</span>
         토마토 품종 안내
@@ -2459,7 +2490,7 @@
   </div>
 
   <div class="toma-runner" id="toma-runner" aria-hidden="true">
-    <img src="./icons/toma-192.png" alt="" width="192" height="192" />
+    <img src="./icons/toma-run.png" alt="" width="703" height="595" />
     <span class="toma-trail trail1">🐾</span>
     <span class="toma-trail trail2">🍅</span>
   </div>
@@ -2470,6 +2501,7 @@
     <a href="#price" data-tab="price" role="tab" aria-selected="false"><span class="nav-icon">₩</span><span class="nav-label">시세</span></a>
     <a href="#biosecurity" data-tab="biosecurity" role="tab" aria-selected="false"><span class="nav-icon">🧤</span><span class="nav-label">방역</span></a>
     <a href="#ledger" data-tab="ledger" role="tab" aria-selected="false"><span class="nav-icon">📒</span><span class="nav-label">장부</span></a>
+    <a href="#guide" data-tab="guide" role="tab" aria-selected="false"><span class="nav-icon">📖</span><span class="nav-label">도감</span></a>
   </nav>
 
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
@@ -4270,17 +4302,17 @@
         revealEls.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
       }
       /* ===== 탭별 화면 전환 =====
-         하단 메뉴 5개가 각각 하나의 화면이다. 주소 해시(#today 등)와
+         하단 메뉴 6개가 각각 하나의 화면이다. 주소 해시(#today 등)와
          연동해 새로고침·뒤로가기·공유 링크가 동작하고, 옛 섹션 해시
          (#weather-section 등)도 해당 탭을 열어 그 위치로 이동한다. */
-      const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger'];
+      const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'guide'];
       const SECTION_TO_TAB = {
         'today-briefing': 'today', 'checklist-section': 'today',
         'weather-section': 'weather', 'hydro-section': 'weather',
         'price-section': 'price',
         'outbreak-section': 'biosecurity', 'policy-section': 'biosecurity',
-        'biosecurity-section': 'biosecurity', 'disease-section': 'biosecurity',
-        'seed-section': 'biosecurity',
+        'biosecurity-section': 'biosecurity',
+        'disease-section': 'guide', 'seed-section': 'guide',
         'ledger-section': 'ledger'
       };
       const tabPanels = {};
@@ -4321,7 +4353,7 @@
           tomaRunner.removeEventListener('animationend', onEnd);
           hideRunner();
         });
-        runnerTimer = setTimeout(hideRunner, 520);
+        runnerTimer = setTimeout(hideRunner, 1000);
       }
       function bounceNav(tab) {
         const link = navLinks.find((a) => a.dataset.tab === tab);
@@ -4329,12 +4361,44 @@
         link.classList.remove('bounce');
         void link.offsetWidth;
         link.classList.add('bounce');
-        setTimeout(() => link.classList.remove('bounce'), 450);
+        setTimeout(() => link.classList.remove('bounce'), 600);
       }
+      /* 도감 탭 안 병해충/품종 토글 */
+      const guideButtons = [...document.querySelectorAll('.guide-toggle button[data-guide]')];
+      const guidePanels = [...document.querySelectorAll('[data-guide-panel]')];
+      let currentGuide = 'disease';
+      function setGuide(kind, animate) {
+        if (kind !== 'disease' && kind !== 'seed') kind = 'disease';
+        currentGuide = kind;
+        guideButtons.forEach((b) => {
+          const on = b.dataset.guide === kind;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        guidePanels.forEach((el) => {
+          const on = el.dataset.guidePanel === kind;
+          el.hidden = !on;
+          el.classList.remove('guide-in');
+          if (on && animate && !prefersReducedMotion) {
+            void el.offsetWidth;
+            el.classList.add('guide-in');
+          }
+        });
+      }
+      guideButtons.forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.dataset.guide === currentGuide) return;
+          setGuide(b.dataset.guide, true);
+          jumpScroll(0);
+        });
+      });
+      setGuide('disease', false);
       function activateTab(tab, opts = {}) {
         if (!tabPanels[tab]) tab = 'today';
         const targetId = opts.targetId || null;
         const direction = TAB_ORDER.indexOf(tab) - TAB_ORDER.indexOf(currentTab);
+        if (targetId === 'disease-section') setGuide('disease', false);
+        if (targetId === 'seed-section') setGuide('seed', false);
         if (tab === currentTab && !opts.initial) {
           bounceNav(tab);
           if (targetId) {
