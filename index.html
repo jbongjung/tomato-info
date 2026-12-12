@@ -2693,6 +2693,14 @@
       box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
     .price-panel[hidden]{display:none !important;}
     .price-panel.price-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
+    .cmp-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;
+      margin-bottom:14px;background:var(--track);border-radius:16px;width:100%;box-sizing:border-box;}
+    .cmp-period button{min-height:56px;border:0;border-radius:12px;cursor:pointer;background:transparent;
+      color:var(--muted);font-size:17px;font-weight:700;font-family:inherit;padding:8px 2px;min-width:0;
+      transition:background-color .2s ease,color .2s ease,transform .15s ease;}
+    .cmp-period button:active{transform:scale(.97);}
+    .cmp-period button.active{background:#fff;color:var(--primary-dark);
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
     .cmp-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
     .cmp-field{display:grid;gap:6px;}
     .cmp-field label{font-size:15px;font-weight:700;color:var(--muted);}
@@ -3021,6 +3029,11 @@
         <p class="desc-text" style="margin-bottom:14px;">
           어느 도매시장에 납품하면 좋을지, 시장별 평균가를 높은 순으로 보여드려요.
         </p>
+        <div class="cmp-period" role="group" aria-label="비교 기간 선택">
+          <button type="button" data-cmp-period="1" aria-pressed="false" onclick="setComparePeriod(1)">당일</button>
+          <button type="button" class="active" data-cmp-period="7" aria-pressed="true" onclick="setComparePeriod(7)">최근 7일</button>
+          <button type="button" data-cmp-period="30" aria-pressed="false" onclick="setComparePeriod(30)">최근 30일</button>
+        </div>
         <div class="cmp-controls">
           <div class="cmp-field">
             <label for="cmp-variety">품종</label>
@@ -3064,7 +3077,8 @@
         <div class="cmp-summary" id="cmp-summary">시세를 불러오는 중입니다.</div>
         <div class="cmp-list" id="cmp-list"></div>
         <p class="cmp-note">
-          등급과 크기는 한 번에 하나씩만 골라 비교해요.
+          기간 평균은 거래 건수가 많은 날에 더 무게를 둬서 계산해요.
+          등급과 크기는 한 번에 하나씩만 골라 비교하고, 해당 기록이 있는 날만 집계해요.
           거래 건수가 적은 시장은 가격이 크게 출렁일 수 있으니 건수도 함께 봐 주세요.
           운송비와 수수료를 빼고 남는 금액으로 정하시는 게 좋아요.
         </p>
@@ -4809,6 +4823,17 @@
       return cnt > 0 ? { avg: Math.round(sum / cnt), count: cnt } : null;
     }
 
+    let comparePeriodDays = 7;
+    function setComparePeriod(days) {
+      comparePeriodDays = [1, 7, 30].includes(days) ? days : 7;
+      document.querySelectorAll('[data-cmp-period]').forEach((b) => {
+        const on = Number(b.dataset.cmpPeriod) === comparePeriodDays;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderMarketCompare();
+    }
+
     function renderMarketCompare() {
       const listEl = document.getElementById('cmp-list');
       const sumEl = document.getElementById('cmp-summary');
@@ -4821,57 +4846,110 @@
       const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-      const rows = Object.entries(priceData.markets).map(([code, market]) => {
-        const corps = market.corps || {};
-        // 시장 평균은 '전체' 법인 기준, 없으면 법인들을 거래 수 가중으로 합산
-        let stats = compareEntryStats(corps['전체']?.[variety]?.[weight], grade, size, weight);
+      // 최신 정산일을 끝으로 하는 달력 기간(당일/최근 7일/최근 30일)을 history에서 집계한다.
+      const latestDate = priceData.trade_date
+        || priceData.history?.[priceData.history.length - 1]?.trade_date || '';
+      const latestMs = Date.parse(`${latestDate}T00:00:00Z`);
+      const startMs = latestMs - (comparePeriodDays - 1) * 86400000;
+      const startDate = Number.isFinite(startMs)
+        ? new Date(startMs).toISOString().slice(0, 10) : latestDate;
+      const historyByDate = new Map();
+      (Array.isArray(priceData.history) ? priceData.history : []).forEach((rec) => {
+        if (rec?.trade_date && rec?.markets) historyByDate.set(rec.trade_date, rec);
+      });
+      if (latestDate) {
+        historyByDate.set(latestDate, { trade_date: latestDate, markets: priceData.markets });
+      }
+      const records = [...historyByDate.values()]
+        .filter((rec) => rec.trade_date >= startDate && rec.trade_date <= latestDate)
+        .sort((a, b) => a.trade_date.localeCompare(b.trade_date));
+
+      const marketMeta = new Map();
+      records.forEach((rec) => Object.entries(rec.markets || {}).forEach(([code, market]) => {
+        if (market?.name) marketMeta.set(code, market.name);
+      }));
+      Object.entries(priceData.markets).forEach(([code, market]) => {
+        if (market?.name) marketMeta.set(code, market.name);
+      });
+
+      const addWeighted = (agg, stats) => {
+        if (!stats) return;
+        const count = stats.count || 1;
+        agg.sum += stats.avg * count;
+        agg.count += count;
+        agg.days += 1;
+      };
+      const finishWeighted = (agg) => agg.count > 0
+        ? { avg: Math.round(agg.sum / agg.count), count: agg.count, days: agg.days }
+        : null;
+
+      const rows = [...marketMeta.entries()].map(([code, name]) => {
+        const marketAgg = { sum: 0, count: 0, days: 0 };
+        const corpAggs = new Map();
+        records.forEach((rec) => {
+          const corps = rec.markets?.[code]?.corps || {};
+          // 시장 평균은 날짜마다 '전체' 법인 기준, 없으면 그날 법인들을 거래 수 가중으로 합산
+          let dayStats = compareEntryStats(corps['전체']?.[variety]?.[weight], grade, size, weight);
+          const dayCorpAgg = { sum: 0, count: 0, days: 0 };
+          Object.entries(corps).forEach(([corpName, corp]) => {
+            if (corpName === '전체') return;
+            const st = compareEntryStats(corp?.[variety]?.[weight], grade, size, weight);
+            if (!st) return;
+            addWeighted(dayCorpAgg, st);
+            if (!corpAggs.has(corpName)) corpAggs.set(corpName, { sum: 0, count: 0, days: 0 });
+            addWeighted(corpAggs.get(corpName), st);
+          });
+          if (!dayStats) dayStats = finishWeighted(dayCorpAgg);
+          addWeighted(marketAgg, dayStats);
+        });
         let bestCorp = null;
-        let aggSum = 0, aggCnt = 0;
-        Object.entries(corps).forEach(([corpName, corp]) => {
-          if (corpName === '전체') return;
-          const st = compareEntryStats(corp?.[variety]?.[weight], grade, size, weight);
+        corpAggs.forEach((agg, corpName) => {
+          const st = finishWeighted(agg);
           if (!st) return;
-          aggSum += st.avg * (st.count || 1);
-          aggCnt += (st.count || 1);
           if (!bestCorp || st.avg > bestCorp.avg
               || (st.avg === bestCorp.avg && st.count > bestCorp.count)) {
-            bestCorp = { name: corpName, avg: st.avg, count: st.count };
+            bestCorp = { name: corpName, avg: st.avg, count: st.count, days: st.days };
           }
         });
-        if (!stats && aggCnt > 0) stats = { avg: Math.round(aggSum / aggCnt), count: aggCnt };
-        return { code, name: market.name, stats, bestCorp };
+        return { code, name, stats: finishWeighted(marketAgg), bestCorp };
       });
       const traded = rows.filter((r) => r.stats).sort((a, b) =>
         b.stats.avg - a.stats.avg || b.stats.count - a.stats.count);
       const none = rows.filter((r) => !r.stats);
       const topAvg = traded.length ? traded[0].stats.avg : 0;
 
+      const periodLabel = comparePeriodDays === 1
+        ? `${latestDate} 당일`
+        : `최근 ${comparePeriodDays}일 (${startDate} ~ ${latestDate}, 거래일 ${records.length}일)`;
       const condLabel = `${variety === 'eastern' ? '찰토마토' : '완숙토마토'} ${weight}`
         + (grade !== 'all' ? ` · ${grade} 등급` : '')
         + (size !== 'all' ? ` · ${priceSizeLabel(size)} 크기` : '');
       sumEl.textContent = traded.length
-        ? `${priceData.trade_date} 기준 ${condLabel} — ${traded[0].name}이(가) 가장 높아요.`
-        : `${priceData.trade_date} 기준 ${condLabel} 거래가 있는 시장이 없어요.`;
+        ? `${periodLabel} 기준 ${condLabel} — ${traded[0].name}이(가) 가장 높아요.`
+        : `${periodLabel} 기준 ${condLabel} 거래가 있는 시장이 없어요.`;
 
       const rowHtml = (r, rank) => {
         if (!r.stats) {
           return `<div class="cmp-row none"><div class="cmp-rank">–</div>`
             + `<div class="cmp-main"><div class="cmp-market">${esc(r.name)}</div>`
-            + `<div class="cmp-sub">이 조건 거래 없음</div></div>`
+            + `<div class="cmp-sub">이 기간·조건 거래 없음</div></div>`
             + `<div class="cmp-price">거래 없음</div></div>`;
         }
         const diff = topAvg - r.stats.avg;
         const diffText = rank === 1 ? '가장 높은 가격'
           : `최고가보다 ${diff.toLocaleString('ko-KR')}원 낮아요`;
         const bestText = r.bestCorp
-          ? `법인 최고: ${esc(r.bestCorp.name)} ${fmt(r.bestCorp.avg)} (${r.bestCorp.count}건)`
+          ? `법인 최고${comparePeriodDays === 1 ? '' : ' 평균'}: ${esc(r.bestCorp.name)} ${fmt(r.bestCorp.avg)} (${r.bestCorp.count}건)`
           : '법인별 기록 없음';
+        const countText = comparePeriodDays === 1
+          ? `거래 ${r.stats.count}건`
+          : `거래 ${r.stats.count}건 · ${r.stats.days}일`;
         return `<div class="cmp-row${rank === 1 ? ' top' : ''}">`
           + `<div class="cmp-rank">${rank}</div>`
           + `<div class="cmp-main"><div class="cmp-market">${esc(r.name)}`
           + `${rank === 1 ? '<span class="cmp-badge">최고가</span>' : ''}</div>`
           + `<div class="cmp-sub">${bestText}<br />${diffText}</div></div>`
-          + `<div class="cmp-price">${fmt(r.stats.avg)}<small>거래 ${r.stats.count}건</small></div>`
+          + `<div class="cmp-price">${fmt(r.stats.avg)}<small>${countText}</small></div>`
           + `<button type="button" class="cmp-go" onclick="pickCompareMarket('${esc(r.code)}')">이 시장 보기</button>`
           + `</div>`;
       };
