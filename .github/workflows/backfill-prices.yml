@@ -1,15 +1,22 @@
 name: Backfill Tomato Prices
 
-# Manual, resumable backfill of historical wholesale prices into
-# data/price-aggregates.json (monthly aggregates). Run repeatedly with
-# the same inputs until the log says remaining=0; each run stops before
-# max_calls API calls to stay within the data.go.kr daily quota.
+# Resumable backfill of historical wholesale prices into
+# data/price-aggregates.json (monthly aggregates). Runs on a schedule
+# (every 6 hours) and can also be run manually; each run processes the
+# next chunk and stops before max_calls API calls to stay within the
+# data.go.kr daily quota. Once remaining=0, scheduled runs exit
+# immediately with no API calls and no file changes.
 # Rough call estimate: ~6 calls per calendar day in range
 # (7 per trading day, 1 per non-trading day), so 2021-01-01..2026-06-12
 # is ~12,000 calls total. With the default max_calls=700 that is about
 # 17 runs; raise max_calls only if the API quota allows it.
 
 on:
+  schedule:
+    # Every 6 hours (UTC 00:47/06:47/12:47/18:47 = KST 09:47/15:47/21:47/03:47).
+    # Offset from the regular update cron ('17 */4 * * *'); the shared
+    # concurrency group below also serializes the two workflows.
+    - cron: '47 */6 * * *'
   workflow_dispatch:
     inputs:
       start_date:
@@ -57,9 +64,11 @@ jobs:
       - name: Backfill historical prices (one chunk)
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          BACKFILL_START: ${{ inputs.start_date }}
-          BACKFILL_END: ${{ inputs.end_date }}
-          BACKFILL_MAX_CALLS: ${{ inputs.max_calls }}
+          # inputs.* is empty on schedule events, so fall back to the
+          # same defaults the manual form uses.
+          BACKFILL_START: ${{ inputs.start_date || '2021-01-01' }}
+          BACKFILL_END: ${{ inputs.end_date || '' }}
+          BACKFILL_MAX_CALLS: ${{ inputs.max_calls || '700' }}
         run: python backfill_prices.py
 
       - name: Commit and push aggregates

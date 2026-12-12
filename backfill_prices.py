@@ -230,23 +230,22 @@ def default_end_date():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", default=os.environ.get("BACKFILL_START", "2021-01-01"))
+    parser.add_argument(
+        "--start", default=os.environ.get("BACKFILL_START") or "2021-01-01"
+    )
     parser.add_argument(
         "--end",
-        default=os.environ.get("BACKFILL_END", ""),
+        default=os.environ.get("BACKFILL_END") or "",
         help="inclusive end date; default: day before earliest prices.json history",
     )
     parser.add_argument(
         "--max-calls",
         type=int,
-        default=int(os.environ.get("BACKFILL_MAX_CALLS", "700")),
+        default=int(os.environ.get("BACKFILL_MAX_CALLS") or "700"),
         help="stop this chunk before exceeding this many API calls",
     )
     parser.add_argument("--sleep", type=float, default=0.05)
     args = parser.parse_args()
-
-    if not API_KEY:
-        raise SystemExit("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
 
     start = date.fromisoformat(args.start)
     end = date.fromisoformat(args.end) if args.end else default_end_date()
@@ -262,6 +261,15 @@ def main():
         for i in range(total_days)
         if (start + timedelta(days=i)).isoformat() not in processed
     )
+    if remaining_before == 0:
+        # Scheduled runs keep firing after the backfill completes;
+        # exit without API calls and without touching the aggregates
+        # file so the commit step has nothing to push.
+        print(f"Backfill already complete: {start}..{end}, remaining=0")
+        return
+
+    if not API_KEY:
+        raise SystemExit("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
     print(
         f"Backfill {start}..{end} ({total_days} calendar days), "
         f"{remaining_before} unprocessed, max_calls={args.max_calls}"
