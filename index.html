@@ -661,7 +661,7 @@
     }
     .photo-refresh:hover { filter: brightness(1.05); }
     .photo-refresh:disabled { opacity: .65; cursor: wait; }
-    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px 18px; padding: 8px 4px 4px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 16px; padding: 8px 4px 4px; max-width: 620px; margin: 0 auto; }
     .photo-card {
       --tilt: -1.6deg; position: relative; border: 0; text-align: left; cursor: pointer;
       background: #fff; padding: 10px 10px 12px; border-radius: 6px;
@@ -1325,7 +1325,8 @@
     .badge { font-size: 13px; padding: 5px 11px; }
     .badge-row { margin-bottom: 10px; }
     #today-briefing { order: 1; }
-    #checklist-section { order: 2; }
+    #family-photo-section { order: 2; }
+    #checklist-section { order: 3; }
     #weather-section { order: 3; }
     #price-section { order: 4; }
     #outbreak-section { order: 5; }
@@ -1335,8 +1336,7 @@
     #policy-section { order: 9; }
     #disease-section { order: 10; }
     #seed-section { order: 11; }
-    .photo-details { order: 12; }
-    .photo-showcase { margin-bottom: 0; }
+    .photo-showcase { margin-bottom: 16px; }
     .footer-meta { order: 13; }
     section[id], .briefing-card { scroll-margin-top: 16px; }
     .section, .briefing-card, .photo-showcase { border-radius: 18px; }
@@ -1615,12 +1615,7 @@
       0%, 100% { stroke-opacity: .95; stroke-width: 2; }
       50% { stroke-opacity: .35; stroke-width: 5; }
     }
-    details.photo-details > summary {
-      min-height: 48px; display: flex; align-items: center; cursor: pointer;
-      font-size: 17px; font-weight: 800; color: var(--primary); list-style: none;
-    }
-    details.photo-details > summary::-webkit-details-marker { display: none; }
-    details.photo-details[open] .photo-showcase { animation: chart-fade .35s ease; }
+    .photo-showcase { animation: chart-fade .35s ease; }
 
     @media (max-width: 680px) {
       body { padding: 12px 10px 104px; }
@@ -1965,6 +1960,27 @@
     </section>
 
 
+    <!-- Family Photo Album (Google Drive, people-first polaroids) -->
+    <section class="photo-showcase" id="family-photo-section" aria-label="우리 가족 추억 사진첩">
+      <div class="photo-showcase-header">
+        <div>
+          <div class="photo-showcase-title">📸 우리 가족 추억 사진첩</div>
+          <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진을 먼저 골라 보여드려요 · 사진을 누르면 크게 볼 수 있어요</span>
+        </div>
+        <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">🔄 다른 추억 보기</button>
+      </div>
+      <div class="photo-grid" id="family-photo-grid" aria-live="polite">
+        <button type="button" class="photo-card" style="--delay:0s" onclick="openLightbox('./20260204_142123.jpg')" aria-label="가족 사진 크게 보기">
+          <span class="photo-frame"><img src="./20260204_142123.jpg" alt="2026년 2월 4일 오후에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>2월의 오후에 찍은 사진</strong><span>2026년 2월 4일 · 오후 2시 21분</span></span>
+        </button>
+        <button type="button" class="photo-card" style="--delay:.08s" onclick="openLightbox('./20260128_113154.jpg')" aria-label="가족 여행 사진 크게 보기">
+          <span class="photo-frame"><img src="./20260128_113154.jpg" alt="2026년 1월 28일 낮에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
+          <span class="photo-caption"><strong>1월의 낮에 찍은 사진</strong><span>2026년 1월 28일 · 오전 11시 31분</span></span>
+        </button>
+      </div>
+    </section>
+
     <section class="section" id="checklist-section">
 <h2 class="section-title"><span class="section-num">✅</span>
         오늘 인부 방역 실행 체크리스트 (터치해서 체크)
@@ -2002,26 +2018,6 @@
       <p class="desc-text" style="margin-top:12px;"><a class="briefing-todo-link" href="#biosecurity-section">소독제와 자세한 방역 방법 보기 ↓</a></p>
     </section>
 
-    <!-- Family Photo Album (Google Drive, people-first polaroids) -->
-    <details class="photo-details" id="family-photo-details"><summary>🌿 가족 사진 보기</summary><section class="photo-showcase" aria-label="우리 가족 추억 사진첩">
-      <div class="photo-showcase-header">
-        <div>
-          <div class="photo-showcase-title">📸 우리 가족 추억 사진첩</div>
-          <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진을 먼저 골라 보여드려요 · 사진을 누르면 크게 볼 수 있어요</span>
-        </div>
-        <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">🔄 다른 추억 보기</button>
-      </div>
-      <div class="photo-grid" id="family-photo-grid" aria-live="polite">
-        <button type="button" class="photo-card" style="--delay:0s" onclick="openLightbox('./20260204_142123.jpg')" aria-label="가족 사진 크게 보기">
-          <span class="photo-frame"><img src="./20260204_142123.jpg" alt="2026년 2월 4일 오후에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
-          <span class="photo-caption"><strong>2월의 오후에 찍은 사진</strong><span>2026년 2월 4일 · 오후 2시 21분</span></span>
-        </button>
-        <button type="button" class="photo-card" style="--delay:.08s" onclick="openLightbox('./20260128_113154.jpg')" aria-label="가족 여행 사진 크게 보기">
-          <span class="photo-frame"><img src="./20260128_113154.jpg" alt="2026년 1월 28일 낮에 찍은 가족 사진" loading="lazy" onload="this.classList.add('loaded')" /></span>
-          <span class="photo-caption"><strong>1월의 낮에 찍은 사진</strong><span>2026년 1월 28일 · 오전 11시 31분</span></span>
-        </button>
-      </div>
-    </section></details>
 
     </div>
 
@@ -4186,11 +4182,27 @@
       photoSlideshowTimer = null;
     }
 
+    function isTodayTabOpen() {
+      const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (['', 'today', 'today-briefing', 'checklist-section', 'family-photo-section'].includes(hash)) return true;
+      const otherTabs = ['weather', 'price', 'biosecurity', 'ledger', 'guide',
+        'weather-section', 'hydro-section', 'price-section', 'outbreak-section',
+        'policy-section', 'biosecurity-section', 'disease-section', 'seed-section', 'ledger-section'];
+      if (otherTabs.includes(hash)) return false;
+      return !!document.getElementById('tab-today')?.classList.contains('active');
+    }
+
+    async function maybeStartPhotoAlbum() {
+      if (!isTodayTabOpen() || !drivePhotoPool.length || photoAlbumStarted) return;
+      photoAlbumStarted = true;
+      await pickRandomPhotos(false);
+      restartPhotoSlideshow();
+    }
+
     function restartPhotoSlideshow() {
       stopPhotoSlideshow();
-      const details = document.getElementById('family-photo-details');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!details || !details.open || reduced || document.hidden) return;
+      if (!isTodayTabOpen() || reduced || document.hidden) return;
       photoSlideshowTimer = setInterval(() => {
         const lightboxOpen = document.getElementById('lightbox')?.classList.contains('open');
         if (!document.hidden && !lightboxOpen) pickRandomPhotos(false);
@@ -4205,22 +4217,19 @@
         if (Array.isArray(json.photos) && json.photos.length >= 2) {
           drivePhotoPool = json.photos.filter((photo) => photo && photo.thumb && photo.full);
           drivePhotoQueue = shufflePhotos(drivePhotoPool);
-          if (document.getElementById('family-photo-details')?.open && !photoAlbumStarted) {
-            photoAlbumStarted = true;
-            await pickRandomPhotos(false);
-          }
+          await maybeStartPhotoAlbum();
         }
       } catch (err) {
         // 드라이브 미설정 시 기본 사진 유지
       }
     }
 
-    document.getElementById('family-photo-details')?.addEventListener('toggle', async (event) => {
-      if (event.target.open && drivePhotoPool.length && !photoAlbumStarted) {
-        photoAlbumStarted = true;
-        await pickRandomPhotos(false);
-      }
-      restartPhotoSlideshow();
+    window.addEventListener('hashchange', () => {
+      // 탭 전환이 반영된 뒤 오늘 탭인지 확인한다
+      setTimeout(async () => {
+        await maybeStartPhotoAlbum();
+        restartPhotoSlideshow();
+      }, 0);
     });
     document.addEventListener('visibilitychange', restartPhotoSlideshow);
     loadDrivePhotos();
@@ -4815,7 +4824,7 @@
       requestAnimationFrame(tick);
     }
     (function initUxMotion() {
-      const revealEls = document.querySelectorAll('.hero, .briefing-card, .section, .photo-details');
+      const revealEls = document.querySelectorAll('.hero, .briefing-card, .section, .photo-showcase');
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('in'));
       } else {
@@ -4836,7 +4845,7 @@
          (#weather-section 등)도 해당 탭을 열어 그 위치로 이동한다. */
       const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'guide'];
       const SECTION_TO_TAB = {
-        'today-briefing': 'today', 'checklist-section': 'today',
+        'today-briefing': 'today', 'checklist-section': 'today', 'family-photo-section': 'today',
         'weather-section': 'weather', 'hydro-section': 'weather',
         'price-section': 'price',
         'outbreak-section': 'biosecurity', 'policy-section': 'biosecurity',
