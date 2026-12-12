@@ -1623,15 +1623,15 @@
     .map-bubble-wrap { background:transparent; border:0; }
     .map-bubble-overlay { position:absolute; inset:0; z-index:650; pointer-events:none; overflow:hidden; border-radius:12px; }
     .map-bubble-overlay svg { position:absolute; inset:0; width:100%; height:100%; }
-    .map-bubble { position:absolute; width:132px; max-width:40vw; box-sizing:border-box; background:rgba(255,255,255,.97); border:2px solid #ea580c; border-radius:14px; padding:7px 9px; box-shadow:0 8px 20px rgba(0,0,0,.22); font-size:12px; line-height:1.38; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; pointer-events:auto; }
-    .map-bubble-overlay.compact .map-bubble { width:112px; font-size:11px; padding:6px 8px; }
-    .map-bubble-overlay.mini .map-bubble { width:104px; }
-    .map-bubble-overlay.mini .map-bubble-title { display:none; }
+    .map-bubble { position:absolute; width:196px; max-width:62vw; box-sizing:border-box; background:rgba(255,255,255,.98); border:2.5px solid #ea580c; border-radius:16px; padding:10px 12px; box-shadow:0 10px 24px rgba(0,0,0,.25); font-size:13.5px; line-height:1.45; color:#1f2933; animation:bubble-pop .55s cubic-bezier(.2,1.6,.4,1) both; cursor:pointer; pointer-events:auto; }
     .map-bubble.watch { border-color:#ca8a04; }
-    .map-bubble-head { font-weight:900; font-size:13px; margin-bottom:2px; word-break:keep-all; }
-    .map-bubble-head .bubble-date { color:#b45309; font-size:11.5px; margin-left:4px; white-space:nowrap; }
+    .map-bubble-badge { display:inline-block; background:#fff7ed; color:#9a3412; border:1px solid #fdba74; border-radius:999px; padding:1px 8px; font-size:11.5px; font-weight:900; margin-bottom:4px; }
+    .map-bubble.watch .map-bubble-badge { background:#fefce8; color:#854d0e; border-color:#fde047; }
+    .map-bubble-head { font-weight:900; font-size:15.5px; margin-bottom:3px; word-break:keep-all; }
+    .map-bubble-head .bubble-date { color:#b45309; font-size:12.5px; margin-left:4px; white-space:nowrap; }
     .map-bubble.watch .bubble-date { color:#854d0e; }
-    .map-bubble-title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-weight:600; word-break:keep-all; }
+    .map-bubble-title { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-weight:600; word-break:keep-all; }
+    .map-bubble-hint { margin-top:6px; padding-top:6px; border-top:1px dashed #e5e7eb; font-size:11.5px; color:#6b7280; font-weight:700; }
     .map-region-label { display:inline-block; width:max-content; max-width:44vw; transform:translate(-50%,-50%); background:rgba(255,255,255,.96); color:#991b1b; border:1.5px solid #dc2626; font-size:12px; font-weight:900; line-height:1.25; text-align:center; border-radius:999px; padding:3px 8px; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.3); animation:bubble-pop .45s ease both; pointer-events:none; }
     .map-region-label.align-left { transform:translate(-10%,-50%); }
     .map-region-label.align-right { transform:translate(-90%,-50%); }
@@ -3199,8 +3199,10 @@
     let mapLabelsOn = true;
     let outbreakNews = [];
     let currentStageIdx = 0;
-    // 지도 말풍선: 전부 떠 있어도 겹치지 않게 배치 계산 + 연결선
+    // 지도 말풍선: 뉴스 지역은 작은 라벨만, 전체 말풍선은 가장 최근 소식 1개만 크게 표시
     let mapBubbleItems = [];
+    let mapBubbleSelectedKey = '';
+    let mapBubbleStageIdx = -1;
     let mapBubbleOverlay = null;
     let mapBubbleSvg = null;
     let mapBubbleLayoutQueued = false;
@@ -3222,61 +3224,45 @@
       if (!mapBubbleOverlay || !mapBubbleItems.length) return;
       const size = map.getSize();
       if (!size.x || !size.y) return;
-      mapBubbleOverlay.classList.toggle('compact', mapBubbleItems.length > 6);
-      mapBubbleOverlay.classList.toggle('mini', mapBubbleItems.length > 9);
-      const margin = 6;
-      const boxes = mapBubbleItems.map((item) => {
-        const pt = map.latLngToContainerPoint(item.latlng);
-        const w = item.el.offsetWidth || 132;
-        const h = item.el.offsetHeight || 64;
-        // 지도 중심에서 바깥쪽(바다 쪽 빈 공간)으로 밀어낸 위치에서 시작
-        let dx = pt.x - size.x / 2;
-        let dy = pt.y - size.y / 2;
-        const len = Math.hypot(dx, dy) || 1;
-        dx /= len; dy /= len;
-        const clampX = (cx) => Math.min(Math.max(cx, w / 2 + margin), size.x - w / 2 - margin);
-        const clampY = (cy) => Math.min(Math.max(cy, h / 2 + margin), size.y - h / 2 - margin);
-        return { item, pt, w, h, cx: clampX(pt.x + dx * 84), cy: clampY(pt.y + dy * 66 - 8), clampX, clampY };
+      const margin = 8;
+      const item = mapBubbleItems[0];
+      const pt = map.latLngToContainerPoint(item.latlng);
+      const w = Math.min(item.el.offsetWidth || 196, size.x - margin * 2);
+      const h = item.el.offsetHeight || 96;
+      const clampX = (x) => Math.min(Math.max(x, margin), Math.max(margin, size.x - w - margin));
+      const clampY = (y) => Math.min(Math.max(y, margin), Math.max(margin, size.y - h - margin));
+      // 지역 점 주변 후보 위치 중, 지도 안쪽이고 확대 버튼(왼쪽 위)을 가리지 않는 곳을 고른다
+      const gap = 18;
+      const candidates = [
+        [pt.x - w / 2, pt.y - h - gap],
+        [pt.x - w / 2, pt.y + gap],
+        [pt.x + gap, pt.y - h / 2],
+        [pt.x - w - gap, pt.y - h / 2],
+        [pt.x + gap, pt.y - h - gap],
+        [pt.x - w - gap, pt.y - h - gap],
+        [pt.x + gap, pt.y + gap],
+        [pt.x - w - gap, pt.y + gap]
+      ];
+      let best = null;
+      candidates.forEach(([rawX, rawY], order) => {
+        const x = clampX(rawX);
+        const y = clampY(rawY);
+        const shift = Math.abs(x - rawX) + Math.abs(y - rawY);
+        // 왼쪽 위 확대/축소 버튼 영역과 겹치면 크게 감점
+        const zoomOverlap = (x < 58 && y < 92) ? 10000 : 0;
+        // 지역 점을 말풍선이 덮으면 감점
+        const coversPoint = (pt.x > x - 6 && pt.x < x + w + 6 && pt.y > y - 6 && pt.y < y + h + 6) ? 600 : 0;
+        const score = shift * 3 + zoomOverlap + coversPoint + order;
+        if (!best || score < best.score) best = { x, y, score };
       });
-      // 겹치는 말풍선끼리 밀어내며 분리 (지도 밖으로 나가지 않게 매번 클램프)
-      for (let iter = 0; iter < 90; iter++) {
-        let moved = false;
-        for (let i = 0; i < boxes.length; i++) {
-          for (let j = i + 1; j < boxes.length; j++) {
-            const a = boxes[i], b = boxes[j];
-            const needX = (a.w + b.w) / 2 + 8;
-            const needY = (a.h + b.h) / 2 + 8;
-            const ox = needX - Math.abs(a.cx - b.cx);
-            const oy = needY - Math.abs(a.cy - b.cy);
-            if (ox <= 0 || oy <= 0) continue;
-            moved = true;
-            if (ox < oy) {
-              const push = ox / 2 + 0.5;
-              const dir = a.cx <= b.cx ? -1 : 1;
-              a.cx = a.clampX(a.cx + dir * push);
-              b.cx = b.clampX(b.cx - dir * push);
-            } else {
-              const push = oy / 2 + 0.5;
-              const dir = a.cy <= b.cy ? -1 : 1;
-              a.cy = a.clampY(a.cy + dir * push);
-              b.cy = b.clampY(b.cy - dir * push);
-            }
-          }
-        }
-        if (!moved) break;
-      }
-      let lines = '';
-      boxes.forEach(({ item, pt, w, h, cx, cy }) => {
-        item.el.style.left = Math.round(cx - w / 2) + 'px';
-        item.el.style.top = Math.round(cy - h / 2) + 'px';
-        const ex = Math.min(Math.max(pt.x, cx - w / 2), cx + w / 2);
-        const ey = Math.min(Math.max(pt.y, cy - h / 2), cy + h / 2);
-        const color = item.type === 'watch' ? '#ca8a04' : '#ea580c';
-        lines += `<line x1="${ex}" y1="${ey}" x2="${pt.x}" y2="${pt.y}" stroke="${color}" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>`
-          + `<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="${color}" stroke="#fff" stroke-width="1.5"/>`;
-      });
+      item.el.style.left = Math.round(best.x) + 'px';
+      item.el.style.top = Math.round(best.y) + 'px';
+      const ex = Math.min(Math.max(pt.x, best.x), best.x + w);
+      const ey = Math.min(Math.max(pt.y, best.y), best.y + h);
+      const color = item.type === 'watch' ? '#ca8a04' : '#ea580c';
       mapBubbleSvg.setAttribute('viewBox', `0 0 ${size.x} ${size.y}`);
-      mapBubbleSvg.innerHTML = lines;
+      mapBubbleSvg.innerHTML = `<line x1="${ex}" y1="${ey}" x2="${pt.x}" y2="${pt.y}" stroke="${color}" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.9"/>`
+        + `<circle cx="${pt.x}" cy="${pt.y}" r="5" fill="${color}" stroke="#fff" stroke-width="2"/>`;
     }
     function queueMapBubbleLayout() {
       if (mapBubbleLayoutQueued) return;
@@ -3309,9 +3295,25 @@
       document.getElementById('timeline-date').textContent = stage.date;
       document.getElementById('timeline-log').innerHTML = `<strong>[${escapeHtml(stage.date)}]</strong> ${escapeHtml(stage.summary)}`;
 
+      if (Number(idx) !== mapBubbleStageIdx) {
+        mapBubbleStageIdx = Number(idx);
+        mapBubbleSelectedKey = '';
+      }
       clearMapBubbles();
       outbreakLayer.clearLayers();
       let bubbleOrder = 0;
+      // 전체 말풍선은 가장 최근 뉴스 1개 지역에만. 다른 지역을 누르면 그 지역으로 교체된다.
+      const newsEntries = (stage.points || [])
+        .filter((p) => p.type === 'detected' || p.type === 'watch')
+        .map((p) => ({ p, news: pointNews(p), key: `${p.name}|${p.lat}|${p.lng}` }));
+      const latestEntry = [...newsEntries].sort((a, b) =>
+        String(b.news.date || '').localeCompare(String(a.news.date || ''))
+        || (a.p.type === b.p.type ? 0 : a.p.type === 'detected' ? -1 : 1))[0] || null;
+      const selectedEntry = newsEntries.find((e) => e.key === mapBubbleSelectedKey) || latestEntry;
+      const selectMapBubble = (key) => {
+        mapBubbleSelectedKey = key;
+        renderTimeline(currentStageIdx);
+      };
       (stage.points || []).forEach((p) => {
         const styleByType = {
           confirmed: { color: '#dc2626', fillColor: '#ef4444', fillOpacity: 0.45, dashArray: null },
@@ -3336,27 +3338,41 @@
         }).addTo(outbreakLayer);
         if (!isNews) circle.bindPopup(popupHtml);
 
-        if (!mapLabelsOn) return;
+        if (!mapLabelsOn) {
+          if (isNews) circle.bindPopup(popupHtml);
+          return;
+        }
         // 가장자리 지역은 말풍선/라벨이 지도 밖으로 나가지 않게 안쪽으로 펼친다.
         const alignClass = (p.lng <= 127.15 ? 'align-left' : p.lng >= 128.35 ? 'align-right' : '')
           + (isNews && p.lat >= 37.6 ? ' align-below' : '');
         if (isNews) {
-          const shortTitle = news.title.length > 30 ? news.title.slice(0, 30) + '…' : news.title;
+          const entry = newsEntries.find((e) => e.p === p);
           const regionName = String(p.name || '').replace(/\s*\(.*\)\s*$/, '');
-          const overlay = ensureMapBubbleOverlay();
-          const el = document.createElement('div');
-          el.className = `map-bubble ${p.type}`;
-          el.style.animationDelay = (bubbleOrder++ * 0.18).toFixed(2) + 's';
-          el.innerHTML = `<div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>`
-            + `<span class="map-bubble-title">${escapeHtml(shortTitle)}</span>`;
-          el.addEventListener('click', () => {
-            L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
+          // 모든 뉴스 지역은 작은 지역명 라벨로만 표기하고, 누르면 그 지역 말풍선으로 교체
+          const labelIcon = L.divIcon({
+            className: 'map-bubble-wrap',
+            html: `<div class="map-region-label ${p.type} ${alignClass}" style="animation-delay:${(bubbleOrder++ * 0.1).toFixed(2)}s">${escapeHtml(regionName)}</div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
           });
-          overlay.appendChild(el);
-          mapBubbleItems.push({ el, latlng: L.latLng(p.lat, p.lng), type: p.type });
-          circle.on('click', () => {
-            L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
-          });
+          const labelMarker = L.marker([p.lat, p.lng], { icon: labelIcon, keyboard: false }).addTo(outbreakLayer);
+          labelMarker.on('click', () => selectMapBubble(entry.key));
+          circle.on('click', () => selectMapBubble(entry.key));
+          if (selectedEntry && entry.key === selectedEntry.key) {
+            const shortTitle = news.title.length > 46 ? news.title.slice(0, 46) + '…' : news.title;
+            const overlay = ensureMapBubbleOverlay();
+            const el = document.createElement('div');
+            el.className = `map-bubble ${p.type}`;
+            el.innerHTML = `<span class="map-bubble-badge">${latestEntry && entry.key === latestEntry.key ? '가장 최근 소식' : '선택한 지역 소식'}</span>`
+              + `<div class="map-bubble-head">${p.type === 'detected' ? '🟠' : '🟡'} ${escapeHtml(regionName)}<span class="bubble-date">${escapeHtml(shortDate(news.date))}</span></div>`
+              + `<span class="map-bubble-title">${escapeHtml(shortTitle)}</span>`
+              + `<div class="map-bubble-hint">다른 지역 이름을 누르면 그 소식이 보여요</div>`;
+            el.addEventListener('click', () => {
+              L.popup().setLatLng([p.lat, p.lng]).setContent(popupHtml).openOn(map);
+            });
+            overlay.appendChild(el);
+            mapBubbleItems.push({ el, latlng: L.latLng(p.lat, p.lng), type: p.type });
+          }
         } else {
           const icon = L.divIcon({
             className: 'map-bubble-wrap',
