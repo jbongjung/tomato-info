@@ -1360,6 +1360,50 @@
       .ledger-table td[colspan]::before { content: ''; }
       .del-btn { min-width: 76px; }
     }
+
+    /* Ledger statistics */
+    .ledger-stats { margin-bottom: 18px; }
+    .ledger-period-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .ledger-period-tab {
+      min-height: 48px; padding: 10px 4px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid var(--border); background: #ffffff; color: var(--muted);
+      font-size: 15.5px; font-weight: 800; white-space: nowrap;
+    }
+    .ledger-period-tab.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .ledger-period-note { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .ledger-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .ledger-summary-grid .kpi-card { padding: 14px 8px; min-width: 0; }
+    .ledger-summary-grid .kpi-value { font-size: 19px; overflow-wrap: anywhere; line-height: 1.3; }
+    .ledger-stats-box {
+      background: #f9fbfa; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .ledger-stats-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .ledger-stats-sub { font-size: 14px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .ledger-bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .ledger-bar-legend .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+    #ledger-monthly-svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; }
+    .ledger-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: ledger-bar-grow .7s ease both; }
+    .ledger-bar.neg { transform-origin: 50% 0%; }
+    @keyframes ledger-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .ledger-stats-table-wrap { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: #ffffff; margin-top: 12px; }
+    .ledger-stats-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 14.5px; text-align: right; }
+    .ledger-stats-table th, .ledger-stats-table td { padding: 10px 7px; border-bottom: 1px solid #edf2ef; overflow-wrap: anywhere; word-break: keep-all; }
+    .ledger-stats-table tr:last-child td { border-bottom: none; }
+    .ledger-stats-table th { background: #f1f5f3; color: var(--muted); font-size: 13.5px; }
+    .ledger-stats-table th:first-child, .ledger-stats-table td:first-child { text-align: left; font-weight: 800; }
+    .ledger-insights { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; }
+    .ledger-insights li { background: #ffffff; border: 1px solid #e2ebe5; border-radius: 12px; padding: 12px 14px; }
+    .ledger-stats-empty { font-size: 15.5px; color: var(--muted); line-height: 1.6; padding: 8px 2px; }
+    .ledger-stats-fade { animation: chart-fade .35s ease; }
+    @media (max-width: 680px) {
+      .ledger-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-summary-grid .kpi-value { font-size: 18px; }
+      .ledger-period-tab { font-size: 14.5px; padding: 10px 2px; }
+      .ledger-stats-box { padding: 14px 12px; }
+      .ledger-stats-table { font-size: 13.5px; }
+      .ledger-stats-table th, .ledger-stats-table td { padding: 9px 5px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1591,26 +1635,74 @@
         출하·수익 장부
       </h2>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">이번 달 출하량</div>
-          <div class="kpi-value" id="sum-boxes">0상자</div>
-          <div class="kpi-sub" id="sum-month-label">-</div>
+      <div class="ledger-stats" id="ledger-stats">
+        <div class="ledger-period-tabs" role="group" aria-label="통계 기간 선택">
+          <button type="button" class="ledger-period-tab active" data-period="month" aria-pressed="true" onclick="setLedgerPeriod('month')">이번 달</button>
+          <button type="button" class="ledger-period-tab" data-period="quarter" aria-pressed="false" onclick="setLedgerPeriod('quarter')">최근 3개월</button>
+          <button type="button" class="ledger-period-tab" data-period="year" aria-pressed="false" onclick="setLedgerPeriod('year')">올해</button>
+          <button type="button" class="ledger-period-tab" data-period="all" aria-pressed="false" onclick="setLedgerPeriod('all')">전체</button>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">이번 달 총 매출</div>
-          <div class="kpi-value" id="sum-revenue">0원</div>
-          <div class="kpi-sub">상자 × 단가</div>
+        <div class="ledger-period-note" id="ledger-period-note">기록을 불러오는 중입니다.</div>
+
+        <div class="ledger-summary-grid" id="ledger-summary-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">총 출하량</div>
+            <div class="kpi-value" id="stat-boxes">0상자</div>
+            <div class="kpi-sub" id="stat-count">출하 0번</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">총 매출</div>
+            <div class="kpi-value" id="stat-revenue">0원</div>
+            <div class="kpi-sub">상자 × 단가</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">총 경비</div>
+            <div class="kpi-value" id="stat-expense">0원</div>
+            <div class="kpi-sub">수수료·운송·박스</div>
+          </div>
+          <div class="kpi-card safe">
+            <div class="kpi-label">순수익</div>
+            <div class="kpi-value" id="stat-profit">0원</div>
+            <div class="kpi-sub">매출 - 경비</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">상자당 평균 단가</div>
+            <div class="kpi-value" id="stat-avg-price">-</div>
+            <div class="kpi-sub">총 매출 ÷ 상자</div>
+          </div>
+          <div class="kpi-card safe">
+            <div class="kpi-label">상자당 순수익</div>
+            <div class="kpi-value" id="stat-avg-profit">-</div>
+            <div class="kpi-sub">순수익 ÷ 상자</div>
+          </div>
         </div>
-        <div class="kpi-card highlight">
-          <div class="kpi-label">이번 달 경비</div>
-          <div class="kpi-value" id="sum-expense">0원</div>
-          <div class="kpi-sub">수수료·운송·박스</div>
+
+        <div class="ledger-stats-box">
+          <div class="ledger-stats-title">📊 최근 12개월 월별 매출·순수익</div>
+          <div class="ledger-stats-sub">막대가 높을수록 그 달에 많이 팔았다는 뜻이에요. 정확한 숫자는 아래 표에서 보세요.</div>
+          <div class="ledger-bar-legend">
+            <span><span class="swatch" style="background:#7fc8a0;"></span>매출</span>
+            <span><span class="swatch" style="background:#1f6f50;"></span>순수익</span>
+          </div>
+          <div id="ledger-monthly-chart"></div>
+          <div id="ledger-monthly-table"></div>
         </div>
-        <div class="kpi-card safe">
-          <div class="kpi-label">이번 달 순수익</div>
-          <div class="kpi-value" id="sum-profit">0원</div>
-          <div class="kpi-sub">매출 - 경비</div>
+
+        <div class="ledger-stats-box" id="ledger-variety-box">
+          <div class="ledger-stats-title">🍅 품종·규격별 요약</div>
+          <div class="ledger-stats-sub" id="ledger-variety-sub">선택한 기간 기준이에요.</div>
+          <div id="ledger-variety-table"></div>
+        </div>
+
+        <div class="ledger-stats-box" id="ledger-place-box" hidden>
+          <div class="ledger-stats-title">🚚 출하처별 요약</div>
+          <div class="ledger-stats-sub">기록의 비고에 적힌 출하처 기준이에요.</div>
+          <div id="ledger-place-table"></div>
+        </div>
+
+        <div class="ledger-stats-box">
+          <div class="ledger-stats-title">💡 한눈에 보는 기록</div>
+          <div id="ledger-insights"></div>
         </div>
       </div>
 
@@ -2667,12 +2759,252 @@
       }
     }
 
+
+    /* ===== 장부 통계·요약 (불러온 기록으로 화면에서 계산) ===== */
+    let ledgerPeriod = 'month';
+
+    function setLedgerPeriod(period) {
+      ledgerPeriod = period;
+      document.querySelectorAll('.ledger-period-tab').forEach((btn) => {
+        const on = btn.dataset.period === period;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const grid = document.getElementById('ledger-summary-grid');
+      if (grid) {
+        grid.classList.remove('ledger-stats-fade');
+        void grid.offsetWidth;
+        grid.classList.add('ledger-stats-fade');
+      }
+      renderLedgerStats();
+    }
+
+    function ledgerRowNums(r) {
+      const boxes = Number(r.boxes) || 0;
+      const price = Number(r.price) || 0;
+      const expense = Number(r.expense) || 0;
+      const revenue = boxes * price;
+      return { boxes, price, expense, revenue, profit: revenue - expense };
+    }
+
+    function ledgerMonthKey(dateStr) {
+      const m = /^(\d{4})-(\d{2})/.exec(String(dateStr || ''));
+      return m ? m[1] + '-' + m[2] : '';
+    }
+
+    function ledgerVarietyName(r) {
+      const v = r.variety === '동양계' ? '찰토마토' : r.variety === '서양계' ? '완숙토마토' : (r.variety || '품종 없음');
+      return (v + ' ' + (r.weight || '')).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function ledgerPeriodRows() {
+      const curMonth = todayStr.slice(0, 7);
+      const curYear = todayStr.slice(0, 4);
+      let fromMonth = '';
+      if (ledgerPeriod === 'month') fromMonth = curMonth;
+      if (ledgerPeriod === 'quarter') {
+        const d = new Date(Number(curYear), Number(todayStr.slice(5, 7)) - 3, 1);
+        fromMonth = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+      const rows = ledgerRows.filter((r) => {
+        const mk = ledgerMonthKey(r.date);
+        if (ledgerPeriod === 'all') return true;
+        if (!mk) return false;
+        if (ledgerPeriod === 'year') return mk.startsWith(curYear);
+        return mk >= fromMonth && mk <= curMonth;
+      });
+      const labels = {
+        month: curYear + '년 ' + Number(todayStr.slice(5, 7)) + '월',
+        quarter: '최근 3개월 (' + monthLabel(fromMonth) + ' ~ ' + monthLabel(curMonth) + ')',
+        year: curYear + '년 한 해',
+        all: '처음 기록부터 지금까지'
+      };
+      return { rows, label: labels[ledgerPeriod] || '' };
+    }
+
+    function won(n) { return Math.round(n).toLocaleString() + '원'; }
+
+    function monthLabel(mk) { return mk.slice(0, 4) + '년 ' + Number(mk.slice(5, 7)) + '월'; }
+
+    function renderLedgerStats() {
+      const noteEl = document.getElementById('ledger-period-note');
+      if (!noteEl) return;
+      const { rows, label } = ledgerPeriodRows();
+
+      let boxes = 0, revenue = 0, expense = 0, profit = 0;
+      rows.forEach((r) => {
+        const n = ledgerRowNums(r);
+        boxes += n.boxes; revenue += n.revenue; expense += n.expense; profit += n.profit;
+      });
+
+      noteEl.textContent = rows.length
+        ? label + ' 기준 · 출하 기록 ' + rows.length + '건'
+        : label + '에는 아직 출하 기록이 없어요.';
+      document.getElementById('stat-boxes').textContent = boxes.toLocaleString() + '상자';
+      document.getElementById('stat-count').textContent = '출하 ' + rows.length + '번';
+      document.getElementById('stat-revenue').textContent = won(revenue);
+      document.getElementById('stat-expense').textContent = won(expense);
+      document.getElementById('stat-profit').textContent = won(profit);
+      document.getElementById('stat-avg-price').textContent = boxes ? won(revenue / boxes) : '-';
+      document.getElementById('stat-avg-profit').textContent = boxes ? won(profit / boxes) : '-';
+
+      renderLedgerMonthly();
+      renderLedgerGroupTable('ledger-variety-table', rows, (r) => ledgerVarietyName(r), '품종·규격', false);
+      const placeRows = rows.filter((r) => String(r.memo || '').trim());
+      document.getElementById('ledger-place-box').hidden = !placeRows.length;
+      if (placeRows.length) {
+        renderLedgerGroupTable('ledger-place-table', placeRows, (r) => String(r.memo).trim(), '출하처', true);
+      }
+      renderLedgerInsights(rows);
+    }
+
+    function renderLedgerGroupTable(elId, rows, keyFn, firstCol, showCount) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!rows.length) {
+        el.innerHTML = '<div class="ledger-stats-empty">이 기간에는 기록이 없어요. 기록이 쌓이면 여기에 요약이 보여요.</div>';
+        return;
+      }
+      const groups = new Map();
+      rows.forEach((r) => {
+        const key = keyFn(r);
+        const n = ledgerRowNums(r);
+        const g = groups.get(key) || { boxes: 0, revenue: 0, count: 0 };
+        g.boxes += n.boxes; g.revenue += n.revenue; g.count += 1;
+        groups.set(key, g);
+      });
+      const sorted = [...groups.entries()].sort((a, b) => b[1].revenue - a[1].revenue);
+      el.innerHTML = '<div class="ledger-stats-table-wrap"><table class="ledger-stats-table"><thead><tr>'
+        + '<th style="width:34%">' + firstCol + '</th>'
+        + (showCount ? '<th>횟수</th>' : '')
+        + '<th>상자</th><th>매출</th><th>평균 단가</th></tr></thead><tbody>'
+        + sorted.map(([key, g]) => '<tr><td>' + escapeHtml(key) + '</td>'
+          + (showCount ? '<td>' + g.count + '번</td>' : '')
+          + '<td>' + g.boxes.toLocaleString() + '상자</td>'
+          + '<td>' + won(g.revenue) + '</td>'
+          + '<td>' + (g.boxes ? won(g.revenue / g.boxes) : '-') + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+
+    function renderLedgerMonthly() {
+      const chartEl = document.getElementById('ledger-monthly-chart');
+      const tableEl = document.getElementById('ledger-monthly-table');
+      if (!chartEl || !tableEl) return;
+
+      const months = [];
+      const base = new Date(Number(todayStr.slice(0, 4)), Number(todayStr.slice(5, 7)) - 1, 1);
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(base.getFullYear(), base.getMonth() - i, 1);
+        months.push({
+          key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'),
+          year: d.getFullYear(), month: d.getMonth() + 1,
+          boxes: 0, revenue: 0, profit: 0, count: 0
+        });
+      }
+      const byKey = new Map(months.map((m) => [m.key, m]));
+      ledgerRows.forEach((r) => {
+        const m = byKey.get(ledgerMonthKey(r.date));
+        if (!m) return;
+        const n = ledgerRowNums(r);
+        m.boxes += n.boxes; m.revenue += n.revenue; m.profit += n.profit; m.count += 1;
+      });
+
+      const active = months.filter((m) => m.count > 0);
+      if (!active.length) {
+        chartEl.innerHTML = '<div class="ledger-stats-empty">아직 출하 기록이 없어요. 아래에서 기록을 저장하면 월별 그래프가 여기에 보여요.</div>';
+        tableEl.innerHTML = '';
+        return;
+      }
+
+      const W = 360, H = 215, padL = 6, padR = 6, padT = 24, padB = 26;
+      const maxVal = Math.max(...months.map((m) => Math.max(m.revenue, m.profit)), 1);
+      const minVal = Math.min(...months.map((m) => Math.min(0, m.profit)), 0);
+      const plotH = H - padT - padB;
+      const zeroY = padT + (maxVal / (maxVal - minVal)) * plotH;
+      const scale = plotH / (maxVal - minVal);
+      const slot = (W - padL - padR) / 12;
+      const barW = Math.min(11, slot / 2 - 2);
+
+      let svg = '<svg id="ledger-monthly-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 12개월 월별 매출과 순수익 막대 그래프">';
+      svg += '<text x="' + padL + '" y="15" font-size="12" fill="#52606d" font-weight="700">가장 큰 달 ' + won(maxVal) + '</text>';
+      svg += '<line x1="' + padL + '" y1="' + zeroY + '" x2="' + (W - padR) + '" y2="' + zeroY + '" stroke="#cbd5e1" stroke-width="1"/>';
+      months.forEach((m, i) => {
+        const cx = padL + slot * i + slot / 2;
+        const bars = [
+          { v: m.revenue, color: '#7fc8a0', x: cx - barW - 1, name: '매출' },
+          { v: m.profit, color: m.profit < 0 ? '#c0392b' : '#1f6f50', x: cx + 1, name: '순수익' }
+        ];
+        bars.forEach((b) => {
+          if (!b.v) return;
+          const h = Math.max(2, Math.abs(b.v) * scale);
+          const y = b.v >= 0 ? zeroY - h : zeroY;
+          svg += '<rect class="ledger-bar' + (b.v < 0 ? ' neg' : '') + '" x="' + b.x.toFixed(1) + '" y="' + y.toFixed(1)
+            + '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="2" fill="' + b.color
+            + '" style="animation-delay:' + (i * 45) + 'ms"><title>' + m.year + '년 ' + m.month + '월 ' + b.name + ' ' + won(b.v) + '</title></rect>';
+        });
+        const label = (i === 0 || m.month === 1) ? String(m.year).slice(2) + '.' + m.month : m.month + '월';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" font-size="11" fill="#52606d" text-anchor="middle" font-weight="700">' + label + '</text>';
+      });
+      svg += '</svg>';
+      chartEl.innerHTML = svg;
+
+      tableEl.innerHTML = '<div class="ledger-stats-table-wrap"><table class="ledger-stats-table"><thead><tr>'
+        + '<th style="width:26%">달</th><th>상자</th><th>매출</th><th>순수익</th></tr></thead><tbody>'
+        + [...active].reverse().map((m) => '<tr><td>' + m.year + '년 ' + m.month + '월</td>'
+          + '<td>' + m.boxes.toLocaleString() + '상자</td><td>' + won(m.revenue) + '</td>'
+          + '<td style="color:' + (m.profit < 0 ? '#b91c1c' : '#1f6f50') + ';font-weight:700;">' + won(m.profit) + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+
+    function renderLedgerInsights(rows) {
+      const el = document.getElementById('ledger-insights');
+      if (!el) return;
+      if (!rows.length) {
+        el.innerHTML = '<div class="ledger-stats-empty">기록이 쌓이면 최고 단가, 가장 많이 출하한 달 같은 요약이 여기에 보여요.</div>';
+        return;
+      }
+      const items = [];
+      const priced = rows.filter((r) => (Number(r.price) || 0) > 0);
+      if (priced.length) {
+        const hi = priced.reduce((a, b) => (Number(b.price) > Number(a.price) ? b : a));
+        items.push('🏆 가장 비싸게 판 날: <strong>' + escapeHtml(hi.date || '') + '</strong> · '
+          + escapeHtml(ledgerVarietyName(hi)) + ' 상자당 <strong>' + won(Number(hi.price)) + '</strong>');
+        if (priced.length > 1) {
+          const lo = priced.reduce((a, b) => (Number(b.price) < Number(a.price) ? b : a));
+          if (lo !== hi) {
+            items.push('📉 가장 싸게 판 날: <strong>' + escapeHtml(lo.date || '') + '</strong> · '
+              + escapeHtml(ledgerVarietyName(lo)) + ' 상자당 <strong>' + won(Number(lo.price)) + '</strong>');
+          }
+        }
+      }
+      const byMonth = new Map();
+      rows.forEach((r) => {
+        const mk = ledgerMonthKey(r.date);
+        if (!mk) return;
+        const g = byMonth.get(mk) || { boxes: 0, revenue: 0 };
+        const n = ledgerRowNums(r);
+        g.boxes += n.boxes; g.revenue += n.revenue;
+        byMonth.set(mk, g);
+      });
+      if (byMonth.size) {
+        const [mk, g] = [...byMonth.entries()].sort((a, b) => b[1].boxes - a[1].boxes)[0];
+        items.push('📦 가장 많이 출하한 달: <strong>' + monthLabel(mk) + '</strong> · '
+          + g.boxes.toLocaleString() + '상자, 매출 ' + won(g.revenue));
+      }
+      if (ledgerRows.length < 3) {
+        items.push('🌱 아직 기록이 ' + ledgerRows.length + '건이에요. 기록이 쌓이면 통계가 더 정확해져요.');
+      }
+      el.innerHTML = '<ul class="ledger-insights">' + items.map((t) => '<li>' + t + '</li>').join('') + '</ul>';
+    }
+
     function renderLedger() {
       const tbody = document.getElementById('ledger-tbody');
-      const curMonth = todayStr.slice(0, 7);
-      document.getElementById('sum-month-label').textContent = curMonth + ' 기준';
-
-      let mBoxes = 0, mRev = 0, mExp = 0, mProf = 0;
 
       if (!ledgerRows.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:#52606d; padding:16px;">저장된 출하 기록이 없습니다.</td></tr>';
@@ -2684,13 +3016,6 @@
           const expense = Number(r.expense) || 0;
           const revenue = boxes * price;
           const profit = revenue - expense;
-
-          if ((r.date || '').startsWith(curMonth)) {
-            mBoxes += boxes;
-            mRev += revenue;
-            mExp += expense;
-            mProf += profit;
-          }
 
           return `
             <tr>
@@ -2708,10 +3033,7 @@
         }).join('');
       }
 
-      document.getElementById('sum-boxes').textContent = mBoxes.toLocaleString() + '상자';
-      document.getElementById('sum-revenue').textContent = mRev.toLocaleString() + '원';
-      document.getElementById('sum-expense').textContent = mExp.toLocaleString() + '원';
-      document.getElementById('sum-profit').textContent = mProf.toLocaleString() + '원';
+      renderLedgerStats();
     }
 
     async function loadLedger() {
