@@ -2686,7 +2686,7 @@
 
       <div class="bio-tabs" role="group" aria-label="방역 안내 종류 선택">
         <button type="button" class="active" data-bio-tab="choose" aria-pressed="true" onclick="setBioTab('choose', this)">🧴 소독제 고르기</button>
-        <button type="button" data-bio-tab="usage" aria-pressed="false" onclick="setBioTab('usage', this)">🪣 쓰는 법</button>
+        <button type="button" data-bio-tab="usage" aria-pressed="false" onclick="setBioTab('usage', this)">🧮 희석계산기</button>
         <button type="button" data-bio-tab="workers" aria-pressed="false" onclick="setBioTab('workers', this)">🧤 일하는 분 방역</button>
         <button type="button" data-bio-tab="caution" aria-pressed="false" onclick="setBioTab('caution', this)">⚠️ 주의사항</button>
       </div>
@@ -2699,37 +2699,6 @@
       </div>
 
       <div class="bio-panel" data-bio-panel="usage" hidden>
-        <div class="bio-steps">
-          <div class="bio-step">
-            <div class="bio-step-num">1</div>
-            <div>
-              <h3>흙·수액부터 닦아내기</h3>
-              <p>유기물이 남아 있으면 소독제 약효가 떨어집니다. 닦아내거나 털어낸 뒤에 뿌리는 것이 기본입니다.</p>
-            </div>
-          </div>
-          <div class="bio-step">
-            <div class="bio-step-num">2</div>
-            <div>
-              <h3>라벨 희석 배율대로 타기</h3>
-              <p>제품 라벨에 적힌 희석 배율과 허용 용도를 꼭 확인하세요. 아래 계산기에 라벨 배율을 넣으면 넣을 양을 알려줍니다.</p>
-            </div>
-          </div>
-          <div class="bio-step">
-            <div class="bio-step-num">3</div>
-            <div>
-              <h3>가위·장갑·출입구·작업대에 적용</h3>
-              <p>도구와 접촉면을 중심으로 소독하고, 라벨에 적힌 접촉 시간을 지켜주세요.</p>
-            </div>
-          </div>
-          <div class="bio-step">
-            <div class="bio-step-num">4</div>
-            <div>
-              <h3>헹구고 환기해서 말리기</h3>
-              <p>금속 부식 우려가 있어 헹굼과 환기를 챙기고, 다습한 날은 결로로 약액이 묽어지지 않게 물기를 먼저 제거하세요.</p>
-            </div>
-          </div>
-        </div>
-
         <div class="dilution-box">
           <h3>🧮 희석 계산기</h3>
           <p>제품 라벨에 적힌 표기를 골라주세요. 라벨에 "500배"면 배율, "200ppm"이면 ppm, "0.1%"면 %, "물 1L에 2ml"면 ml·L당을 고르면 됩니다.</p>
@@ -2765,6 +2734,38 @@
               <input type="number" id="dilution-product" inputmode="decimal" min="0" step="any" placeholder="예: 5" oninput="calcDilution()" />
             </div>
             <div class="dilution-result" id="dilution-result">라벨 표기를 넣으면 소독제 양을 계산해 드려요.</div>
+          </div>
+        </div>
+
+        <h3 style="margin:18px 2px 10px;">🪣 소독제 쓰는 법</h3>
+        <div class="bio-steps">
+          <div class="bio-step">
+            <div class="bio-step-num">1</div>
+            <div>
+              <h3>흙·수액부터 닦아내기</h3>
+              <p>유기물이 남아 있으면 소독제 약효가 떨어집니다. 닦아내거나 털어낸 뒤에 뿌리는 것이 기본입니다.</p>
+            </div>
+          </div>
+          <div class="bio-step">
+            <div class="bio-step-num">2</div>
+            <div>
+              <h3>라벨 희석 배율대로 타기</h3>
+              <p>제품 라벨에 적힌 희석 배율과 허용 용도를 꼭 확인하세요. 위 계산기에 라벨 배율을 넣으면 넣을 양을 알려줍니다.</p>
+            </div>
+          </div>
+          <div class="bio-step">
+            <div class="bio-step-num">3</div>
+            <div>
+              <h3>가위·장갑·출입구·작업대에 적용</h3>
+              <p>도구와 접촉면을 중심으로 소독하고, 라벨에 적힌 접촉 시간을 지켜주세요.</p>
+            </div>
+          </div>
+          <div class="bio-step">
+            <div class="bio-step-num">4</div>
+            <div>
+              <h3>헹구고 환기해서 말리기</h3>
+              <p>금속 부식 우려가 있어 헹굼과 환기를 챙기고, 다습한 날은 결로로 약액이 묽어지지 않게 물기를 먼저 제거하세요.</p>
+            </div>
           </div>
         </div>
       </div>
