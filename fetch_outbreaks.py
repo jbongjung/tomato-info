@@ -316,7 +316,7 @@ def fetch_rss_news():
         root = ET.fromstring(resp.text)
     except Exception as e:
         print(f"[WARN] RSS fetch failed: {mask_secrets(e)}")
-        return []
+        return None
 
     articles = []
     for item in root.findall("./channel/item")[:40]:
@@ -355,6 +355,13 @@ def fetch_rss_news():
 def main():
     now_kst = datetime.now(KST)
     articles = fetch_rss_news()
+    if not articles:
+        # RSS 실패/0건이면 기존 소식과 지도 points를 지우지 않는다.
+        # (수집이 비었다고 해서 실제 소식이 사라진 것은 아니므로 파일 자체를 유지)
+        if os.path.exists("data/outbreaks.json"):
+            print("[WARN] RSS returned no articles; keeping existing data/outbreaks.json unchanged")
+            return
+        articles = []
     print(f"Fetched {len(articles)} news articles from Google News RSS")
 
     # 최신 단계: 기존 공식 발생지 + 뉴스에서 새로 감지된 지역 병합
