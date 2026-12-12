@@ -1478,11 +1478,11 @@
     }
     .toma-runner .trail1 { left: -8px; }
     .toma-runner .trail2 { left: -36px; bottom: 12px; font-size: 18px; }
-    .toma-runner.run-right { visibility: visible; animation: tomaRunRight .9s cubic-bezier(.3,.65,.4,1) both; }
-    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft .9s cubic-bezier(.3,.65,.4,1) both; }
-    .toma-runner.run-right img { animation: tomaBob .22s ease-in-out infinite alternate; }
-    .toma-runner.run-left img { animation: tomaBobLeft .22s ease-in-out infinite alternate; }
-    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail .9s ease-out both; }
+    .toma-runner.run-right { visibility: visible; animation: tomaRunRight 1.8s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft 1.8s cubic-bezier(.3,.65,.4,1) both; }
+    .toma-runner.run-right img { animation: tomaBob .44s ease-in-out infinite alternate; }
+    .toma-runner.run-left img { animation: tomaBobLeft .44s ease-in-out infinite alternate; }
+    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail 1.8s ease-out both; }
     .toma-runner.run-left .trail1 { left: auto; right: -8px; }
     .toma-runner.run-left .trail2 { left: auto; right: -36px; }
     @keyframes tomaRunRight {
@@ -4353,7 +4353,7 @@
           tomaRunner.removeEventListener('animationend', onEnd);
           hideRunner();
         });
-        runnerTimer = setTimeout(hideRunner, 1000);
+        runnerTimer = setTimeout(hideRunner, 1900);
       }
       function bounceNav(tab) {
         const link = navLinks.find((a) => a.dataset.tab === tab);
