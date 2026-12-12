@@ -1675,7 +1675,7 @@
       60% { transform: translateY(1px) scale(1.04); }
       100% { transform: translateY(0) scale(1.06); }
     }
-    /* 탭을 바꿀 때 토마가 굴러가는 토마토를 쫓아 하단 메뉴 위를 달려간다 */
+    /* 탭을 바꿀 때 토마와 마토가 굴러가는 토마토를 쫓아 하단 메뉴 위를 달려간다 */
     .toma-runner {
       position: fixed; left: 0;
       bottom: calc(82px + env(safe-area-inset-bottom));
@@ -2128,7 +2128,7 @@
         <div>
           <div class="install-banner-title">📱 무릉토마토를 홈 화면에 추가해 보세요</div>
           <p class="install-banner-text" id="install-banner-text">
-            추가하면 휴대폰 첫 화면에 토마 얼굴 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
+            추가하면 휴대폰 첫 화면에 토마와 마토 얼굴 아이콘이 생겨서, 주소 입력 없이 눌러서 바로 열 수 있어요.
           </p>
         </div>
       </div>
@@ -2272,7 +2272,7 @@
         </div>
         <div class="toma-weather-face">
           <img src="./icons/toma-mato-512.png" alt="농장 지킴이 토마와 마토" width="512" height="512" />
-          <span>🐱 토마</span>
+          <span>🐱 토마와 마토</span>
         </div>
         <div class="toma-bubble" role="status">
           <div class="toma-bubble-title" id="toma-weather-title">토마와 마토가 날씨를 보고 있어요</div>
@@ -5436,7 +5436,7 @@
       requestAnimationFrame(tick);
     }
 
-    // 토마 말풍선: 오늘 가장 조심할 것 하나를 쉬운 말로
+    // 토마와 마토 말풍선: 오늘 가장 조심할 것 하나를 쉬운 말로
     function tomaWeatherSpeech(o) {
       const { cur, todayMin, todayMax, todayRain, todaySunHours, kind } = o;
       const humid = cur.relative_humidity_2m, wind = cur.wind_speed_10m;
@@ -5724,7 +5724,7 @@
           tips.push('평이한 기상 상태입니다. 오전 환기와 적정 양액 관수를 평소대로 유지해 주세요.');
         }
 
-        // 토마 말풍선 + 움직이는 하늘
+        // 토마와 마토 말풍선 + 움직이는 하늘
         const kind = weatherKind(cur.weather_code);
         const speech = tomaWeatherSpeech({ cur, todayMin, todayMax, todayRain, todaySunHours, kind });
         const tomaPanel = document.getElementById('toma-weather');
