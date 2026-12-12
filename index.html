@@ -7,9 +7,9 @@
   <meta name="description" content="무릉토마토 — 영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
   <meta name="theme-color" content="#1b4332" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./icons/toma-favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/toma-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/toma-apple-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/toma-wc-favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/toma-wc-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/toma-wc-apple-180.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1503,7 +1503,7 @@
     .toma-runner .toma-body { width: 62px; height: 52px; }
     .toma-runner .toma-sprite {
       width: 62px; height: 52px;
-      background: url('./icons/toma-run-sprite.png') 0 0 / 248px 52px no-repeat;
+      background: url('./icons/toma-run-wc-sprite.png') 0 0 / 248px 52px no-repeat;
       filter: drop-shadow(0 4px 6px rgba(15,35,25,.35));
     }
     .toma-runner .rolling-tomato {
@@ -1740,14 +1740,14 @@
       padding: 20px 22px 20px;
       margin-bottom: 16px;
       color: #ffffff;
+      /* 유럽 마을·온실·토마토밭 수채화 전경 + 글자 가독성 오버레이 */
       background:
-        radial-gradient(420px 240px at 108% -18%, rgba(255,183,77,.55), rgba(255,183,77,0) 62%),
-        radial-gradient(360px 260px at -12% 112%, rgba(116,198,157,.5), rgba(116,198,157,0) 64%),
-        linear-gradient(128deg, #0f2e21 0%, #1b4332 34%, #2d6a4f 64%, #40916c 88%, #588157 112%);
-      background-size: 160% 160%, 160% 160%, 190% 190%;
-      background-position: 0% 0%, 100% 100%, 0% 50%;
+        linear-gradient(90deg, rgba(10,38,25,.74) 0%, rgba(10,38,25,.46) 48%, rgba(10,38,25,.10) 78%, rgba(10,38,25,.18) 100%),
+        linear-gradient(0deg, rgba(10,38,25,.58) 0%, rgba(10,38,25,0) 55%),
+        url('./assets/banner-wc.jpg');
+      background-size: cover;
+      background-position: 68% center;
       box-shadow: 0 20px 44px rgba(18,52,36,.30), inset 0 1px 0 rgba(255,255,255,.28);
-      animation: hero-gradient 16s ease-in-out infinite alternate;
     }
     @keyframes hero-gradient {
       from { background-position: 0% 0%, 100% 100%, 0% 50%; }
@@ -1776,8 +1776,8 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 13px; border-radius: 999px;
       font-size: 14px; font-weight: 700; line-height: 1.35; color: #ffffff;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(10,38,25,.42);
+      border: 1px solid rgba(255,255,255,.38);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
     }
@@ -1786,17 +1786,18 @@
     .hero-greeting {
       font-size: 16px; font-weight: 700; color: #ffe8c2;
       letter-spacing: -.01em; margin-bottom: 2px;
-      text-shadow: 0 1px 10px rgba(0,0,0,.18);
+      text-shadow: 0 1px 10px rgba(0,0,0,.45);
     }
     .hero h1 {
       font-size: clamp(36px, 10vw, 48px);
       font-weight: 900; line-height: 1.12; letter-spacing: -.035em;
       margin: 0 0 8px; color: #ffffff;
-      text-shadow: 0 3px 18px rgba(6,32,20,.35);
+      text-shadow: 0 3px 18px rgba(6,32,20,.55);
     }
     .hero-sub {
       font-size: 15.5px; font-weight: 600; line-height: 1.55;
-      color: rgba(255,255,255,.92);
+      color: rgba(255,255,255,.96);
+      text-shadow: 0 1px 10px rgba(6,32,20,.55);
     }
     .hero-art {
       flex: 0 0 auto; width: 118px; max-width: 32vw;
@@ -1813,8 +1814,8 @@
     .hero-art-caption {
       padding: 4px 12px; border-radius: 999px; white-space: nowrap;
       font-size: 12.5px; font-weight: 800; color: #ffffff;
-      background: rgba(255,255,255,.18);
-      border: 1px solid rgba(255,255,255,.30);
+      background: rgba(10,38,25,.45);
+      border: 1px solid rgba(255,255,255,.38);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     @keyframes hero-float {
@@ -1826,8 +1827,8 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border-radius: 999px;
       font-size: 14.5px; font-weight: 800; line-height: 1.35; color: #ffffff;
-      background: rgba(255,255,255,.17);
-      border: 1px solid rgba(255,255,255,.30);
+      background: rgba(10,38,25,.45);
+      border: 1px solid rgba(255,255,255,.38);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 20px rgba(8,38,24,.16);
     }
@@ -1925,7 +1926,7 @@
   <div class="install-banner" id="install-banner" role="dialog" aria-modal="false" aria-label="홈 화면에 앱으로 추가 안내">
     <button type="button" class="install-popup-close" id="install-popup-close" aria-label="설치 안내 닫기">✕</button>
       <div class="install-banner-head">
-        <img class="install-banner-icon" src="./icons/toma-192.png" alt="농장 지킴이 토마" width="192" height="192" />
+        <img class="install-banner-icon" src="./icons/toma-wc-192.png" alt="농장 지킴이 토마" width="192" height="192" />
         <div>
           <div class="install-banner-title">📱 무릉토마토를 홈 화면에 추가해 보세요</div>
           <p class="install-banner-text" id="install-banner-text">
@@ -1952,7 +1953,7 @@
           <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부</p>
         </div>
         <div class="hero-art">
-          <img src="./icons/toma-512.png" alt="머리에 토마토를 올린 농장 지킴이 토마" width="512" height="512" />
+          <img src="./icons/toma-wc-512.png" alt="머리에 토마토를 올린 농장 지킴이 토마" width="512" height="512" />
           <span class="hero-art-caption">🐱 농장 지킴이 토마</span>
         </div>
       </div>
@@ -1960,7 +1961,7 @@
         <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
         <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
         <button type="button" class="hero-install-btn" id="install-reopen-btn" hidden aria-label="앱 추가 안내 다시 보기">
-          <img src="./icons/toma-192.png" alt="" width="192" height="192" />앱으로 추가
+          <img src="./icons/toma-wc-192.png" alt="" width="192" height="192" />앱으로 추가
         </button>
       </div>
     </header>
@@ -2072,7 +2073,7 @@
           <div class="wx-wind w1"></div><div class="wx-wind w2"></div>
         </div>
         <div class="toma-weather-face">
-          <img src="./icons/toma-512.png" alt="농장 지킴이 토마" width="512" height="512" />
+          <img src="./icons/toma-wc-512.png" alt="농장 지킴이 토마" width="512" height="512" />
           <span>🐱 토마</span>
         </div>
         <div class="toma-bubble" role="status">
