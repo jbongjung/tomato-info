@@ -1892,6 +1892,11 @@
       font-weight:800; border:1.5px solid #b7dcc7; border-radius:12px; font-family:inherit;}
     .dilution-result{flex:1 1 100%; font-size:19px; font-weight:900; color:#1b4332; background:#fff;
       border:1px dashed #7fc8a0; border-radius:12px; padding:14px 16px; line-height:1.5;}
+    .dilution-result .dilution-formula{display:block; font-size:15px; font-weight:700; color:#3e4c59; margin-top:6px;}
+    .dilution-modes{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px;}
+    .dilution-mode{flex:1 1 70px; min-height:52px; padding:8px 6px; font-size:16px; font-weight:900; font-family:inherit;
+      color:#1b4332; background:#fff; border:1.5px solid #b7dcc7; border-radius:999px; cursor:pointer;}
+    .dilution-mode.active{background:var(--primary); color:#fff; border-color:var(--primary);}
     @media print { .bio-tabs{display:none !important;} .bio-panel{display:block !important;} }
     @media print {
       .tab-panel { display: block !important; animation: none !important; }
@@ -2712,17 +2717,39 @@
 
         <div class="dilution-box">
           <h3>🧮 희석 계산기</h3>
-          <p>제품 라벨에 적힌 희석 배율(예: 500배)을 넣어주세요. 배율은 제품마다 다르니 라벨이 기준입니다.</p>
+          <p>제품 라벨에 적힌 표기를 골라주세요. 라벨에 "500배"면 배율, "200ppm"이면 ppm, "0.1%"면 %, "물 1L에 2ml"면 ml·L당을 고르면 됩니다.</p>
+          <div class="dilution-modes" role="group" aria-label="희석 계산 방식">
+            <button type="button" class="dilution-mode active" data-dilution-mode="ratio" onclick="setDilutionMode('ratio')">배율 (배)</button>
+            <button type="button" class="dilution-mode" data-dilution-mode="ppm" onclick="setDilutionMode('ppm')">ppm</button>
+            <button type="button" class="dilution-mode" data-dilution-mode="percent" onclick="setDilutionMode('percent')">% (퍼센트)</button>
+            <button type="button" class="dilution-mode" data-dilution-mode="perl" onclick="setDilutionMode('perl')">ml·L당</button>
+          </div>
           <div class="dilution-row">
             <div class="dilution-field">
               <label for="dilution-water">물 양 (리터)</label>
               <input type="number" id="dilution-water" inputmode="decimal" min="0" step="any" value="20" oninput="calcDilution()" />
             </div>
-            <div class="dilution-field">
+            <div class="dilution-field" data-dilution-field="ratio">
               <label for="dilution-ratio">라벨 희석 배율 (배)</label>
               <input type="number" id="dilution-ratio" inputmode="decimal" min="0" step="any" placeholder="예: 500" oninput="calcDilution()" />
             </div>
-            <div class="dilution-result" id="dilution-result">라벨 배율을 넣으면 소독제 양을 계산해 드려요.</div>
+            <div class="dilution-field" data-dilution-field="ppm" hidden>
+              <label for="dilution-ppm">목표 농도 (ppm)</label>
+              <input type="number" id="dilution-ppm" inputmode="decimal" min="0" step="any" placeholder="예: 200" oninput="calcDilution()" />
+            </div>
+            <div class="dilution-field" data-dilution-field="percent" hidden>
+              <label for="dilution-percent">목표 농도 (%)</label>
+              <input type="number" id="dilution-percent" inputmode="decimal" min="0" step="any" placeholder="예: 0.1" oninput="calcDilution()" />
+            </div>
+            <div class="dilution-field" data-dilution-field="perl" hidden>
+              <label for="dilution-perl">물 1L당 소독제 (ml)</label>
+              <input type="number" id="dilution-perl" inputmode="decimal" min="0" step="any" placeholder="예: 2" oninput="calcDilution()" />
+            </div>
+            <div class="dilution-field" data-dilution-field="product" hidden>
+              <label for="dilution-product">제품 농도 (%) · 모르면 비워두세요</label>
+              <input type="number" id="dilution-product" inputmode="decimal" min="0" step="any" placeholder="예: 5" oninput="calcDilution()" />
+            </div>
+            <div class="dilution-result" id="dilution-result">라벨 표기를 넣으면 소독제 양을 계산해 드려요.</div>
           </div>
         </div>
       </div>
@@ -6421,25 +6448,58 @@
       });
     }
 
+    let dilutionMode = 'ratio';
+    function setDilutionMode(mode) {
+      dilutionMode = mode;
+      document.querySelectorAll('[data-dilution-mode]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.dilutionMode === mode);
+      });
+      document.querySelectorAll('[data-dilution-field]').forEach((f) => {
+        const key = f.dataset.dilutionField;
+        f.hidden = !(key === mode || (key === 'product' && (mode === 'ppm' || mode === 'percent')));
+      });
+      calcDilution();
+    }
+
     function calcDilution() {
-      const waterEl = document.getElementById('dilution-water');
-      const ratioEl = document.getElementById('dilution-ratio');
       const resultEl = document.getElementById('dilution-result');
-      if (!waterEl || !ratioEl || !resultEl) return;
-      const water = parseFloat(waterEl.value);
-      const ratio = parseFloat(ratioEl.value);
-      if (!isFinite(water) || water <= 0) {
-        resultEl.textContent = '물 양을 넣어주세요.';
-        return;
+      if (!resultEl) return;
+      const num = (id) => parseFloat(document.getElementById(id)?.value);
+      const water = num('dilution-water');
+      if (!isFinite(water) || water <= 0) { resultEl.textContent = '물 양을 넣어주세요.'; return; }
+      const fmt = (n) => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10).toLocaleString('ko-KR');
+      const show = (amount, formula) => {
+        resultEl.innerHTML = `물 ${water.toLocaleString('ko-KR')}리터에 소독제 약 <span style="font-size:24px">${fmt(amount)}ml</span> (분말이면 약 ${fmt(amount)}g) 넣으세요.` +
+          `<span class="dilution-formula">${formula}</span>`;
+      };
+      if (dilutionMode === 'ratio') {
+        const ratio = num('dilution-ratio');
+        if (!isFinite(ratio) || ratio <= 0) { resultEl.textContent = '라벨 배율을 넣으면 소독제 양을 계산해 드려요.'; return; }
+        show(water * 1000 / ratio, `계산: 물 ${water}L × 1,000 ÷ ${ratio}배`);
+      } else if (dilutionMode === 'perl') {
+        const perL = num('dilution-perl');
+        if (!isFinite(perL) || perL <= 0) { resultEl.textContent = '물 1L당 넣을 양(ml)을 넣어주세요.'; return; }
+        show(water * perL, `계산: 물 ${water}L × 1L당 ${perL}ml`);
+      } else if (dilutionMode === 'ppm') {
+        const ppm = num('dilution-ppm');
+        if (!isFinite(ppm) || ppm <= 0) { resultEl.textContent = '목표 농도(ppm)를 넣어주세요.'; return; }
+        const product = num('dilution-product');
+        if (isFinite(product) && product > 0) {
+          show(water * ppm / (product * 10), `계산: 물 ${water}L × ${ppm}ppm ÷ (제품 ${product}% × 10)`);
+        } else {
+          show(water * ppm / 1000, `제품 농도를 몰라 순수(100%) 기준으로 계산했어요. 라벨의 제품 농도(%)를 넣으면 정확해집니다. 계산: 물 ${water}L × ${ppm}ppm ÷ 1,000`);
+        }
+      } else if (dilutionMode === 'percent') {
+        const target = num('dilution-percent');
+        if (!isFinite(target) || target <= 0) { resultEl.textContent = '목표 농도(%)를 넣어주세요.'; return; }
+        const product = num('dilution-product');
+        if (isFinite(product) && product > 0) {
+          if (target >= product) { resultEl.textContent = '목표 농도가 제품 농도보다 높거나 같아요. 라벨 숫자를 다시 확인해주세요.'; return; }
+          show(water * 1000 * target / product, `계산: 물 ${water}L × 1,000 × 목표 ${target}% ÷ 제품 ${product}%`);
+        } else {
+          show(water * 1000 * target / 100, `제품 농도를 몰라 순수(100%) 기준으로 계산했어요. 라벨의 제품 농도(%)를 넣으면 정확해집니다. 계산: 물 ${water}L × 1,000 × ${target}% ÷ 100`);
+        }
       }
-      if (!isFinite(ratio) || ratio <= 0) {
-        resultEl.textContent = '라벨 배율을 넣으면 소독제 양을 계산해 드려요.';
-        return;
-      }
-      const amount = water * 1000 / ratio;
-      const rounded = amount >= 100 ? Math.round(amount) : Math.round(amount * 10) / 10;
-      const amountText = rounded.toLocaleString('ko-KR');
-      resultEl.textContent = `물 ${water.toLocaleString('ko-KR')}리터에 ${ratio.toLocaleString('ko-KR')}배 희석이면, 소독제 약 ${amountText}ml (분말이면 약 ${amountText}g) 넣으세요.`;
     }
 
     renderDisinfectantRanking({ isDamp: false, isCold: false });
