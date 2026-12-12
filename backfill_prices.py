@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import requests
 
-from fetch_prices import API_KEY, API_URL, MARKETS, summarize_records
+from fetch_prices import API_KEY, API_URL, MARKETS, mask_secrets, summarize_records
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = "data/price-aggregates.json"
@@ -36,9 +36,11 @@ SESSION = requests.Session()
 
 
 class ApiError(Exception):
-    def __init__(self, message, fatal=False):
-        super().__init__(message)
+    def __init__(self, message, fatal=False, transient=False, calls=0):
+        super().__init__(mask_secrets(message))
         self.fatal = fatal
+        self.transient = transient
+        self.calls = calls
 
 
 def fetch_market_trades_counted(date_str, market_code):
@@ -57,21 +59,38 @@ def fetch_market_trades_counted(date_str, market_code):
             "cond[gds_lclsf_cd::EQ]": "08",
             "cond[gds_mclsf_cd::EQ]": "03",
         }
-        calls += 1
-        try:
-            resp = SESSION.get(API_URL, params=params, timeout=30)
-        except requests.RequestException as e:
-            raise ApiError(f"request failed: {e}") from e
+        resp = None
+        last_error = None
+        for attempt in range(3):
+            calls += 1
+            try:
+                resp = SESSION.get(API_URL, params=params, timeout=30)
+                break
+            except (requests.Timeout, requests.ConnectionError) as e:
+                last_error = e
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))
+            except requests.RequestException as e:
+                raise ApiError(
+                    f"request failed: {mask_secrets(e)}", transient=True, calls=calls
+                ) from None
+        if resp is None:
+            raise ApiError(
+                f"request failed after 3 attempts: {mask_secrets(last_error)}",
+                transient=True, calls=calls,
+            ) from None
         if resp.status_code == 429:
-            raise ApiError("HTTP 429 (rate/quota limit)")
+            raise ApiError("HTTP 429 (rate/quota limit)", calls=calls)
         if resp.status_code in (401, 403):
-            raise ApiError(f"HTTP {resp.status_code} (auth)", fatal=True)
+            raise ApiError(f"HTTP {resp.status_code} (auth)", fatal=True, calls=calls)
         if resp.status_code != 200:
-            raise ApiError(f"HTTP {resp.status_code}")
+            raise ApiError(f"HTTP {resp.status_code}", calls=calls)
         try:
             payload = resp.json()
         except ValueError as e:
-            raise ApiError(f"non-JSON response: {resp.text[:200]}") from e
+            raise ApiError(
+                f"non-JSON response: {mask_secrets(resp.text[:200])}", calls=calls
+            ) from None
 
         response = payload.get("response", {})
         header = response.get("header", {})
@@ -81,7 +100,9 @@ def fetch_market_trades_counted(date_str, market_code):
             # 22 = limited number of service requests exceeds (quota),
             # 30/31/32 = key not registered / expired / IP not allowed.
             fatal = result_code in ("30", "31", "32")
-            raise ApiError(f"resultCode={result_code} {msg}", fatal=fatal)
+            raise ApiError(
+                f"resultCode={result_code} {mask_secrets(msg)}", fatal=fatal, calls=calls
+            )
 
         body = response.get("body", {})
         raw = body.get("items", {}).get("item", [])
@@ -121,7 +142,18 @@ def load_aggregates():
     }
 
 
+def _mask_strings(obj):
+    if isinstance(obj, str):
+        return mask_secrets(obj)
+    if isinstance(obj, dict):
+        return {k: _mask_strings(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_mask_strings(v) for v in obj]
+    return obj
+
+
 def save_aggregates(data):
+    data = _mask_strings(data)
     os.makedirs("data", exist_ok=True)
     data["coverage"]["processed_dates"] = sorted(
         set(data["coverage"]["processed_dates"])
@@ -192,7 +224,7 @@ def default_end_date():
         if dates:
             return date.fromisoformat(dates[0]) - timedelta(days=1)
     except Exception as e:
-        print(f"[WARN] could not read {PRICES_PATH}: {e}")
+        print(f"[WARN] could not read {PRICES_PATH}: {mask_secrets(e)}")
     return datetime.now(KST).date() - timedelta(days=1)
 
 
@@ -240,6 +272,8 @@ def main():
     calls = 0
     done_this_run = 0
     trading_days = 0
+    skipped_transient = 0
+    consecutive_transient = 0
     stop_reason = "range complete"
     current = start
     while current <= end:
@@ -257,17 +291,50 @@ def main():
             if args.sleep:
                 time.sleep(args.sleep)
             if not garak_items:
+                consecutive_transient = 0
                 processed.add(date_str)
                 done_this_run += 1
                 continue
             markets_data, used = build_snapshot(date_str, garak_items, args.sleep)
             calls += used
         except ApiError as e:
-            stop_reason = f"API error at {date_str}: {e}"
+            calls += getattr(e, 'calls', 0) or 0
+            # Transient network errors (timeout/connection after retries):
+            # skip this date without marking it processed so a later run
+            # retries it, and keep going. Only stop after several in a
+            # row, saving whatever this chunk completed.
+            if e.transient and not e.fatal:
+                consecutive_transient += 1
+                skipped_transient += 1
+                print(
+                    f"[WARN] transient error at {date_str}, skipping for "
+                    f"now ({consecutive_transient} in a row): "
+                    f"{mask_secrets(e)}"
+                )
+                if consecutive_transient < 5:
+                    continue
+            stop_reason = mask_secrets(f"API error at {date_str}: {e}")
             print(f"[STOP] {stop_reason}")
             if e.fatal and done_this_run == 0:
+                # Still save (masked) state before exiting so no stale
+                # unmasked record remains in the aggregates file.
+                data["coverage"]["processed_dates"] = sorted(processed)
+                data["updated_at"] = datetime.now(KST).strftime(
+                    "%Y-%m-%d %H:%M KST"
+                )
+                data["last_run"] = {
+                    "range": f"{start}..{end}",
+                    "api_calls": calls,
+                    "processed_this_run": done_this_run,
+                    "trading_days_this_run": trading_days,
+                    "skipped_transient": skipped_transient,
+                    "remaining_unprocessed": remaining_before - done_this_run,
+                    "stop_reason": stop_reason,
+                }
+                save_aggregates(data)
                 raise SystemExit(stop_reason)
             break
+        consecutive_transient = 0
         add_snapshot(data, date_str, markets_data)
         processed.add(date_str)
         done_this_run += 1
@@ -292,6 +359,7 @@ def main():
         "api_calls": calls,
         "processed_this_run": done_this_run,
         "trading_days_this_run": trading_days,
+        "skipped_transient": skipped_transient,
         "remaining_unprocessed": remaining_before - done_this_run,
         "stop_reason": stop_reason,
     }
@@ -299,7 +367,7 @@ def main():
     print(
         f"Saved {OUT_PATH}: calls={calls} processed={done_this_run} "
         f"trading={trading_days} remaining={remaining_before - done_this_run} "
-        f"stop={stop_reason}"
+        f"stop={mask_secrets(stop_reason)}"
     )
 
 

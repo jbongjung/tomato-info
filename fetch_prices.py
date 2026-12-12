@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from statistics import mean
@@ -25,6 +26,28 @@ WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
 BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "180"))
 
 SESSION = requests.Session()
+
+
+def mask_secrets(text):
+    """Mask API keys in error messages/URLs before logging or saving.
+
+    requests exceptions embed the full request URL, including the
+    serviceKey query parameter, so any exception text that is printed
+    or stored must go through this first.
+    """
+    masked = str(text)
+    if API_KEY:
+        masked = masked.replace(API_KEY, "***")
+    masked = re.sub(
+        r"(serviceKey=)[^&\s\"'<>]+", r"\1***", masked, flags=re.IGNORECASE
+    )
+    masked = re.sub(
+        r"((?:api[_-]?key|access[_-]?token)=)[^&\s\"'<>]+",
+        r"\1***",
+        masked,
+        flags=re.IGNORECASE,
+    )
+    return masked
 
 
 def classify_variety(name: str):
@@ -81,22 +104,34 @@ def fetch_market_trades(date_str: str, market_code: str):
         "cond[gds_lclsf_cd::EQ]": "08",
         "cond[gds_mclsf_cd::EQ]": "03",
     }
-    try:
-        resp = SESSION.get(API_URL, params=params, timeout=20)
-        resp.raise_for_status()
-        payload = resp.json()
-        items = (
-            payload.get("response", {})
-            .get("body", {})
-            .get("items", {})
-            .get("item", [])
-        )
-        if isinstance(items, dict):
-            return [items]
-        return items if isinstance(items, list) else []
-    except Exception as e:
-        print(f"[WARN] {market_code} ({date_str}) fetch failed: {e}")
-        return []
+    last_error = None
+    for attempt in range(3):
+        try:
+            resp = SESSION.get(API_URL, params=params, timeout=20)
+            resp.raise_for_status()
+            payload = resp.json()
+            items = (
+                payload.get("response", {})
+                .get("body", {})
+                .get("items", {})
+                .get("item", [])
+            )
+            if isinstance(items, dict):
+                return [items]
+            return items if isinstance(items, list) else []
+        except (requests.Timeout, requests.ConnectionError) as e:
+            last_error = e
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+                continue
+        except Exception as e:
+            last_error = e
+            break
+    print(
+        f"[WARN] {market_code} ({date_str}) fetch failed: "
+        f"{mask_secrets(last_error)}"
+    )
+    return []
 
 
 def summarize_records(records):
@@ -196,7 +231,7 @@ def load_existing_history(out_path: str):
                 "markets": old_data["markets"],
             }]
     except Exception as e:
-        print(f"[WARN] Failed to load existing history: {e}")
+        print(f"[WARN] Failed to load existing history: {mask_secrets(e)}")
     return []
 
 

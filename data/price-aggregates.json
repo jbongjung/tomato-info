@@ -9,7 +9,7 @@
   "processed_this_run": 0,
   "range": "2021-01-01..2026-06-12",
   "remaining_unprocessed": 1989,
-  "stop_reason": "API error at 2021-01-01: request failed: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B552845/katSale/trades?serviceKey=b7ced5004017f9b91a8b0038c14751b35a294a047c209b87054ba3ed6b49e7de&returnType=json&pageNo=1&numOfRows=1000&cond%5Btrd_clcln_ymd%3A%3AEQ%5D=2021-01-01&cond%5Bwhsl_mrkt_cd%3A%3AEQ%5D=110001&cond%5Bgds_lclsf_cd%3A%3AEQ%5D=08&cond%5Bgds_mclsf_cd%3A%3AEQ%5D=03 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x72eb73275190>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)'))",
+  "stop_reason": "API error at 2021-01-01: request failed: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B552845/katSale/trades?serviceKey=***&returnType=json&pageNo=1&numOfRows=1000&cond%5Btrd_clcln_ymd%3A%3AEQ%5D=2021-01-01&cond%5Bwhsl_mrkt_cd%3A%3AEQ%5D=110001&cond%5Bgds_lclsf_cd%3A%3AEQ%5D=08&cond%5Bgds_mclsf_cd%3A%3AEQ%5D=03 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x72eb73275190>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)'))",
   "trading_days_this_run": 0
  },
  "markets": {},

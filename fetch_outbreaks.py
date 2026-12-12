@@ -7,6 +7,10 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import quote
 import requests
 
+
+def mask_secrets(text):
+    return re.sub(r"((?:serviceKey|api[_-]?key|access[_-]?token)=)[^&\s\"'<>]+", r"\1***", str(text), flags=re.IGNORECASE)
+
 KST = timezone(timedelta(hours=9))
 
 # Google News RSS (API 키 불필요)
@@ -311,7 +315,7 @@ def fetch_rss_news():
         resp.raise_for_status()
         root = ET.fromstring(resp.text)
     except Exception as e:
-        print(f"[WARN] RSS fetch failed: {e}")
+        print(f"[WARN] RSS fetch failed: {mask_secrets(e)}")
         return []
 
     articles = []

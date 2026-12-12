@@ -5,6 +5,10 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 import requests
 
+
+def mask_secrets(text):
+    return re.sub(r"((?:serviceKey|api[_-]?key|access[_-]?token)=)[^&\s\"'<>]+", r"\1***", str(text), flags=re.IGNORECASE)
+
 KST = timezone(timedelta(hours=9))
 
 # 기본 토마토 주요 종자 카탈로그 (수경재배 기준)
@@ -87,7 +91,7 @@ def fetch_seed_news(query: str, max_items: int = 3):
                 "link": link
             })
     except Exception as e:
-        print(f"[WARN] seed news fetch failed: {e}")
+        print(f"[WARN] seed news fetch failed: {mask_secrets(e)}")
     return results
 
 
