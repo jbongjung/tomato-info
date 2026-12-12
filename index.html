@@ -1625,19 +1625,27 @@
     .news-more-btn { width:100%; margin-top:4px; background:var(--primary); color:#fff; border:0; border-radius:12px; padding:12px; font-weight:800; cursor:pointer; }
     .news-older[hidden] { display:none; }
     .news-tools { display:flex; flex-direction:column; gap:10px; margin:0 0 14px; }
-    .news-search { width:100%; box-sizing:border-box; min-height:54px; font-size:16px; padding:12px 14px; border:2px solid #a9c99b; border-radius:14px; background:#fff; color:#2f211c; }
+    .news-search { width:100%; box-sizing:border-box; min-height:48px; font-size:16px; padding:10px 14px; border:2px solid #a9c99b; border-radius:14px; background:#fff; color:#2f211c; }
     .news-search:focus { outline:3px solid #f0b27a; border-color:#2f6b35; }
-    .news-kind-row, .news-date-row { display:flex; flex-wrap:wrap; gap:8px; }
-    .news-kind-btn, .news-date-btn { flex:1 1 auto; min-height:50px; padding:10px 14px; border-radius:999px; border:2px solid #c9a68d; background:#fff; color:#43302a; font-size:15.5px; font-weight:800; cursor:pointer; }
+    .news-filter-panel { display:flex; flex-direction:column; gap:12px; padding:12px; border:1.5px solid #ead2bd; border-radius:16px; background:#fffaf1; }
+    .news-filter-group { display:flex; flex-direction:column; gap:7px; }
+    .news-filter-group + .news-filter-group { padding-top:12px; border-top:1px solid #f0ddc9; }
+    .news-filter-label { font-size:13.5px; font-weight:800; letter-spacing:.02em; color:#7a3b2e; }
+    .news-kind-row, .news-date-row { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; }
+    .news-kind-btn, .news-date-btn { min-width:0; min-height:44px; padding:8px 6px; border-radius:999px; border:1.5px solid #c9a68d; background:#fff; color:#33241e; font-size:14.5px; font-weight:800; line-height:1.2; white-space:nowrap; cursor:pointer; }
     .news-kind-btn.active, .news-date-btn.active { background:var(--primary); border-color:var(--primary); color:#fff; }
     .news-date-pick-row { display:flex; align-items:center; gap:8px; }
-    .news-date-pick-label { flex:0 0 auto; font-size:15.5px; font-weight:800; color:#43302a; }
-    .news-date-input { flex:1 1 auto; min-width:0; min-height:52px; font-size:16px; padding:10px 12px; border:2px solid #c9a68d; border-radius:14px; background:#fff; color:#2f211c; }
+    .news-date-pick-label { flex:0 0 auto; font-size:14.5px; font-weight:800; color:#43302a; }
+    .news-date-input { flex:1 1 auto; min-width:0; min-height:44px; font-size:16px; padding:8px 12px; border:1.5px solid #c9a68d; border-radius:12px; background:#fff; color:#2f211c; }
     .news-date-input:focus { outline:3px solid #f0b27a; border-color:#2f6b35; }
-    .news-region-row { display:flex; gap:8px; }
-    .news-region-select { flex:1 1 auto; min-width:0; min-height:52px; font-size:16px; padding:10px 12px; border:2px solid #c9a68d; border-radius:14px; background:#fff; color:#2f211c; }
-    .news-reset-btn { flex:0 0 auto; min-height:52px; padding:10px 16px; border-radius:14px; border:2px solid var(--primary); background:#eaf5e6; color:#7f1d1d; font-size:15.5px; font-weight:800; cursor:pointer; }
-    .news-result-count { font-size:14.5px; font-weight:700; color:#2f6b35; margin:0; }
+    .news-region-row { display:flex; gap:7px; }
+    .news-region-select { flex:1 1 auto; min-width:0; min-height:44px; font-size:16px; padding:8px 12px; border:1.5px solid #c9a68d; border-radius:12px; background:#fff; color:#2f211c; }
+    .news-reset-btn { flex:0 0 auto; min-height:44px; padding:8px 16px; border-radius:12px; border:1.5px solid var(--primary); background:#eaf5e6; color:#7f1d1d; font-size:14.5px; font-weight:800; cursor:pointer; }
+    .news-result-count { font-size:14.5px; font-weight:800; color:#2f6b35; margin:0; }
+    @media (max-width:380px) {
+      .news-kind-btn, .news-date-btn { font-size:13.5px; padding:8px 3px; }
+      .news-date-pick-label { font-size:13.5px; }
+    }
     .news-empty { padding:18px 14px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:14px; color:#92400e; font-size:15.5px; line-height:1.55; }
 
     #news-list li { padding: 12px !important; border-radius: 12px !important; }
@@ -2722,27 +2730,38 @@
         <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다.</p>
         <div class="news-tools">
           <input type="search" id="news-search" class="news-search" placeholder="🔍 제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
-          <div class="news-kind-row" role="group" aria-label="소식 종류 필터">
-            <button type="button" class="news-kind-btn active" data-news-kind="all" aria-pressed="true">전체</button>
-            <button type="button" class="news-kind-btn" data-news-kind="detected" aria-pressed="false">🔴 확진·발생</button>
-            <button type="button" class="news-kind-btn" data-news-kind="watch" aria-pressed="false">🟡 예방·차단</button>
-          </div>
-          <div class="news-date-row" role="group" aria-label="소식 날짜 필터">
-            <button type="button" class="news-date-btn active" data-news-date="all" aria-pressed="true">📅 전체 날짜</button>
-            <button type="button" class="news-date-btn" data-news-date="today" aria-pressed="false">오늘</button>
-            <button type="button" class="news-date-btn" data-news-date="yesterday" aria-pressed="false">어제</button>
-            <button type="button" class="news-date-btn" data-news-date="7d" aria-pressed="false">최근 7일</button>
-            <button type="button" class="news-date-btn" data-news-date="30d" aria-pressed="false">최근 30일</button>
-          </div>
-          <div class="news-date-pick-row">
-            <label class="news-date-pick-label" for="news-date-input">날짜 직접 선택</label>
-            <input type="date" id="news-date-input" class="news-date-input" aria-label="소식 날짜 직접 선택" />
-          </div>
-          <div class="news-region-row">
-            <select id="news-region" class="news-region-select" aria-label="지역 필터">
-              <option value="">📍 모든 지역</option>
-            </select>
-            <button type="button" id="news-reset" class="news-reset-btn">초기화</button>
+          <div class="news-filter-panel">
+            <div class="news-filter-group">
+              <span class="news-filter-label" id="news-kind-label">종류</span>
+              <div class="news-kind-row" role="group" aria-labelledby="news-kind-label">
+                <button type="button" class="news-kind-btn active" data-news-kind="all" aria-pressed="true">전체</button>
+                <button type="button" class="news-kind-btn" data-news-kind="detected" aria-pressed="false">🔴 확진·발생</button>
+                <button type="button" class="news-kind-btn" data-news-kind="watch" aria-pressed="false">🟡 예방·차단</button>
+              </div>
+            </div>
+            <div class="news-filter-group">
+              <span class="news-filter-label" id="news-date-label">날짜</span>
+              <div class="news-date-row" role="group" aria-labelledby="news-date-label">
+                <button type="button" class="news-date-btn active" data-news-date="all" aria-pressed="true">📅 전체 날짜</button>
+                <button type="button" class="news-date-btn" data-news-date="today" aria-pressed="false">오늘</button>
+                <button type="button" class="news-date-btn" data-news-date="yesterday" aria-pressed="false">어제</button>
+                <button type="button" class="news-date-btn" data-news-date="7d" aria-pressed="false">최근 7일</button>
+                <button type="button" class="news-date-btn" data-news-date="30d" aria-pressed="false">최근 30일</button>
+              </div>
+              <div class="news-date-pick-row">
+                <label class="news-date-pick-label" for="news-date-input">날짜 직접 선택</label>
+                <input type="date" id="news-date-input" class="news-date-input" aria-label="소식 날짜 직접 선택" />
+              </div>
+            </div>
+            <div class="news-filter-group">
+              <span class="news-filter-label" id="news-region-label">지역</span>
+              <div class="news-region-row">
+                <select id="news-region" class="news-region-select" aria-labelledby="news-region-label">
+                  <option value="">📍 모든 지역</option>
+                </select>
+                <button type="button" id="news-reset" class="news-reset-btn">초기화</button>
+              </div>
+            </div>
           </div>
           <p class="news-result-count" id="news-result-count" role="status" aria-live="polite"></p>
         </div>
