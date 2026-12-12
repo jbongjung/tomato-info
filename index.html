@@ -3549,7 +3549,7 @@
       <h2 class="section-title"><span class="section-num">📔</span>
         농사 일지
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 이 폰에만 저장돼요.</p>
+      <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
       <div class="diary-form">
         <div class="diary-field">
           <label>작업 종류</label>
@@ -3565,6 +3565,8 @@
         </div>
         <button type="button" class="diary-big-btn" id="diary-save-btn">일지에 적기</button>
         <p class="diary-note" id="diary-save-status" aria-live="polite"></p>
+        <p class="diary-note" id="diary-sync-status" aria-live="polite"></p>
+        <button type="button" class="diary-sub-btn" id="diary-refresh-btn">다른 폰 일지 새로고침</button>
       </div>
       <div id="diary-list"></div>
     </section>
@@ -5154,8 +5156,16 @@
     function expenseCategory(r) {
       return EXPENSE_CATEGORIES.includes(r.weight) ? r.weight : (r.weight || '기타');
     }
-    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r)); }
+    /* 일지 기록도 같은 시트에 저장해 폰끼리 공유한다.
+       품종='일지', 규격=작업 종류, 등급=시각(HH:MM), 비고=메모, 금액은 모두 0.
+       장부 요약·기록·그래프에서는 일지 행을 빼서 섞이지 않게 한다. */
+    function isDiaryRow(r) {
+      return !!r && (r.variety === '일지' || String(r.id || '').startsWith('diary_'));
+    }
+    function shipRows() { return ledgerRows.filter((r) => !isExpenseRow(r) && !isDiaryRow(r)); }
     function expenseRowsAll() { return ledgerRows.filter(isExpenseRow); }
+    function diaryRowsAll() { return ledgerRows.filter(isDiaryRow); }
+    function ledgerOnlyRows() { return ledgerRows.filter((r) => !isDiaryRow(r)); }
 
     // 브리핑 헤더: 날씨 API 실패 시에도 KST 오늘 날짜가 먼저 보이게
     const bDateEarly = document.getElementById('briefing-date');
@@ -5735,7 +5745,7 @@
         });
       }
       const byKey = new Map(months.map((m) => [m.key, m]));
-      ledgerRows.forEach((r) => {
+      ledgerOnlyRows().forEach((r) => {
         const m = byKey.get(ledgerMonthKey(r.date));
         if (!m) return;
         const n = ledgerRowNums(r);
@@ -5950,7 +5960,7 @@
 
     function renderLedger() {
       const tbody = document.getElementById('ledger-tbody');
-      const sorted = [...ledgerRows].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const sorted = ledgerOnlyRows().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       // 월별 필터 목록 (기록이 있는 달만, 최신 달부터)
       const monthCounts = new Map();
@@ -5983,8 +5993,8 @@
       const countEl = document.getElementById('ledger-list-count');
       if (countEl) {
         countEl.textContent = ledgerFilterActive()
-          ? '찾은 기록 ' + filtered.length + '건 중 ' + visible.length + '건 표시 (전체 ' + ledgerRows.length + '건)'
-          : '전체 ' + ledgerRows.length + '건 중 ' + visible.length + '건 표시';
+          ? '찾은 기록 ' + filtered.length + '건 중 ' + visible.length + '건 표시 (전체 ' + sorted.length + '건)'
+          : '전체 ' + sorted.length + '건 중 ' + visible.length + '건 표시';
       }
       const summaryEl = document.getElementById('ledger-filter-summary');
       if (summaryEl) {
@@ -6012,7 +6022,7 @@
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:#63483d; padding:16px;">' +
-          (ledgerRows.length ? '조건에 맞는 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 기록이 없습니다.') + '</td></tr>';
+          (sorted.length ? '조건에 맞는 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 기록이 없습니다.') + '</td></tr>';
       } else {
         tbody.innerHTML = visible.map((r) => {
           const boxes = Number(r.boxes) || 0;
@@ -6061,10 +6071,19 @@
         ledgerRows = Array.isArray(json.rows) ? json.rows : [];
         statusEl.textContent = `장부 연결 완료 (출하 ${shipRows().length}건 · 경비 ${expenseRowsAll().length}건)`;
         renderLedger();
+        window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: true } }));
       } catch (err) {
         statusEl.textContent = '장부를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: false } }));
       }
     }
+    /* 일지 스크립트(아래 별도 블록)가 같은 시트를 쓰도록 다리를 놓는다. */
+    window.TomatoSheetDiary = {
+      url: SHEET_API_URL,
+      configured: isSheetConfigured,
+      diaryRows: diaryRowsAll,
+      reload: loadLedger
+    };
 
     async function submitLedger(e) {
       e.preventDefault();
@@ -6183,13 +6202,13 @@
     }
 
     function exportLedgerCSV() {
-      if (!ledgerRows.length) {
+      if (!ledgerOnlyRows().length) {
         alert('내보낼 기록이 없습니다.');
         return;
       }
       const header = ['날짜', '품종', '규격', '등급', '상자수량', '단가', '매출', '경비', '순수익', '비고'];
       const lines = [header.join(',')];
-      ledgerRows.forEach((r) => {
+      ledgerOnlyRows().forEach((r) => {
         const rev = (Number(r.boxes) || 0) * (Number(r.price) || 0);
         const prof = rev - (Number(r.expense) || 0);
         lines.push([
@@ -7697,14 +7716,16 @@
     })();
   </script>
   <script>
-    /* ===== 농사 일지 · 작업 알람 (이 기기에만 저장) ===== */
+    /* ===== 농사 일지 · 작업 알람 (일지는 구글 시트로 공유) ===== */
     (function initDiaryAlarm() {
       const DIARY_KEY = 'tomato_diary_v1';
+      const DIARY_DELETE_KEY = 'tomato_diary_pending_delete_v1';
       const TIMER_KEY = 'tomato_timers_v1';
       const KINDS = ['물·양액', '환기', '커튼', '소독', '수확', '출하', '기타'];
       const $ = (id) => document.getElementById(id);
       const chipsEl = $('diary-kind-chips'), whenEl = $('diary-when'), memoEl = $('diary-memo');
       const listEl = $('diary-list'), saveStatus = $('diary-save-status');
+      const syncStatus = $('diary-sync-status');
       const timerListEl = $('timer-list'), notifyStatus = $('alarm-notify-status');
       if (!chipsEl || !listEl || !timerListEl) return;
       let selectedKind = KINDS[0];
@@ -7739,11 +7760,118 @@
       function addDiaryEntry(kind, memo, ts) {
         const entries = load(DIARY_KEY);
         entries.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-                       ts: ts || Date.now(), kind: kind, memo: memo || '' });
+                       ts: ts || Date.now(), kind: kind, memo: memo || '', synced: false });
         entries.sort((a, b) => b.ts - a.ts);
         save(DIARY_KEY, entries.slice(0, 1000));
         renderDiary();
+        syncDiary();
       }
+
+      /* ----- 일지 구글 시트 공유 -----
+         장부와 같은 시트에 품종='일지' 행으로 저장한다.
+         오프라인이면 이 폰에 먼저 적어 두고, 인터넷이 되면 자동으로 올린다. */
+      const sheetDiary = window.TomatoSheetDiary || null;
+      let diarySyncing = false;
+      function setSyncStatus(text) { if (syncStatus) syncStatus.textContent = text; }
+      function sheetIdOf(entry) { return 'diary_' + entry.id; }
+      function entryFromSheetRow(r) {
+        const datePart = String(r.date || '').slice(0, 10);
+        const gradeText = String(r.grade || '');
+        const hm = gradeText.match(/(\d{1,2})시\s*(\d{1,2})분/) || gradeText.match(/(\d{1,2}):(\d{2})/);
+        const timePart = hm ? pad(Number(hm[1])) + ':' + pad(Number(hm[2])) : '00:00';
+        const ts = new Date(datePart + 'T' + timePart + ':00').getTime();
+        return {
+          id: String(r.id || '').replace(/^diary_/, ''),
+          ts: isNaN(ts) ? Date.now() : ts,
+          kind: r.weight || '기타',
+          memo: r.memo || '',
+          synced: true
+        };
+      }
+      function payloadOf(entry) {
+        const d = new Date(entry.ts);
+        return {
+          action: 'add',
+          id: sheetIdOf(entry),
+          date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
+          variety: '일지',
+          weight: entry.kind,
+          grade: d.getHours() + '시 ' + pad(d.getMinutes()) + '분', // 시트가 시각으로 바꾸지 않게
+          boxes: 0, price: 0, expense: 0,
+          memo: entry.memo || ''
+        };
+      }
+      async function postSheet(payload) {
+        const res = await fetch(sheetDiary.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+      }
+      /* 시트에서 불러온 일지와 이 폰 기록을 합친다.
+         - 시트에 있는 기록이 기준(다른 폰에서 지운 건 여기서도 사라짐)
+         - 아직 못 올린 기록(synced 아님)은 지우지 않고 올려 보낸다
+         - 삭제 대기 중인 기록은 숨긴 채 삭제 재시도 */
+      function mergeSheetDiary() {
+        if (!sheetDiary) return;
+        const pendingDelete = load(DIARY_DELETE_KEY);
+        const sheetEntries = sheetDiary.diaryRows().map(entryFromSheetRow)
+          .filter((e) => e.id && !pendingDelete.includes(e.id));
+        const sheetIds = new Set(sheetEntries.map((e) => e.id));
+        const local = load(DIARY_KEY);
+        const merged = sheetEntries.slice();
+        local.forEach((e) => {
+          if (pendingDelete.includes(e.id) || sheetIds.has(e.id)) return;
+          if (!e.synced) merged.push(e); // 아직 못 올린 기록은 유지
+        });
+        merged.sort((a, b) => b.ts - a.ts);
+        save(DIARY_KEY, merged.slice(0, 1000));
+        renderDiary();
+      }
+      async function syncDiary() {
+        if (!sheetDiary || !sheetDiary.configured() || diarySyncing) return;
+        diarySyncing = true;
+        try {
+          // 삭제 대기 먼저 처리
+          let pendingDelete = load(DIARY_DELETE_KEY);
+          for (const id of pendingDelete.slice()) {
+            await postSheet({ action: 'delete', id: 'diary_' + id });
+            pendingDelete = pendingDelete.filter((x) => x !== id);
+            save(DIARY_DELETE_KEY, pendingDelete);
+          }
+          // 아직 못 올린 기록 올리기 (기존 로컬 일지도 처음에 함께 올라감)
+          const entries = load(DIARY_KEY);
+          let changed = false;
+          for (const e of entries) {
+            if (e.synced) continue;
+            await postSheet(payloadOf(e));
+            e.synced = true; changed = true;
+          }
+          if (changed) { save(DIARY_KEY, entries); renderDiary(); }
+          const left = load(DIARY_KEY).filter((e) => !e.synced).length;
+          setSyncStatus(left
+            ? '아직 시트에 못 올린 일지가 ' + left + '건 있어요. 인터넷이 되면 자동으로 올라가요.'
+            : '구글 시트로 공유 중이에요. 다른 폰에서도 같은 일지가 보여요.');
+        } catch (err) {
+          setSyncStatus('지금은 시트에 올리지 못했어요. 일지는 이 폰에 저장돼 있고, 인터넷이 되면 자동으로 다시 올려요.');
+        } finally {
+          diarySyncing = false;
+        }
+      }
+      window.addEventListener('tomato-sheet-loaded', (ev) => {
+        if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); }
+        else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여드려요.');
+      });
+      window.addEventListener('online', () => { if (sheetDiary) sheetDiary.reload(); });
+      const refreshBtn = $('diary-refresh-btn');
+      if (refreshBtn) refreshBtn.addEventListener('click', () => {
+        setSyncStatus('다른 폰 일지를 불러오는 중이에요...');
+        if (sheetDiary) sheetDiary.reload();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && sheetDiary) sheetDiary.reload();
+      });
       function dayLabel(ts) {
         const d = new Date(ts), now = new Date();
         const startOf = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
@@ -7769,16 +7897,30 @@
           }
           html += '<div class="diary-entry"><span class="e-time">' + fmtClock(e.ts) + '</span>' +
             '<div class="e-main"><span class="e-kind">' + esc(e.kind) + '</span>' +
-            (e.memo ? '<div class="e-memo">' + esc(e.memo) + '</div>' : '') + '</div>' +
+            (e.memo ? '<div class="e-memo">' + esc(e.memo) + '</div>' : '') +
+            (e.synced ? '' : '<div class="e-memo" style="color:#b45309;font-size:14px;">아직 시트에 올리는 중이에요</div>') + '</div>' +
             '<button type="button" class="diary-del" data-del="' + esc(e.id) + '">삭제</button></div>';
         });
         html += '</div>';
         listEl.innerHTML = html;
         listEl.querySelectorAll('[data-del]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (!confirm('이 일지 기록을 지울까요?')) return;
-            save(DIARY_KEY, load(DIARY_KEY).filter((e) => e.id !== btn.dataset.del));
+          btn.addEventListener('click', async () => {
+            if (!confirm('이 일지 기록을 지울까요? 다른 폰에서도 함께 지워져요.')) return;
+            const id = btn.dataset.del;
+            const entry = load(DIARY_KEY).find((e) => e.id === id);
+            save(DIARY_KEY, load(DIARY_KEY).filter((e) => e.id !== id));
             renderDiary();
+            if (entry && entry.synced && sheetDiary && sheetDiary.configured()) {
+              const pendingDelete = load(DIARY_DELETE_KEY);
+              if (!pendingDelete.includes(id)) pendingDelete.push(id);
+              save(DIARY_DELETE_KEY, pendingDelete);
+              await syncDiary();
+              if (load(DIARY_DELETE_KEY).includes(id)) {
+                setSyncStatus('이 폰에서는 지웠어요. 시트 삭제는 인터넷이 되면 자동으로 다시 해요.');
+              } else {
+                setSyncStatus('일지를 지웠어요. 다른 폰에서도 함께 지워져요.');
+              }
+            }
           });
         });
       }
@@ -7787,9 +7929,10 @@
         addDiaryEntry(selectedKind, memoEl.value.trim(), ts);
         memoEl.value = '';
         whenEl.value = localInputValue(new Date());
-        saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ')';
+        saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ') 다른 폰에서도 보여요.';
       });
       renderDiary();
+      if (sheetDiary) { syncDiary(); sheetDiary.reload(); }
 
       /* ----- 알람 소리 ----- */
       let audioCtx = null, beepTimer = null;
