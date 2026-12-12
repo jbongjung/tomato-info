@@ -1464,8 +1464,9 @@
       position: fixed; left: 0;
       bottom: calc(82px + env(safe-area-inset-bottom));
       width: 62px; height: 62px; z-index: 950;
-      pointer-events: none; opacity: 0;
-      transform: translateX(-90px);
+      pointer-events: none; opacity: 0; visibility: hidden;
+      /* 발자국(왼쪽 -44px)까지 포함해 화면 밖에 완전히 숨긴다 */
+      transform: translateX(-160px);
     }
     .toma-runner img {
       width: 100%; height: 100%; display: block; object-fit: cover;
@@ -1477,32 +1478,34 @@
     }
     .toma-runner .trail1 { left: -22px; }
     .toma-runner .trail2 { left: -44px; bottom: 8px; font-size: 15px; }
-    .toma-runner.run-right { animation: tomaRunRight .42s ease-in-out; }
-    .toma-runner.run-left { animation: tomaRunLeft .42s ease-in-out; }
+    .toma-runner.run-right { visibility: visible; animation: tomaRunRight .42s ease-in-out both; }
+    .toma-runner.run-left { visibility: visible; animation: tomaRunLeft .42s ease-in-out both; }
     .toma-runner.run-right img, .toma-runner.run-left img { animation: tomaBob .14s ease-in-out infinite alternate; }
-    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail .42s ease-out; }
+    .toma-runner.run-right .toma-trail, .toma-runner.run-left .toma-trail { animation: tomaTrail .42s ease-out both; }
     .toma-runner.run-left .trail1 { left: auto; right: -22px; }
     .toma-runner.run-left .trail2 { left: auto; right: -44px; }
     @keyframes tomaRunRight {
-      0% { opacity: 0; transform: translateX(-90px); }
+      0% { opacity: 0; visibility: visible; transform: translateX(-160px); }
       14% { opacity: 1; }
       82% { opacity: 1; }
-      100% { opacity: 0; transform: translateX(calc(100vw + 30px)); }
+      /* 발자국이 왼쪽으로 -44px까지 나가므로 그만큼 더 보내야
+         오른쪽 가장자리에 잔상(🍅 등)이 걸치지 않는다 */
+      100% { opacity: 0; visibility: hidden; transform: translateX(calc(100vw + 140px)); }
     }
     @keyframes tomaRunLeft {
-      0% { opacity: 0; transform: translateX(calc(100vw + 30px)); }
+      0% { opacity: 0; visibility: visible; transform: translateX(calc(100vw + 140px)); }
       14% { opacity: 1; }
       82% { opacity: 1; }
-      100% { opacity: 0; transform: translateX(-90px); }
+      100% { opacity: 0; visibility: hidden; transform: translateX(-160px); }
     }
     @keyframes tomaBob {
       from { transform: translateY(0) rotate(-3deg); }
       to { transform: translateY(-7px) rotate(3deg); }
     }
     @keyframes tomaTrail {
-      0% { opacity: 0; transform: translateY(0) scale(.6); }
+      0% { opacity: 0; visibility: visible; transform: translateY(0) scale(.6); }
       35% { opacity: .95; }
-      100% { opacity: 0; transform: translateY(-12px) scale(1.15); }
+      100% { opacity: 0; visibility: hidden; transform: translateY(-12px) scale(1.15); }
     }
     @media print {
       .tab-panel { display: block !important; animation: none !important; }
@@ -4310,7 +4313,15 @@
         tomaRunner.classList.remove('run-right', 'run-left');
         void tomaRunner.offsetWidth; // 연속으로 눌러도 애니메이션 재시작
         tomaRunner.classList.add(direction >= 0 ? 'run-right' : 'run-left');
-        runnerTimer = setTimeout(() => tomaRunner.classList.remove('run-right', 'run-left'), 460);
+        // 애니메이션이 끝나면 클래스를 떼어 visibility:hidden 기본 상태로
+        // 되돌린다. animationend가 안 오는 경우를 대비해 타이머도 둔다.
+        const hideRunner = () => tomaRunner.classList.remove('run-right', 'run-left');
+        tomaRunner.addEventListener('animationend', function onEnd(e) {
+          if (e.target !== tomaRunner) return;
+          tomaRunner.removeEventListener('animationend', onEnd);
+          hideRunner();
+        });
+        runnerTimer = setTimeout(hideRunner, 520);
       }
       function bounceNav(tab) {
         const link = navLinks.find((a) => a.dataset.tab === tab);
