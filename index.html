@@ -1072,6 +1072,35 @@
       .forecast-day .f-meta .f-badge{margin:0 5px 3px 0}
     }
 
+
+    /* 오늘 하우스 관리 시간대별 타임라인 */
+    .house-timeline-title{font-size:18px;font-weight:900;color:var(--text);margin:20px 0 4px}
+    .house-timeline-sub{font-size:14px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+    .house-timeline{position:relative;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+    .house-timeline::before{content:"";position:absolute;left:27px;top:14px;bottom:14px;width:4px;border-radius:999px;
+      background:linear-gradient(180deg,#93c5fd,#34d399 35%,#fbbf24 60%,#fb923c 82%,#6366f1)}
+    .ht-item{position:relative;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;
+      padding:13px 14px 13px 8px;border-radius:18px;background:linear-gradient(135deg,#fbfdfc,#f2f8f4);
+      border:1.5px solid #dcebe1;animation:chart-fade .45s ease both}
+    .ht-icon{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:27px;background:#fff;border:2.5px solid #b7ddc4;box-shadow:0 4px 12px rgba(27,67,50,.12)}
+    .ht-time{font-size:14.5px;font-weight:900;color:var(--primary);letter-spacing:.2px}
+    .ht-now-badge{display:none;margin-left:7px;padding:2px 9px;border-radius:999px;background:#dc2626;color:#fff;
+      font-size:12.5px;font-weight:900;vertical-align:1px}
+    .ht-head{font-size:17.5px;font-weight:900;color:var(--text);line-height:1.35;margin:2px 0 3px}
+    .ht-desc{font-size:15.5px;line-height:1.55;color:#3d4a42}
+    .ht-item.past{opacity:.45;filter:saturate(.55)}
+    .ht-item.now{border:2.5px solid var(--primary);background:linear-gradient(135deg,#e9f7ee,#fff8e6);
+      box-shadow:0 10px 24px rgba(27,67,50,.18)}
+    .ht-item.now .ht-icon{border-color:var(--primary);animation:toma-bob 2.6s ease-in-out infinite}
+    .ht-item.now .ht-now-badge{display:inline-block}
+    @media (max-width:680px){
+      .ht-item{grid-template-columns:50px 1fr;gap:10px;padding:12px 12px 12px 6px}
+      .ht-icon{width:47px;height:47px;font-size:24px}
+      .house-timeline::before{left:24px}
+      .ht-head{font-size:16.5px}.ht-desc{font-size:15px}
+    }
+
     /* Disease & Pest Photo Guide Section */
     .disease-controls {
       display: flex;
@@ -2277,6 +2306,11 @@
       <div class="weather-tip" id="weather-tip">
         <strong>하우스 관리 팁:</strong> 기상 데이터를 분석하고 있습니다...
       </div>
+
+
+      <div class="house-timeline-title">🕐 오늘 시간대별 하우스 관리</div>
+      <div class="house-timeline-sub" id="house-timeline-sub">토마가 오늘 날씨를 보고 시간대별 할 일을 정리하고 있어요.</div>
+      <ol class="house-timeline" id="house-timeline"></ol>
 
       <div class="forecast-title">📅 앞으로 일주일 날씨</div>
       <div class="forecast-updated" id="forecast-updated">최신 예보를 불러오는 중...</div>
@@ -5464,12 +5498,183 @@
       return best ? best.text : '🌱 앞으로 일주일은 큰 걱정 없이 지나갈 것 같아요.';
     }
 
+
+    // 오늘 시간대별 하우스 관리 타임라인 (hourly 예보 + 일출/일몰 기반)
+    function renderHouseTimeline(data, o) {
+      const list = document.getElementById('house-timeline');
+      const sub = document.getElementById('house-timeline-sub');
+      if (!list) return;
+      const hourly = data.hourly || {};
+      const daily = data.daily || {};
+      const today = daily.time && daily.time[0];
+      const rows = [];
+      (hourly.time || []).forEach((t, i) => {
+        if (!today || !t.startsWith(today)) return;
+        rows.push({
+          hour: Number(t.slice(11, 13)),
+          temp: hourly.temperature_2m ? hourly.temperature_2m[i] : null,
+          humid: hourly.relative_humidity_2m ? hourly.relative_humidity_2m[i] : null,
+          rainP: hourly.precipitation_probability ? hourly.precipitation_probability[i] : null,
+          code: hourly.weather_code ? hourly.weather_code[i] : null,
+          cloud: hourly.cloud_cover ? hourly.cloud_cover[i] : null,
+          rad: hourly.shortwave_radiation ? hourly.shortwave_radiation[i] : null,
+          wind: hourly.wind_speed_10m ? hourly.wind_speed_10m[i] : null
+        });
+      });
+      const parseHM = (v, fb) => {
+        if (!v || v.length < 16) return fb;
+        return Number(v.slice(11, 13)) + Number(v.slice(14, 16)) / 60;
+      };
+      const sunrise = parseHM(daily.sunrise && daily.sunrise[0], 7.5);
+      const sunset = parseHM(daily.sunset && daily.sunset[0], 17.3);
+      const fmt = (h) => {
+        h = Math.max(0, Math.min(23.99, h));
+        const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+        const period = hh < 12 ? '오전' : '오후';
+        const h12 = hh % 12 === 0 ? 12 : hh % 12;
+        return mm ? `${period} ${h12}시 ${mm}분` : `${period} ${h12}시`;
+      };
+      const range = (a, b) => rows.filter(r => r.hour >= Math.floor(a) && r.hour < Math.ceil(b));
+      const avg = (arr, k) => {
+        const v = arr.map(r => r[k]).filter(x => x != null && isFinite(x));
+        return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null;
+      };
+      const maxOf = (arr, k) => {
+        const v = arr.map(r => r[k]).filter(x => x != null && isFinite(x));
+        return v.length ? Math.max(...v) : null;
+      };
+      const minOf = (arr, k) => {
+        const v = arr.map(r => r[k]).filter(x => x != null && isFinite(x));
+        return v.length ? Math.min(...v) : null;
+      };
+
+      const { todayMin, todayMax, todayRain, todaySunHours } = o;
+      const sunH = Number(todaySunHours);
+      const rainy = Number(todayRain) >= 3 || (maxOf(rows, 'rainP') ?? 0) >= 70;
+      const cloudy = !rainy && (sunH < 4 || (avg(range(9, 16), 'cloud') ?? 0) >= 70);
+      const hot = todayMax >= 30;
+      const windy = (maxOf(rows, 'wind') ?? 0) >= 30;
+      const freezing = todayMin <= 0;
+      const chilly = !freezing && todayMin <= 5;
+      const midRad = maxOf(range(11, 15), 'rad');
+      const strongSun = midRad != null && midRad >= 550;
+      const morningHumid = avg(range(sunrise, sunrise + 3), 'humid');
+      const nightMin = minOf(rows.filter(r => r.hour >= Math.floor(sunset) || r.hour <= 5), 'temp');
+
+      const items = [];
+      // 새벽
+      items.push({
+        start: 4, end: sunrise, icon: '🌙',
+        time: `새벽 ~ ${fmt(sunrise)}`,
+        head: freezing ? '보온커튼 닫힌 채로, 난방 확인' : '보온커튼 닫힌 채로 두기',
+        desc: freezing
+          ? `밤사이 영하 ${Math.abs(todayMin)}도까지 떨어져요. 커튼은 열지 말고 난방기가 잘 도는지, 하우스 안에 찬바람 새는 곳은 없는지 살펴봐 주세요.`
+          : chilly
+            ? `최저 ${todayMin}도로 쌀쌀해요. 해 뜨기 전까지 커튼을 닫아 온기를 지켜 주세요.`
+            : '해 뜨기 전까지는 커튼을 닫아 두고, 잎에 물방울이 맺혔는지만 가볍게 살펴봐 주세요.'
+      });
+      // 아침 해 뜰 무렵
+      const openAt = sunrise + (freezing ? 1 : chilly ? 0.5 : 0.25);
+      items.push({
+        start: sunrise, end: openAt + 1.5, icon: '🌅',
+        time: `${fmt(sunrise)} 해 뜰 무렵`,
+        head: freezing ? '커튼은 천천히, 조금 늦게 열기' : '보온커튼 열고 환기 시작',
+        desc: (freezing
+          ? `밖이 영하라 해가 떠도 바로 다 열면 찬바람이 확 들어와요. ${fmt(openAt)}쯤부터 조금씩 나눠 열어 주세요. `
+          : `${fmt(openAt)}쯤 커튼을 열어 햇빛을 들여 주세요. `)
+          + (morningHumid != null && morningHumid >= 80
+            ? `아침 습도가 ${Math.round(morningHumid)}%로 높아요. 천창을 조금 열어 습한 공기를 빼 주면 곰팡이 예방에 좋아요.`
+            : '천창을 조금 열어 밤사이 습한 공기를 빼 주세요.')
+      });
+      // 오전 물·양액
+      const waterAt = rainy || cloudy ? 10 : 9;
+      items.push({
+        start: waterAt, end: 11.5, icon: '💧',
+        time: `${fmt(waterAt)} ~ 오전 11시 반`,
+        head: rainy || cloudy ? '물·양액은 늦게, 조금만' : '물·양액 공급 시작',
+        desc: rainy
+          ? '비 오는 날은 토마토가 물을 덜 먹어요. 양액 횟수를 줄이고, 진하게 주지 마세요. 배지가 축축하면 한 번 건너뛰어도 돼요.'
+          : cloudy
+            ? `햇빛이 적은 날(해 뜬 시간 ${todaySunHours}시간)이라 물 먹는 양이 줄어요. 평소보다 횟수를 줄여 과습을 피하세요.`
+            : '햇빛이 좋아지는 시간이에요. 양액을 나눠서 주고, 배지에서 물이 적당히 빠져나오는지 확인해 주세요.'
+      });
+      // 한낮
+      items.push({
+        start: 11.5, end: 15, icon: hot || strongSun ? '⛱️' : '🌤️',
+        time: '낮 11시 반 ~ 오후 3시',
+        head: hot || strongSun ? '환기 강화 + 차광 블라인드' : rainy ? '짧게 자주 환기해 습기 빼기' : '환기로 온도 조절',
+        desc: (hot
+          ? `최고 ${todayMax}도까지 올라 하우스가 뜨거워져요. 천창을 활짝 열어 바람이 통하게 하고, 차광 블라인드를 쳐서 잎이 타지 않게 해 주세요. `
+          : strongSun
+            ? `한낮 햇빛이 강해요(최대 약 ${Math.round(midRad)}W/m²). 온도가 너무 오르면 차광 블라인드를 부분적으로 쳐 주세요. `
+            : rainy
+              ? '비가 와도 낮에는 잠깐씩 환기해서 습기를 빼 주세요. 잎이 젖은 채로 밤을 맞으면 병이 와요. '
+              : '천창을 열어 하우스 온도가 너무 오르지 않게 조절해 주세요. 차광은 오늘은 필요 없어 보여요. ')
+          + (windy ? '바람이 세니 천창은 조금만 열고 비닐이 펄럭이지 않게 해 주세요.' : '')
+      });
+      // 오후 양액 마감
+      const lastWater = rainy || cloudy ? 15 : 16.5;
+      items.push({
+        start: 15, end: sunset - 1.5, icon: '🧪',
+        time: `오후 3시 ~ ${fmt(sunset - 1.5)}`,
+        head: `${fmt(lastWater)}까지 양액 마감`,
+        desc: rainy || cloudy
+          ? '해가 약한 날은 양액을 일찍 마감해야 밤에 배지가 과습해지지 않아요. 마감 뒤에는 물 주지 마세요.'
+          : '마지막 양액은 해 지기 2~3시간 전에 끝내 주세요. 그래야 밤사이 잎과 배지가 적당히 말라 병이 안 와요.'
+      });
+      // 저녁
+      const closeAt = sunset - (freezing || chilly ? 1.5 : 1);
+      items.push({
+        start: sunset - 1.5, end: sunset + 0.5, icon: '🌇',
+        time: `${fmt(closeAt)} ~ 해 질 무렵(${fmt(sunset)})`,
+        head: '환기 닫고 보온커튼 닫기',
+        desc: freezing || chilly
+          ? `밤에 ${freezing ? '영하' : todayMin + '도'}까지 떨어지니 해 지기 전에 일찍 닫아 온기를 가둬 주세요. 닫기 전에 습한 공기는 한 번 빼 주면 좋아요.`
+          : '해 지기 전에 천창을 닫고 보온커튼을 쳐서 낮의 온기를 지켜 주세요.'
+      });
+      // 밤
+      items.push({
+        start: sunset + 0.5, end: 24, icon: freezing ? '🔥' : '🌌',
+        time: `${fmt(sunset + 0.5)} ~ 밤`,
+        head: freezing ? '난방 켜고 온도 확인' : '커튼 닫고 습도만 확인',
+        desc: freezing
+          ? `밤 최저 ${nightMin != null ? Math.round(nightMin) : todayMin}도 예보예요. 난방이 끊기지 않게 연료와 작동을 확인하고, 자기 전에 한 번 더 살펴봐 주세요.`
+          : '보온커튼을 닫은 채로 두고, 하우스 안이 너무 습하지 않은지만 확인하면 돼요. 오늘도 수고하셨어요.'
+      });
+
+      // 지금 시간(KST) 강조
+      let nowH = new Date().getHours() + new Date().getMinutes() / 60;
+      try {
+        const parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+        const hh = Number(parts.find(p => p.type === 'hour').value) % 24;
+        const mm = Number(parts.find(p => p.type === 'minute').value);
+        nowH = hh + mm / 60;
+      } catch (e) { /* 기기 시간 사용 */ }
+
+      list.innerHTML = items.map((it, i) => {
+        const state = nowH >= it.end ? ' past' : (nowH >= it.start ? ' now' : '');
+        return `<li class="ht-item${state}" style="animation-delay:${(i * 0.06).toFixed(2)}s">
+          <div class="ht-icon" aria-hidden="true">${it.icon}</div>
+          <div>
+            <div class="ht-time">${it.time}<span class="ht-now-badge">지금</span></div>
+            <div class="ht-head">${it.head}</div>
+            <div class="ht-desc">${it.desc}</div>
+          </div>
+        </li>`;
+      }).join('');
+      if (sub) {
+        const dayKind = freezing ? '영하로 추운 날' : rainy ? '비 오는 날' : hot ? '더운 날' : cloudy ? '흐린 날' : windy ? '바람 강한 날' : '맑은 날';
+        sub.textContent = `🐱 토마가 오늘(${dayKind}) 날씨에 맞춰 정리했어요. 해 뜨는 ${fmt(sunrise)}, 해 지는 ${fmt(sunset)} 기준이에요.`;
+      }
+    }
+
     async function loadFarmWeather() {
       const url =
         'https://api.open-meteo.com/v1/forecast' +
         '?latitude=37.2725&longitude=128.2585' +
         '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,shortwave_radiation,cloud_cover' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max,wind_speed_10m_max' +
+        '&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,cloud_cover,shortwave_radiation,wind_speed_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max,wind_speed_10m_max' +
         '&timezone=Asia%2FSeoul&forecast_days=7';
 
       try {
@@ -5539,6 +5744,7 @@
         if (tomaTitle) tomaTitle.textContent = speech.title;
         if (tomaText) tomaText.textContent = speech.text;
         if (tomaNext) { tomaNext.textContent = tomaNextCaution(daily); tomaNext.hidden = false; }
+        renderHouseTimeline(data, { todayMin, todayMax, todayRain, todaySunHours });
 
         const bDate = document.getElementById('briefing-date');
         if (bDate) bDate.textContent = `오늘 ${daily.time[0]} 기준`;
@@ -5664,6 +5870,8 @@
         if (tomaTextE) tomaTextE.textContent = '인터넷이 잠깐 끊긴 것 같아요. 새로고침하면 토마가 다시 알려드릴게요.';
         const fUpdatedE = document.getElementById('forecast-updated');
         if (fUpdatedE) fUpdatedE.textContent = '예보를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        const htSubE = document.getElementById('house-timeline-sub');
+        if (htSubE) htSubE.textContent = '날씨를 못 불러와 시간대별 가이드를 만들지 못했어요. 새로고침해 주세요.';
       }
     }
 
