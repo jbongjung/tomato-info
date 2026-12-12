@@ -1403,6 +1403,13 @@
 
     .b-tag-weather { background: #dbeafe; color: #1e40af; }
     .b-tag-price { background: #fef3c7; color: #92400e; }
+
+    .briefing-grades { margin-top: 8px; display: grid; gap: 8px; }
+    .briefing-grade-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .briefing-grade-variety { font-size: 15px; font-weight: 800; min-width: 76px; }
+    .briefing-grade-chip { display: inline-flex; align-items: baseline; gap: 5px; background: #fff7e6; border: 1px solid #f3d9a4; border-radius: 999px; padding: 5px 11px; font-size: 15px; }
+    .briefing-grade-chip b { color: #92400e; }
+    .briefing-grade-chip .grade-none { color: #9ca3af; font-size: 13.5px; }
     .b-tag-bio { background: #fde8e8; color: #b91c1c; }
 
     /* Tomato Seed & Variety Guide */
@@ -3523,7 +3530,15 @@
                 : ' · <span class="price-diff-flat">전날과 같아요</span>';
           }
         } catch {}
-        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}`;
+        const gradeRows = [['찰토마토', selected.eastern], ['완숙토마토', selected.western]]
+          .filter(([, v]) => Number(v?.['5kg']?.avg) > 0)
+          .map(([label, v]) => {
+            const gm = gradeAvgMap(v);
+            const chips = ['특', '상', '보통', '4등'].map((g) =>
+              `<span class="briefing-grade-chip"><b>${g}</b>${gm[g] ? fmt(gm[g]) : '<span class="grade-none">거래 없음</span>'}</span>`).join('');
+            return `<div class="briefing-grade-row"><span class="briefing-grade-variety">${label} 등급별</span>${chips}</div>`;
+          }).join('');
+        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gradeRows ? `<div class="briefing-grades">${gradeRows}</div>` : ''}`;
         const countEl = bPrice.querySelector('[data-count]');
         if (countEl && typeof animateCount === 'function') animateCount(countEl, Number(countEl.dataset.count));
       }
