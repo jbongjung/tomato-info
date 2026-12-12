@@ -2479,16 +2479,31 @@
       background:#fff; color:var(--primary-dark); font-weight:700;
       box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);
     }
+    /* 세그먼트는 가로 전체 너비를 버튼끼리 균등하게 나눠 갖는다 */
+    .bio-tabs,.guide-toggle,.ledger-subtabs,
     .chart-tabs,.cat-tabs,.dilution-modes,.ledger-period-tabs,
-    .news-kind-row,.news-date-row{
+    .ledger-range-tabs,.news-kind-row,.news-date-row{
+      width:100%; box-sizing:border-box;
+    }
+    .bio-tabs,.ledger-subtabs{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .guide-toggle{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .bio-tabs button,.guide-toggle button,.ledger-subtabs button{
+      width:100%; min-width:0; padding-left:2px; padding-right:2px;
+    }
+    .chart-tabs,.cat-tabs,.dilution-modes,.ledger-period-tabs,
+    .ledger-range-tabs,.news-kind-row,.news-date-row{
       background:var(--track); border-radius:12px; padding:3px; gap:2px;
     }
-    .chart-tabs,.cat-tabs,.dilution-modes{display:inline-flex; flex-wrap:wrap;}
+    .chart-tabs,.cat-tabs,.dilution-modes,.ledger-range-tabs{
+      display:flex; flex-wrap:nowrap;
+    }
     .ledger-period-tabs,.news-kind-row,.news-date-row{display:grid;}
     .chart-tab,.cat-tab,.dilution-mode,.ledger-period-tab,
     .news-kind-btn,.news-date-btn,.ledger-range-tab{
-      min-height:44px; border:0 !important; border-radius:9px;
+      flex:1 1 0; width:100%; min-width:0;
+      min-height:44px; padding:8px 3px; border:0 !important; border-radius:9px;
       background:transparent; color:var(--muted); font-weight:600; box-shadow:none;
+      text-align:center; overflow-wrap:anywhere;
     }
     .chart-tab.active,.cat-tab.active,.dilution-mode.active,
     .ledger-period-tab.active,.news-kind-btn.active,.news-date-btn.active,
@@ -2496,8 +2511,13 @@
       background:#fff; color:var(--primary-dark); font-weight:700;
       box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);
     }
-    .ledger-range-tabs{display:flex; flex-wrap:wrap; gap:2px;
-      background:var(--track); border-radius:12px; padding:3px;}
+    @media (max-width:560px){
+      .bio-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .ledger-range-tab,.chart-tab{font-size:14px; padding:8px 1px;}
+      .cat-tab{font-size:14px; padding:8px 1px;}
+    }
+    /* 분류 세그먼트가 전체 너비를 쓰므로 검색창도 아래 줄 전체 너비로 */
+    .disease-controls .disease-search{flex:1 1 100%; max-width:none; box-sizing:border-box;}
     /* 버튼: 플랫, 일관된 모서리 */
     button{font-family:inherit;}
     .btn-primary,    .btn-secondary,.print-btn,.fav-btn,.news-reset-btn,.photo-refresh,
