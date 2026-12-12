@@ -3447,6 +3447,12 @@
           <label for="l-corp">청과 (법인)</label>
           <select id="l-corp"></select>
         </div>
+        <div class="form-field">
+          <label for="l-size">크기</label>
+          <select id="l-size">
+            <option value="">전체 크기</option>
+          </select>
+        </div>
         <div class="form-field span-2">
           <label for="l-memo">비고 (출하처 등)</label>
           <input type="text" id="l-memo" placeholder="예: 부산 반여도매시장" />
@@ -3746,6 +3752,7 @@
     const corpSelect = document.getElementById('corp-select');
     const ledgerMarketSelect = document.getElementById('l-market');
     const ledgerCorpSelect = document.getElementById('l-corp');
+    const ledgerSizeSelect = document.getElementById('l-size');
     const favBtn = document.getElementById('fav-btn');
 
     const fmt = (n) => (n ? n.toLocaleString('ko-KR') + '원' : '거래 없음');
@@ -3816,6 +3823,39 @@
       }
     }
 
+    /* 장부 크기 선택: 선택한 품종·규격으로 거래가 있는 크기명을 데이터에서 동적으로 채운다.
+       선택한 청과에 없어도 다른 청과 인용이 가능하도록 전체 시장에서 모은다. */
+    function populateLedgerSizes() {
+      if (!ledgerSizeSelect) return;
+      const prev = ledgerSizeSelect.value;
+      const vKey = document.getElementById('l-variety')?.value === '서양계' ? 'western' : 'eastern';
+      const wKey = document.getElementById('l-weight')?.value || '5kg';
+      const found = new Set();
+      Object.values(priceData?.markets || {}).forEach((market) =>
+        Object.values(market?.corps || {}).forEach((corp) =>
+          Object.entries(corp?.[vKey]?.[wKey]?.sizes || {}).forEach(([name, v]) => {
+            if (Number(v?.avg) > 0) found.add(name);
+          })));
+      const preferred = ['특대', '대', '중', '소'];
+      const names = [...found].sort((a, b) => {
+        const ai = preferred.indexOf(a), bi = preferred.indexOf(b);
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        return a.localeCompare(b, 'ko-KR', { numeric: true });
+      });
+      ledgerSizeSelect.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = '';
+      allOpt.textContent = '전체 크기';
+      ledgerSizeSelect.appendChild(allOpt);
+      names.forEach((name) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        ledgerSizeSelect.appendChild(opt);
+      });
+      ledgerSizeSelect.value = names.includes(prev) ? prev : '';
+    }
+
     function syncLedgerMemo() {
       const memoEl = document.getElementById('l-memo');
       const market = priceData?.markets?.[ledgerMarketSelect.value];
@@ -3843,18 +3883,23 @@
       }
       ledgerMarketSelect.value = marketSelect.value;
       populateLedgerCorps(ledgerMarketSelect.value, corpSelect.value);
+      populateLedgerSizes();
       syncLedgerMemo();
     }
 
     ledgerMarketSelect.addEventListener('change', () => {
       ledgerMarketTouched = true;
       populateLedgerCorps(ledgerMarketSelect.value, null);
+      populateLedgerSizes();
       syncLedgerMemo();
     });
     ledgerCorpSelect.addEventListener('change', () => {
       ledgerMarketTouched = true;
+      populateLedgerSizes();
       syncLedgerMemo();
     });
+    document.getElementById('l-variety')?.addEventListener('change', populateLedgerSizes);
+    document.getElementById('l-weight')?.addEventListener('change', populateLedgerSizes);
 
     const PRICE_HIST_KEY = 'tomato_price_history_v3';
     let currentPriceChartPeriod = 'daily';
@@ -5675,11 +5720,13 @@
       const bucket = selected[vKey]?.[wKey];
       const avgPrice = bucket?.avg;
       const grades = bucket?.grades || {};
+      const sizeName = ledgerSizeSelect?.value || '';
+      const sizeAvg = sizeName ? Number(bucket?.sizes?.[sizeName]?.avg) || 0 : 0;
       // 장부 등급 표기는 특/상/보통/4등으로 유지한다.
       // 실제 중은 보통으로, 하·5등·등외·기타·6등 이하는 거래 수로 가중평균해 4등으로 합친다.
       const GRADE_CANDIDATES = PRICE_GRADE_ALIASES;
 
-      if (!avgPrice && !Object.keys(grades).length) {
+      if (!sizeName && !avgPrice && !Object.keys(grades).length) {
         alert('선택한 품종/규격의 당일 거래 시세가 없습니다.');
         return;
       }
@@ -5703,9 +5750,49 @@
         });
         return best;
       };
+      // 크기 선택 시: 등급×크기 교차 데이터가 없어 모든 등급 행에 크기별 평균가를 채운다.
+      // 선택한 청과에 그 크기 거래가 없으면 인용 버튼일 때만 다른 청과(같은 시장 먼저, 다른 시장 다음)에서 찾는다.
+      const quotedSizePrice = () => {
+        const search = (mktCode, market) => {
+          let found = null;
+          Object.keys(market?.corps || {}).filter((c) => c !== '전체' && !(mktCode === mCode && c === cName))
+            .forEach((corp) => {
+              const avg = Number(market.corps[corp]?.[vKey]?.[wKey]?.sizes?.[sizeName]?.avg) || 0;
+              if (avg > 0 && !found) found = { marketName: market.name, corp, avg };
+            });
+          return found;
+        };
+        return search(mCode, priceData.markets[mCode])
+          || Object.entries(priceData.markets).filter(([code]) => code !== mCode)
+            .map(([code, market]) => search(code, market)).find(Boolean)
+          || null;
+      };
       const quotedSources = [];
       const notes = [];
-      document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
+      if (sizeName) {
+        let fillAvg = sizeAvg;
+        let fillLabel = `${sizeName} 크기 평균`;
+        if (!fillAvg && useQuote) {
+          const q = quotedSizePrice();
+          if (q) {
+            fillAvg = q.avg;
+            const qLabel = `${q.marketName} ${corpShortLabel(q.corp)}`;
+            quotedSources.push(qLabel);
+            fillLabel = `${qLabel} ${sizeName} 크기 시세 인용`;
+          }
+        }
+        if (!fillAvg) {
+          alert(useQuote
+            ? `인용할 수 있는 ${sizeName} 크기 시세가 없습니다. 크기를 전체 크기로 바꾸거나 다른 시장·청과를 골라 주세요.`
+            : `선택한 청과에 ${sizeName} 크기 거래가 없습니다. '다른 청과 시세 인용해 채우기'를 누르면 다른 청과 ${sizeName} 크기 시세를 인용해 채워요.`);
+          return;
+        }
+        document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
+          const grade = row.querySelector('.g-grade').value;
+          row.querySelector('.g-price').value = fillAvg;
+          notes.push(`${grade} ${fillAvg.toLocaleString()}원 (${fillLabel})`);
+        });
+      } else document.querySelectorAll('#grade-rows .grade-row').forEach((row) => {
         const grade = row.querySelector('.g-grade').value;
         const priceInput = row.querySelector('.g-price');
         const gradeAvg = gradeAvgFrom(grades, grade);
@@ -5735,12 +5822,14 @@
       const memoEl = document.getElementById('l-memo');
       syncLedgerMemo();
       if (quotedSources.length) {
-        const quoteMemo = `${quotedSources.join('·')} 등급 시세 인용`;
+        const quoteMemo = sizeName
+          ? `${quotedSources.join('·')} ${sizeName} 크기 시세 인용`
+          : `${quotedSources.join('·')} 등급 시세 인용`;
         if (!memoEl.value.includes(quoteMemo)) memoEl.value += ` · ${quoteMemo}`;
       }
       const noteEl = document.getElementById('fill-price-note');
       if (noteEl) {
-        noteEl.textContent = `현재 시세(${priceData.trade_date} 정산 · ${priceData.markets[mCode].name} ${cName} · ${varietyLabel} ${wKey})로 채웠어요: ` + notes.join(' · ');
+        noteEl.textContent = `현재 시세(${priceData.trade_date} 정산 · ${priceData.markets[mCode].name} ${cName} · ${varietyLabel} ${wKey}${sizeName ? ` · 크기 ${sizeName}` : ''})로 채웠어요: ` + notes.join(' · ');
       }
     }
 
@@ -6321,14 +6410,20 @@
 
       const variety = document.getElementById('l-variety').value;
       const weight = document.getElementById('l-weight').value;
-      const memo = document.getElementById('l-memo').value.trim();
+      const sizeName = document.getElementById('l-size')?.value || '';
+      const memoBase = document.getElementById('l-memo').value.trim();
+      // 크기는 비고에 표기해 기록 보기·검색·엑셀에서 보이게 한다(입력 칸 자체는 바꾸지 않아 재저장 시 중복 방지).
+      const sizeMemo = sizeName ? `크기 ${sizeName}` : '';
+      const memo = sizeMemo && !memoBase.includes(sizeMemo)
+        ? (memoBase ? `${memoBase} · ${sizeMemo}` : sizeMemo)
+        : memoBase;
       const totals = updateLedgerEntrySummary();
       const varietyLabel = variety === '동양계' ? '찰토마토' : '완숙토마토';
       const lines = rows.map((r) =>
         '· ' + r.grade + ' ' + r.boxes.toLocaleString() + '상자 × ' + r.price.toLocaleString() +
         '원 = ' + (r.boxes * r.price).toLocaleString() + '원');
       const confirmText =
-        date + ' ' + varietyLabel + ' ' + weight + ' 출하를 저장할까요?\n\n' +
+        date + ' ' + varietyLabel + ' ' + weight + (sizeName ? ' 크기 ' + sizeName : '') + ' 출하를 저장할까요?\n\n' +
         lines.join('\n') + '\n\n' +
         '총 ' + totals.boxes.toLocaleString() + '상자 · 매출 ' + totals.revenue.toLocaleString() + '원\n' +
         '경비 ' + totals.expense.toLocaleString() + '원 · 순수익 ' + totals.profit.toLocaleString() + '원' +
