@@ -9047,7 +9047,10 @@
       if (!native || !native.getVersionCode) return;
       let installed = 0;
       try { installed = Number(native.getVersionCode()) || 0; } catch (e) { return; }
-      fetch('./app-version.json?t=' + Date.now(), { cache: 'no-store' })
+      let popupShown = false;
+      function runCheck() {
+        if (popupShown || document.hidden) return;
+        fetch('./app-version.json?t=' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((info) => {
           if (!info || !(Number(info.versionCode) > installed)) return;
@@ -9101,11 +9104,22 @@
             try { localStorage.setItem(snoozeKey, String(Date.now() + 86400000)); } catch (e) {}
             box.remove();
           });
+          popupShown = true;
           card.append(title, body, note, link, guide, later);
           box.appendChild(card);
           document.body.appendChild(box);
+          later.addEventListener('click', () => { popupShown = false; });
         })
         .catch(() => {});
+      }
+      runCheck();
+      /* 앱을 껐다 켜지 않아도 새 버전을 알 수 있게, 켜져 있는 동안
+         30분마다 확인하고 화면으로 돌아올 때도 확인한다.
+         '나중에 할게요'를 누르면 하루 동안 다시 뜨지 않는다. */
+      setInterval(runCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) runCheck();
+      });
     })();
   </script>
 </body>
