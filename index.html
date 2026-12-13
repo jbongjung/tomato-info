@@ -3764,7 +3764,7 @@
           <input id="alarm-time" type="time" />
         </div>
         <label class="diary-check"><input type="checkbox" id="alarm-to-diary" checked /> 알람을 켤 때 일지에도 자동으로 적어 두기</label>
-        <label class="diary-check" id="alarm-clock-check-wrap" hidden><input type="checkbox" id="alarm-to-clock" /> 갤럭시 시계 알람에도 함께 등록하기 (취소는 시계 앱에서 해야 해요)</label>
+        <label class="diary-check" id="alarm-clock-check-wrap" hidden><input type="checkbox" id="alarm-to-clock" /><span>갤럭시 시계 알람에도 함께 등록하기 (취소는 시계 앱에서 해야 해요)<br /><small style="font-weight:500;color:var(--muted);">시계는 분 단위라 앱 알람도 같은 분 시작에 맞춰 함께 울려요.</small></span></label>
         <button type="button" class="diary-big-btn" id="alarm-start-btn">알람 켜기</button>
         <button type="button" class="diary-sub-btn" id="alarm-notify-btn">폰 알림 허용하기</button>
         <button type="button" class="diary-sub-btn" id="alarm-test-btn" hidden>🔔 알람 테스트 (10초 뒤 울려요)</button>
@@ -9273,6 +9273,11 @@
       }
       function startTimer(label, kind, endAt) {
         ensureAudio();
+        const clockCheck = $('alarm-to-clock');
+        const useClockAlarm = !!(nativeAlarm && nativeAlarm.createClockAlarm && clockCheck && clockCheck.checked);
+        // 갤럭시 시계는 분 단위(초=0)로만 등록되므로, 함께 등록할 때는
+        // 앱 알람도 다음 분 시작에 맞춰 두 알람이 동시에 울리게 한다.
+        if (useClockAlarm) endAt = Math.ceil(endAt / 60000) * 60000;
         const newId = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
         const timer = { id: newId, sharedId: newId, label: label, endAt: endAt,
                         shared: true, synced: false, origin: deviceId, adopted: false };
@@ -9280,8 +9285,7 @@
         timers.sort((a, b) => a.endAt - b.endAt);
         persistTimers(); renderTimers();
         if (nativeAlarm) { try { nativeAlarm.scheduleAlarm(timer.id, timer.label, timer.endAt); } catch (e) {} }
-        const clockCheck = $('alarm-to-clock');
-        if (nativeAlarm && nativeAlarm.createClockAlarm && clockCheck && clockCheck.checked) {
+        if (useClockAlarm) {
           try { nativeAlarm.createClockAlarm(timer.label, timer.endAt); } catch (e) {}
         }
         uploadSharedAlarm(timer).catch(() => {});
