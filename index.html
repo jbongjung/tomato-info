@@ -4433,16 +4433,27 @@
       const grade = currentPriceChartGrade;
       const size = currentPriceChartSize;
       const filterValOf = (d, key, value) => Number(seriesMap[d]?.[key]?.[value]) || 0;
-      const eValOf = (d) => (grade !== 'all' && size !== 'all')
-        ? Number(seriesMap[d]?.egs?.[grade]?.[size]) || 0
+      const allDates = Object.keys(seriesMap).sort();
+      // 등급×크기 교차 기록이 아직 수집되지 않은 기간에는 그래프가 통째로
+      // 비지 않도록 크기 단독 평균으로 폴백한다(화면에 안내 표기).
+      // 교차 기록이 하나라도 있으면 교차만 쓴다(두 기준을 섞지 않는다).
+      const crossSelected = grade !== 'all' && size !== 'all';
+      const eCrossAny = crossSelected && allDates.some((d) => Number(seriesMap[d]?.egs?.[grade]?.[size]) > 0);
+      const wCrossAny = crossSelected && allDates.some((d) => Number(seriesMap[d]?.wgs?.[grade]?.[size]) > 0);
+      const eSizeFallback = crossSelected && !eCrossAny
+        && allDates.some((d) => filterValOf(d, 'es', size) > 0);
+      const wSizeFallback = crossSelected && !wCrossAny
+        && allDates.some((d) => filterValOf(d, 'ws', size) > 0);
+      const eValOf = (d) => crossSelected
+        ? (eSizeFallback ? filterValOf(d, 'es', size)
+          : Number(seriesMap[d]?.egs?.[grade]?.[size]) || 0)
         : size !== 'all' ? filterValOf(d, 'es', size)
         : grade === 'all' ? Number(seriesMap[d]?.e5) || 0 : filterValOf(d, 'eg', grade);
-      const wValOf = (d) => (grade !== 'all' && size !== 'all')
-        ? Number(seriesMap[d]?.wgs?.[grade]?.[size]) || 0
+      const wValOf = (d) => crossSelected
+        ? (wSizeFallback ? filterValOf(d, 'ws', size)
+          : Number(seriesMap[d]?.wgs?.[grade]?.[size]) || 0)
         : size !== 'all' ? filterValOf(d, 'ws', size)
         : grade === 'all' ? Number(seriesMap[d]?.w5) || 0 : filterValOf(d, 'wg', grade);
-
-      const allDates = Object.keys(seriesMap).sort();
 
       if (period === 'daily') {
         const picked = allDates.slice(-7);
@@ -4453,6 +4464,8 @@
           w5: wValOf(d),
           eCnt: eValOf(d) > 0 ? 1 : 0,
           wCnt: wValOf(d) > 0 ? 1 : 0,
+          eFb: eSizeFallback && eValOf(d) > 0,
+          wFb: wSizeFallback && wValOf(d) > 0,
           days: 1
         }));
       }
@@ -4535,8 +4548,17 @@
               });
               return { sum, cnt };
             };
-            const eCross = aggCross(agg.e_grade_size);
-            const wCross = aggCross(agg.w_grade_size);
+            const aggSizeOnly = (map) => {
+              let sum = 0, cnt = 0;
+              Object.entries(map || {}).forEach(([name, z]) => {
+                if (normalizePriceSize(name, '5kg') !== size) return;
+                sum += Number(z?.sum) || 0;
+                cnt += Number(z?.cnt) || 0;
+              });
+              return { sum, cnt };
+            };
+            const eCross = eSizeFallback ? aggSizeOnly(agg.e_sizes) : aggCross(agg.e_grade_size);
+            const wCross = wSizeFallback ? aggSizeOnly(agg.w_sizes) : aggCross(agg.w_grade_size);
             buckets[bucketKey].eSum += eCross.sum;
             buckets[bucketKey].eCnt += eCross.cnt;
             buckets[bucketKey].wSum += wCross.sum;
@@ -4577,6 +4599,8 @@
           w5: b.wCnt ? Math.round(b.wSum / b.wCnt) : 0,
           eCnt: b.eCnt,
           wCnt: b.wCnt,
+          eFb: eSizeFallback && b.eCnt > 0,
+          wFb: wSizeFallback && b.wCnt > 0,
           days: b.days
         };
       });
@@ -4615,7 +4639,7 @@
       }
       // 등급 거래 없음은 품종별로 판단한다. 찰토마토만 없고 완숙토마토
       // 기록이 있는 법인을 "거래가 없어요"라고 하면 오해를 준다.
-      const gradeSelected = (currentPriceChartGrade !== 'all' || currentPriceChartSize !== 'all') && cName !== '전체' && points.length > 0;
+      const gradeSelected = (currentPriceChartGrade !== 'all' || currentPriceChartSize !== 'all') && points.length > 0;
       const eGradeMissing = gradeSelected && !points.some((pt) => pt.e5 > 0);
       const wGradeMissing = gradeSelected && !points.some((pt) => pt.w5 > 0);
       const gradeMissing = eGradeMissing || wGradeMissing;
@@ -4689,8 +4713,8 @@
       if (quoteBox) {
         const gLabel0 = [currentPriceChartGrade !== 'all' ? `${PRICE_GRADE_LABELS[currentPriceChartGrade] || currentPriceChartGrade} 등급` : '', currentPriceChartSize !== 'all' ? `${priceSizeLabel(currentPriceChartSize)} 크기` : ''].filter(Boolean).join(' · ') || '전체 평균';
         const missingText = missingVarietyLabel
-          ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 이 법인 기록으로 보여줍니다.`
-          : `이 법인에는 ${gLabel0} 거래가 없어요.`;
+          ? `${missingVarietyLabel} ${gLabel0} 거래가 없어요. ${presentVarietyLabel}는 ${cName === '전체' ? '이 시장' : '이 법인'} 기록으로 보여줍니다.`
+          : `${cName === '전체' ? '이 시장' : '이 법인'}에는 ${gLabel0} 거래가 없어요.`;
         // 인용 가능한 청과 목록. 같은 시장 먼저, 다른 시장 다음.
         // 고르면 그 청과 기록을 점선으로 인용한다(출처 표기 유지).
         const quoteListHtml = (summaryText) => {
@@ -4807,6 +4831,13 @@
         if (quotedPriceCorp) {
           titleEl.textContent += ` · ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}인용`;
           noteEl.textContent += ` 점선은 ${quotedLabel} ${missingVarietyLabel ? missingVarietyLabel + ' ' : ''}${gLabel} 시세를 인용해 보여줍니다.${quotedIsOtherMarket ? ' 선택한 시장의 기록이 아닙니다.' : ''}`;
+        }
+        const fbVarieties = [
+          ...(points.some((p) => p.eFb) ? ['찰토마토'] : []),
+          ...(points.some((p) => p.wFb) ? ['완숙토마토'] : [])
+        ];
+        if (fbVarieties.length && currentPriceChartGrade !== 'all' && currentPriceChartSize !== 'all') {
+          noteEl.textContent += ` ${fbVarieties.join('·')}는 ${gLabel} 교차 기록이 아직 수집되지 않아 ${priceSizeLabel(currentPriceChartSize)} 크기 전체 평균으로 보여줍니다. 수집이 끝나면 교차 기록으로 바뀝니다.`;
         }
       }
 
@@ -4936,7 +4967,16 @@
             if (avg > 0) { sum += avg * (c || 1); cnt += (c || 1); }
           });
         });
-        return cnt > 0 ? { avg: Math.round(sum / cnt), count: cnt } : null;
+        if (cnt > 0) return { avg: Math.round(sum / cnt), count: cnt };
+        // 교차 기록이 아직 없으면 크기 단독 평균으로 폴백(요약에 안내).
+        let sSum = 0, sCnt = 0;
+        Object.entries(entry.sizes || {}).forEach(([name, v]) => {
+          if (normalizePriceSize(name, weightKey) !== size) return;
+          const avg = Number(v?.avg) || 0;
+          const c = Number(v?.count) || 0;
+          if (avg > 0) { sSum += avg * (c || 1); sCnt += (c || 1); }
+        });
+        return sCnt > 0 ? { avg: Math.round(sSum / sCnt), count: sCnt, fallback: true } : null;
       }
       const bucket = grade !== 'all' ? entry.grades : entry.sizes;
       let sum = 0, cnt = 0;
@@ -5007,9 +5047,10 @@
         agg.sum += stats.avg * count;
         agg.count += count;
         agg.days += 1;
+        if (stats.fallback) agg.fallback = true;
       };
       const finishWeighted = (agg) => agg.count > 0
-        ? { avg: Math.round(agg.sum / agg.count), count: agg.count, days: agg.days }
+        ? { avg: Math.round(agg.sum / agg.count), count: agg.count, days: agg.days, fallback: !!agg.fallback }
         : null;
 
       const rows = [...marketMeta.entries()].map(([code, name]) => {
@@ -5055,6 +5096,9 @@
         + (size !== 'all' ? ` · ${priceSizeLabel(size)} 크기` : '');
       sumEl.textContent = traded.length
         ? `${periodLabel} 기준 ${condLabel} — ${traded[0].name}이(가) 가장 높아요.`
+          + (traded.some((r) => r.stats.fallback)
+            ? ' 등급×크기 교차 기록이 아직 없어 크기 전체 평균으로 비교합니다.'
+            : '')
         : `${periodLabel} 기준 ${condLabel} 거래가 있는 시장이 없어요.`;
 
       const rowHtml = (r, rank) => {

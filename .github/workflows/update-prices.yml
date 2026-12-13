@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: '17 */4 * * *'
   workflow_dispatch:
+  # 수집 코드를 고치면 스케줄을 기다리지 않고 바로 수집해 반영한다.
+  # 데이터 커밋(data/만 변경)은 이 경로에 걸리지 않아 재실행 루프가 없다.
+  push:
+    paths:
+      - 'fetch_prices.py'
+      - 'fetch_outbreaks.py'
+      - 'fetch_seeds.py'
+      - 'make_alerts.py'
 
 permissions:
   contents: write
@@ -34,6 +42,7 @@ jobs:
       - name: Fetch wholesale prices
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          GRADE_REFETCH_PER_RUN: '60'
         run: python fetch_prices.py
 
       - name: Fetch outbreak news & map data

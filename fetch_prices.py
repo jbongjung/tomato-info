@@ -24,6 +24,8 @@ MARKETS = {
 EASTERN_KEYWORDS = ["찰토마토", "토마토(일반)", "일반", "동양"]
 WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
 BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "180"))
+# 등급×크기 교차(grade_size)가 없는 과거 날짜는 GRADE_REFETCH_PER_RUN만큼
+# 회당 다시 수집해 채운다. 수집 코드 변경 시 워크플로우가 바로 실행된다.
 
 SESSION = requests.Session()
 
