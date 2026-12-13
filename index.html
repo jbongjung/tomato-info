@@ -3763,7 +3763,7 @@
           <input id="alarm-time" type="time" />
         </div>
         <label class="diary-check"><input type="checkbox" id="alarm-to-diary" checked /> 알람을 켤 때 일지에도 자동으로 적어 두기</label>
-        <label class="diary-check" id="alarm-clock-check-wrap" hidden><input type="checkbox" id="alarm-to-clock" /> 갤럭시 시계 알람에도 함께 등록하기 (취소는 시계 앱에서 해야 해요)</label>
+        <label class="diary-check" id="alarm-clock-check-wrap" hidden><input type="checkbox" id="alarm-to-clock" /> 갤럭시 시계 알람에도 함께 등록하기 (안 되면 시계 앱이 열려요 · 취소는 시계 앱에서 해야 해요)</label>
         <button type="button" class="diary-big-btn" id="alarm-start-btn">알람 켜기</button>
         <button type="button" class="diary-sub-btn" id="alarm-notify-btn">폰 알림 허용하기</button>
         <button type="button" class="diary-sub-btn" id="alarm-test-btn" hidden>🔔 알람 테스트 (10초 뒤 울려요)</button>
@@ -9775,7 +9775,9 @@
           const guide = document.createElement('div');
           guide.style.cssText = 'font-size:15px;line-height:1.55;color:#6b4a35;margin-bottom:14px;';
           guide.textContent = '버튼을 눌러도 내려받기가 시작되지 않으면, 크롬이나 삼성 인터넷에서 ' +
-            'jbongjung.github.io/tomato-info 를 열고 맨 위 “안드로이드 앱 다운로드” 버튼을 눌러 주세요.';
+            'jbongjung.github.io/tomato-info 를 열고 맨 위 “안드로이드 앱 다운로드” 버튼을 눌러 주세요. ' +
+            '설치할 때 “유해할 수 있음” 경고가 뜨면, 우리 앱 페이지에서 받은 파일이 맞을 때만 ' +
+            '“세부정보(자세히)”를 눌러 “그래도 설치(무시하고 설치)”를 선택해 주세요.';
           const later = document.createElement('button');
           later.type = 'button';
           later.textContent = '나중에 할게요';

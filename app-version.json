@@ -1,1 +1,1 @@
-{"apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk", "notes": "날씨 타임라인 하우스 할 일(커튼·환기·물·양액·보온)을 시간 맞춰 알려드리고, 바이러스 확진 소식은 전국으로, 예방·차단 신규 소식도 새로 온 것만 알려드려요. 일지 탭에서 받을 소식을 고를 수 있어요.", "versionCode": 5, "versionName": "1.4"}
+{"apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk", "notes": "알람 권한을 줄인 버전이에요. 작업 알람·하루 일정·공유 알람·소식 푸시·날씨 타임라인 알림은 그대로예요. 설치할 때 “유해할 수 있음” 경고가 뜨면 우리 앱 페이지에서 받은 파일일 때만 “세부정보(자세히)” → “그래도 설치(무시하고 설치)”를 눌러 주세요.", "versionCode": 6, "versionName": "1.5"}
