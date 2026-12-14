@@ -11,9 +11,12 @@
  * - 아이콘·사진·지도 라이브러리 등 정적 파일: 캐시 우선 + 뒤에서 갱신.
  *
  * 캐시 버전을 올리면 옛 캐시는 활성화 때 지워진다.
- * (페이지와 데이터는 네트워크 우선이라 버전을 안 올려도 최신이 보인다.)
+ * 페이지·데이터 요청은 HTTP 캐시까지 우회(no-store)해서,
+ * 배포 직후에도 옛 화면(예: 숨긴 카드)이 남지 않게 한다.
+ * 새 서비스 워커가 활성화되면 열려 있는 화면을 한 번 새로고침해
+ * 옛 HTML을 보고 있던 폰도 바로 새 화면으로 바꾼다.
  */
-const CACHE_VERSION = 'v103';
+const CACHE_VERSION = 'v104';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
@@ -34,7 +37,10 @@ const SHELL_FILES = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_FILES))
+      // HTTP 캐시에 남은 옛 index.html을 새 캐시에 복사하지 않게 우회한다.
+      .then((cache) => cache.addAll(
+        SHELL_FILES.map((url) => new Request(url, { cache: 'no-store' }))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -47,6 +53,12 @@ self.addEventListener('activate', (event) => {
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then((clients) => Promise.all(clients.map((client) => {
+        // 옛 HTML을 보고 있던 화면을 새 화면으로 한 번 갈아탄다.
+        // (새 버전이 설치될 때만 실행되므로 새로고침이 반복되지 않는다.)
+        try { return client.navigate(client.url); } catch (err) { return null; }
+      })))
   );
 });
 
@@ -62,7 +74,9 @@ async function networkFirst(request, cacheName, useCleanKey) {
   const cache = await caches.open(cacheName);
   const key = useCleanKey ? cacheKeyFor(new URL(request.url)) : request;
   try {
-    const response = await fetch(request);
+    // GitHub Pages의 HTTP 캐시(최대 10분)에 옛 페이지가 남아 있어도
+    // 네트워크에서 새로 받아 배포가 바로 반영되게 한다.
+    const response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) {
       cache.put(key, response.clone());
     }

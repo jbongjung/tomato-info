@@ -2804,9 +2804,9 @@
       backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease}
     .changelog-btn:active{transform:scale(.95)}
-    .changelog-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;
+    .changelog-overlay{position:fixed;inset:0;z-index:9998;display:none!important;align-items:flex-end;
       justify-content:center;background:rgba(40,20,10,.45);padding:0}
-    .changelog-overlay.open{display:flex}
+    .changelog-overlay.open{display:flex!important}
     .changelog-card{background:#fffdf7;border:1.5px solid #e9c8ae;border-radius:22px 22px 0 0;
       padding:20px 20px 16px;width:100%;max-width:640px;max-height:88vh;max-height:88dvh;
       overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;
@@ -2906,7 +2906,7 @@
 
     <!-- 새로워진 점: 평소엔 숨겨두고 헤더 ✨ 버튼을 누를 때만 시트로 보여준다.
          업데이트 직후 첫 소개 팝업(showWhatsNew)은 그대로 유지된다. -->
-    <div class="changelog-overlay" id="changelog-overlay" onclick="if(event.target===this)closeChangelog()">
+    <div class="changelog-overlay" id="changelog-overlay" style="display:none" hidden onclick="if(event.target===this)closeChangelog()">
     <section class="changelog-card" id="changelog-card" role="dialog" aria-modal="true" aria-label="새로워진 점">
       <div class="changelog-head">
         <h2>✨ 새로워진 점</h2>
@@ -8816,10 +8816,26 @@
     /* ===== 서비스 워커 등록 + 안드로이드 앱 다운로드 버튼 ===== */
     (function initPwa() {
       if ('serviceWorker' in navigator) {
+        // 새 서비스 워커가 자리를 잡으면 화면을 한 번 새로고침해
+        // 옛 HTML(숨긴 카드 등)이 남아 있지 않게 한다. 반복 방지 가드 포함.
+        let hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController) { hadController = true; return; }
+          try {
+            const last = Number(sessionStorage.getItem('tomato_sw_reload_at') || 0);
+            if (Date.now() - last < 15000) return;
+            sessionStorage.setItem('tomato_sw_reload_at', String(Date.now()));
+          } catch (e) { /* 저장 못 해도 한 번은 새로고침한다 */ }
+          window.location.reload();
+        });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {
-            /* 등록에 실패해도 페이지는 그대로 동작한다 */
-          });
+          // updateViaCache:'none'이라 sw.js를 HTTP 캐시에서 읽지 않고,
+          // update()로 새 배포가 있는지 앱 열 때마다 바로 확인한다.
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then((reg) => reg.update())
+            .catch(() => {
+              /* 등록에 실패해도 페이지는 그대로 동작한다 */
+            });
         });
       }
 
@@ -10342,6 +10358,8 @@
       var ov = document.getElementById('changelog-overlay');
       if (!ov) return;
       lastFocus = document.activeElement;
+      ov.hidden = false;
+      ov.style.display = 'flex';
       ov.classList.add('open');
       document.body.style.overflow = 'hidden';
       var closeBtn = ov.querySelector('.changelog-close');
@@ -10351,6 +10369,8 @@
       var ov = document.getElementById('changelog-overlay');
       if (!ov) return;
       ov.classList.remove('open');
+      ov.style.display = 'none';
+      ov.hidden = true;
       document.body.style.overflow = '';
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
