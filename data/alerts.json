@@ -1,7 +1,27 @@
 {
-  "updated_at": "2026-12-14 15:41 KST",
+  "updated_at": "2026-12-15 00:55 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력 - 전민일보",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVGVHY3pJY2wyY2ZFSXN1TXF1ek5ZeG1FRFBSZy1JWkFSN0F5ZEZjOWpoWlNSLThiZk1kYVhZOGs3TTFDWlFCc3pVX0Z5QWtnTTlIM1ZYX2ZJS0NrTVlZX2FKM2lHbVRaX21jZQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "전민일보"
+    },
+    {
+      "title": "정읍시, 토마토 바이러스 확산 차단…현장 예찰 강화 - 뉴스1",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5VWmRxS3BBamdQWjh1czVKbnZuQk9BRjQzdHpxR2hwTGZUSl9SRUo0anBjU1RxdnNJYzVlUWxJM29WVFItTnY2dEpJVkZQSE1QdS1KcA?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "뉴스1"
+    },
     {
       "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
       "date": "2026-12-14",
@@ -9,6 +29,26 @@
       "kind": "none",
       "regions": [],
       "source": "농축유통신문"
+    },
+    {
+      "title": "정읍, 토마토갈색주름과실바이러스 확산 차단 총력 - 서울일보",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5rbThqa0ROZ05jb0ZkYmhDZXJqd3NTRS1LWk85cXNLa1JsQmN0N3ZDTTlodUZaZjhPM0V5MWJXb21nbXNhNzlURHdqLW5NTjJXQV91bkpkdEI0a3BnMXFzZ19wV3M2REZBc2ZPY9IBb0FVX3lxTE1OMnBGdWRvVmxiWW5Lano5a0JIRGtZYUJpQjdBam1JN2xCV3BpYW5QZUdGeGR1VnpxUGtOM3NNTVRESW5mZ1Q2eE55STM0S1VLel9TSzczWGNucEQybmgwQ1lWZ0hYZEdNdFZLX3pVdw?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "서울일보"
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 노컷뉴스",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yTHlzY2tjNHZDQ0NobGU4bXRGM0cxb2FqaXQ1aGpDdHB5bkRsQ3hLYTZDV3ZIRklUQkdvaWdLejM3OURFbmtvb2NVOE8zQl8wNHc?oc=5",
+      "kind": "watch",
+      "regions": [
+        "함안"
+      ],
+      "source": "노컷뉴스"
     },
     {
       "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력…농가 예찰·방역 강화 - 이로운넷",
@@ -21,32 +61,24 @@
       "source": "이로운넷"
     },
     {
-      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력…현장 예찰 강화 - 전북투데이",
+      "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
       "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE05OE1MU0JQYjJ1VmdjYVl3ZTJJaFRwV09obnVGM25ubW1hVlRpVWUzWnJzRmJSLVBlYjdhOHc4WmVLamo5WDd5SExOOFdFY3RaMExyMGdwRlFWYjhWQXl0UHBUSXRMUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
       "kind": "watch",
       "regions": [
         "정읍"
       ],
-      "source": "전북투데이"
+      "source": "더펜뉴스"
     },
     {
-      "title": "경기도, 고위험 토마토 바이러스 농가 유입 차단에 총력 대응 - 한국영농신문",
+      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 위해 현장 예찰 강화 - 웹이코노미",
       "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1jZVYzU0ZraDFTSFpwOG9PeUZWTzJ5Q2NOOTlDcmxQNFduZkJtY240T2V4VlRGS0J4SHlCeVhFd014ZVJFTElDbzRFZU5iMkVkSFRYa01XcU5pd2h0MlZ0MW9yQ1J1MjBBclNKNzJB?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "한국영농신문"
-    },
-    {
-      "title": "함안군, 토마토갈색주름과실바이러스 차단 예방 나서 - 경남매일일보",
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE14ZjUyUFhqZldOblNxbzZTTld0bHBVUjRaOGp3UWU4UE9wZ3JoUGFJQWttZVhJTTRsS0NsNFRSa3VWYWNMNG10QWVQeWxoazBqZHNRbndWMTlrYlhpbFhUd2lVdEN0UUXSAWtBVV95cUxPSWt0U1ZmeERUazR3aG51VGQzOWlxZEluckJDTFdQRHU5SG9oUW1kbXE1aXRJSlM5Y25CelFDMXFOTlNTRlpKSXVaY0E4czRmbWpZaHd6WENBajd5TW8tOXg5c1JOc0V6RXNVcw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5mb1lkQ09WSDc5ZWlXMUtaLWV0bGNvNC0tYXhWcTZoQktZaTB1aVRPMlBFenY0Tkt4dmp3a0FFVUpCeEpRb0xLMFltYXQ4ZlAydXFEd01GZkNYQzFtRGJxX0c0c0V4UFNYOHo3MWtfemFpZw?oc=5",
       "kind": "watch",
       "regions": [
-        "함안"
+        "정읍"
       ],
-      "source": "경남매일일보"
+      "source": "웹이코노미"
     },
     {
       "title": "토마토바이러스, 현장과 더 소통해야 한다 - 한국농정신문",
@@ -131,24 +163,6 @@
       "source": "시사코리아저널"
     },
     {
-      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 타임뉴스",
-      "date": "2026-12-11",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54Q0pEbEpVcmxoZkU1NVNRX25kWTZLbmpRVjNOWHVmVFlYTnBXcjNOTEJMUFA4UGJnUUY4Y3pRanppMmx1eGowY1VjZ2w4QXVaZWtMWg?oc=5",
-      "kind": "watch",
-      "regions": [
-        "함안"
-      ],
-      "source": "타임뉴스"
-    },
-    {
-      "title": "토마토 갈색 주름과실바이러스 확산 시설재배농가 비상 - 고성신문",
-      "date": "2026-12-11",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBnQXdhcS1XSGRlbXhDb3ZRejRnMmlFU2FrbF9KWTMtRkN2QUdSX19GeW11WXZNeVNEMFVfQTJhRkRyUlRpQ0R0dzZHa3lPbzl1aWc3TXh4aF9PZ21Ja3hoZ28wRUp2SWJreE1CWjhXR1A5aGh3dndVVzBhRG4?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "고성신문"
-    },
-    {
       "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",
       "date": "2026-12-10",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9palF2bUFXSk5KTEN5NGhDMFZVSEZlc1BHQTNyTkV2d1pCOVNkZjRYUmU5THptdkk4Z050UE9BZC11ZnNoZzV3SURzNl9tX2hOemxDNGZSSVpZbzhDOElqRW00S1dwLWw4SjlHVA?oc=5",
@@ -156,6 +170,14 @@
       "regions": [
         "예천"
       ],
+      "source": "한국농어민신문"
+    },
+    {
+      "title": "토마토바이러스 피해 농민 “방역체계 개선·손실보상 현실화하라” - 한국농어민신문",
+      "date": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UR1doel9Hcm1aVW9DNUp1VTZBa19hRjdYQl9hTmlHT2lialc3VktTS182dG1CbzhwbEJUT1UwRy16ZGdXMEllNnJ1dFFpWWh1WWR0b2xWVGtyMzNKTWRTMkg3MW9ybVN1MVg0eg?oc=5",
+      "kind": "none",
+      "regions": [],
       "source": "한국농어민신문"
     },
     {
@@ -167,31 +189,15 @@
         "서천"
       ],
       "source": "국제뉴스"
-    },
-    {
-      "title": "토마토 바이러스, 치료제도 원인도 ‘깜깜’ - 전북중앙",
-      "date": "2026-12-10",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFByVV93VjRrT1h4d1RtMUs0b2JFSXFqck4wUWlWaXlDXzRKcEx4S1pRaTg4bDd5T0xzaTlseFhNVExVZ1ZuZlZid3IteHNveTBQU05qdm50WDU4WlZZRXNQMVotaDB1SnfSAWtBVV95cUxPcVFOTUJzU25mSkpIY3RRb0hERlNaNHdUbE1JcFJJQXNQeVN5ZUpPQ2xWa2dxNkgwci1waUZSMEZOTFYxN09YYTdFOG9US0EzWVh3NDVMUHNvdTUwYTZpUmNuMUNXd0h1bFhHNA?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전북중앙"
-    },
-    {
-      "title": "토마토바이러스 피해 농민 “방역체계 개선·손실보상 현실화하라” - 한국농어민신문",
-      "date": "2026-12-10",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UR1doel9Hcm1aVW9DNUp1VTZBa19hRjdYQl9hTmlHT2lialc3VktTS182dG1CbzhwbEJUT1UwRy16ZGdXMEllNnJ1dFFpWWh1WWR0b2xWVGtyMzNKTWRTMkg3MW9ybVN1MVg0eg?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농어민신문"
     }
   ],
   "price": {
-    "trade_date": "2026-12-11",
+    "trade_date": "2026-12-14",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 7006,
-    "prev_date": "2026-12-10",
-    "prev_avg": 8714,
-    "pct": -19.6
+    "avg": 7567,
+    "prev_date": "2026-12-12",
+    "prev_avg": 10919,
+    "pct": -30.7
   }
 }
