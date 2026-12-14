@@ -2836,7 +2836,7 @@
       <div class="hero-chips">
         <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
         <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
-        <a class="hero-app-btn" id="android-app-download-btn" href="./tomato-app.apk" download hidden>📱 안드로이드 앱 다운로드</a>
+        <a class="hero-app-btn" id="android-app-download-btn" href="./tomato-app.apk?v=9" download hidden>📱 안드로이드 앱 다운로드</a>
       </div>
       <p class="hero-app-note" id="android-app-download-note" hidden>
         안드로이드 앱으로 받으면 작업 알람이 <strong>화면이 꺼져 있어도</strong> 소리·진동으로 울려요.
@@ -10040,11 +10040,17 @@
       const native = window.TomatoNative;
       if (!native || !native.getVersionCode) return;
       let installed = 0;
-      try { installed = Number(native.getVersionCode()) || 0; } catch (e) { return; }
+      function refreshInstalled() {
+        try { installed = Number(native.getVersionCode()) || 0; } catch (e) {}
+        return installed;
+      }
+      if (!refreshInstalled()) return;
       let popupShown = false;
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        9: ['📱 위젯이 대시보드로 바뀌었어요 — 크기를 조절하면 내용도 달라져요.',
+            '🌱 위젯에서 지금 할 일을 바로 봐요.'],
         8: ['🔊 오늘 브리핑 읽어주기 — 날씨·시세를 소리로 들어요.',
             '💬 시세 카톡 공유 — 오늘 시세를 가족방에 바로 보내요.',
             '📱 홈 화면 위젯 — 바탕화면에서 영월 기온과 시세를 바로 봐요.',
@@ -10063,6 +10069,7 @@
           if (Number(localStorage.getItem('tomato_whats_new_seen') || 0) >= installed) return;
         } catch (e) { return; }
         popupShown = true;
+        try { localStorage.setItem('tomato_whats_new_seen', String(installed)); } catch (e) {}
         const box = document.createElement('div');
         box.setAttribute('role', 'alertdialog');
         box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;' +
@@ -10099,6 +10106,7 @@
       }
       function runCheck() {
         if (popupShown || document.hidden) return;
+        refreshInstalled();
         fetch('./app-version.json?t=' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .then((info) => {
@@ -10143,7 +10151,9 @@
           note.style.cssText = 'font-size:15px;line-height:1.5;color:#6b4a35;margin-bottom:18px;';
           note.textContent = '날씨·시세 같은 웹 내용은 업데이트 없이 자동으로 최신이에요. ' +
             '이 팝업은 앱 자체가 새로 나왔을 때만 떠요.';
-          const apkUrl = info.apkUrl || 'https://jbongjung.github.io/tomato-info/tomato-app.apk';
+          let apkUrl = info.apkUrl || 'https://jbongjung.github.io/tomato-info/tomato-app.apk';
+          /* 같은 주소면 브라우저가 옛 APK를 캐시로 다시 줄 수 있어 버전으로 구분한다. */
+          if (apkUrl.indexOf('?') < 0) apkUrl += '?v=' + info.versionCode;
           const link = document.createElement('a');
           link.href = apkUrl;
           link.textContent = '새 앱 내려받기';
@@ -10153,6 +10163,10 @@
             /* 앱 안(WebView)에서는 APK 링크가 막혀서, 새 앱은 브리지로
                외부 브라우저를 열어 받는다. 브리지가 없는 옛 앱에서는
                아래 안내대로 인터넷 앱에서 직접 받아야 한다. */
+            /* 받으러 나갔다 돌아왔을 때 같은 팝업이 바로 또 뜨지 않게 하루 쉰다.
+               설치가 끝나면 설치 버전이 최신이라 팝업 자체가 안 뜬다. */
+            try { localStorage.setItem(snoozeKey, String(Date.now() + 86400000)); } catch (e) {}
+            box.remove(); popupShown = false;
             if (native.openExternalUrl) {
               ev.preventDefault();
               try { native.openExternalUrl(apkUrl); } catch (e) {}
