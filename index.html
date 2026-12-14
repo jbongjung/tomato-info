@@ -2795,8 +2795,31 @@
     .lastyear-card{margin-top:14px;background:#fff;border:1px solid #e9c8ae;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.65}
     .lastyear-card strong{color:var(--primary)}
 
-    /* ===== 새로워진 점 (버전별 변경 내역) ===== */
-    .changelog-card{margin-top:14px;background:#fffdf7;border:1.5px solid #e9c8ae;border-radius:16px;padding:18px 18px 14px}
+    /* ===== 새로워진 점 (버전별 변경 내역): 평소엔 헤더 ✨ 버튼 뒤에 숨겨둔다 ===== */
+    .hero-top-right{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+    .changelog-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+      min-width:48px;min-height:48px;padding:6px 12px;border-radius:999px;cursor:pointer;
+      font-size:17px;font-weight:800;font-family:inherit;color:#ffffff;
+      background:rgba(66,24,16,.42);border:1px solid rgba(255,255,255,.38);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease}
+    .changelog-btn:active{transform:scale(.95)}
+    .changelog-overlay{position:fixed;inset:0;z-index:9998;display:none;align-items:flex-end;
+      justify-content:center;background:rgba(40,20,10,.45);padding:0}
+    .changelog-overlay.open{display:flex}
+    .changelog-card{background:#fffdf7;border:1.5px solid #e9c8ae;border-radius:22px 22px 0 0;
+      padding:20px 20px 16px;width:100%;max-width:640px;max-height:88vh;max-height:88dvh;
+      overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;
+      box-shadow:0 -12px 44px rgba(40,20,10,.35)}
+    @media (min-width:681px){.changelog-overlay{align-items:center;padding:20px}
+      .changelog-card{border-radius:22px}}
+    .changelog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .changelog-close{flex:0 0 auto;min-width:52px;min-height:52px;border:0;border-radius:14px;
+      background:#f3e7d3;color:#3a2418;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit}
+    .changelog-close:active{transform:scale(.96)}
+    .changelog-done{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;
+      background:#bf2b20;color:#fff;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
+    @media print{.changelog-btn,.changelog-overlay{display:none !important}}
     .changelog-card h2{margin:0 0 4px;font-size:22px;color:var(--primary-dark)}
     .changelog-sub{margin:0 0 12px;font-size:16px;line-height:1.55;color:#5b4030}
     .changelog-ver{margin:14px 0 6px;font-size:19px;font-weight:800;color:#2e7d32}
@@ -2820,7 +2843,10 @@
     <header class="hero">
       <div class="hero-top">
         <span class="hero-date" id="hero-date">오늘</span>
-        <span class="hero-place">📍 강원 영월 무릉도원면</span>
+        <span class="hero-top-right">
+          <span class="hero-place">📍 강원 영월 무릉도원면</span>
+          <button type="button" class="changelog-btn" onclick="openChangelog()" aria-label="새로워진 점 보기" title="새로워진 점">✨</button>
+        </span>
       </div>
       <div class="hero-main">
         <div class="hero-text">
@@ -2878,9 +2904,14 @@
 
 
 
-    <!-- 새로워진 점: 버전별 변경 내역 -->
-    <section class="changelog-card" id="changelog-card" aria-label="새로워진 점">
-      <h2>✨ 새로워진 점</h2>
+    <!-- 새로워진 점: 평소엔 숨겨두고 헤더 ✨ 버튼을 누를 때만 시트로 보여준다.
+         업데이트 직후 첫 소개 팝업(showWhatsNew)은 그대로 유지된다. -->
+    <div class="changelog-overlay" id="changelog-overlay" onclick="if(event.target===this)closeChangelog()">
+    <section class="changelog-card" id="changelog-card" role="dialog" aria-modal="true" aria-label="새로워진 점">
+      <div class="changelog-head">
+        <h2>✨ 새로워진 점</h2>
+        <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
+      </div>
       <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
       <div class="changelog-ver">앱 1.8 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
@@ -2938,7 +2969,9 @@
           <li>🗺️ 바이러스 확산 지도와 소식 검색·날짜·지역 필터가 있어요.</li>
         </ul>
       </details>
+      <button type="button" class="changelog-done" onclick="closeChangelog()">확인했어요</button>
     </section>
+    </div>
 
     <!-- Family Photo Album (Google Drive, people-first polaroids) -->
     <section class="photo-showcase" id="family-photo-section" aria-label="우리 가족 추억 사진첩">
@@ -10295,6 +10328,31 @@
       :'이 폰에서는 사진 글자 읽기가 안 돼요. 사진을 보면서 금액만 직접 적어 주세요.';
   };
 })();
+</script>
+<script>
+  /* 새로워진 점 시트: 헤더 ✨ 버튼으로 열고, 바깥·✕·확인·Esc로 닫는다. */
+  (function () {
+    var lastFocus = null;
+    window.openChangelog = function () {
+      var ov = document.getElementById('changelog-overlay');
+      if (!ov) return;
+      lastFocus = document.activeElement;
+      ov.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var closeBtn = ov.querySelector('.changelog-close');
+      if (closeBtn) closeBtn.focus();
+    };
+    window.closeChangelog = function () {
+      var ov = document.getElementById('changelog-overlay');
+      if (!ov) return;
+      ov.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') window.closeChangelog();
+    });
+  })();
 </script>
 </body>
 </html>
