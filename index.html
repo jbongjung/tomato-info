@@ -2862,6 +2862,16 @@
       border-radius:999px;background:#b45309;color:#fff;font-weight:800;font-size:15px}
     .harvest-card.ok .harvest-dday{background:#2e7d32}
     .harvest-card a{color:inherit;font-weight:800}
+    .wx-alert-card{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:16.5px;
+      line-height:1.6;border:2px solid #d97706;background:#fff7e6;color:#5b2d00}
+    .wx-alert-card[hidden]{display:none !important}
+    .wx-alert-card .wx-alert-title{font-size:19px;font-weight:900;color:#92400e}
+    .wx-alert-card .wx-alert-note{font-size:13.5px;color:#8a5a2b;margin-top:6px}
+    .wx-alert-item{margin-top:8px}
+    .wx-alert-item strong{font-size:17.5px}
+    .wx-alert-chip{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;
+      background:#d97706;color:#fff;font-weight:800;font-size:14px;vertical-align:2px}
+    .wx-alert-chip.strong{background:#b91c1c}
     .pesticide-box{border:2px dashed #c98a5a;border-radius:14px;padding:14px;
       background:#fffaf2;display:grid;gap:12px}
     .pesticide-box[hidden]{display:none !important}
@@ -2979,6 +2989,7 @@
         <button type="button" class="briefing-action-btn share" onclick="shareBriefing()">💬 시세 카톡으로 공유</button>
       </div>
       <div class="harvest-card none" id="harvest-card" aria-live="polite">🍅 <strong>수확 가능 여부</strong> — 방제 기록을 확인하는 중이에요…</div>
+      <div class="wx-alert-card" id="wx-alert-today" hidden></div>
       <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
 
@@ -2993,6 +3004,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.14 <span class="changelog-date">2026년 12월 14일</span></div>
+      <ul class="changelog-list">
+        <li>⚠️ <strong>기상 주의 행동 알림</strong> — 강풍·폭설·한파·폭염이 예보되면 측창 점검, 보온덮개·난방 확인처럼 지금 할 일을 알림과 오늘·날씨 탭 카드로 알려줘요. (공식 특보가 아니라 예보를 보고 미리 챙기는 주의예요.)</li>
+      </ul>
       <div class="changelog-ver">앱 1.13 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
         <li>📰 <strong>위젯에 최신 뉴스</strong> — 최신 바이러스 소식 1건이 위젯에 떠요. 누르면 방역 탭으로 바로 가요.</li>
@@ -3131,6 +3146,8 @@
           <div class="toma-bubble-next" id="toma-weather-next" hidden></div>
         </div>
       </div>
+
+      <div class="wx-alert-card" id="wx-alert-weather" hidden></div>
 
       <div class="kpi-grid">
         <div class="kpi-card weather-kpi">
@@ -4054,6 +4071,7 @@
         <label class="diary-check"><input type="checkbox" data-push-key="virusnews" checked /> 바이러스 예방·차단 신규 소식</label>
         <label class="diary-check"><input type="checkbox" data-push-key="timeline" checked /> 날씨 타임라인 하우스 할 일 (커튼·환기·물·양액 시간)</label>
         <label class="diary-check"><input type="checkbox" data-push-key="weather" checked /> 영하·한파 주의 날씨</label>
+        <label class="diary-check"><input type="checkbox" data-push-key="special" checked /> 기상 주의 행동 알림 (강풍·폭설·한파·폭염 때 할 일)</label>
         <label class="diary-check"><input type="checkbox" data-push-key="price" checked /> 토마토 시세 큰 변동 (10% 이상)</label>
         <label class="diary-check"><input type="checkbox" data-push-key="version" checked /> 새 앱 버전 소식</label>
         <button type="button" class="diary-sub-btn" id="push-test-btn" hidden>📣 소식 알림 테스트</button>
@@ -8144,13 +8162,65 @@
       }
     }
 
+    /* 기상 주의 행동 알림: 공식 특보 데이터가 없어 예보 기준으로만 판단하고
+       '예보 기반 주의'로 명확히 표시한다. 오늘·내일만 본다. */
+    function weatherActionAlerts(daily) {
+      const out = [];
+      for (let i = 0; i < Math.min(2, daily.time.length); i++) {
+        const when = i === 0 ? '오늘' : '내일';
+        const tMin = daily.temperature_2m_min[i];
+        const tMax = daily.temperature_2m_max[i];
+        const wind = daily.wind_speed_10m_max ? daily.wind_speed_10m_max[i] : null;
+        const gust = daily.wind_gusts_10m_max ? daily.wind_gusts_10m_max[i] : null;
+        const snow = daily.snowfall_sum ? Number(daily.snowfall_sum[i] || 0) : 0;
+        if ((wind != null && wind >= 35) || (gust != null && gust >= 55)) {
+          const strong = (wind != null && wind >= 50) || (gust != null && gust >= 70);
+          out.push({ when, icon: '💨', name: '강풍 주의', strong,
+            detail: `바람 최대 ${wind != null ? Math.round(wind) : '-'}km/h${gust != null ? ' · 순간 ' + Math.round(gust) + 'km/h' : ''} 예보`,
+            action: '측창·천창을 단단히 닫고 비닐이 펄럭이는 곳이 없는지, 문과 고정끈을 점검해 주세요.' });
+        }
+        if (snow >= 3) {
+          out.push({ when, icon: '❄️', name: snow >= 5 ? '폭설 주의' : '눈 주의', strong: snow >= 10,
+            detail: `눈 ${snow.toFixed(1)}cm 예보`,
+            action: '지붕에 눈이 쌓이지 않게 살펴보고, 보온덮개와 난방을 확인해 주세요. 길이 미끄러우니 이동할 때 조심하세요.' });
+        }
+        if (tMin != null && tMin <= -5) {
+          out.push({ when, icon: '🥶', name: '한파 주의', strong: tMin <= -12,
+            detail: `최저 ${Math.round(tMin)}도 예보`,
+            action: '보온덮개를 일찍 닫고 난방 연료와 작동을 확인해 주세요. 양액 배관이 얼지 않게 살펴봐 주세요.' });
+        }
+        if (tMax != null && tMax >= 33) {
+          out.push({ when, icon: '🥵', name: '폭염 주의', strong: tMax >= 35,
+            detail: `최고 ${Math.round(tMax)}도 예보`,
+            action: '차광 블라인드를 치고 환기를 활짝 열어 주세요. 물·양액을 나눠 주고, 한낮 작업은 쉬어 가며 하세요.' });
+        }
+      }
+      return out;
+    }
+    function renderWeatherActionAlerts(daily) {
+      const alerts = weatherActionAlerts(daily);
+      const html = alerts.length
+        ? '<div class="wx-alert-title">⚠️ 기상 주의 — 지금 챙길 일</div>' +
+          alerts.map(a => `<div class="wx-alert-item">${a.icon} <strong>${a.when} ${a.name}</strong>` +
+            `<span class="wx-alert-chip${a.strong ? ' strong' : ''}">${a.strong ? '강하게 주의' : '주의'}</span><br />` +
+            `${a.detail}예요. ${a.action}</div>`).join('') +
+          '<div class="wx-alert-note">기상청 공식 특보가 아니라, 영월 예보를 보고 미리 챙기시라고 알려드리는 주의예요.</div>'
+        : '';
+      ['wx-alert-today', 'wx-alert-weather'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = html;
+        el.hidden = !alerts.length;
+      });
+    }
+
     async function loadFarmWeather() {
       const url =
         'https://api.open-meteo.com/v1/forecast' +
         '?latitude=37.2725&longitude=128.2585' +
         '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,shortwave_radiation,cloud_cover' +
         '&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,cloud_cover,shortwave_radiation,wind_speed_10m' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max,wind_speed_10m_max' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,sunshine_duration,shortwave_radiation_sum,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,snowfall_sum' +
         '&timezone=Asia%2FSeoul&forecast_days=7';
 
       try {
@@ -8219,6 +8289,7 @@
         if (tomaText) tomaText.textContent = speech.text;
         if (tomaNext) { tomaNext.textContent = tomaNextCaution(daily); tomaNext.hidden = false; }
         renderHouseTimeline(data, { todayMin, todayMax, todayRain, todaySunHours, curHumid: cur.relative_humidity_2m });
+        renderWeatherActionAlerts(daily);
 
         const bDate = document.getElementById('briefing-date');
         if (bDate) bDate.textContent = `오늘 ${daily.time[0]} 기준`;
@@ -10482,6 +10553,8 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        15: ['⚠️ 기상 주의 행동 알림 — 강풍·폭설·한파·폭염 예보 때 측창·보온덮개·난방 점검을 알려줘요.'],
+        14: ['📰 위젯에 최신 바이러스 뉴스 1건이 떠요.', '🌱 지금 할 일 카드에 목표 온도·습도가 보여요.'],
         13: ['🎤 말로 일지 적기가 더 정확해졌어요 — 농장 말을 더 잘 알아들어요.'],
         12: ['🎤 말로 일지 적기를 고쳤어요 — 버튼을 누르면 마이크 허용 창이 떠요.'],
         11: ['🏪 위젯이 고른 시장을 따라가요 — 시장을 바꾸거나 고정하면 위젯도 바로 바뀌어요.',
