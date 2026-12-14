@@ -2808,9 +2808,9 @@
     .changelog-more>summary::-webkit-details-marker{display:none}
     .changelog-more>summary::after{content:'▾';margin-left:auto;font-size:20px}
     .changelog-more[open]>summary::after{content:'▴'}
-    .receipt-box{border:2px dashed #c98a5a;border-radius:14px;padding:14px;margin:12px 0;background:#fffaf2}
+    .receipt-box{grid-column:1 / -1;width:100%;box-sizing:border-box;border:2px dashed #c98a5a;border-radius:14px;padding:14px;margin:12px 0;background:#fffaf2;word-break:keep-all}
     .receipt-box img{max-width:100%;border-radius:10px;margin-top:10px}
-    .receipt-btn{display:block;text-align:center;min-height:56px;line-height:56px;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+    .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:56px;padding:10px 14px;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer;word-break:keep-all}
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
