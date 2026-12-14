@@ -31,6 +31,114 @@
       }
     } catch (e) {}
   </script>
+  <script>
+    /* 오프라인 기준시각 + 방금 입력 취소.
+       데이터(시세·소식·날씨)를 새로 받으면 그 시각을 기억하고,
+       통신이 끊겨 저장된 내용을 보여줄 때는 상단에 기준 시각을 띄운다.
+       서비스 워커가 캐시에서 준 응답은 x-tomato-from-cache 헤더로 구분한다. */
+    (function () {
+      var LAST_OK_KEY = 'tomato_last_data_ok_v1';
+      var staleAt = 0;
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function fmt(ts) {
+        var d = new Date(ts);
+        return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      function storedOk() {
+        try { return Number(localStorage.getItem(LAST_OK_KEY) || 0) || 0; } catch (e) { return 0; }
+      }
+      function renderOfflineBar() {
+        var bar = document.getElementById('offline-bar');
+        if (!bar) return;
+        var show = !navigator.onLine || staleAt > 0;
+        bar.hidden = !show;
+        if (!show) return;
+        var at = staleAt || storedOk();
+        var text = document.getElementById('offline-bar-text');
+        if (text) {
+          text.textContent = '📴 인터넷이 끊겨 마지막으로 받은 내용을 보여드려요' +
+            (at ? ' · ' + fmt(at) + ' 기준' : ' · 기준 시각을 알 수 없어요');
+        }
+      }
+      window.__tomatoRenderOfflineBar = renderOfflineBar;
+      document.addEventListener('DOMContentLoaded', renderOfflineBar);
+      window.addEventListener('offline', renderOfflineBar);
+      window.addEventListener('online', function () { staleAt = 0; renderOfflineBar(); });
+
+      var origFetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        var url = '';
+        var method = 'GET';
+        try {
+          url = typeof input === 'string' ? input : (input && input.url) || '';
+          method = (init && init.method) || (input && input.method) || 'GET';
+        } catch (e) {}
+        var tracked = String(method).toUpperCase() === 'GET' &&
+          ((url.indexOf('/data/') >= 0 && url.indexOf('.json') >= 0) ||
+           url.indexOf('api.open-meteo.com') >= 0);
+        return origFetch(input, init).then(function (res) {
+          if (tracked && res) {
+            var fromCache = false, cachedAt = 0;
+            try {
+              fromCache = res.headers.get('x-tomato-from-cache') === '1';
+              cachedAt = Number(res.headers.get('x-tomato-cached-at') || 0) || 0;
+            } catch (e) {}
+            if (fromCache) {
+              var at = cachedAt || storedOk();
+              if (at && (!staleAt || at < staleAt)) staleAt = at;
+              if (!staleAt) staleAt = Date.now();
+            } else if (res.ok) {
+              try { localStorage.setItem(LAST_OK_KEY, String(Date.now())); } catch (e) {}
+              if (navigator.onLine) staleAt = 0;
+            }
+            renderOfflineBar();
+          }
+          return res;
+        }, function (err) {
+          if (tracked) {
+            if (!staleAt) staleAt = storedOk() || Date.now();
+            renderOfflineBar();
+          }
+          throw err;
+        });
+      };
+
+      /* 저장 직후 10초 동안 뜨는 '방금 입력 취소' */
+      var undoTimer = null, undoTick = null;
+      window.showUndoToast = function (message, undoFn) {
+        var toast = document.getElementById('undo-toast');
+        if (!toast) return;
+        var text = document.getElementById('undo-toast-text');
+        var btn = document.getElementById('undo-toast-btn');
+        clearTimeout(undoTimer); clearInterval(undoTick);
+        text.textContent = message;
+        btn.hidden = false; btn.disabled = false;
+        var left = 10;
+        btn.textContent = '방금 입력 취소 (' + left + '초)';
+        toast.hidden = false;
+        undoTick = setInterval(function () {
+          left -= 1;
+          if (left > 0) btn.textContent = '방금 입력 취소 (' + left + '초)';
+        }, 1000);
+        undoTimer = setTimeout(function () {
+          clearInterval(undoTick); toast.hidden = true;
+        }, 10000);
+        btn.onclick = function () {
+          clearTimeout(undoTimer); clearInterval(undoTick);
+          btn.disabled = true; btn.textContent = '취소하는 중…';
+          Promise.resolve().then(undoFn).then(function () {
+            text.textContent = '방금 입력을 취소했어요.';
+            btn.hidden = true;
+            undoTimer = setTimeout(function () { toast.hidden = true; }, 3000);
+          }).catch(function () {
+            text.textContent = '취소가 안 됐어요. 기록 목록에서 직접 지워 주세요.';
+            btn.hidden = true;
+            undoTimer = setTimeout(function () { toast.hidden = true; }, 5000);
+          });
+        };
+      };
+    })();
+  </script>
   <style>
     :root {
       /* 토마토 빨강을 주요 강조색으로, 꼭지 초록을 보조색으로 쓰는 크림빛 배색 */
@@ -2922,10 +3030,46 @@
     html.big-contrast .bottom-nav a{color:#000000}
     html.big-contrast .bottom-nav .nav-label{font-size:15px;font-weight:800}
     html.big-contrast a{color:#0033aa}
+
+    /* 오프라인 기준시각 바: 상단 고정, 새로고침 버튼 포함 */
+    .offline-bar{position:sticky;top:8px;z-index:9997;display:flex;align-items:center;gap:10px;
+      max-width:920px;margin:0 auto 14px;padding:10px 12px 10px 16px;border-radius:14px;
+      background:#5c2e00;color:#fff7e8;border:2px solid #d97706;
+      box-shadow:0 8px 24px rgba(60,30,0,.35);font-size:16px;font-weight:700;line-height:1.45}
+    .offline-bar[hidden]{display:none !important}
+    .offline-bar span{flex:1;word-break:keep-all}
+    .offline-refresh{flex:0 0 auto;min-height:52px;padding:10px 18px;border:0;border-radius:12px;
+      background:#ffffff;color:#5c2e00;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+    .offline-refresh:active{transform:scale(.96)}
+    html.big-contrast .offline-bar{background:#000000;color:#ffffff;border-color:#000000;font-size:19px}
+    @media print{.offline-bar{display:none !important}}
+
+    /* 방금 입력 취소 토스트: 하단 메뉴 위에 뜬다 */
+    .undo-toast{position:fixed;left:50%;transform:translateX(-50%);
+      bottom:calc(104px + env(safe-area-inset-bottom, 0px));z-index:10000;
+      display:flex;align-items:center;gap:12px;width:calc(100% - 24px);max-width:560px;
+      padding:12px 12px 12px 18px;border-radius:16px;background:#2f211c;color:#fff7e8;
+      box-shadow:0 12px 36px rgba(40,20,10,.45);font-size:16.5px;font-weight:700;line-height:1.45}
+    .undo-toast[hidden]{display:none !important}
+    .undo-toast span{flex:1;word-break:keep-all}
+    .undo-toast-btn{flex:0 0 auto;min-height:56px;padding:10px 16px;border:0;border-radius:12px;
+      background:#f7e600;color:#3a1d1d;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+    .undo-toast-btn:active{transform:scale(.96)}
+    .undo-toast-btn:disabled{opacity:.65}
+    html.big-contrast .undo-toast{background:#000000;color:#ffffff;border:2.5px solid #000000;font-size:19px}
+    @media print{.undo-toast{display:none !important}}
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
 <body>
+  <div class="offline-bar" id="offline-bar" role="status" aria-live="polite" hidden>
+    <span id="offline-bar-text">📴 인터넷이 끊겨 마지막으로 받은 내용을 보여드려요</span>
+    <button type="button" class="offline-refresh" onclick="location.reload()">새로고침</button>
+  </div>
+  <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undo-toast-text"></span>
+    <button type="button" class="undo-toast-btn" id="undo-toast-btn">방금 입력 취소</button>
+  </div>
   <div class="container">
     <div class="tab-panel active" id="tab-today" data-tab-panel="today" role="tabpanel" aria-label="오늘">
     <header class="hero">
@@ -3046,6 +3190,8 @@
       </ul>
       <div class="changelog-ver">화면(웹) 새 기능 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
+        <li>📴 <strong>오프라인 기준시각</strong> — 인터넷이 끊기면 마지막으로 받은 내용이 몇 시 기준인지 맨 위에 보여주고, 새로고침 버튼이 떠요.</li>
+        <li>↩️ <strong>방금 입력 취소</strong> — 일지·장부를 저장한 직후 10초 동안 “방금 입력 취소” 버튼이 떠서 실수를 바로 되돌릴 수 있어요.</li>
         <li>🍅 <strong>농약 수확 가능일</strong> — 일지에 방제 약제와 수확 전 사용금지 일수를 적으면, 오늘 탭에서 수확해도 되는지 D-day로 알려줘요.</li>
         <li>🔆 <strong>큰 글씨·고대비 모드</strong> — 맨 위 “가+” 버튼을 누르면 글자가 커지고 대비가 진해져 햇빛 아래에서도 잘 보여요.</li>
         <li>🎤 <strong>음성 일지</strong> — “물 양액 30분 줬어”처럼 말하면 일지에 적혀요.</li>
@@ -6580,7 +6726,7 @@
           btn.textContent = '저장 중... (' + (i + 1) + '/' + rows.length + ')';
           const payload = {
             action: 'add',
-            id: 'exp_' + Date.now() + '_' + i,
+            id: 'exp_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 7),
             date,
             variety: '경비',
             weight: r.category,
@@ -6596,7 +6742,7 @@
             body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          saved.push(r);
+          saved.push({ r, id: payload.id });
         }
         rows.forEach((r) => {
           r.el.querySelector('.e-amount').value = '';
@@ -6611,13 +6757,26 @@
         setLedgerSubTab('records', true);
         const section = document.getElementById('ledger-section');
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.showUndoToast) showUndoToast(savedMsg, async () => {
+          for (const s of saved) {
+            const delRes = await fetch(SHEET_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'delete', id: s.id })
+            });
+            if (!delRes.ok) throw new Error('HTTP ' + delRes.status);
+          }
+          await loadLedger();
+          const b2 = document.getElementById('ledger-saved-banner');
+          if (b2) { b2.textContent = '방금 저장한 경비를 취소했어요.'; b2.hidden = false; }
+        });
       } catch (err) {
         if (saved.length) {
-          saved.forEach((r) => r.el.remove());
+          saved.forEach((s) => s.r.el.remove());
           if (!document.querySelector('#expense-rows .expense-row')) addExpenseRow('기타');
           updateExpenseEntrySummary();
           await loadLedger();
-          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((r) => r.category).join(', ') +
+          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((s) => s.r.category).join(', ') +
             '\n아직 저장 안 됨: ' + rows.slice(saved.length).map((r) => r.category).join(', ') +
             '\n\n남은 경비는 화면에 그대로 두었으니, 인터넷을 확인하고 다시 저장 버튼을 눌러 주세요. 이미 저장된 경비는 빼 두어서 중복되지 않아요.');
         } else {
@@ -7374,7 +7533,7 @@
           btn.textContent = '저장 중... (' + (i + 1) + '/' + rows.length + ')';
           const payload = {
             action: 'add',
-            id: 'row_' + Date.now() + '_' + i,
+            id: 'row_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 7),
             date,
             variety,
             weight,
@@ -7391,7 +7550,7 @@
             body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          saved.push(r);
+          saved.push({ r, id: payload.id });
         }
 
         // 저장 완료: 수량과 경비만 비우고 등급·단가는 다음 기록을 위해 남겨 둠
@@ -7408,16 +7567,29 @@
         setLedgerSubTab('records', true);
         const section = document.getElementById('ledger-section');
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.showUndoToast) showUndoToast(savedMsg, async () => {
+          for (const s of saved) {
+            const delRes = await fetch(SHEET_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'delete', id: s.id })
+            });
+            if (!delRes.ok) throw new Error('HTTP ' + delRes.status);
+          }
+          await loadLedger();
+          const b2 = document.getElementById('ledger-saved-banner');
+          if (b2) { b2.textContent = '방금 저장한 출하 기록을 취소했어요.'; b2.hidden = false; }
+        });
       } catch (err) {
         // 일부만 저장된 경우: 저장된 행은 폼에서 빼서 다시 저장해도 중복되지 않게 함
         if (saved.length) {
-          saved.forEach((r) => r.el.remove());
+          saved.forEach((s) => s.r.el.remove());
           if (!document.querySelector('#grade-rows .grade-row')) addGradeRow('특');
           // 경비는 이미 첫 저장 행에 들어갔으므로 남은 행 재저장 때 다시 넣지 않음
           document.getElementById('l-expense').value = '0';
           updateLedgerEntrySummary();
           await loadLedger();
-          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((r) => r.grade).join(', ') +
+          alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((s) => s.r.grade).join(', ') +
             '\n아직 저장 안 됨: ' + rows.slice(saved.length).map((r) => r.grade).join(', ') +
             '\n\n남은 등급은 화면에 그대로 두었으니, 인터넷을 확인하고 다시 저장 버튼을 눌러 주세요. 이미 저장된 등급은 빼 두어서 중복되지 않아요.');
         } else {
@@ -9446,6 +9618,25 @@
         save(DIARY_KEY, entries.slice(0, 1000));
         renderDiary();
         syncDiary();
+        return entry;
+      }
+      /* 방금 적은 일지 취소: 이 폰에서 지우고, 시트 삭제도 예약한다.
+         아직 올리는 중이어도 삭제 예약이 남아 있어 되살아나지 않는다. */
+      async function undoDiaryEntry(entry) {
+        if (!entry) return;
+        save(DIARY_KEY, load(DIARY_KEY).filter((e) => e.id !== entry.id));
+        renderDiary();
+        if (sheetDiary && sheetDiary.configured()) {
+          const pendingDelete = load(DIARY_DELETE_KEY);
+          if (!pendingDelete.includes(entry.id)) pendingDelete.push(entry.id);
+          save(DIARY_DELETE_KEY, pendingDelete);
+          await syncDiary();
+          if (load(DIARY_DELETE_KEY).includes(entry.id)) {
+            setSyncStatus('이 폰에서는 취소했어요. 시트 삭제는 인터넷이 되면 자동으로 다시 해요.');
+          } else {
+            setSyncStatus('방금 적은 일지를 취소했어요. 다른 폰에서도 함께 지워져요.');
+          }
+        }
       }
 
       /* ----- 일지 구글 시트 공유 -----
@@ -9532,10 +9723,26 @@
           let changed = false;
           for (const e of entries) {
             if (e.synced) continue;
+            if (load(DIARY_DELETE_KEY).includes(e.id)) continue; // 취소된 기록은 올리지 않음
+            if (!load(DIARY_KEY).some((x) => x.id === e.id)) continue;
             await postSheet(payloadOf(e));
             e.synced = true; changed = true;
           }
-          if (changed) { save(DIARY_KEY, entries); renderDiary(); }
+          if (changed) {
+            // 올리는 동안 취소·삭제된 기록이 되살아나지 않게 최신 목록에 합친다.
+            const pendingNow = load(DIARY_DELETE_KEY);
+            const current = load(DIARY_KEY).filter((x) => !pendingNow.includes(x.id));
+            const syncedIds = new Set(entries.filter((e) => e.synced).map((e) => e.id));
+            current.forEach((x) => { if (syncedIds.has(x.id)) x.synced = true; });
+            save(DIARY_KEY, current);
+            renderDiary();
+            // 취소가 올리는 중에 눌렸으면 삭제 예약을 지금 처리한다.
+            if (pendingNow.length) {
+              diarySyncing = false;
+              await syncDiary();
+              return;
+            }
+          }
           const left = load(DIARY_KEY).filter((e) => !e.synced).length;
           setSyncStatus(left
             ? '아직 시트에 못 올린 일지가 ' + left + '건 있어요. 인터넷이 되면 자동으로 올라가요.'
@@ -9740,7 +9947,7 @@
             pesticide = { name: name, phiDays: Math.round(days) };
           }
         }
-        addDiaryEntry(selectedKind, memoEl.value.trim(), ts, pesticide);
+        const savedEntry = addDiaryEntry(selectedKind, memoEl.value.trim(), ts, pesticide);
         memoEl.value = '';
         if (pesticideNameEl) pesticideNameEl.value = '';
         if (pesticidePhiEl) pesticidePhiEl.value = '';
@@ -9749,6 +9956,9 @@
         whenEl.value = localInputValue(new Date());
         saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ') 다른 폰에서도 보여요.' +
           (pesticide ? ' 오늘 탭에서 수확 가능일을 확인할 수 있어요.' : '');
+        if (window.showUndoToast) {
+          showUndoToast('일지에 적었어요. (' + selectedKind + ')', () => undoDiaryEntry(savedEntry));
+        }
       });
       /* 날짜가 바뀌면 수확 가능 D-day도 다시 계산한다. */
       setInterval(renderHarvestCard, 30 * 60 * 1000);

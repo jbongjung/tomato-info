@@ -16,7 +16,7 @@
  * 새 서비스 워커가 활성화되면 열려 있는 화면을 한 번 새로고침해
  * 옛 HTML을 보고 있던 폰도 바로 새 화면으로 바꾼다.
  */
-const CACHE_VERSION = 'v110';
+const CACHE_VERSION = 'v111';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
@@ -70,6 +70,25 @@ function cacheKeyFor(url) {
   return clean.href;
 }
 
+// 응답에 캐시 여부·받은 시각을 표시해, 페이지가 오프라인 기준시각을 띄울 수 있게 한다.
+async function withCacheMark(response, fromCache, cachedAt) {
+  try {
+    const headers = new Headers(response.headers);
+    headers.delete('content-encoding');
+    headers.delete('content-length');
+    headers.set('x-tomato-from-cache', fromCache ? '1' : '0');
+    if (cachedAt) headers.set('x-tomato-cached-at', String(cachedAt));
+    const body = await response.clone().arrayBuffer();
+    return new Response(body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers
+    });
+  } catch (err) {
+    return response;
+  }
+}
+
 async function networkFirst(request, cacheName, useCleanKey) {
   const cache = await caches.open(cacheName);
   const key = useCleanKey ? cacheKeyFor(new URL(request.url)) : request;
@@ -78,12 +97,18 @@ async function networkFirst(request, cacheName, useCleanKey) {
     // 네트워크에서 새로 받아 배포가 바로 반영되게 한다.
     const response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) {
-      cache.put(key, response.clone());
+      const stamped = await withCacheMark(response, false, Date.now());
+      cache.put(key, stamped.clone());
+      return stamped;
     }
     return response;
   } catch (err) {
     const cached = await cache.match(key);
-    if (cached) return cached;
+    if (cached) {
+      const cachedAt = Number(cached.headers.get('x-tomato-cached-at') || 0) ||
+        Date.parse(cached.headers.get('date') || '') || 0;
+      return withCacheMark(cached, true, cachedAt);
+    }
     throw err;
   }
 }
