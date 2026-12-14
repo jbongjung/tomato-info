@@ -2913,6 +2913,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.11 <span class="changelog-date">2026년 12월 14일</span></div>
+      <ul class="changelog-list">
+        <li>🎤 <strong>말로 일지 적기 고쳤어요</strong> — 버튼을 누르면 마이크 허용 창이 뜨고, 허용하면 바로 말씀하실 수 있어요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.10 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
         <li>🏪 <strong>위젯이 고른 시장을 따라가요</strong> — 앱에서 시장·청과를 바꾸거나 “이 시장으로 고정”하면 위젯 시세와 시장 이름이 바로 바뀌어요.</li>
@@ -8973,6 +8977,8 @@
       /* ----- 음성 일지 (말하면 메모 칸에 글자로 채움) ----- */
       const voiceBtn = $('diary-voice-btn'), voiceStatus = $('diary-voice-status');
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const nativeVoice = (window.TomatoNative && window.TomatoNative.startVoiceDiary)
+        ? window.TomatoNative : null;
       let voiceRecognition = null, voiceListening = false, voiceBaseMemo = '', voiceFinalText = '';
       function setVoiceStatus(text) { if (voiceStatus) voiceStatus.textContent = text || ''; }
       function setVoiceButton(listening) {
@@ -9010,12 +9016,51 @@
         setVoiceStatus('이 앱·브라우저에서는 말로 적기가 안 돼요. 아래 메모 칸을 누른 뒤, 키보드의 마이크(🎤) 버튼을 눌러 말씀해 주세요.');
         if (memoEl) { memoEl.focus(); memoEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       }
+      /* 안드로이드 앱: 네이티브 음성 인식이 결과를 여기로 넘긴다.
+         마이크 권한창은 앱이 띄운다 (웹 SpeechRecognition은 WebView에서 권한창이 안 뜸). */
+      window.__tomatoVoiceState = (listening, phase) => {
+        setVoiceButton(!!listening);
+        if (listening) setVoiceStatus('듣고 있어요. 천천히 말씀해 주세요.');
+        else if (phase === 'asking') setVoiceStatus('마이크 허용 창이 뜨면 “허용”을 눌러 주세요.');
+      };
+      window.__tomatoVoiceResult = (text, isFinal) => {
+        const spoken = String(text || '').trim();
+        if (!spoken) return;
+        if (isFinal) voiceFinalText = spoken;
+        applyVoiceText(spoken, !!isFinal);
+        if (!isFinal) setVoiceStatus('듣고 있어요: ' + spoken);
+      };
+      window.__tomatoVoiceError = (code) => {
+        setVoiceButton(false);
+        if (code === 'denied') {
+          setVoiceStatus('마이크가 허용되지 않았어요. 버튼을 다시 눌러 허용해 주세요. 그래도 안 되면 메모 칸을 누르고 키보드 마이크(🎤)로 말씀해 주세요.');
+        } else if (code === 'denied-settings') {
+          setVoiceStatus('앱 설정이 열렸어요. 권한 → 마이크를 허용한 뒤 돌아와 버튼을 다시 눌러 주세요.');
+        } else if (code === 'no-speech') {
+          setVoiceStatus('말씀을 못 들었어요. 버튼을 다시 누르고 조금 크게 말씀해 주세요.');
+        } else if (code === 'network') {
+          setVoiceStatus('인터넷 연결 때문에 음성 인식이 안 됐어요. 메모 칸을 누르고 키보드 마이크(🎤)로 말씀해 주세요.');
+        } else if (code === 'busy') {
+          setVoiceStatus('잠시 뒤 버튼을 다시 눌러 주세요.');
+        } else {
+          setVoiceStatus('음성 인식이 안 됐어요. 메모 칸을 누르고 키보드 마이크(🎤)로 말씀해 주세요.');
+        }
+      };
       if (voiceBtn) {
-        if (!SpeechRecognition) {
+        if (!nativeVoice && !SpeechRecognition) {
           voiceBtn.innerHTML = '🎤 말로 일지 적기<small>메모 칸을 누르고 키보드 마이크로 말씀하세요</small>';
           setVoiceStatus('말로 적기는 키보드 마이크로 할 수 있어요. 버튼을 누르면 메모 칸으로 이동해요.');
         }
         voiceBtn.addEventListener('click', () => {
+          if (nativeVoice) {
+            if (voiceListening) { try { nativeVoice.stopVoiceDiary(); } catch (e) {} setVoiceButton(false); return; }
+            voiceBaseMemo = memoEl.value.trim();
+            voiceFinalText = '';
+            setVoiceStatus('마이크를 준비하고 있어요…');
+            try { nativeVoice.startVoiceDiary(); }
+            catch (e) { guideKeyboardMic(); }
+            return;
+          }
           if (!SpeechRecognition) { guideKeyboardMic(); return; }
           if (voiceListening && voiceRecognition) { voiceRecognition.stop(); return; }
           voiceBaseMemo = memoEl.value.trim();
@@ -10150,6 +10195,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        12: ['🎤 말로 일지 적기를 고쳤어요 — 버튼을 누르면 마이크 허용 창이 떠요.'],
         11: ['🏪 위젯이 고른 시장을 따라가요 — 시장을 바꾸거나 고정하면 위젯도 바로 바뀌어요.',
              '🍅 품종·규격·등급·크기 조건 가격을 위젯에 보여줘요.'],
         10: ['🛠️ 위젯 오류를 고쳤어요.', '🔲 위젯 목록에서 크기별로 따로 골라 추가해요.'],
