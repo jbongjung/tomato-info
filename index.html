@@ -23,6 +23,14 @@
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
+  <script>
+    /* 큰 글씨·고대비 모드: 저장된 설정을 화면 그리기 전에 적용한다. */
+    try {
+      if (localStorage.getItem('tomato_big_contrast_v1') === '1') {
+        document.documentElement.classList.add('big-contrast');
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root {
       /* 토마토 빨강을 주요 강조색으로, 꼭지 초록을 보조색으로 쓰는 크림빛 배색 */
@@ -2834,6 +2842,76 @@
     .receipt-box{grid-column:1 / -1;width:100%;box-sizing:border-box;border:2px dashed #c98a5a;border-radius:14px;padding:14px;margin:12px 0;background:#fffaf2;word-break:keep-all}
     .receipt-box img{max-width:100%;border-radius:10px;margin-top:10px}
     .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:56px;padding:10px 14px;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer;word-break:keep-all}
+
+    /* ===== 농약 수확 가능일 + 큰 글씨·고대비 모드 ===== */
+    .contrast-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+      min-width:48px;min-height:48px;padding:6px 12px;border-radius:999px;cursor:pointer;
+      font-size:17px;font-weight:800;font-family:inherit;color:#ffffff;
+      background:rgba(66,24,16,.42);border:1px solid rgba(255,255,255,.38);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease}
+    .contrast-btn:active{transform:scale(.95)}
+    .contrast-btn[aria-pressed="true"]{background:#ffffff;color:#000000;border-color:#000000}
+    @media print{.contrast-btn{display:none !important}}
+    .harvest-card{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:16.5px;
+      line-height:1.65;border:1.5px solid #b9d6ae;background:#eef7e8;color:#234d28}
+    .harvest-card.wait{border-color:#e5a13d;background:#fff4df;color:#6b3d00}
+    .harvest-card.none{border-color:#e9c8ae;background:#fff;color:#5b4030}
+    .harvest-card strong{font-size:18px}
+    .harvest-card .harvest-dday{display:inline-block;margin-left:6px;padding:1px 10px;
+      border-radius:999px;background:#b45309;color:#fff;font-weight:800;font-size:15px}
+    .harvest-card.ok .harvest-dday{background:#2e7d32}
+    .harvest-card a{color:inherit;font-weight:800}
+    .pesticide-box{border:2px dashed #c98a5a;border-radius:14px;padding:14px;
+      background:#fffaf2;display:grid;gap:12px}
+    .pesticide-box[hidden]{display:none !important}
+    .pesticide-box .pesticide-title{font-size:17px;font-weight:800;color:var(--primary-dark)}
+    .pesticide-preview{font-size:16.5px;font-weight:700;line-height:1.6;color:#6b3d00}
+    .pesticide-preview:empty{display:none}
+    .e-harvest{display:inline-block;margin-top:6px;padding:3px 11px;border-radius:999px;
+      font-size:14.5px;font-weight:800;background:#eef7e8;color:#234d28;border:1px solid #b9d6ae}
+    .e-harvest.wait{background:#fff4df;color:#6b3d00;border-color:#e5a13d}
+
+    /* 큰 글씨·야외 고대비: 흰 배경·검은 글자·굵은 테두리·큰 글자.
+       하우스 햇빛 아래에서도 보이게 색 대비를 최대로 올린다. */
+    html.big-contrast{
+      --bg:#ffffff; --surface:#ffffff; --text:#000000; --muted:#1a1a1a;
+      --border:#444444; --hairline:#666666; --track:#e8e8e8;
+      --primary:#a30000; --primary-dark:#7a0000; --primary-soft:#ffe3e3;
+      --stem:#0b4d12; --stem-dark:#06330b; --stem-soft:#dff2dc;
+      --accent:#a30000; --accent-soft:#ffe3e3;
+      --warn:#5c2e00; --warn-soft:#ffedcc;
+      --shadow:none;
+    }
+    html.big-contrast body{background:#ffffff;background-image:none;color:#000000;
+      font-size:19px;line-height:1.7}
+    html.big-contrast .section,html.big-contrast .briefing-card,
+    html.big-contrast .photo-showcase,html.big-contrast .summary-box{
+      background:#ffffff;border:2px solid #333333;box-shadow:none}
+    html.big-contrast p,html.big-contrast li,html.big-contrast label,
+    html.big-contrast td,html.big-contrast th,html.big-contrast .desc-text,
+    html.big-contrast .briefing-item,html.big-contrast .diary-note,
+    html.big-contrast .diary-entry .e-memo,html.big-contrast .changelog-list,
+    html.big-contrast .changelog-sub,html.big-contrast .harvest-card,
+    html.big-contrast .lastyear-card{font-size:19px !important;color:#000000}
+    html.big-contrast button,html.big-contrast input,html.big-contrast select,
+    html.big-contrast textarea{font-size:19px !important}
+    html.big-contrast .section-title,html.big-contrast .briefing-title{font-size:24px;color:#000000}
+    html.big-contrast h2,html.big-contrast h3{color:#000000}
+    html.big-contrast .badge,html.big-contrast .briefing-tag,html.big-contrast .briefing-date,
+    html.big-contrast .news-tag,html.big-contrast .tag-inline,html.big-contrast .risk-pill,
+    html.big-contrast .diary-entry .e-kind,html.big-contrast .e-harvest{font-size:15.5px}
+    html.big-contrast .briefing-list,html.big-contrast .checklist,
+    html.big-contrast .news-date-items,html.big-contrast .ledger-insights,
+    html.big-contrast .diary-entries{background:#ffffff;border:2px solid #333333}
+    html.big-contrast .harvest-card{border-width:2.5px}
+    html.big-contrast .harvest-card.wait{background:#ffedcc;color:#3d2400;border-color:#8a4d00}
+    html.big-contrast .harvest-card.ok,html.big-contrast .harvest-card:not(.wait):not(.none){
+      background:#dff2dc;color:#06330b;border-color:#0b4d12}
+    html.big-contrast .bottom-nav{background:#ffffff;border-top:2.5px solid #000000}
+    html.big-contrast .bottom-nav a{color:#000000}
+    html.big-contrast .bottom-nav .nav-label{font-size:15px;font-weight:800}
+    html.big-contrast a{color:#0033aa}
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2845,6 +2923,7 @@
         <span class="hero-date" id="hero-date">오늘</span>
         <span class="hero-top-right">
           <span class="hero-place">📍 강원 영월 무릉도원면</span>
+          <button type="button" class="contrast-btn" id="contrast-btn" onclick="toggleBigContrast()" aria-pressed="false" aria-label="큰 글씨 고대비 모드 켜기" title="큰 글씨·고대비 모드">가+</button>
           <button type="button" class="changelog-btn" onclick="openChangelog()" aria-label="새로워진 점 보기" title="새로워진 점">✨</button>
         </span>
       </div>
@@ -2899,6 +2978,7 @@
         <button type="button" class="briefing-action-btn" id="briefing-speak-btn" onclick="toggleBriefingSpeech()">🔊 오늘 브리핑 읽어주기</button>
         <button type="button" class="briefing-action-btn share" onclick="shareBriefing()">💬 시세 카톡으로 공유</button>
       </div>
+      <div class="harvest-card none" id="harvest-card" aria-live="polite">🍅 <strong>수확 가능 여부</strong> — 방제 기록을 확인하는 중이에요…</div>
       <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
 
@@ -2951,6 +3031,8 @@
       </ul>
       <div class="changelog-ver">화면(웹) 새 기능 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
+        <li>🍅 <strong>농약 수확 가능일</strong> — 일지에 방제 약제와 수확 전 사용금지 일수를 적으면, 오늘 탭에서 수확해도 되는지 D-day로 알려줘요.</li>
+        <li>🔆 <strong>큰 글씨·고대비 모드</strong> — 맨 위 “가+” 버튼을 누르면 글자가 커지고 대비가 진해져 햇빛 아래에서도 잘 보여요.</li>
         <li>🎤 <strong>음성 일지</strong> — “물 양액 30분 줬어”처럼 말하면 일지에 적혀요.</li>
         <li>🛡️ 방역 탭을 <strong>확산 지도 · 최신 소식 · 소독제 · 체크리스트</strong>로 나눠 짧게 봤어요.</li>
         <li>🕐 날씨 타임라인의 “지금” 단계가 시간이 지나면 자동으로 넘어가요.</li>
@@ -4031,6 +4113,21 @@
         <div class="diary-field">
           <button type="button" class="diary-voice-btn" id="diary-voice-btn" aria-pressed="false">🎤 말로 일지 적기<small>버튼을 누르고 말씀하세요. 예: “물 양액 30분 줬어”</small></button>
           <p class="diary-voice-status" id="diary-voice-status" aria-live="polite"></p>
+        </div>
+        <div class="pesticide-box" id="diary-pesticide-box" hidden>
+          <div class="pesticide-title">🍅 수확 가능일 계산 (방제·소독)</div>
+          <div class="diary-row2">
+            <div class="diary-field">
+              <label for="diary-pesticide-name">약제명</label>
+              <input id="diary-pesticide-name" type="text" placeholder="예: ○○○ 유제" autocomplete="off" />
+            </div>
+            <div class="diary-field">
+              <label for="diary-pesticide-phi">수확 전 사용금지 일수 (일)</label>
+              <input id="diary-pesticide-phi" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="예: 7" />
+            </div>
+          </div>
+          <p class="diary-note" style="margin:0;">약 포장 라벨의 “수확 ○일 전까지 사용” 숫자를 그대로 적어 주세요. 약제마다 다르니 라벨을 꼭 확인해 주세요.</p>
+          <p class="pesticide-preview" id="diary-pesticide-preview" aria-live="polite"></p>
         </div>
         <div class="diary-field">
           <label for="diary-memo">메모 (어떻게 했는지) — 저장 전에 확인·수정할 수 있어요</label>
@@ -8928,7 +9025,7 @@
           localStorage.setItem('tomato_device_id_v1', deviceId);
         }
       } catch (e) { deviceId = '폰-unknown'; }
-      const KINDS = ['물·양액', '환기', '커튼', '소독', '수확', '출하', '기타'];
+      const KINDS = ['물·양액', '환기', '커튼', '소독', '방제', '수확', '출하', '기타'];
       const $ = (id) => document.getElementById(id);
       window.setDiarySubTab = function (tab) {
         document.querySelectorAll('[data-diary-tab]').forEach((b) => {
@@ -8948,6 +9045,8 @@
         });
       };
       const chipsEl = $('diary-kind-chips'), whenEl = $('diary-when'), memoEl = $('diary-memo');
+      const pesticideBox = $('diary-pesticide-box'), pesticideNameEl = $('diary-pesticide-name'),
+            pesticidePhiEl = $('diary-pesticide-phi'), pesticidePreview = $('diary-pesticide-preview');
       const listEl = $('diary-list'), saveStatus = $('diary-save-status');
       const syncStatus = $('diary-sync-status');
       const timerListEl = $('timer-list'), notifyStatus = $('alarm-notify-status');
@@ -8963,11 +9062,94 @@
                'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       }
       function fmtClock(ts) { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+      /* ----- 농약 수확 가능일 -----
+         방제·소독 일지에 약제명과 수확 전 사용금지 일수(라벨 숫자)를 적으면
+         뿌린 날 + 금지 일수 = 수확 가능일로 계산한다.
+         구글 시트 공유를 위해 메모 끝에 표시를 붙여 보내고, 화면에서는 떼어 보여준다. */
+      const PHI_MARKER = /\s*\[수확가능일 계산: 약제=([^;\]]*); 금지=(\d+)일\]\s*$/;
+      function splitPhiMemo(memo) {
+        const text = String(memo || '');
+        const m = text.match(PHI_MARKER);
+        if (!m) return { memo: text, pesticide: null };
+        return { memo: text.replace(PHI_MARKER, '').trim(),
+                 pesticide: { name: m[1].trim(), phiDays: Number(m[2]) } };
+      }
+      function phiOf(entry) {
+        if (entry && entry.pesticide && isFinite(entry.pesticide.phiDays)) return entry.pesticide;
+        return splitPhiMemo(entry && entry.memo).pesticide;
+      }
+      function cleanMemo(entry) { return splitPhiMemo(entry && entry.memo).memo; }
+      function startOfDayMs(ts) { const d = new Date(ts); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+      function harvestInfo(entry) {
+        const phi = phiOf(entry);
+        if (!phi) return null;
+        const harvestTs = startOfDayMs(entry.ts) + phi.phiDays * 86400000;
+        const diff = Math.round((harvestTs - startOfDayMs(Date.now())) / 86400000);
+        return { name: phi.name, phiDays: phi.phiDays, harvestTs: harvestTs, diff: diff };
+      }
+      function fmtMonthDay(ts) { const d = new Date(ts); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+      function harvestBadge(entry) {
+        const info = harvestInfo(entry);
+        if (!info) return '';
+        const nameText = info.name ? esc(info.name) + ' · ' : '';
+        if (info.diff > 0) {
+          return '<div><span class="e-harvest wait">🍅 ' + nameText + fmtMonthDay(info.harvestTs) +
+                 '부터 수확 가능 (D-' + info.diff + ')</span></div>';
+        }
+        return '<div><span class="e-harvest">🍅 ' + nameText + fmtMonthDay(info.harvestTs) +
+               '부터 수확 가능해요</span></div>';
+      }
+      function renderHarvestCard() {
+        const card = $('harvest-card');
+        if (!card) return;
+        const infos = load(DIARY_KEY).map((e) => ({ entry: e, info: harvestInfo(e) }))
+          .filter((x) => x.info)
+          .sort((a, b) => b.info.harvestTs - a.info.harvestTs);
+        if (!infos.length) {
+          card.className = 'harvest-card none';
+          card.innerHTML = '🍅 <strong>수확 가능 여부</strong> — 일지에 방제 약제와 수확 전 사용금지 일수를 적으면, 수확해도 되는지 여기서 알려드려요. ' +
+            '<a href="#diary-section" onclick="setDiarySubTab(\'record\')">일지에 방제 기록하기 →</a>';
+          return;
+        }
+        const top = infos[0].info;
+        const nameText = top.name ? ' (' + esc(top.name) + ')' : '';
+        if (top.diff > 0) {
+          card.className = 'harvest-card wait';
+          card.innerHTML = '🍅 <strong>아직 수확하면 안 돼요</strong><span class="harvest-dday">D-' + top.diff + '</span><br />' +
+            fmtMonthDay(top.harvestTs) + '부터 수확할 수 있어요.' + nameText +
+            ' 라벨의 사용금지 일수 기준이에요.';
+        } else {
+          card.className = 'harvest-card ok';
+          card.innerHTML = '🍅 <strong>수확 가능해요</strong><span class="harvest-dday">가능</span><br />' +
+            fmtMonthDay(top.harvestTs) + '부터 수확할 수 있게 됐어요.' + nameText;
+        }
+      }
+      function updatePesticidePreview() {
+        if (!pesticidePreview || !pesticidePhiEl) return;
+        const raw = pesticidePhiEl.value.trim();
+        if (raw === '') { pesticidePreview.textContent = ''; return; }
+        const days = Number(raw);
+        if (!isFinite(days) || days < 0 || days > 60) {
+          pesticidePreview.textContent = '사용금지 일수는 0~60 사이 숫자로 적어 주세요.';
+          return;
+        }
+        const base = whenEl && whenEl.value ? new Date(whenEl.value).getTime() : Date.now();
+        const harvestTs = startOfDayMs(base) + Math.round(days) * 86400000;
+        const diff = Math.round((harvestTs - startOfDayMs(Date.now())) / 86400000);
+        pesticidePreview.textContent = '🍅 ' + fmtMonthDay(harvestTs) + '부터 수확할 수 있어요' +
+          (diff > 0 ? ' (D-' + diff + ').' : '.');
+      }
+      [pesticideNameEl, pesticidePhiEl, whenEl].forEach((el) => {
+        if (el) el.addEventListener('input', updatePesticidePreview);
+      });
+
 
       /* ----- 일지 ----- */
       function setSelectedKind(kind) {
         if (!KINDS.includes(kind)) return;
         selectedKind = kind;
+        if (pesticideBox) pesticideBox.hidden = !(kind === '방제' || kind === '소독');
+        updatePesticidePreview();
         chipsEl.querySelectorAll('.diary-kind-chip').forEach((c) => {
           const on = c.textContent === kind;
           c.classList.toggle('active', on);
@@ -9040,7 +9222,8 @@
       }
       function inferDiaryKind(text) {
         const t = String(text || '').replace(/\s+/g, ' ');
-        if (/소독|방제|살균|농약|약\s*(쳤|뿌렸|뿌리)/.test(t)) return '소독';
+        if (/방제|농약|살충|약\s*(쳤|뿌렸|뿌리)/.test(t)) return '방제';
+        if (/소독|살균/.test(t)) return '소독';
         if (/출하|납품|상차|시장에\s*(보냈|냈)|박스\s*보냈/.test(t)) return '출하';
         if (/수확|열매\s*땄|토마토\s*땄|따서|땄어|땄다/.test(t)) return '수확';
         if (/환기|통풍|측창|천창|창문\s*(열|닫)|창\s*(열|닫)/.test(t)) return '환기';
@@ -9182,10 +9365,12 @@
         });
       }
 
-      function addDiaryEntry(kind, memo, ts) {
+      function addDiaryEntry(kind, memo, ts, pesticide) {
         const entries = load(DIARY_KEY);
-        entries.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-                       ts: ts || Date.now(), kind: kind, memo: memo || '', synced: false });
+        const entry = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                       ts: ts || Date.now(), kind: kind, memo: memo || '', synced: false };
+        if (pesticide) entry.pesticide = pesticide;
+        entries.push(entry);
         entries.sort((a, b) => b.ts - a.ts);
         save(DIARY_KEY, entries.slice(0, 1000));
         renderDiary();
@@ -9205,13 +9390,16 @@
         const hm = gradeText.match(/(\d{1,2})시\s*(\d{1,2})분/) || gradeText.match(/(\d{1,2}):(\d{2})/);
         const timePart = hm ? pad(Number(hm[1])) + ':' + pad(Number(hm[2])) : '00:00';
         const ts = new Date(datePart + 'T' + timePart + ':00').getTime();
-        return {
+        const split = splitPhiMemo(r.memo || '');
+        const entry = {
           id: String(r.id || '').replace(/^diary_/, ''),
           ts: isNaN(ts) ? Date.now() : ts,
           kind: r.weight || '기타',
-          memo: r.memo || '',
+          memo: split.memo,
           synced: true
         };
+        if (split.pesticide) entry.pesticide = split.pesticide;
+        return entry;
       }
       function payloadOf(entry) {
         const d = new Date(entry.ts);
@@ -9223,7 +9411,10 @@
           weight: entry.kind,
           grade: d.getHours() + '시 ' + pad(d.getMinutes()) + '분', // 시트가 시각으로 바꾸지 않게
           boxes: 0, price: 0, expense: 0,
-          memo: entry.memo || ''
+          memo: (entry.memo || '') + (phiOf(entry)
+            ? '\n[수확가능일 계산: 약제=' + String(phiOf(entry).name || '').replace(/[;\]]/g, '') +
+              '; 금지=' + phiOf(entry).phiDays + '일]'
+            : '')
         };
       }
       async function postSheet(payload) {
@@ -9307,6 +9498,7 @@
         return d.getFullYear() + '년 ' + base;
       }
       function renderDiary() {
+        renderHarvestCard();
         if (typeof window.__renderDiarySearch === 'function') window.__renderDiarySearch();
         const entries = load(DIARY_KEY).sort((a, b) => b.ts - a.ts);
         if (!entries.length) {
@@ -9323,7 +9515,8 @@
           }
           html += '<div class="diary-entry"><span class="e-time">' + fmtClock(e.ts) + '</span>' +
             '<div class="e-main"><span class="e-kind">' + esc(e.kind) + '</span>' +
-            (e.memo ? '<div class="e-memo">' + esc(e.memo) + '</div>' : '') +
+            (cleanMemo(e) ? '<div class="e-memo">' + esc(cleanMemo(e)) + '</div>' : '') +
+            harvestBadge(e) +
             (e.synced ? '' : '<div class="e-memo" style="color:#b45309;font-size:14px;">아직 시트에 올리는 중이에요</div>') + '</div>' +
             '<button type="button" class="diary-del" data-del="' + esc(e.id) + '">삭제</button></div>';
         });
@@ -9418,7 +9611,7 @@
         const filtered = all.filter((e) => {
           if (e.ts < from || e.ts >= to) return false;
           if (searchKind !== '전체' && e.kind !== searchKind) return false;
-          if (kw && !((e.kind || '') + ' ' + (e.memo || '')).toLowerCase().includes(kw)) return false;
+          if (kw && !((e.kind || '') + ' ' + cleanMemo(e) + ' ' + ((phiOf(e) || {}).name || '')).toLowerCase().includes(kw)) return false;
           return true;
         });
         const periodLabel = { today: '오늘', week: '최근 일주일', month: '최근 한달', quarter: '최근 3개월', custom: '고른 날짜 구간' }[searchPeriod];
@@ -9448,7 +9641,8 @@
           }
           html += '<div class="diary-entry"><span class="e-time">' + fmtClock(e.ts) + '</span>' +
             '<div class="e-main"><span class="e-kind">' + esc(e.kind) + '</span>' +
-            (e.memo ? '<div class="e-memo">' + esc(e.memo) + '</div>' : '') + '</div></div>';
+            (cleanMemo(e) ? '<div class="e-memo">' + esc(cleanMemo(e)) + '</div>' : '') +
+            harvestBadge(e) + '</div></div>';
           if (i === shown.length - 1) html += '</div>';
         });
         searchListEl.innerHTML = html;
@@ -9461,12 +9655,32 @@
       $('diary-save-btn').addEventListener('click', () => {
         if (voiceListening && voiceRecognition) voiceRecognition.stop();
         const ts = whenEl.value ? new Date(whenEl.value).getTime() : Date.now();
-        addDiaryEntry(selectedKind, memoEl.value.trim(), ts);
+        let pesticide = null;
+        if ((selectedKind === '방제' || selectedKind === '소독') && pesticidePhiEl) {
+          const name = pesticideNameEl ? pesticideNameEl.value.trim() : '';
+          const rawDays = pesticidePhiEl.value.trim();
+          if (rawDays !== '' || name) {
+            const days = Number(rawDays);
+            if (rawDays === '' || !isFinite(days) || days < 0 || days > 60) {
+              saveStatus.textContent = '수확 전 사용금지 일수를 라벨에서 확인해 0~60 사이 숫자로 적어 주세요.';
+              pesticidePhiEl.focus();
+              return;
+            }
+            pesticide = { name: name, phiDays: Math.round(days) };
+          }
+        }
+        addDiaryEntry(selectedKind, memoEl.value.trim(), ts, pesticide);
         memoEl.value = '';
+        if (pesticideNameEl) pesticideNameEl.value = '';
+        if (pesticidePhiEl) pesticidePhiEl.value = '';
+        updatePesticidePreview();
         setVoiceStatus('');
         whenEl.value = localInputValue(new Date());
-        saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ') 다른 폰에서도 보여요.';
+        saveStatus.textContent = '일지에 적었어요. (' + fmtClock(ts) + ' · ' + selectedKind + ') 다른 폰에서도 보여요.' +
+          (pesticide ? ' 오늘 탭에서 수확 가능일을 확인할 수 있어요.' : '');
       });
+      /* 날짜가 바뀌면 수확 가능 D-day도 다시 계산한다. */
+      setInterval(renderHarvestCard, 30 * 60 * 1000);
       renderDiary();
       if (sheetDiary) { syncDiary(); sheetDiary.reload(); }
 
@@ -10547,6 +10761,27 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') window.closeChangelog();
     });
+  })();
+</script>
+<script>
+  /* 큰 글씨·고대비 모드 토글: 헤더 "가+" 버튼, 설정은 이 폰에 저장된다. */
+  (function () {
+    var KEY = 'tomato_big_contrast_v1';
+    function syncBtn() {
+      var on = document.documentElement.classList.contains('big-contrast');
+      var btn = document.getElementById('contrast-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? '큰 글씨 고대비 모드 끄기' : '큰 글씨 고대비 모드 켜기');
+        btn.textContent = on ? '가−' : '가+';
+      }
+    }
+    window.toggleBigContrast = function () {
+      var on = document.documentElement.classList.toggle('big-contrast');
+      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+      syncBtn();
+    };
+    syncBtn();
   })();
 </script>
 </body>
