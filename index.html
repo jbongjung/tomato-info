@@ -7614,6 +7614,38 @@
 
 
     // 오늘 시간대별 하우스 관리 타임라인 (hourly 예보 + 일출/일몰 기반)
+    function kstNowHours() {
+      try {
+        const parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+        const hh = Number(parts.find(p => p.type === 'hour').value) % 24;
+        const mm = Number(parts.find(p => p.type === 'minute').value);
+        return hh + mm / 60;
+      } catch (e) {
+        const now = new Date();
+        return now.getHours() + now.getMinutes() / 60;
+      }
+    }
+
+    // 앱을 열어둔 채 시간이 지나도 '지금' 단계가 따라오도록 클래스만 갱신
+    function updateHouseTimelineNow() {
+      const list = document.getElementById('house-timeline');
+      if (!list) return;
+      const els = Array.from(list.querySelectorAll('.ht-item'));
+      if (!els.length) return;
+      const nowH = kstNowHours();
+      // 단계 사이 빈 시간·겹침이 있어도 마지막으로 시작된 단계를 '지금'으로 본다
+      let cur = 0;
+      els.forEach((el, i) => { if (nowH >= Number(el.dataset.start)) cur = i; });
+      els.forEach((el, i) => {
+        el.classList.toggle('past', i < cur);
+        el.classList.toggle('now', i === cur);
+      });
+    }
+    setInterval(updateHouseTimelineNow, 30 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateHouseTimelineNow();
+    });
+
     function renderHouseTimeline(data, o) {
       const list = document.getElementById('house-timeline');
       const sub = document.getElementById('house-timeline-sub');
@@ -7784,18 +7816,8 @@
           ? '양액 온도가 갑자기 떨어지거나 결로로 습기가 차면 곰팡이병이 와요. 난방과 습기를 함께 살펴봐 주세요.' : ''
       });
 
-      // 지금 시간(KST) 강조
-      let nowH = new Date().getHours() + new Date().getMinutes() / 60;
-      try {
-        const parts = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
-        const hh = Number(parts.find(p => p.type === 'hour').value) % 24;
-        const mm = Number(parts.find(p => p.type === 'minute').value);
-        nowH = hh + mm / 60;
-      } catch (e) { /* 기기 시간 사용 */ }
-
       list.innerHTML = items.map((it, i) => {
-        const state = nowH >= it.end ? ' past' : (nowH >= it.start ? ' now' : '');
-        return `<li class="ht-item${state}" style="animation-delay:${(i * 0.06).toFixed(2)}s">
+        return `<li class="ht-item" data-start="${it.start}" data-end="${it.end}" style="animation-delay:${(i * 0.06).toFixed(2)}s">
           <div class="ht-icon" aria-hidden="true">${it.icon}</div>
           <div>
             <div class="ht-time">${it.time}<span class="ht-now-badge">지금</span></div>
@@ -7806,6 +7828,7 @@
           </div>
         </li>`;
       }).join('');
+      updateHouseTimelineNow();
       if (sub) {
         const dayKind = freezing ? '영하로 추운 날' : rainy ? '비 오는 날' : hot ? '더운 날' : cloudy ? '흐린 날' : windy ? '바람 강한 날' : '맑은 날';
         sub.textContent = `🐱 토마와 마토가 오늘(${dayKind}) 날씨에 맞춰 정리했어요. 해 뜨는 ${fmt(sunrise)}, 해 지는 ${fmt(sunset)} 기준이에요.`;
