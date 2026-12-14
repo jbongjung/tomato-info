@@ -2788,6 +2788,15 @@
     .bio-main-panel.bio-main-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
     @media print{.bio-subtabs{display:none !important;} .bio-main-panel{display:block !important;}}
 
+
+    .briefing-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .briefing-action-btn{flex:1 1 160px;min-height:56px;border:0;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer;padding:12px}
+    .briefing-action-btn.share{background:#f7e600;color:#3a1d1d}
+    .lastyear-card{margin-top:14px;background:#fff;border:1px solid #e9c8ae;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.65}
+    .lastyear-card strong{color:var(--primary)}
+    .receipt-box{border:2px dashed #c98a5a;border-radius:14px;padding:14px;margin:12px 0;background:#fffaf2}
+    .receipt-box img{max-width:100%;border-radius:10px;margin-top:10px}
+    .receipt-btn{display:block;text-align:center;min-height:56px;line-height:56px;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2846,6 +2855,11 @@
           <span>① 보호구 갈아입기 ② 도구 구역별로 나누기 ③ 이상한 포기 표시하기<br /><a class="briefing-todo-link" href="#checklist-section">방역 체크리스트 열기 →</a></span>
         </li>
       </ul>
+      <div class="briefing-actions">
+        <button type="button" class="briefing-action-btn" id="briefing-speak-btn" onclick="toggleBriefingSpeech()">🔊 오늘 브리핑 읽어주기</button>
+        <button type="button" class="briefing-action-btn share" onclick="shareBriefing()">💬 시세 카톡으로 공유</button>
+      </div>
+      <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
 
 
@@ -3680,6 +3694,14 @@
         <div class="form-field span-2">
           <label for="e-date">경비 날짜</label>
           <input type="date" id="e-date" required />
+        </div>
+        <div class="receipt-box">
+          <div class="ledger-form-title">📷 영수증·경매전표 사진으로 채우기</div>
+          <div class="ledger-form-help">사진을 찍으면 금액·날짜를 읽어 아래 경비 행에 채워요. 저장 전에 꼭 확인해 주세요. 사진은 폰 밖으로 보내지 않아요.</div>
+          <label class="receipt-btn" for="receipt-photo">영수증 사진 찍기·고르기</label>
+          <input type="file" id="receipt-photo" accept="image/*" capture="environment" hidden onchange="handleReceiptPhoto(this)" />
+          <div id="receipt-status" aria-live="polite"></div>
+          <img id="receipt-preview" alt="영수증 사진 미리보기" hidden />
         </div>
         <div class="expense-rows-wrap">
           <div class="grade-rows-head">
@@ -10019,5 +10041,96 @@
       });
     })();
   </script>
+
+<script>
+(function(){
+  function clean(t){return String(t||'').replace(/\s+/g,' ').trim();}
+  function briefingText(){
+    var bio=clean(document.getElementById('briefing-bio')?.textContent);
+    var wx=clean(document.getElementById('briefing-weather')?.textContent);
+    var price=clean(document.getElementById('briefing-price')?.textContent).split('등급×크기')[0].replace(/찰토마토 등급.*$/,'').trim();
+    return '토마와 마토 오늘 브리핑입니다. 바이러스 위험. '+bio+' 오늘 날씨. '+wx+' 오늘 시세. '+price+' 오늘 할 일은 보호구 갈아입기, 도구 구역별로 나누기, 이상한 포기 표시하기입니다.';
+  }
+  var speaking=false;
+  window.toggleBriefingSpeech=function(){
+    var btn=document.getElementById('briefing-speak-btn');
+    if(speaking){
+      if(window.TomatoNative&&TomatoNative.stopSpeaking)TomatoNative.stopSpeaking();
+      if(window.speechSynthesis)speechSynthesis.cancel();
+      speaking=false; if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기'; return;
+    }
+    var text=briefingText(); speaking=true; if(btn)btn.textContent='⏹ 읽어주기 멈추기';
+    if(window.TomatoNative&&TomatoNative.speakText){TomatoNative.speakText(text); setTimeout(function(){speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';},60000); return;}
+    if(!window.speechSynthesis){alert('이 브라우저는 읽어주기를 지원하지 않아요. 안드로이드 앱에서 눌러 주세요.');speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';return;}
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=0.95;
+    var v=speechSynthesis.getVoices().find(function(x){return x.lang&&x.lang.indexOf('ko')===0;}); if(v)u.voice=v;
+    u.onend=u.onerror=function(){speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';};
+    speechSynthesis.speak(u);
+  };
+  window.shareBriefing=async function(){
+    var text=briefingText()+'\nhttps://jbongjung.github.io/tomato-info/';
+    if(window.TomatoNative&&TomatoNative.shareText){TomatoNative.shareText('토마와 마토 오늘 시세',text);return;}
+    if(navigator.share){try{await navigator.share({title:'토마와 마토 오늘 시세',text:text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    try{await navigator.clipboard.writeText(text);alert('공유 문구를 복사했어요. 카톡에 붙여넣어 주세요.');}
+    catch(e){prompt('아래 문구를 복사해 주세요.',text);}
+  };
+  function won(n){return n?Math.round(n).toLocaleString()+'원':'거래 없음';}
+  async function lastYear(){
+    var el=document.getElementById('lastyear-card'); if(!el)return;
+    try{
+      var now=new Date(); var ly=now.getFullYear()-1; var mm=String(now.getMonth()+1).padStart(2,'0');
+      var key=ly+'-'+mm;
+      var res=await Promise.all([fetch('./data/prices.json?t='+Date.now()).then(r=>r.json()),fetch('./data/price-aggregates.json?t='+Date.now()).then(r=>r.ok?r.json():null)]);
+      var prices=res[0],agg=res[1];
+      var code=prices.default_market; var cur=prices.markets?.[code]?.corps?.['전체'];
+      var ce=cur?.eastern?.['5kg']?.avg, cw=cur?.western?.['5kg']?.avg;
+      var m=agg?.markets?.[code]?.corps?.['전체']?.months?.[key];
+      if(m&&(m.e_cnt||m.w_cnt)){
+        var le=m.e_cnt?m.e_sum/m.e_cnt:null, lw=m.w_cnt?m.w_sum/m.w_cnt:null;
+        el.innerHTML='<strong>작년 같은 달 ('+key+') 비교</strong><br>찰토마토 5kg 작년 월평균 '+won(le)+' · 지금 '+won(ce)+'<br>완숙토마토 5kg 작년 월평균 '+won(lw)+' · 지금 '+won(cw);
+      }else{
+        var end=agg?.coverage?.end_exclusive||'';
+        var refKey='2021-'+mm; var ref=agg?.markets?.[code]?.corps?.['전체']?.months?.[refKey];
+        var refTxt='';
+        if(ref&&(ref.e_cnt||ref.w_cnt))refTxt='<br>참고로 '+refKey+' 월평균은 찰 '+won(ref.e_cnt?ref.e_sum/ref.e_cnt:null)+' · 완숙 '+won(ref.w_cnt?ref.w_sum/ref.w_cnt:null)+'이었어요.';
+        el.innerHTML='<strong>작년 같은 달 ('+key+') 비교</strong><br>과거 시세를 채우는 중이라 아직 작년 기록이 없어요'+(end?' (지금 '+(end.slice(0,7))+'까지 채워짐)':'')+'. 채워지면 여기에 바로 비교해 드릴게요.'+refTxt;
+      }
+    }catch(e){el.textContent='작년 시세를 불러오지 못했어요.';}
+  }
+  lastYear();
+  window.handleReceiptPhoto=async function(input){
+    var file=input.files&&input.files[0]; if(!file)return;
+    var status=document.getElementById('receipt-status'),img=document.getElementById('receipt-preview');
+    img.src=URL.createObjectURL(file); img.hidden=false;
+    status.textContent='사진에서 글자를 읽는 중이에요…';
+    var text='';
+    try{
+      if('TextDetector' in window){
+        var bmp=await createImageBitmap(file);
+        var blocks=await new TextDetector().detect(bmp);
+        text=blocks.map(function(b){return b.rawValue;}).join('\n');
+      }
+    }catch(e){}
+    var amounts=(text.match(/\d{1,3}(?:,\d{3})+|\d{4,}/g)||[]).map(function(x){return Number(x.replace(/,/g,''));}).filter(function(x){return x>=1000&&x<100000000;});
+    var amount=amounts.length?Math.max.apply(null,amounts):0;
+    var dm=text.match(/(20\d{2})[.\-/년 ]+(\d{1,2})[.\-/월 ]+(\d{1,2})/);
+    if(dm){var d=document.getElementById('e-date'); if(d)d.value=dm[1]+'-'+String(dm[2]).padStart(2,'0')+'-'+String(dm[3]).padStart(2,'0');}
+    var cat=/전기|한전/.test(text)?'전기':/등유|경유|난방|유류/.test(text)?'난방·유류':/양액|비료/.test(text)?'양액·비료':/농약|소독/.test(text)?'농약·소독제':/박스|포장/.test(text)?'포장·박스':/운송|택배/.test(text)?'운송':'기타';
+    var rows=document.querySelectorAll('#expense-rows .expense-row'); var row=null;
+    rows.forEach(function(r){if(!row&&!r.querySelector('.e-amount').value)row=r;});
+    if(!row&&typeof addExpenseRow==='function')row=addExpenseRow(cat);
+    if(row){
+      row.querySelector('.e-category').value=cat;
+      if(amount)row.querySelector('.e-amount').value=amount;
+      row.querySelector('.e-memo').value='영수증 사진으로 채움 · 확인 필요';
+      if(typeof updateExpenseEntrySummary==='function')updateExpenseEntrySummary();
+      row.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    status.textContent=text?(amount?('금액 '+amount.toLocaleString()+'원으로 채웠어요. 저장 전에 사진과 꼭 비교해 주세요.'):'글자는 읽었지만 금액을 못 찾았어요. 금액만 직접 적어 주세요.')
+      :'이 폰에서는 사진 글자 읽기가 안 돼요. 사진을 보면서 금액만 직접 적어 주세요.';
+  };
+})();
+</script>
 </body>
 </html>
