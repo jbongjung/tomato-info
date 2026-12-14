@@ -2913,6 +2913,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.12 <span class="changelog-date">2026년 12월 14일</span></div>
+      <ul class="changelog-list">
+        <li>🎤 <strong>말로 일지 적기가 더 정확해졌어요</strong> — 양액·보온커튼·환기·소독 같은 농장 말을 더 잘 알아듣고, 중간에 끊겨도 들은 만큼 적어줘요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.11 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
         <li>🎤 <strong>말로 일지 적기 고쳤어요</strong> — 버튼을 누르면 마이크 허용 창이 뜨고, 허용하면 바로 말씀하실 수 있어요.</li>
@@ -8979,7 +8983,7 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const nativeVoice = (window.TomatoNative && window.TomatoNative.startVoiceDiary)
         ? window.TomatoNative : null;
-      let voiceRecognition = null, voiceListening = false, voiceBaseMemo = '', voiceFinalText = '';
+      let voiceRecognition = null, voiceListening = false, voiceBaseMemo = '', voiceFinalText = '', voicePartialText = '';
       function setVoiceStatus(text) { if (voiceStatus) voiceStatus.textContent = text || ''; }
       function setVoiceButton(listening) {
         voiceListening = listening;
@@ -8989,6 +8993,45 @@
         voiceBtn.innerHTML = listening
           ? '⏹ 듣고 있어요… 말씀하세요<small>다 말씀하시면 이 버튼을 다시 눌러 멈춰 주세요</small>'
           : '🎤 말로 일지 적기<small>버튼을 누르고 말씀하세요. 예: “물 양액 30분 줬어”</small>';
+      }
+
+      /* 오인식 교정 사전: 농장 말에서 자주 틀리는 것만 문맥을 보고 조심스럽게 고친다. */
+      function correctVoiceText(text) {
+        let t = String(text || '');
+        t = t.replace(/소득약/g, '소독약');
+        t = t.replace(/소득(?=\s*(했|하|뿌|쳤|작업|완료|시작|해))/g, '소독');
+        t = t.replace(/(?<!농)약액/g, '양액');
+        t = t.replace(/양약(?=\s*(\d|분|공급|줬|주|탱크|통))/g, '양액');
+        t = t.replace(/보험\s*커튼/g, '보온커튼').replace(/보온\s+커튼/g, '보온커튼');
+        t = t.replace(/보온덮게/g, '보온덮개');
+        t = t.replace(/수학량/g, '수확량');
+        t = t.replace(/수학(?=\s*(\d|박스|상자|킬로|했|하|완료|시작))/g, '수확');
+        t = t.replace(/(\d+\s*(박스|상자|킬로|kg)\s*)수학/g, '$1수확');
+        t = t.replace(/출아(?=\s*(했|하|박스|상자|시장|완료))/g, '출하');
+        t = t.replace(/환개/g, '환기');
+        t = t.replace(/천장(?=\s*(열|닫))/g, '천창').replace(/측장(?=\s*(열|닫))/g, '측창');
+        t = t.replace(/블라인트/g, '블라인드');
+        return t;
+      }
+      const VOICE_FARM_KEYWORDS = ['양액','보온커튼','보온덮개','환기','소독','수확','출하','커튼','블라인드','차광','관수','급액','측창','천창','토마토','하우스','온실','농약','방제','납품','상차','박스','상자','EC','이씨'];
+      function scoreVoiceCandidate(text, confidence, rank) {
+        const t = correctVoiceText(text);
+        let score = (typeof confidence === 'number' && confidence >= 0 ? confidence * 2 : 0) - rank * 0.15;
+        VOICE_FARM_KEYWORDS.forEach((k) => { if (t.indexOf(k) >= 0) score += 1.2; });
+        if (/\d/.test(t)) score += 0.3;
+        if (/(했어|했다|완료|시작|줬어|열었|닫았|뿌렸|땄)/.test(t)) score += 0.3;
+        return score;
+      }
+      function pickBestVoiceCandidate(candidates, confidences) {
+        let best = '', bestScore = -Infinity;
+        (candidates || []).forEach((c, i) => {
+          const text = String(c || '').trim();
+          if (!text) return;
+          const conf = confidences && typeof confidences[i] === 'number' ? confidences[i] : -1;
+          const score = scoreVoiceCandidate(text, conf, i);
+          if (score > bestScore) { bestScore = score; best = text; }
+        });
+        return correctVoiceText(best);
       }
       function inferDiaryKind(text) {
         const t = String(text || '').replace(/\s+/g, ' ');
@@ -9001,7 +9044,7 @@
         return '';
       }
       function applyVoiceText(text, isFinal) {
-        const spoken = String(text || '').trim();
+        const spoken = correctVoiceText(String(text || '').trim());
         if (!spoken) return;
         memoEl.value = voiceBaseMemo ? voiceBaseMemo + ' ' + spoken : spoken;
         memoEl.dispatchEvent(new Event('input', { bubbles: true }));
@@ -9024,14 +9067,29 @@
         else if (phase === 'asking') setVoiceStatus('마이크 허용 창이 뜨면 “허용”을 눌러 주세요.');
       };
       window.__tomatoVoiceResult = (text, isFinal) => {
-        const spoken = String(text || '').trim();
+        const spoken = correctVoiceText(String(text || '').trim());
         if (!spoken) return;
-        if (isFinal) voiceFinalText = spoken;
+        if (isFinal) { voiceFinalText = spoken; voicePartialText = ''; }
+        else voicePartialText = spoken;
         applyVoiceText(spoken, !!isFinal);
         if (!isFinal) setVoiceStatus('듣고 있어요: ' + spoken);
       };
+      /* 앱이 후보 3~5개를 넘기면 농장 단어가 많은 후보를 골라 쓴다. */
+      window.__tomatoVoiceCandidates = (json, isFinal, confJson) => {
+        let list = [], confs = [];
+        try { list = JSON.parse(json || '[]'); } catch (e) {}
+        try { confs = JSON.parse(confJson || '[]'); } catch (e) {}
+        const spoken = pickBestVoiceCandidate(list, confs);
+        if (spoken) window.__tomatoVoiceResult(spoken, !!isFinal);
+      };
       window.__tomatoVoiceError = (code) => {
         setVoiceButton(false);
+        if (code !== 'denied' && code !== 'denied-settings' && voicePartialText && !voiceFinalText) {
+          const salvaged = voicePartialText; voicePartialText = ''; voiceFinalText = salvaged;
+          applyVoiceText(salvaged, true);
+          setVoiceStatus('끝까지 못 들었지만 들은 만큼 적었어요. 메모를 확인해 주세요.');
+          return;
+        }
         if (code === 'denied') {
           setVoiceStatus('마이크가 허용되지 않았어요. 버튼을 다시 눌러 허용해 주세요. 그래도 안 되면 메모 칸을 누르고 키보드 마이크(🎤)로 말씀해 주세요.');
         } else if (code === 'denied-settings') {
@@ -9055,7 +9113,7 @@
           if (nativeVoice) {
             if (voiceListening) { try { nativeVoice.stopVoiceDiary(); } catch (e) {} setVoiceButton(false); return; }
             voiceBaseMemo = memoEl.value.trim();
-            voiceFinalText = '';
+            voiceFinalText = ''; voicePartialText = '';
             setVoiceStatus('마이크를 준비하고 있어요…');
             try { nativeVoice.startVoiceDiary(); }
             catch (e) { guideKeyboardMic(); }
@@ -9064,12 +9122,12 @@
           if (!SpeechRecognition) { guideKeyboardMic(); return; }
           if (voiceListening && voiceRecognition) { voiceRecognition.stop(); return; }
           voiceBaseMemo = memoEl.value.trim();
-          voiceFinalText = '';
+          voiceFinalText = ''; voicePartialText = '';
           voiceRecognition = new SpeechRecognition();
           voiceRecognition.lang = 'ko-KR';
           voiceRecognition.interimResults = true;
           voiceRecognition.continuous = false;
-          voiceRecognition.maxAlternatives = 1;
+          voiceRecognition.maxAlternatives = 5;
           voiceRecognition.onstart = () => {
             setVoiceButton(true);
             setVoiceStatus('듣고 있어요. 천천히 말씀해 주세요.');
@@ -9078,10 +9136,16 @@
             let interim = '';
             for (let i = event.resultIndex; i < event.results.length; i++) {
               const result = event.results[i];
-              const transcript = result[0] && result[0].transcript ? result[0].transcript : '';
+              const alts = [], confs = [];
+              for (let j = 0; j < result.length; j++) {
+                alts.push(result[j].transcript || '');
+                confs.push(typeof result[j].confidence === 'number' ? result[j].confidence : -1);
+              }
+              const transcript = pickBestVoiceCandidate(alts, confs);
               if (result.isFinal) voiceFinalText += transcript;
               else interim += transcript;
             }
+            voicePartialText = interim.trim();
             const shown = (voiceFinalText + interim).trim();
             if (shown) applyVoiceText(shown, !!voiceFinalText && !interim);
             if (interim) setVoiceStatus('듣고 있어요: ' + interim.trim());
@@ -9099,10 +9163,14 @@
             }
           };
           voiceRecognition.onend = () => {
-            const hadFinal = !!voiceFinalText.trim();
             setVoiceButton(false);
             voiceRecognition = null;
-            if (hadFinal) applyVoiceText(voiceFinalText, true);
+            if (voiceFinalText.trim()) applyVoiceText(voiceFinalText, true);
+            else if (voicePartialText) {
+              const salvaged = voicePartialText; voicePartialText = ''; voiceFinalText = salvaged;
+              applyVoiceText(salvaged, true);
+              setVoiceStatus('끝까지 못 들었지만 들은 만큼 적었어요. 메모를 확인해 주세요.');
+            }
           };
           try { voiceRecognition.start(); }
           catch (e) { setVoiceButton(false); guideKeyboardMic(); }
@@ -10195,6 +10263,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        13: ['🎤 말로 일지 적기가 더 정확해졌어요 — 농장 말을 더 잘 알아들어요.'],
         12: ['🎤 말로 일지 적기를 고쳤어요 — 버튼을 누르면 마이크 허용 창이 떠요.'],
         11: ['🏪 위젯이 고른 시장을 따라가요 — 시장을 바꾸거나 고정하면 위젯도 바로 바뀌어요.',
              '🍅 품종·규격·등급·크기 조건 가격을 위젯에 보여줘요.'],
