@@ -2764,6 +2764,19 @@
     }
     @media print{.price-subtabs{display:none !important;} .price-panel{display:block !important;}}
 
+    /* ===== 방역: 확산 지도 / 최신 소식 / 소독제 / 체크리스트 탭 ===== */
+    .bio-subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;
+      margin-bottom:16px;background:var(--track);border-radius:16px;width:100%;box-sizing:border-box;}
+    .bio-subtabs button{min-height:58px;border:0;border-radius:12px;cursor:pointer;background:transparent;
+      color:var(--muted);font-size:16.5px;font-weight:700;font-family:inherit;padding:8px 2px;min-width:0;
+      overflow-wrap:anywhere;transition:background-color .2s ease,color .2s ease,transform .15s ease;}
+    .bio-subtabs button:active{transform:scale(.97);}
+    .bio-subtabs button.active{background:#fff;color:var(--primary-dark);
+      box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
+    .bio-main-panel[hidden]{display:none !important;}
+    .bio-main-panel.bio-main-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
+    @media print{.bio-subtabs{display:none !important;} .bio-main-panel{display:block !important;}}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -2819,7 +2832,7 @@
         </li>
         <li class="briefing-item">
           <span class="briefing-tag b-tag-todo">오늘 할 일</span>
-          <span>① 보호구 갈아입기 ② 도구 구역별로 나누기 ③ 이상한 포기 표시하기<br /><a class="briefing-todo-link" href="#checklist-section">방역 체크리스트 열기 ↓</a></span>
+          <span>① 보호구 갈아입기 ② 도구 구역별로 나누기 ③ 이상한 포기 표시하기<br /><a class="briefing-todo-link" href="#checklist-section">방역 체크리스트 열기 →</a></span>
         </li>
       </ul>
     </section>
@@ -2846,42 +2859,6 @@
       </div>
     </section>
 
-    <section class="section" id="checklist-section">
-<h2 class="section-title"><span class="section-num">✓</span>
-        오늘 인부 방역 실행 체크리스트 (터치해서 체크)
-      </h2>
-      <ul class="checklist" id="biosecurity-checklist">
-        <li onclick="toggleCheck(this, event)">
-          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
-          <div class="check-text">
-            <strong>입실 전 외부 옷·신발 분리 및 농장 전용 덧신·장갑 착용</strong>
-            <span>다른 하우스에서 온 인부도 재배동 진입 전 보호구 교체와 손·도구 정비를 먼저 진행</span>
-          </div>
-        </li>
-        <li onclick="toggleCheck(this, event)">
-          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
-          <div class="check-text">
-            <strong>유기물 제거 후 소독제 적용 및 수경 라인별 도구 분리</strong>
-            <span>흙·수액을 털어낸 뒤 소독하고, 구역·라인 간 공용 가위·장갑 교차 사용을 차단</span>
-          </div>
-        </li>
-        <li onclick="toggleCheck(this, event)">
-          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
-          <div class="check-text" id="chk-post-weather">
-            <strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong>
-            <span>염소계·과황산수소칼륨계 소독과 무인·환기 안전수칙을 지키며 오늘 기상에 맞게 건조·관리</span>
-          </div>
-        </li>
-        <li onclick="toggleCheck(this, event)">
-          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
-          <div class="check-text">
-            <strong>이상 증상 발견 시 즉시 격리 및 농업기술센터 신고 준비</strong>
-            <span>의심주를 임의로 옮기거나 폐기하지 않고 증상 위치·사진을 기록해 즉시 상담</span>
-          </div>
-        </li>
-      </ul>
-      <p class="desc-text" style="margin-top:12px;"><a class="briefing-todo-link" href="#biosecurity-section">소독제와 자세한 방역 방법 보기 ↓</a></p>
-    </section>
 
 
     </div>
@@ -3110,8 +3087,14 @@
     </div>
 
     <div class="tab-panel" id="tab-biosecurity" data-tab-panel="biosecurity" role="tabpanel" aria-label="방역" hidden>
+    <div class="bio-subtabs" role="group" aria-label="방역 화면 선택">
+      <button type="button" class="active" data-bio-main-tab="map" aria-pressed="true" onclick="setBioMainTab('map')">확산 지도</button>
+      <button type="button" data-bio-main-tab="news" aria-pressed="false" onclick="setBioMainTab('news')">최신 소식</button>
+      <button type="button" data-bio-main-tab="disinfectant" aria-pressed="false" onclick="setBioMainTab('disinfectant')">소독제</button>
+      <button type="button" data-bio-main-tab="checklist" aria-pressed="false" onclick="setBioMainTab('checklist')">체크리스트</button>
+    </div>
     <!-- Section 1: Outbreak Map & Timeline -->
-    <section class="section" id="outbreak-section">
+    <section class="section bio-main-panel" id="outbreak-section" data-bio-main-panel="map">
       <h2 class="section-title">
         <span class="section-num">🦠</span>
         토마토갈색주름과실바이러스(ToBRFV) 확산 지도
@@ -3163,9 +3146,15 @@
         <div class="timeline-log" id="timeline-log"></div>
       </div>
 
-      <div id="news-box" style="margin-top:14px;">
-        <h3 style="font-size:17px; font-weight:800; margin-bottom:4px; color:#2f211c;">최신 바이러스 소식</h3>
-        <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다.</p>
+    </section>
+
+    <section class="section bio-main-panel" id="news-section" data-bio-main-panel="news" hidden>
+      <h2 class="section-title">
+        <span class="section-num">📰</span>
+        최신 바이러스 소식
+      </h2>
+      <div id="news-box">
+        <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다. 대책 안내는 아래에 있어요.</p>
         <div class="news-tools">
           <input type="search" id="news-search" class="news-search" placeholder="제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
           <div class="news-filter-panel">
@@ -3210,13 +3199,13 @@
     </section>
 
     <!-- Section 3: Auto-synced ToBRFV Policy & Briefing -->
-    <section class="section" id="policy-section">
+    <section class="section bio-main-panel" id="policy-section" data-bio-main-panel="news" hidden>
       <h2 class="section-title">
         <span class="section-num">🛡️</span>
         토마토 바이러스 대책 안내
       </h2>
       <p class="desc-text" id="policy-meta" style="margin-bottom: 12px;">
-        자주 바뀌지 않는 신고·보상·다시 심기 안내입니다. 최신 소식은 위 지도 아래에서 한곳으로 모아 보여드립니다.
+        자주 바뀌지 않는 신고·보상·다시 심기 안내입니다. 최신 소식은 위에서 한곳으로 모아 보여드립니다.
       </p>
       <div class="path-list" id="policy-list">
         <div class="path-item">
@@ -3250,7 +3239,7 @@
     </section>
 
     <!-- Section 4: Daily Auto-Synced Preventative Biosecurity, Disinfectant Guide & Checklist -->
-    <section class="section" id="biosecurity-section">
+    <section class="section bio-main-panel" id="biosecurity-section" data-bio-main-panel="disinfectant" hidden>
       <h2 class="section-title">
         <span class="section-num">🧤</span>
         일하는 분 방역과 소독제 안내
@@ -3397,6 +3386,43 @@
         </div>
       </div>
 
+    </section>
+
+    <section class="section bio-main-panel" id="checklist-section" data-bio-main-panel="checklist" hidden>
+<h2 class="section-title"><span class="section-num">✓</span>
+        오늘 인부 방역 실행 체크리스트 (터치해서 체크)
+      </h2>
+      <ul class="checklist" id="biosecurity-checklist">
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>입실 전 외부 옷·신발 분리 및 농장 전용 덧신·장갑 착용</strong>
+            <span>다른 하우스에서 온 인부도 재배동 진입 전 보호구 교체와 손·도구 정비를 먼저 진행</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>유기물 제거 후 소독제 적용 및 수경 라인별 도구 분리</strong>
+            <span>흙·수액을 털어낸 뒤 소독하고, 구역·라인 간 공용 가위·장갑 교차 사용을 차단</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text" id="chk-post-weather">
+            <strong>퇴근 후 도구·접촉면 소독 및 환기·제습 마무리</strong>
+            <span>염소계·과황산수소칼륨계 소독과 무인·환기 안전수칙을 지키며 오늘 기상에 맞게 건조·관리</span>
+          </div>
+        </li>
+        <li onclick="toggleCheck(this, event)">
+          <input type="checkbox" onclick="event.stopPropagation(); toggleCheck(this.parentElement, event);" />
+          <div class="check-text">
+            <strong>이상 증상 발견 시 즉시 격리 및 농업기술센터 신고 준비</strong>
+            <span>의심주를 임의로 옮기거나 폐기하지 않고 증상 위치·사진을 기록해 즉시 상담</span>
+          </div>
+        </li>
+      </ul>
+      <p class="desc-text" style="margin-top:12px;"><a class="briefing-todo-link" href="#biosecurity-section">소독제와 자세한 방역 방법 보기 →</a></p>
     </section>
 
     </div>
@@ -7449,10 +7475,11 @@
 
     function isTodayTabOpen() {
       const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
-      if (['', 'today', 'today-briefing', 'checklist-section', 'family-photo-section'].includes(hash)) return true;
+      if (['', 'today', 'today-briefing', 'family-photo-section'].includes(hash)) return true;
       const otherTabs = ['weather', 'price', 'biosecurity', 'ledger', 'guide',
         'weather-section', 'hydro-section', 'price-section', 'outbreak-section',
-        'policy-section', 'biosecurity-section', 'disease-section', 'seed-section', 'ledger-section'];
+        'news-section', 'policy-section', 'biosecurity-section', 'checklist-section',
+        'disease-section', 'seed-section', 'ledger-section'];
       if (otherTabs.includes(hash)) return false;
       return !!document.getElementById('tab-today')?.classList.contains('active');
     }
@@ -8128,6 +8155,28 @@
       `).join('') + newsLine;
     }
 
+    function setBioMainTab(tab) {
+      document.querySelectorAll('[data-bio-main-tab]').forEach((b) => {
+        const on = b.dataset.bioMainTab === tab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-bio-main-panel]').forEach((panel) => {
+        const on = panel.dataset.bioMainPanel === tab;
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('bio-main-in');
+          void panel.offsetWidth;
+          panel.classList.add('bio-main-in');
+        }
+      });
+      // 숨겨졌다 다시 보인 지도는 크기를 다시 계산해야 한다.
+      if (tab === 'map' && typeof map !== 'undefined' && map.invalidateSize) {
+        setTimeout(() => { map.invalidateSize(); if (window.fitOutbreakMapOnce) window.fitOutbreakMapOnce(); }, 60);
+        setTimeout(() => { map.invalidateSize(); }, 420);
+      }
+    }
+
     function setBioTab(tab, btnEl) {
       document.querySelectorAll('[data-bio-tab]').forEach((b) => {
         const on = b === btnEl || b.dataset.bioTab === tab;
@@ -8381,11 +8430,12 @@
          (#weather-section 등)도 해당 탭을 열어 그 위치로 이동한다. */
       const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'diary', 'guide'];
       const SECTION_TO_TAB = {
-        'today-briefing': 'today', 'checklist-section': 'today', 'family-photo-section': 'today',
+        'today-briefing': 'today', 'family-photo-section': 'today',
         'weather-section': 'weather', 'hydro-section': 'weather',
         'price-section': 'price',
-        'outbreak-section': 'biosecurity', 'policy-section': 'biosecurity',
-        'biosecurity-section': 'biosecurity',
+        'outbreak-section': 'biosecurity', 'news-section': 'biosecurity',
+        'policy-section': 'biosecurity', 'biosecurity-section': 'biosecurity',
+        'checklist-section': 'biosecurity',
         'disease-section': 'guide', 'seed-section': 'guide',
         'ledger-section': 'ledger',
         'diary-section': 'diary', 'diary-alarm-section': 'diary'
@@ -8472,6 +8522,13 @@
         if (!tabPanels[tab]) tab = 'today';
         const targetId = opts.targetId || null;
         const direction = TAB_ORDER.indexOf(tab) - TAB_ORDER.indexOf(currentTab);
+        const BIO_MAIN_BY_SECTION = {
+          'outbreak-section': 'map', 'news-section': 'news', 'policy-section': 'news',
+          'biosecurity-section': 'disinfectant', 'checklist-section': 'checklist'
+        };
+        if (BIO_MAIN_BY_SECTION[targetId] && typeof setBioMainTab === 'function') {
+          setBioMainTab(BIO_MAIN_BY_SECTION[targetId]);
+        }
         if (targetId === 'disease-section') setGuide('disease', false);
         if (targetId === 'seed-section') setGuide('seed', false);
         if (tab === currentTab && !opts.initial) {
