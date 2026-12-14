@@ -2913,6 +2913,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.10 <span class="changelog-date">2026년 12월 14일</span></div>
+      <ul class="changelog-list">
+        <li>🏪 <strong>위젯이 고른 시장을 따라가요</strong> — 앱에서 시장·청과를 바꾸거나 “이 시장으로 고정”하면 위젯 시세와 시장 이름이 바로 바뀌어요.</li>
+        <li>🍅 <strong>품종·규격·등급·크기도 반영</strong> — 고른 조건의 가격을 위젯 카드에 보여줘요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.9 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
         <li>🛠️ <strong>위젯 오류 수정</strong> — “위젯을 추가할 수 없습니다”가 안 떠요.</li>
@@ -4225,6 +4230,34 @@
       const payload = { market: marketSelect.value, corp: corpSelect.value };
       localStorage.setItem(FAV_KEY, JSON.stringify(payload));
       updateFavBtnState();
+      lastWidgetPayload = '';
+      syncWidgetSelection();
+    }
+
+    /* 위젯 연동: 고른 시장·청과·품종·규격·등급·크기를 앱(위젯)에 넘긴다.
+       '이 시장으로 고정'해 둔 시장이 있으면 위젯은 그 시장을 따라간다. */
+    let lastWidgetPayload = '';
+    function syncWidgetSelection() {
+      try {
+        if (!window.TomatoNative || typeof TomatoNative.setWidgetSelection !== 'function') return;
+        if (!priceData || !marketSelect.value) return;
+        const fav = getSavedFav();
+        const useFav = fav && priceData.markets[fav.market];
+        const market = useFav ? fav.market : marketSelect.value;
+        const corp = useFav ? fav.corp : corpSelect.value;
+        const payload = JSON.stringify({
+          market,
+          marketName: priceData.markets[market]?.name || '',
+          corp,
+          variety: document.getElementById('cmp-variety')?.value || 'eastern',
+          spec: document.getElementById('cmp-weight')?.value || '5kg',
+          grade: currentPriceChartGrade || 'all',
+          size: currentPriceChartSize || 'all'
+        });
+        if (payload === lastWidgetPayload) return;
+        lastWidgetPayload = payload;
+        TomatoNative.setWidgetSelection(payload);
+      } catch {}
     }
 
     function populateCorps(marketCode, preferredCorp) {
@@ -4406,6 +4439,8 @@
 
     function setPriceChartGrade(grade, btnEl) {
       currentPriceChartGrade = grade;
+      const cmpGrade = document.getElementById('cmp-grade');
+      if (cmpGrade) cmpGrade.value = grade;
       document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       renderPrices();
@@ -4413,6 +4448,8 @@
 
     function setPriceChartSize(size, btnEl) {
       currentPriceChartSize = size;
+      const cmpSize = document.getElementById('cmp-size');
+      if (cmpSize) cmpSize.value = size;
       renderPrices();
     }
 
@@ -5321,8 +5358,17 @@
 
     ['cmp-variety', 'cmp-weight', 'cmp-grade', 'cmp-size'].forEach((id) => {
       document.getElementById(id)?.addEventListener('change', () => {
-        // 등급×크기 교차 데이터로 둘 다 골라 비교할 수 있다
+        // 등급·크기는 시장별 시세 그래프 선택과 하나로 맞추고, 위젯도 같이 따라간다
+        if (id === 'cmp-grade') {
+          currentPriceChartGrade = document.getElementById('cmp-grade').value;
+          document.querySelectorAll('#price-grade-tabs .chart-tab').forEach((b) =>
+            b.classList.toggle('active', b.textContent.trim() ===
+              (currentPriceChartGrade === 'all' ? '전체 평균' : currentPriceChartGrade)));
+        }
+        if (id === 'cmp-size') currentPriceChartSize = document.getElementById('cmp-size').value;
         renderMarketCompare();
+        if (id === 'cmp-grade' || id === 'cmp-size') renderPrices();
+        syncWidgetSelection();
       });
     });
 
@@ -5356,6 +5402,7 @@
       renderPriceTrendChart(mCode, cName, selected);
       updateFavBtnState();
       renderMarketCompare();
+      syncWidgetSelection();
 
       const bPrice = document.getElementById('briefing-price');
       if (bPrice) {
@@ -10103,6 +10150,9 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        11: ['🏪 위젯이 고른 시장을 따라가요 — 시장을 바꾸거나 고정하면 위젯도 바로 바뀌어요.',
+             '🍅 품종·규격·등급·크기 조건 가격을 위젯에 보여줘요.'],
+        10: ['🛠️ 위젯 오류를 고쳤어요.', '🔲 위젯 목록에서 크기별로 따로 골라 추가해요.'],
         9: ['📱 위젯이 대시보드로 바뀌었어요 — 크기를 조절하면 내용도 달라져요.',
             '🌱 위젯에서 지금 할 일을 바로 봐요.'],
         8: ['🔊 오늘 브리핑 읽어주기 — 날씨·시세를 소리로 들어요.',
