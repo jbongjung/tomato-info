@@ -1,3 +1,4 @@
+# 자동 수집 스케줄이 누락될 때 수동 푸시로 수집을 다시 트리거할 수 있다.
 import json
 import os
 import re
