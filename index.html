@@ -2942,6 +2942,36 @@
     .changelog-done{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;
       background:#bf2b20;color:#fff;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
     @media print{.changelog-btn,.changelog-overlay{display:none !important}}
+    /* ===== 절제된 구동·버튼·카드 모션 ===== */
+    .app-splash{position:fixed;inset:0;z-index:10020;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:linear-gradient(180deg,#fff8ec 0%,#fdeeda 58%,#f9e3cf 100%);color:#5b2418;text-align:center;opacity:1;transition:opacity .38s ease,visibility .38s}
+    .app-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .app-splash img{width:min(176px,46vw);height:auto;border-radius:28%;box-shadow:0 18px 42px rgba(101,45,25,.20);animation:splash-in .62s cubic-bezier(.22,1,.36,1) both}
+    .app-splash-title{font-size:clamp(25px,6vw,34px);font-weight:850;letter-spacing:-.035em;line-height:1.18;animation:splash-up .55s .08s cubic-bezier(.22,1,.36,1) both}
+    .app-splash-sub{font-size:16px;font-weight:650;color:#7c4a35;animation:splash-up .55s .16s cubic-bezier(.22,1,.36,1) both}
+    .app-splash-dots{display:flex;gap:7px;margin-top:2px}
+    .app-splash-dots i{width:8px;height:8px;border-radius:50%;background:#c52218;opacity:.28;animation:splash-dot 1s ease-in-out infinite}
+    .app-splash-dots i:nth-child(2){animation-delay:.14s;background:#d97706}
+    .app-splash-dots i:nth-child(3){animation-delay:.28s;background:#3f7d3a}
+    @keyframes splash-in{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+    @keyframes splash-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes splash-dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+    body.app-entered .hero-text{animation:splash-up .55s .05s cubic-bezier(.22,1,.36,1) both}
+    body.app-entered .hero-art{animation:splash-in .62s .12s cubic-bezier(.22,1,.36,1) both}
+    body.app-entered .hero-chips{animation:splash-up .55s .2s cubic-bezier(.22,1,.36,1) both}
+    button{position:relative;-webkit-tap-highlight-color:transparent}
+    button .btn-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:btn-ripple .5s ease-out forwards}
+    @keyframes btn-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+    body.anim-ready .reveal.in{transition-delay:var(--reveal-delay,0ms)}
+    .changelog-overlay.open .changelog-card{animation:sheet-in .34s cubic-bezier(.22,1,.36,1) both}
+    @keyframes sheet-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion: reduce){
+      .app-splash{display:none!important}
+      body.app-entered .hero-text,body.app-entered .hero-art,body.app-entered .hero-chips,
+      .changelog-overlay.open .changelog-card{animation:none!important}
+      button .btn-ripple{display:none!important}
+    }
+    @media print{.app-splash{display:none!important}}
+
     .changelog-card h2{margin:0 0 4px;font-size:22px;color:var(--primary-dark)}
     .changelog-sub{margin:0 0 12px;font-size:16px;line-height:1.55;color:#5b4030}
     .changelog-ver{margin:14px 0 6px;font-size:19px;font-weight:800;color:#2e7d32}
@@ -3082,6 +3112,13 @@
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
 <body>
+  <div class="app-splash" id="app-splash" role="status" aria-label="토마와 마토의 농촌라이프 여는 중">
+    <img src="./icons/toma-mato-512.png" alt="" width="512" height="512" />
+    <div class="app-splash-title">토마와 마토의<br />농촌라이프</div>
+    <div class="app-splash-sub">오늘 농장 소식을 준비하고 있어요</div>
+    <div class="app-splash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <noscript><style>.app-splash{display:none!important}</style></noscript>
   <div class="offline-bar" id="offline-bar" role="status" aria-live="polite" hidden>
     <span id="offline-bar-text">📴 인터넷이 끊겼어요. 마지막으로 받은 내용을 보여줘요</span>
     <button type="button" class="offline-refresh" onclick="location.reload()">새로고침</button>
@@ -3233,6 +3270,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">화면 움직임 다듬기 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>앱을 열 때 토마와 마토가 잠깐 반겨요</strong> — 버튼을 누를 때와 카드가 나타날 때도 부드럽게 움직여요. 폰에서 움직임 줄이기를 켜 두면 자동으로 조용해져요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.22 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 목표도 매일 바뀌어요</strong> — 홈 위젯 지금 할 일 카드의 목표 온도·습도 칩이 고정값이 아니라 날씨 탭과 같은 계산으로 계절·예보·생육단계를 보고 정해져요.</li>
@@ -9186,7 +9227,7 @@
             }
           });
         }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
-        revealEls.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+        revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--reveal-delay', String((i % 4) * 55) + 'ms'); io.observe(el); });
       }
       /* ===== 탭별 화면 전환 =====
          하단 메뉴 7개가 각각 하나의 화면이다. 주소 해시(#today 등)와
@@ -11394,5 +11435,45 @@
     syncBtn();
   })();
 </script>
+
+  <script>
+    /* 구동 스플래시와 버튼 물결: 짧고 절제되게, 움직임 줄이기 존중 */
+    (function initAppMotion() {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var splash = document.getElementById('app-splash');
+      function hideSplash() {
+        document.body.classList.add('app-entered');
+        if (!splash) return;
+        splash.classList.add('hide');
+        setTimeout(function () { splash.remove(); }, reduced ? 0 : 450);
+      }
+      if (reduced || !splash) hideSplash();
+      else {
+        splash.addEventListener('click', hideSplash);
+        /* 내용이 늦어도 화면을 오래 막지 않는다 */
+        setTimeout(hideSplash, 950);
+      }
+      if (reduced) return;
+      document.addEventListener('pointerdown', function (event) {
+        var btn = event.target.closest && event.target.closest('button');
+        if (!btn || btn.disabled || btn.closest('.leaflet-control')) return;
+        var rect = btn.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var size = Math.max(rect.width, rect.height) * 1.15;
+        var ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (event.clientX - rect.left) + 'px';
+        ripple.style.top = (event.clientY - rect.top) + 'px';
+        var oldOverflow = btn.style.overflow;
+        btn.style.overflow = 'hidden';
+        btn.appendChild(ripple);
+        setTimeout(function () {
+          ripple.remove();
+          btn.style.overflow = oldOverflow;
+        }, 540);
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
