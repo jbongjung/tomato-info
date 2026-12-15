@@ -3151,9 +3151,23 @@
       <div class="wx-alert-card" id="wx-alert-today" hidden></div>
       <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
-      <div class="diary-form" id="widget-bg-settings" style="margin-top:16px;border:2px solid var(--primary);">
-        <strong style="font-size:19px;">🖼️ 홈 화면 위젯 배경·투명도</strong>
-        <p class="desc-text" style="margin:8px 0;">여기서 위젯 뒷배경 색과 투명도를 바꿔요. 아래 슬라이더를 움직이면 홈 화면 위젯에 바로 보여요.</p>
+      <button type="button" id="widget-bg-open-btn" onclick="openWidgetBgPopup()"
+              style="margin-top:16px;width:100%;min-height:56px;border:2px solid var(--primary);
+                     border-radius:16px;background:var(--surface,#fffdf7);color:var(--primary-dark);
+                     font-size:18px;font-weight:800;cursor:pointer;">
+        🖼️ 홈 화면 위젯 배경·투명도 바꾸기
+      </button>
+      <!-- 위젯 배경 설정은 메인 슬라이드에 넣지 않고 잠시 팝업으로 띄웠다 닫는다.
+           앱 1.20부터는 네이티브 팝업이 뜨고, 이 웹 팝업은 구버전/웹용이다. -->
+      <div class="changelog-overlay" id="widget-bg-overlay" style="display:none" hidden
+           onclick="if(event.target===this)closeWidgetBgPopup()">
+        <section class="changelog-card" role="dialog" aria-modal="true" aria-label="홈 화면 위젯 배경·투명도">
+          <div class="changelog-head">
+            <h2>위젯 배경·투명도</h2>
+            <button type="button" class="changelog-close" onclick="closeWidgetBgPopup()" aria-label="위젯 배경 설정 닫기">✕</button>
+          </div>
+
+                <p class="desc-text" style="margin:8px 0;">여기서 위젯 뒷배경 색과 투명도를 바꿔요. 아래 슬라이더를 움직이면 홈 화면 위젯에 바로 보여요.</p>
         <div class="diary-kind-chips" role="group" aria-label="위젯 배경 색 고르기">
           <button type="button" class="diary-kind-chip" data-widget-bg="red">🍅 토마토 빨강</button>
           <button type="button" class="diary-kind-chip" data-widget-bg="white">⚪ 흰색</button>
@@ -3173,8 +3187,11 @@
           <div style="font-size:15px;opacity:.9;">영월 날씨 4.5°C · 찰 5kg 7,402원</div>
         </div>
         <p class="diary-note" id="widget-bg-note">위젯 배경은 안드로이드 앱에서만 바꿀 수 있어요. 앱으로 열어 주세요.</p>
+                <button type="button" onclick="closeWidgetBgPopup()"
+                  style="margin-top:16px;width:100%;min-height:56px;border:0;border-radius:16px;
+                         background:var(--primary);color:#fff;font-size:18px;font-weight:800;cursor:pointer;">닫기</button>
+        </section>
       </div>
-
 
 
     <!-- 새로워진 점: 평소엔 숨겨두고 헤더 ✨ 버튼을 누를 때만 시트로 보여준다.
@@ -3186,6 +3203,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.20 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 설정 팝업</strong> — 위젯 ⚙를 누르면 메인 화면으로 가지 않고 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요. 오늘 탭 큰 카드도 작은 버튼으로 정리했어요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.19 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 ⚙ 설정 버튼</strong> — 홈 화면 위젯 오른쪽 위 ⚙를 누르면 배경·투명도 설정으로 바로 가요.</li>
@@ -10876,6 +10897,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        21: ['🖼️ 위젯 ⚙를 누르면 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요.'],
         20: ['⚙ 위젯 오른쪽 위 톱니를 누르면 배경·투명도 설정으로 바로 가요.'],
         19: ['🔎 위젯 지금 할 일·다음 일정 글씨가 진해져 잘 보여요.', '🖼️ 위젯 배경·투명도 조절은 오늘 탭 위쪽 카드에서 해요.'],
         18: ['🖼️ 위젯 배경을 바꿀 수 있어요 — 오늘 탭 카드에서 색과 투명도를 골라요.'],
@@ -11162,6 +11184,49 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') window.closeChangelog();
     });
+  })();
+</script>
+<script>
+  /* 위젯 배경·투명도: 메인 슬라이드에 넣지 않고 잠시 팝업으로 띄웠다 닫는다.
+     앱 1.20부터는 네이티브 팝업이 뜨고, 구버전 앱·웹에서는 이 웹 팝업을 쓴다. */
+  (function () {
+    var lastFocus = null;
+    window.openWidgetBgPopup = function () {
+      var native = window.TomatoNative;
+      if (native && native.openWidgetSettings) {
+        try { native.openWidgetSettings(); return; } catch (e) { /* 웹 팝업으로 대체 */ }
+      }
+      var ov = document.getElementById('widget-bg-overlay');
+      if (!ov) return;
+      lastFocus = document.activeElement;
+      ov.hidden = false;
+      ov.style.display = 'flex';
+      ov.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var closeBtn = ov.querySelector('.changelog-close');
+      if (closeBtn) closeBtn.focus();
+    };
+    window.closeWidgetBgPopup = function () {
+      var ov = document.getElementById('widget-bg-overlay');
+      if (!ov) return;
+      ov.classList.remove('open');
+      ov.style.display = 'none';
+      ov.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') window.closeWidgetBgPopup();
+    });
+    /* 옛 위젯 ⚙가 보내던 #widget-bg-settings 해시로 오면 오늘 탭 스크롤 대신 팝업 */
+    function checkLegacyHash() {
+      if (location.hash === '#widget-bg-settings') {
+        history.replaceState(null, '', '#today');
+        window.openWidgetBgPopup();
+      }
+    }
+    window.addEventListener('hashchange', checkLegacyHash);
+    checkLegacyHash();
   })();
 </script>
 <script>
