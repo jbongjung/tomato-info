@@ -3294,6 +3294,10 @@
       <ul class="changelog-list">
         <li><strong>위젯 배경 버튼을 위로 옮겼어요</strong> — 오늘 화면 가운데 있던 큰 버튼을 없애고, 맨 위 “가+”와 ✨ 옆 작은 🖼️ 아이콘으로 옮겼어요. 누르면 배경·투명도 팝업이 그대로 떠요.</li>
       </ul>
+      <div class="changelog-ver">앱 1.24 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>알람 허용 안내를 고쳤어요</strong> — 허용이 부족하면 무엇이 남았는지 이름으로 보여주고, 설정에서 돌아오면 다음 허용까지 이어서 안내해요. 업데이트해도 허용한 권한은 그대로 유지돼요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.23 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>뉴스 알림을 누르면 원문이 바로 열려요</strong> — 바이러스 확진·예방 소식 푸시를 누르면 방역 탭을 거치지 않고 뉴스 원문 페이지로 바로 가요. 링크가 없는 소식은 방역 탭으로 열려요.</li>
@@ -10316,15 +10320,19 @@
           btn.hidden = true;
           const warn = $('alarm-warn');
           const permBtn = $('alarm-perm-btn');
-          let missing = false;
+          let parts = ['1', '1', '1'];
           if (TomatoNative.getAlarmPermissionStatus) {
-            try { missing = String(TomatoNative.getAlarmPermissionStatus()).split(',').some((v) => v !== '1'); } catch (e) {}
+            try { parts = String(TomatoNative.getAlarmPermissionStatus()).split(','); } catch (e) {}
           }
-          if (missing) {
+          const missingNames = [];
+          if (parts[0] !== '1') missingNames.push('알림 허용');
+          if (parts[1] !== '1') missingNames.push('전체화면 알림');
+          if (parts[2] !== '1') missingNames.push('배터리 절전에서 제외');
+          if (missingNames.length) {
             notifyStatus.textContent = '';
             if (warn) {
               warn.hidden = false;
-              warn.innerHTML = '⚠️ <strong>알람 허용이 아직 안 돼 있어요.</strong> 화면이 꺼져 있을 때도 울리려면 아래 초록 버튼을 눌러 순서대로 허용해 주세요.';
+              warn.innerHTML = '⚠️ <strong>아직 허용이 안 된 게 있어요: ' + missingNames.join(' · ') + '.</strong> 위 초록 버튼을 눌러 순서대로 허용해 주세요. 업데이트해도 허용한 건 그대로 유지돼요.';
             }
             if (permBtn) permBtn.hidden = false;
           } else {
@@ -10353,6 +10361,7 @@
         if ('Notification' in window) Notification.requestPermission().then(refreshNotifyStatus).catch(refreshNotifyStatus);
       });
       refreshNotifyStatus();
+      window.__tomatoPermRefresh = refreshNotifyStatus;
       function sendNotification(label) {
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
         const opts = { body: label + ' — 확인할 시간이에요.', icon: './icons/toma-mato-192.png',
