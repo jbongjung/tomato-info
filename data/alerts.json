@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-15 23:46 KST",
+  "updated_at": "2026-12-16 01:39 KST",
   "gangwon_detected": [],
   "virus_news": [
-    {
-      "title": "토마토 바이러스 확산…‘자가 육묘’에 관심 집중 - 영농자재신문",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KY0QyZFZ1bkhfUi04d3gwRnpXaWRXZnJyS3l3OHlMRUxqa3U3WmVCck9uWTZsZk9BMUt5endxYkVrdXpoTzd1Rl9NVjZJUGRhSDYwSVdfZWllSlpj?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "영농자재신문"
-    },
     {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "date": "2026-12-15",
@@ -17,6 +9,14 @@
       "kind": "none",
       "regions": [],
       "source": "한국농어민신문"
+    },
+    {
+      "title": "토마토 바이러스 확산…‘자가 육묘’에 관심 집중 - 영농자재신문",
+      "date": "2026-12-15",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KY0QyZFZ1bkhfUi04d3gwRnpXaWRXZnJyS3l3OHlMRUxqa3U3WmVCck9uWTZsZk9BMUt5endxYkVrdXpoTzd1Rl9NVjZJUGRhSDYwSVdfZWllSlpj?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "영농자재신문"
     },
     {
       "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
@@ -51,14 +51,14 @@
       "source": "농축유통신문"
     },
     {
-      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력 - 전민일보",
+      "title": "정읍, 토마토갈색주름과실바이러스 확산 차단 총력 - 서울일보",
       "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVGVHY3pJY2wyY2ZFSXN1TXF1ek5ZeG1FRFBSZy1JWkFSN0F5ZEZjOWpoWlNSLThiZk1kYVhZOGs3TTFDWlFCc3pVX0Z5QWtnTTlIM1ZYX2ZJS0NrTVlZX2FKM2lHbVRaX21jZQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9EcG9POWhObGM5M0NDQ1hwTXcyZVEwMnVQS0pxbk9laXAzMUFyZHMyMDREbzJOdmdYVTR5ZnFValh6VEpBYVFGeTkyTTNiYmNGRS1wU3hBLXJNRG1WSmo1dGdLRDcwaGs3d3Zz0gFvQVVfeXFMTU4ycEZ1ZG9WbGJZbktqejlrQkhEa1lhQmlCN0FqbUk3bEJXcGlhblBlR0Z4ZHVWenFQa04zc01NVERJbmZnVDZ4TnlJMzRLVUt6X1NLNzNYY25wRDJuaDBDWVZnSFhkR010VktfelV3?oc=5",
       "kind": "watch",
       "regions": [
         "정읍"
       ],
-      "source": "전민일보"
+      "source": "서울일보"
     },
     {
       "title": "정읍시, 토마토 바이러스 확산 차단…현장 예찰 강화 - 뉴스1",
@@ -184,12 +184,12 @@
     }
   ],
   "price": {
-    "trade_date": "2026-12-14",
+    "trade_date": "2026-12-15",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 7567,
-    "prev_date": "2026-12-12",
-    "prev_avg": 10919,
-    "pct": -30.7
+    "avg": 8867,
+    "prev_date": "2026-12-14",
+    "prev_avg": 7567,
+    "pct": 17.2
   }
 }
