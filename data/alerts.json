@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 20:39 KST",
+  "updated_at": "2026-12-15 21:53 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -27,16 +27,6 @@
       "source": "뉴스탭"
     },
     {
-      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력…현장 예찰 강화 - 아시아뉴스통신",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9DWmZERER3b21fZ1MzR1JlSHdKQndGT1ktTWp1LXhBNlIzWUNPRTdHNmNBbXZLX1dvZDdmRGJqOTZGQi1wSlFPTVI5R1FobjVaS2VfNjU5d2JDM2hOeEl3TmhXNlN4a3ZjRHZVNm5TWF9UTFZw?oc=5",
-      "kind": "watch",
-      "regions": [
-        "정읍"
-      ],
-      "source": "아시아뉴스통신"
-    },
-    {
       "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
       "date": "2026-12-15",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
@@ -51,6 +41,16 @@
       "kind": "detected",
       "regions": [],
       "source": "경기도뉴스포털"
+    },
+    {
+      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력 - 전민일보",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVGVHY3pJY2wyY2ZFSXN1TXF1ek5ZeG1FRFBSZy1JWkFSN0F5ZEZjOWpoWlNSLThiZk1kYVhZOGs3TTFDWlFCc3pVX0Z5QWtnTTlIM1ZYX2ZJS0NrTVlZX2FKM2lHbVRaX21jZQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "전민일보"
     },
     {
       "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
@@ -109,16 +109,6 @@
         "함안"
       ],
       "source": "경남매일일보"
-    },
-    {
-      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 위해 현장 예찰 강화 - 웹이코노미",
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5mb1lkQ09WSDc5ZWlXMUtaLWV0bGNvNC0tYXhWcTZoQktZaTB1aVRPMlBFenY0Tkt4dmp3a0FFVUpCeEpRb0xLMFltYXQ4ZlAydXFEd01GZkNYQzFtRGJxX0c0c0V4UFNYOHo3MWtfemFpZw?oc=5",
-      "kind": "watch",
-      "regions": [
-        "정읍"
-      ],
-      "source": "웹이코노미"
     },
     {
       "title": "토마토바이러스, 현장과 더 소통해야 한다 - 한국농정신문",
@@ -181,6 +171,16 @@
         "해남"
       ],
       "source": "해남신문"
+    },
+    {
+      "title": "진주시, '토마토 갈색주름과실 바이러스' 피해농가와 간담회 - 투데이서경",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pWk8tMjVaTGhyM2gyWEVzaVB2MWpmUnpMUzJSMExjb2E4blZnRjZQSjVyMHM1M0xKSkZBZXlzbGhoXzJqREVZQWhCZDhhRXhlVlR4eDU2QlFaR0NuTEtDazNnU0plQWFpeXc?oc=5",
+      "kind": "detected",
+      "regions": [
+        "진주"
+      ],
+      "source": "투데이서경"
     }
   ],
   "price": {
