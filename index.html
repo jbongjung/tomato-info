@@ -3233,6 +3233,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.22 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 목표도 매일 바뀌어요</strong> — 홈 위젯 지금 할 일 카드의 목표 온도·습도 칩이 고정값이 아니라 날씨 탭과 같은 계산으로 계절·예보·생육단계를 보고 정해져요.</li>
+      </ul>
       <div class="changelog-ver">하우스 목표 자동 조정 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>목표 온도·습도·CO₂가 매일 바뀌어요</strong> — 고정값이 아니라 계절, 낮 길이, 오늘 예보, 햇빛 세기를 보고 정하고, 왜 그렇게 정했는지도 같이 보여줘요. 날씨 탭에서 생육단계(모종·생육기·결실기·수확기)를 고르면 그 기준으로 다시 맞춰요.</li>
@@ -8271,6 +8275,8 @@
 
     function setGrowthStage(v) {
       try { localStorage.setItem('tomato-growth-stage', v); } catch (e) {}
+      // 홈 위젯 목표 온도·습도 칩도 같은 생육단계로 계산하게 넘긴다.
+      try { if (window.TomatoNative && TomatoNative.setGrowthStage) TomatoNative.setGrowthStage(v); } catch (e) {}
       if (window._lastHouse) renderHouseTimeline(window._lastHouse.data, window._lastHouse.o);
     }
 
@@ -8360,6 +8366,11 @@
       // 생육단계 (선택은 폰에 저장, 없으면 생육기)
       let stage = 'growing';
       try { stage = localStorage.getItem('tomato-growth-stage') || 'growing'; } catch (e) {}
+      // 예전에 골라 둔 생육단계도 위젯에 한 번 넘겨 둔다.
+      if (!window._stageSynced) {
+        window._stageSynced = true;
+        try { if (window.TomatoNative && TomatoNative.setGrowthStage) TomatoNative.setGrowthStage(stage); } catch (e) {}
+      }
       const stageName = { seedling: '모종·정식 초기', growing: '생육기', fruiting: '개화·착과·결실기', harvest: '수확기' }[stage] || '생육기';
       if (stage === 'seedling') { nightLo += 2; nightHi += 2; humLo += 5; humHi += 5; reasons.push('모종은 밤을 따뜻하고 촉촉하게 해요'); }
       if (stage === 'fruiting') { nightLo -= 2; nightHi -= 2; humHi -= 5; reasons.push('열매 달리는 시기는 밤을 서늘하게 해 착과를 도와요'); }
@@ -11028,6 +11039,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        23: ['🌡️ 위젯 목표 온도·습도가 날씨 탭과 같은 계산으로 매일 바뀌어요.'],
         22: ['🖼️ 위젯 칸마다 투명도를 따로 바꿀 수 있어요 — 전체 한 번에도 돼요.'],
         21: ['🖼️ 위젯 ⚙를 누르면 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요.'],
         20: ['⚙ 위젯 오른쪽 위 톱니를 누르면 배경·투명도 설정으로 바로 가요.'],
