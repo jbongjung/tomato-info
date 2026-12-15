@@ -3299,6 +3299,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">소독제 실제 제품 안내 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>버콘S-X·유한락스·소독용 에탄올 등 실제 제품</strong>으로 용도·희석·접촉 시간·장단점·구매처 링크를 정리했어요. 가격은 확인 날짜와 함께 적었고 배송비가 따로 붙을 수 있어요.</li>
+      </ul>
       <div class="changelog-ver">하루 일정 화면 고침 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>일정 칸이 화면 밖으로 안 나가요</strong> — 하루 일정 카드의 시간·스위치·이름·반복·삭제 버튼이 폰 폭 안에 다 들어오게 정리했어요.</li>
@@ -3879,7 +3883,7 @@
 
       <div class="bio-panel" data-bio-panel="choose">
         <p id="bio-disinfectant-summary" class="bio-note" style="margin:0 2px 12px;">
-          농촌진흥청 방역 안내와 현장 기준을 보고 상황별로 순서를 정했어요. (공식 '제품 랭킹'은 별도 존재하지 않으며, 아래 순위는 현장 적합도·범용성 기준 추천입니다.)
+          실제 제품 이름으로 정리했어요. 가격은 2026-12-15 확인한 판매처 예시라 바뀔 수 있고 배송비가 따로 붙을 수 있어요. <b>아래 제품은 도구·표면 소독용이에요. 토마토 잎·열매에 직접 뿌리는 약이 아니에요.</b> 라벨 용도와 희석을 먼저 확인하세요.
         </p>
         <div id="disinfectant-ranking-box" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
@@ -9003,33 +9007,93 @@
       const items = [
         {
           rank: '1순위', rankClass: 'rank1',
-          name: '차아염소산나트륨(락스 계열) · 과황산수소칼륨계(버콘S 계열)',
-          badge: '정부 지침 + 현장 범용',
-          badgeClass: 'cat-fungus',
-          use: '가위·장갑·출입구·작업대 표면 소독의 기본',
-          key: '흙·수액을 닦아낸 뒤 적용하고, 라벨 희석을 지키기',
-          caution: '유기물이 남으면 효력↓ · 금속 부식 우려, 헹굼·환기 챙기기',
+          name: '버콘S-X (Virkon S-X) 1kg 분말',
+          badge: '시설·도구 범용', badgeClass: 'cat-fungus',
+          use: '출입구 발판, 작업대, 상자·트레이, 장화, 도구 표면',
+          key: '물 1L에 분말 10g(1%, 1:100) · 표면을 적신 채 10분',
+          caution: '작물 직접 살포 금지 · 분말 날림 주의, 장갑·보안경 착용',
+          detail: [
+            ['희석·접촉', '일반 표면은 1% 용액(물 10L에 100g)을 만들어 흙·수액을 먼저 닦은 뒤 충분히 적시고 10분 둡니다. 발판 소독조도 같은 농도로 쓰고, 색이 옅어지거나 오염되면 갈아주세요. 국내 라벨 농도가 다르면 라벨이 우선입니다.'],
+            ['장점', '분말이라 보관·운반이 쉽고, 한 번 타면 넓은 면적을 소독할 수 있어요. 분홍색이 남아 있는지 눈으로 확인할 수 있습니다.'],
+            ['단점', '락스보다 비싸고, 분말을 탈 때 가루가 날릴 수 있어요. 산성 용액이라 다른 소독제와 섞으면 안 됩니다.'],
+            ['구매·가격', 'G마켓 1kg 31,000원(2026-12-15 확인, 배송비 별도 가능). 축산·방역용품점, 농자재상에서도 취급 여부를 확인하세요.']
+          ],
+          links: [
+            ['G마켓에서 보기', 'https://item.gmarket.co.kr/Item?goodscode=3246424786'],
+            ['제조사 자료(LANXESS)', 'https://lanxess.com/-/media/project/lanxess/corporate-internet/products-and-solutions/products/v/virkon-s-brochure-en-us.pdf?sc_lang=en-us']
+          ],
           desc: rank1Note
         },
         {
           rank: '2순위', rankClass: 'rank2',
-          name: '과황산수소칼륨계 / 용도별 등록 소독제',
-          badge: '도구·표면 병행',
-          badgeClass: 'cat-pest',
-          use: '도구·접촉면 소독을 병행할 때',
-          key: '라벨의 희석 배율과 적용 대상을 꼭 확인하기',
-          caution: isCold ? '추운 날 과하게 뿌리면 습기가 올라요' : '접촉 시간·농도 조건에 따라 효과가 달라요',
-          desc: rank2Note
+          name: '유한락스 레귤러 (유효염소 4% 이상)',
+          badge: '싸고 구하기 쉬움', badgeClass: 'cat-pest',
+          use: '가위·칼 등 도구, 작업대, 출입구 등 비금속 표면',
+          key: '물 1L에 약 25ml면 약 1,000ppm(0.1%) · 10분 접촉 후 헹굼',
+          caution: '작물 직접 살포 금지 · 산성 세제·다른 소독제와 절대 혼합 금지',
+          detail: [
+            ['희석·접촉', '유효염소 4% 제품 기준 물 1L에 12.5ml면 약 500ppm, 25ml면 약 1,000ppm입니다. 찬물에 쓸 만큼만 그때그때 타고, 오염을 닦은 뒤 10분 접촉시키고 맑은 물로 헹궈 말리세요. 제품 농도가 다르면 희석계산기에 라벨 %를 넣으세요.'],
+            ['장점', '값이 싸고 마트·온라인에서 바로 구할 수 있어요. 도구 소독용으로 양을 맞추기 쉽습니다.'],
+            ['단점', '금속을 부식시키고 옷을 탈색해요. 냄새와 자극이 강하고, 희석액은 오래 두면 힘이 떨어집니다.'],
+            ['구매·가격', 'GS SHOP 유한락스 레귤러 2L×6개 30,900원(2026-12-15 확인, 배송비 별도 가능). 낱개는 마트에서 확인하세요.']
+          ],
+          links: [
+            ['GS SHOP에서 보기', 'https://m.gsshop.com/prd/prd.gs?prdid=1071324457&bnclick=prd-m02_prdm02BCTRL_apiArLowestCateA&iid=86hMQkeZKOFFK&mseq=437158'],
+            ['유한양행 제품 정보', 'https://yuhan.co.kr/Products/List/?YPRD_IDX=1997&cid=182&mode=view&p=5&sf=YPRD_SORT&sm=-1'],
+            ['질병관리청 소독 안내', 'https://www.kdca.go.kr/bbs/kdca/245/224337/download.do']
+          ],
+          desc: '농촌진흥청은 시설·작업도구를 차아염소산나트륨이나 과황산수소칼륨계 소독제로 소독하라고 안내합니다. 먼저 세제·물로 오염물을 제거한 뒤 소독하고 접촉 시간을 지키는 것이 중요합니다.'
         },
         {
           rank: '3순위', rankClass: 'rank3',
-          name: '과산화수소(H2O2) · 오존(O3)',
-          badge: '보조 수단',
-          badgeClass: 'cat-virus',
-          use: '무인·환기 상태에서 보조로만',
-          key: '단독으로 과신하지 말고 기본 소독과 병행하기',
-          caution: '금속 부식 · 호흡기·잎 자극 위험',
+          name: '소독용 에탄올 (83% 제품을 70%로 희석)',
+          badge: '가위·칼 전용', badgeClass: 'cat-virus',
+          use: '가지치기 가위·칼날을 작업 중 자주 소독할 때',
+          key: '70% 에탄올에 날을 60~90초 담그기',
+          caution: '작물 직접 살포 금지 · 불에 잘 붙으니 화기·난방기 근처 금지',
+          detail: [
+            ['희석·접촉', '시중 소독용 에탄올은 83% 제품이 많습니다. 83% 843ml에 물 157ml를 섞으면 약 70% 1L가 됩니다. 가위 날을 60~90초 담그고, 수액이 묻으면 먼저 닦아내세요.'],
+            ['장점', '헹굴 필요가 없고 금방 말라 작업 흐름이 끊기지 않아요. 가위 두 자루를 번갈아 담그면 편합니다.'],
+            ['단점', '넓은 면적 소독에는 비싸고 빨리 증발해요. 인화성이 있어 보관·사용 장소에 주의해야 합니다.'],
+            ['구매·가격', '다나와 가격비교 삼현제약 소독용 에탄올 1L 최저 2,870원부터(2026-12-15 확인, 배송비 별도). 약국에서도 구할 수 있어요.']
+          ],
+          links: [
+            ['다나와 가격비교', 'https://prod.danawa.com/info/?pcode=88141343&keyword=%EC%82%BC%ED%98%84%EC%A0%9C%EC%95%BD&cate=17328691&bookmark=cm_opinion&companyReviewYN=Y'],
+            ['농촌진흥청 도구 소독 안내', 'https://www.korea.kr/news/policyNewsView.do?newsId=148886986&call_from=rsslink']
+          ],
+          desc: '농촌진흥청은 접촉 전염을 막기 위해 가지치기 가위·장갑·손을 70% 에탄올로 자주 소독하라고 안내합니다. 토마토 궤양병 안내에서도 같은 방법을 제시합니다.'
+        },
+        {
+          rank: '보조', rankClass: 'rank3',
+          name: '과산화수소수 3% (삼현제약 등 1L)',
+          badge: '작은 표면 보조', badgeClass: 'cat-virus',
+          use: '작은 도구·표면의 보조 소독',
+          key: '제품 라벨 용도·농도를 확인하고 그대로 사용',
+          caution: '작물 직접 살포 금지 · 눈·피부 자극, 빛·열에 약해 냉암소 보관',
+          detail: [
+            ['희석·접촉', '약국용 3% 제품은 상처 소독용으로 나온 것이라 하우스 전체 소독용으로 검증된 제품이 아닙니다. 작은 표면에만 라벨대로 쓰고, 넓은 시설 소독은 버콘S-X나 락스 계열을 우선하세요.'],
+            ['장점', '값이 싸고 잔류 걱정이 적어요.'],
+            ['단점', '유기물이 많으면 거품만 나고 힘이 빨리 떨어져요. 농도가 낮은 제품은 바이러스 소독 효과를 과신하면 안 됩니다.'],
+            ['구매·가격', 'G마켓 삼현 과산화수소수 1L 1,600원(2026-12-15 확인, 배송비 2,500원 별도).']
+          ],
+          links: [['G마켓에서 보기', 'https://item.gmarket.co.kr/Item?goodscode=4578151233']],
           desc: rank3Note
+        },
+        {
+          rank: '해외 참고', rankClass: 'rank2',
+          name: 'MENNO Florades (벤조산 90g/L)',
+          badge: '해외 온실 전용', badgeClass: 'cat-pest',
+          use: '해외 온실에서 바닥·트레이·상자·도구 표면 소독에 사용',
+          key: '표면 1~2%, 도구 4% 3분 등 해외 라벨 기준',
+          caution: '작물 직접 살포 금지 · 국내 등록·구매 가능 여부 확인 전에는 쓰지 마세요',
+          detail: [
+            ['희석·접촉', '제조사 자료 기준 단단한 표면은 농도·대상에 따라 1% 16시간, 2% 4시간, 절단 도구는 4% 3분 등으로 안내됩니다. 토마토 바이러스(ToBRFV)도 대상 목록에 있지만 국내 라벨이 없으면 그대로 적용하면 안 됩니다.'],
+            ['장점', '거품으로 뿌리면 벽·틈새까지 오래 붙어 있고, 염소계 같은 가스 냄새가 적다고 알려져 있어요.'],
+            ['단점', '국내에서 바로 구할 수 있는지 확인되지 않았고, 접촉 시간이 길어 작기 사이 대청소용에 가깝습니다.'],
+            ['구매·가격', '국내 가격 확인 안 됨. 농자재상·농업기술센터에 국내 등록 제품인지 먼저 물어보세요.']
+          ],
+          links: [['제조사 제품 정보', 'https://www.menno.de/en/produkte/menno-florades%C2%AE']],
+          desc: rank2Note
         }
       ];
 
@@ -9047,7 +9111,9 @@
             <p class="dis-line dis-caution"><b>⚠️ 주의:</b> ${it.caution}</p>
             <details class="dis-more">
               <summary>자세히 보기</summary>
+              ${(it.detail || []).map(([k, v]) => `<p class="dis-line"><b>${k}:</b> ${v}</p>`).join('')}
               <p>${it.desc}</p>
+              ${(it.links || []).length ? `<p class="dis-line">${it.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:800;">${label} ↗</a>`).join(' · ')}</p>` : ''}
             </details>
           </div>
         </div>
