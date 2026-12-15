@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 08:39 KST",
+  "updated_at": "2026-12-16 08:51 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,20 +19,20 @@
       "source": "영농자재신문"
     },
     {
-      "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "뉴스탭"
-    },
-    {
       "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
       "date": "2026-12-15",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
       "kind": "none",
       "regions": [],
       "source": "한국농어민신문"
+    },
+    {
+      "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
+      "date": "2026-12-15",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "뉴스탭"
     },
     {
       "title": "경기도, 토마토갈색주름과실바이러스 도내 첫 발생…확산 차단 총력 - 경기도뉴스포털",
@@ -101,16 +101,6 @@
       "source": "이로운넷"
     },
     {
-      "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
-      "kind": "watch",
-      "regions": [
-        "정읍"
-      ],
-      "source": "더펜뉴스"
-    },
-    {
       "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 노컷뉴스",
       "date": "2026-12-14",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yTHlzY2tjNHZDQ0NobGU4bXRGM0cxb2FqaXQ1aGpDdHB5bkRsQ3hLYTZDV3ZIRklUQkdvaWdLejM3OURFbmtvb2NVOE8zQl8wNHc?oc=5",
@@ -119,6 +109,16 @@
         "함안"
       ],
       "source": "노컷뉴스"
+    },
+    {
+      "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "더펜뉴스"
     },
     {
       "title": "함안군, 토마토갈색주름과실바이러스 차단 예방 나서 - 경남매일일보",
