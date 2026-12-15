@@ -3151,6 +3151,29 @@
       <div class="wx-alert-card" id="wx-alert-today" hidden></div>
       <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
+      <div class="diary-form" id="widget-bg-settings" style="margin-top:16px;border:2px solid var(--primary);">
+        <strong style="font-size:19px;">🖼️ 홈 화면 위젯 배경·투명도</strong>
+        <p class="desc-text" style="margin:8px 0;">여기서 위젯 뒷배경 색과 투명도를 바꿔요. 아래 슬라이더를 움직이면 홈 화면 위젯에 바로 보여요.</p>
+        <div class="diary-kind-chips" role="group" aria-label="위젯 배경 색 고르기">
+          <button type="button" class="diary-kind-chip" data-widget-bg="red">🍅 토마토 빨강</button>
+          <button type="button" class="diary-kind-chip" data-widget-bg="white">⚪ 흰색</button>
+          <button type="button" class="diary-kind-chip" data-widget-bg="clear">🫧 투명하게</button>
+        </div>
+        <div class="diary-field" style="margin-top:14px;">
+          <label for="widget-bg-alpha">배경 진하기 <strong id="widget-bg-alpha-label">100%</strong></label>
+          <input type="range" id="widget-bg-alpha" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:48px;accent-color:var(--primary);" aria-label="위젯 배경 진하기" />
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700;">
+            <span>투명</span><span>진하게</span>
+          </div>
+        </div>
+        <div id="widget-bg-preview" aria-hidden="true"
+             style="margin-top:10px;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#d63a24,#8f1d14);color:#fff;">
+          <div style="font-size:17px;font-weight:800;">토마와 마토의 농촌라이프</div>
+          <div style="font-size:15px;opacity:.9;">영월 날씨 4.5°C · 찰 5kg 7,402원</div>
+        </div>
+        <p class="diary-note" id="widget-bg-note">위젯 배경은 안드로이드 앱에서만 바꿀 수 있어요. 앱으로 열어 주세요.</p>
+      </div>
 
 
 
@@ -3163,9 +3186,14 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.18 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 글씨 진하게</strong> — 지금 할 일과 다음 일정 글자가 연한 배경에서도 잘 보이게 진한 색으로 바꿨어요.</li>
+        <li><strong>위젯 배경 설정 찾기 쉽게</strong> — 투명도 조절 카드를 오늘 탭 맨 위쪽으로 옮겼어요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.17 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
-        <li><strong>위젯 배경 바꾸기</strong> — 일지 탭 작업 알람 아래 “홈 화면 위젯 배경”에서 토마토 빨강·흰색·투명과 진하기를 골라요. 고르면 위젯에 바로 보여요.</li>
+        <li><strong>위젯 배경 바꾸기</strong> — 오늘 탭 “홈 화면 위젯 배경·투명도” 카드에서 토마토 빨강·흰색·투명과 진하기를 골라요. 고르면 위젯에 바로 보여요.</li>
       </ul>
       <div class="changelog-ver">앱 1.16 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
@@ -4255,29 +4283,6 @@
         <label class="diary-check"><input type="checkbox" data-push-key="version" checked /> 새 앱 버전 소식</label>
         <button type="button" class="diary-sub-btn" id="push-test-btn" hidden>📣 소식 알림 테스트</button>
         <p class="diary-note" id="push-settings-note">소식 푸시는 안드로이드 앱에서만 와요. 앱으로 열어 주세요.</p>
-      </div>
-      <div class="diary-form" id="widget-bg-settings" style="margin-top:16px;">
-        <strong style="font-size:18px;">🖼️ 홈 화면 위젯 배경</strong>
-        <p class="desc-text" style="margin:8px 0;">위젯 뒷배경 색과 투명도를 바꿔요. 고르면 홈 화면 위젯에 바로 보여요. 밝은 배경에서는 글자가 자동으로 어두워져서 잘 보여요.</p>
-        <div class="diary-kind-chips" role="group" aria-label="위젯 배경 색 고르기">
-          <button type="button" class="diary-kind-chip" data-widget-bg="red">🍅 토마토 빨강</button>
-          <button type="button" class="diary-kind-chip" data-widget-bg="white">⚪ 흰색</button>
-          <button type="button" class="diary-kind-chip" data-widget-bg="clear">🫧 투명하게</button>
-        </div>
-        <div class="diary-field" style="margin-top:14px;">
-          <label for="widget-bg-alpha">배경 진하기 <strong id="widget-bg-alpha-label">100%</strong></label>
-          <input type="range" id="widget-bg-alpha" min="0" max="100" step="10" value="100"
-                 style="width:100%;height:48px;accent-color:var(--primary);" aria-label="위젯 배경 진하기" />
-          <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700;">
-            <span>투명</span><span>진하게</span>
-          </div>
-        </div>
-        <div id="widget-bg-preview" aria-hidden="true"
-             style="margin-top:10px;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#d63a24,#8f1d14);color:#fff;">
-          <div style="font-size:17px;font-weight:800;">토마와 마토의 농촌라이프</div>
-          <div style="font-size:15px;opacity:.9;">영월 날씨 4.5°C · 찰 5kg 7,402원</div>
-        </div>
-        <p class="diary-note" id="widget-bg-note">위젯 배경은 안드로이드 앱에서만 바꿀 수 있어요. 앱으로 열어 주세요.</p>
       </div>
     </section>
 
@@ -10867,7 +10872,8 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
-        18: ['🖼️ 위젯 배경을 바꿀 수 있어요 — 일지 탭 작업 알람 아래에서 색과 투명도를 골라요.'],
+        19: ['🔎 위젯 지금 할 일·다음 일정 글씨가 진해져 잘 보여요.', '🖼️ 위젯 배경·투명도 조절은 오늘 탭 위쪽 카드에서 해요.'],
+        18: ['🖼️ 위젯 배경을 바꿀 수 있어요 — 오늘 탭 카드에서 색과 투명도를 골라요.'],
         17: ['⏭️ 위젯 다음 할 일 줄이 잘리지 않고 보여요.'],
         16: ['⏭️ 위젯에 다음 할 일과 몇 시간 뒤인지 보여요.', '📰 위젯 뉴스를 누르면 원문이 바로 열려요.'],
         15: ['⚠️ 기상 주의 행동 알림 — 강풍·폭설·한파·폭염 예보 때 측창·보온덮개·난방 점검을 알려줘요.'],
