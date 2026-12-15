@@ -3160,6 +3160,7 @@
         <span class="hero-top-right">
           <span class="hero-place">📍 강원 영월 무릉도원면</span>
           <button type="button" class="contrast-btn" id="contrast-btn" onclick="toggleBigContrast()" aria-pressed="false" aria-label="큰 글씨 고대비 모드 켜기" title="큰 글씨·고대비 모드">가+</button>
+          <button type="button" class="changelog-btn" id="widget-bg-open-btn" onclick="openWidgetBgPopup()" aria-label="홈 화면 위젯 배경·투명도 바꾸기" title="위젯 배경·투명도">🖼️</button>
           <button type="button" class="changelog-btn" onclick="openChangelog()" aria-label="새로워진 점 보기" title="새로워진 점">✨</button>
         </span>
       </div>
@@ -3218,13 +3219,7 @@
       <div class="wx-alert-card" id="wx-alert-today" hidden></div>
       <div class="lastyear-card" id="lastyear-card">작년 같은 달 시세를 확인하는 중이에요…</div>
     </section>
-      <button type="button" id="widget-bg-open-btn" onclick="openWidgetBgPopup()"
-              style="margin-top:16px;width:100%;min-height:56px;border:2px solid var(--primary);
-                     border-radius:16px;background:var(--surface,#fffdf7);color:var(--primary-dark);
-                     font-size:18px;font-weight:800;cursor:pointer;">
-        🖼️ 홈 화면 위젯 배경·투명도 바꾸기
-      </button>
-      <!-- 위젯 배경 설정은 메인 슬라이드에 넣지 않고 잠시 팝업으로 띄웠다 닫는다.
+      <!-- 위젯 배경 설정은 헤더 🖼️ 아이콘으로 열고, 메인 슬라이드에 넣지 않고 잠시 팝업으로 띄웠다 닫는다.
            앱 1.20부터는 네이티브 팝업이 뜨고, 이 웹 팝업은 구버전/웹용이다. -->
       <div class="changelog-overlay" id="widget-bg-overlay" style="display:none" hidden
            onclick="if(event.target===this)closeWidgetBgPopup()">
@@ -3295,6 +3290,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">오늘 화면 정리 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 배경 버튼을 위로 옮겼어요</strong> — 오늘 화면 가운데 있던 큰 버튼을 없애고, 맨 위 “가+”와 ✨ 옆 작은 🖼️ 아이콘으로 옮겼어요. 누르면 배경·투명도 팝업이 그대로 떠요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.23 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>뉴스 알림을 누르면 원문이 바로 열려요</strong> — 바이러스 확진·예방 소식 푸시를 누르면 방역 탭을 거치지 않고 뉴스 원문 페이지로 바로 가요. 링크가 없는 소식은 방역 탭으로 열려요.</li>
