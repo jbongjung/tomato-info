@@ -18,7 +18,7 @@ BASE_SEEDS = [
         "name": "도태랑 다이아",
         "category": "동양계",
         "meta": "분홍 찰토마토 · 과중 230~240g · 코레곤",
-        "fruit": "과실 모습: 분홍빛, 둥글고 살짝 납작한 대과. 완숙하면 선홍빛이 돌아요.",
+        "fruit": "과실 모습: 분홍빛, 둥글고 살짝 납작한 대과. 껍질은 은은한 광택이 돌고 꼭지 둘레 골은 얕아요.",
         "desc": "당도와 식미가 우수한 완숙형 찰토마토예요. 잎곰팡이병에 강한 내병계로 알려져 있고, 착과성과 과비대력이 좋아요.",
         "note": "유의사항: 극단적인 저온에서는 기형과가 생길 수 있어요. 야간온도는 최저 12°C 이상을 지켜 주세요.",
         "official_url": "https://www.hortitimes.com/news/articleViewAmp.html?idxno=30729",
@@ -48,7 +48,7 @@ BASE_SEEDS = [
         "name": "데프니스 (Dafnis)",
         "category": "서양계",
         "meta": "적색 완숙 · 과중 220~250g · 신젠타",
-        "fruit": "과실 모습: 진한 적색, 둥글고 살짝 납작해요. 착색이 균일하고 골패임이 적어요.",
+        "fruit": "과실 모습: 진한 적색, 둥글고 살짝 납작해요. 착색이 균일하고 광택이 있으며 꼭지 둘레 골패임이 적어요.",
         "desc": "국내 수경재배에서 널리 쓰이는 유럽계 완숙토마토예요. 황화잎말림바이러스에 중도저항성을 보이고 경도와 저장성이 좋아요.",
         "note": "수경 관리 팁: 화방별 적과와 양액 밸런스를 맞추면 상품과율이 높아요.",
         "official_url": "https://agronom.cc/en/sorta/solanum-lycopersicum/dafnis",
@@ -58,7 +58,7 @@ BASE_SEEDS = [
         "name": "메를리스 (Merlice)",
         "category": "서양계",
         "meta": "적색 송이형 · 과중 150~160g · 바이엘 드루이터",
-        "fruit": "과실 모습: 적색 둥근 과실이 송이(화방)로 고르게 달려요. 낱개·송이 수확 모두 가능해요.",
+        "fruit": "과실 모습: 150~160g의 둥글거나 약간 높은 과실이 큰 송이로 고르게 달리고 광택이 강해요. 낱개·송이 수확 모두 가능해요.",
         "desc": "대형 송이형 중 생산성이 높은 품종으로, 흰가루병 저항성과 열과 내성이 강점이에요.",
         "note": "유의사항: 데프니스보다 과실이 작아요(150~160g). 대과 출하가 목표면 과중을 먼저 비교하세요.",
         "official_url": "https://www.vegetables.bayer.com/gb/en-uk/products/tomato/details.html/tomato_merlice_united_kingdom_deruiter_all_high-tech_glasshouse_all.html",
@@ -68,7 +68,7 @@ BASE_SEEDS = [
         "name": "카프리 (Cappricia RZ)",
         "category": "서양계",
         "meta": "적색 송이형 · 과중 110~120g · 리크즈완",
-        "fruit": "과실 모습: 진한 적색, 둥글고 윤기 있는 중소과가 납작한 송이로 달려요.",
+        "fruit": "과실 모습: 110~120g의 진한 적색 둥근 중소과가 윤기 있게 빛나며 납작하고 고른 송이로 달려요.",
         "desc": "송이 모양이 고르고 당도(Brix 4.7 안팎)가 좋은 품종이에요. 열과에 강하고 저장성이 좋아요.",
         "note": "유의사항: 대과종이 아니에요. 과실이 135g을 넘게 굵어지면 열과 위험이 커져요.",
         "official_url": "https://www.hortidaily.com/article/6004479/endurance-of-cappricia-rz-makes-the-difference/",
@@ -90,54 +90,54 @@ BASE_SEEDS = [
 SEED_PHOTOS = [
     {
         "src": "./assets/seeds/sketch-dotaerang.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "분홍빛 납작 대과 스케치"
     },
     {
         "src": "./assets/seeds/sketch-dabol.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "선명한 적색 둥근 대과 스케치"
     },
     {
         "src": "./assets/seeds/sketch-tytrust.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "단단한 과육·슬라이스 스케치"
     },
     {
         "src": "./assets/seeds/sketch-dafnis.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "진한 적색 납작 대과 스케치"
     },
     {
         "src": "./assets/seeds/sketch-merlice.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "고른 송이형 스케치"
     },
     {
         "src": "./assets/seeds/sketch-cappricia.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "윤기 있는 중소과 송이 스케치"
     },
     {
         "src": "./assets/seeds/sketch-tobrfv.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "다양한 과형·저항성 스케치"
     }
 ]
 SEED_CATEGORY_PHOTOS = {
     "동양계": {
         "src": "./assets/seeds/sketch-dotaerang.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "분홍빛 납작 대과 스케치"
     },
     "서양계": {
         "src": "./assets/seeds/sketch-dabol.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "선명한 적색 둥근 대과 스케치"
     },
     "ToBRFV 저항성": {
         "src": "./assets/seeds/sketch-tobrfv.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "다양한 과형·저항성 스케치"
     }
 }
