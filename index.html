@@ -2751,13 +2751,13 @@
     .diary-preset small{display:block;font-size:14px;font-weight:600;color:var(--muted);}
     .diary-preset:active{transform:scale(.97);}
     .diary-form{display:grid;gap:12px;}
-    .diary-field{display:grid;gap:6px;}
+    .diary-field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;}
     .diary-field label{font-size:15px;font-weight:700;color:var(--muted);}
     .diary-field input,.diary-field select,.diary-field textarea{
-      min-height:54px;font-size:17px;padding:10px 12px;width:100%;font-family:inherit;}
+      min-height:54px;font-size:17px;padding:10px 12px;width:100%;min-width:0;font-family:inherit;}
     .diary-field textarea{min-height:76px;resize:vertical;}
-    .diary-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-    @media (max-width:520px){.diary-row2{grid-template-columns:1fr;}}
+    .diary-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0;}
+    @media (max-width:520px){.diary-row2{grid-template-columns:minmax(0,1fr);}}
     .diary-big-btn{min-height:58px;width:100%;border:0;border-radius:var(--radius-ctl);
       background:var(--primary);color:#fff;font-size:18px;font-weight:700;cursor:pointer;}
     .diary-big-btn:active{transform:scale(.98);}
@@ -2814,17 +2814,22 @@
     .alarm-card .a-emoji{font-size:52px;line-height:1.1;}
     .alarm-card .a-title{font-size:24px;font-weight:800;margin:8px 0 4px;}
     .alarm-card .a-sub{font-size:16.5px;color:var(--muted);margin-bottom:20px;}
-    /* 하루 일정 알람 */
-    .schedule-list{display:grid;gap:12px;margin-bottom:16px;}
+    /* 하루 일정 알람: 그리드 칸이 입력칸 기본 크기만큼 늘어나
+       카드가 화면 오른쪽으로 삐져나가지 않도록 칸 폭을 minmax(0,1fr)로 고정한다. */
+    .schedule-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px;
+      width:100%;min-width:0;}
     .schedule-item{background:#fdf9f1;border:1px solid var(--hairline);
-      border-radius:var(--radius-in);padding:14px 15px;display:grid;gap:10px;}
+      border-radius:var(--radius-in);padding:14px 15px;display:grid;
+      grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0;}
     .schedule-item.off{opacity:.62;}
-    .schedule-top{display:flex;align-items:center;gap:12px;}
-    .schedule-top input[type="time"]{min-height:56px;font-size:22px;font-weight:800;
-      padding:6px 10px;width:150px;flex:0 0 auto;font-family:inherit;}
-    .schedule-label{flex:1;min-width:0;min-height:56px;font-size:18px;font-weight:700;
-      padding:8px 12px;font-family:inherit;}
-    .schedule-toggle{position:relative;flex:0 0 auto;width:68px;height:40px;cursor:pointer;}
+    .schedule-top{display:grid;grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;gap:10px 12px;width:100%;min-width:0;}
+    .schedule-top input[type="time"]{grid-column:1;grid-row:1;min-height:56px;
+      font-size:22px;font-weight:800;padding:6px 10px;width:100%;max-width:190px;
+      min-width:0;font-family:inherit;}
+    .schedule-label{grid-column:1/-1;grid-row:2;width:100%;min-width:0;min-height:56px;
+      font-size:18px;font-weight:700;padding:8px 12px;font-family:inherit;}
+    .schedule-toggle{grid-column:2;grid-row:1;position:relative;width:68px;height:40px;cursor:pointer;}
     .schedule-toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;}
     .schedule-toggle .track{position:absolute;inset:0;border-radius:999px;background:#d8cbb8;transition:background .2s;}
     .schedule-toggle .track::after{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;
@@ -2832,21 +2837,25 @@
     .schedule-toggle input:checked + .track{background:var(--stem);}
     .schedule-toggle input:checked + .track::after{left:32px;}
     .schedule-toggle input:focus-visible + .track{outline:3px solid var(--primary);outline-offset:2px;}
-    .schedule-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-    .schedule-row select{min-height:52px;font-size:17px;font-weight:700;padding:8px 12px;font-family:inherit;}
-    .schedule-next{font-size:15.5px;font-weight:700;color:var(--primary-dark);}
+    .schedule-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;min-width:0;}
+    .schedule-row select{min-height:52px;font-size:17px;font-weight:700;padding:8px 12px;
+      font-family:inherit;min-width:0;max-width:100%;}
+    /* 일정 카드 안: 반복 선택은 남은 폭만 쓰고 삭제 버튼은 오른쪽 끝에 붙인다 */
+    .schedule-item .schedule-row{display:grid;grid-template-columns:minmax(0,1fr) auto;}
+    .schedule-item .schedule-row select{width:100%;}
+    .schedule-item .weekday-chips{grid-column:1/-1;}
+    .schedule-next{font-size:15.5px;font-weight:700;color:var(--primary-dark);
+      min-width:0;overflow-wrap:break-word;}
     .schedule-del{min-height:48px;padding:0 16px;border:0;border-radius:var(--radius-ctl);
-      background:var(--primary-soft);color:var(--primary-dark);font-size:15.5px;font-weight:700;cursor:pointer;margin-left:auto;}
-    .weekday-chips{display:flex;gap:6px;flex-wrap:wrap;}
+      background:var(--primary-soft);color:var(--primary-dark);font-size:15.5px;font-weight:700;cursor:pointer;}
+    .weekday-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0;}
     .weekday-chip{min-width:48px;min-height:48px;padding:0 8px;border:1px solid var(--hairline);
       border-radius:999px;background:#fff;color:var(--muted);font-size:16.5px;font-weight:700;cursor:pointer;}
     .weekday-chip.active{background:var(--stem);color:#fff;border-color:var(--stem);}
-    .schedule-add{border-top:1px solid var(--hairline);padding-top:16px;display:grid;gap:12px;}
+    .schedule-add{border-top:1px solid var(--hairline);padding-top:16px;display:grid;
+      grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;}
     .schedule-add-title{font-size:17px;font-weight:800;}
-    @media (max-width:520px){
-      .schedule-top{flex-wrap:wrap;}
-      .schedule-label{order:3;flex-basis:100%;}
-    }
+    .schedule-add .schedule-row select{flex:1 1 160px;}
 
     /* 일지 조회 */
     .diary-search-period{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;
@@ -3290,6 +3299,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">하루 일정 화면 고침 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>일정 칸이 화면 밖으로 안 나가요</strong> — 하루 일정 카드의 시간·스위치·이름·반복·삭제 버튼이 폰 폭 안에 다 들어오게 정리했어요.</li>
+      </ul>
       <div class="changelog-ver">오늘 화면 정리 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 배경 버튼을 위로 옮겼어요</strong> — 오늘 화면 가운데 있던 큰 버튼을 없애고, 맨 위 “가+”와 ✨ 옆 작은 🖼️ 아이콘으로 옮겼어요. 누르면 배경·투명도 팝업이 그대로 떠요.</li>
