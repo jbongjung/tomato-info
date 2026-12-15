@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 23:39 KST",
+  "updated_at": "2026-12-15 23:46 KST",
   "new_detected_count": 1,
   "new_watch_count": 3,
   "stages": [
@@ -502,6 +502,16 @@
       "is_alert": false
     },
     {
+      "title": "토마토 갈색 주름과실바이러스 확산 시설재배농가 비상 - 고성신문",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBnQXdhcS1XSGRlbXhDb3ZRejRnMmlFU2FrbF9KWTMtRkN2QUdSX19GeW11WXZNeVNEMFVfQTJhRkRyUlRpQ0R0dzZHa3lPbzl1aWc3TXh4aF9PZ21Ja3hoZ28wRUp2SWJreE1CWjhXR1A5aGh3dndVVzBhRG4?oc=5",
+      "date": "2026-12-11",
+      "source": "고성신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9palF2bUFXSk5KTEN5NGhDMFZVSEZlc1BHQTNyTkV2d1pCOVNkZjRYUmU5THptdkk4Z050UE9BZC11ZnNoZzV3SURzNl9tX2hOemxDNGZSSVpZbzhDOElqRW00S1dwLWw4SjlHVA?oc=5",
       "date": "2026-12-10",
@@ -609,16 +619,6 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "토마토 바이러스 확산 차단·겨울 재해 대비…농촌진흥기관 대응 점검 - 한국영농신문",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZVU2UWFBT2ZYZXlRaF80WllKbWNxdkRRNXNZMkIwTHBJSDRfNzFtc3Rlb3Y5dkhBS2NxdUZpOU9fNERuTlZPUndCUkhuRG5nSUt4T3NoVHUyMWlaUWloaklmZ1FYckNyYl9CRG9n?oc=5",
-      "date": "2026-12-10",
-      "source": "한국영농신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
       "is_alert": false
     },
     {
