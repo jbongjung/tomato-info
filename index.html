@@ -1722,6 +1722,9 @@
       line-height: 1.5;
     }
 
+    .seed-photo { width:100%; height:170px; object-fit:cover; border-radius:10px; display:block; }
+    .seed-photo-credit { font-size:12px; color:var(--muted); line-height:1.45; }
+    .seed-photo-credit a { color:#2f6b35; font-weight:700; }
     .seed-note {
       font-size: 12px;
       color: var(--muted);
@@ -3299,6 +3302,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">품종·병해충 도감 사진 보강 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>품종 안내마다 대표 사진을 넣었어요</strong> — 실제 품종 사진이 아닌 계통 대표 이미지라고 적고, 사진 출처와 원본 링크를 함께 보여줘요.</li>
+        <li><strong>병해충 도감은 종마다 최소 3장, 대부분 4장이 됐어요</strong> — 출처를 확인할 수 있는 사진만 골랐고, 헷갈릴 수 있는 사진은 뺐어요. 점무늬병에 잘못 있던 흰무늬병 사진도 제자리로 옮겼어요.</li>
+      </ul>
       <div class="changelog-ver">데이터 수집 자가복구 강화 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>수집 예약이 한 번 빠져도 따라잡아요</strong> — 매시간 두 번 확인하고, 한 수집이 실패해도 다른 소식은 그대로 올라가요. 깨진 구매 링크는 매주 자동으로 점검해요.</li>
@@ -8956,7 +8964,7 @@
       const photos=diseasePhotos(item); const ph=photos[disPhotoIdx]||photos[0];
       const secs=[['🔍 증상',item.symptoms],['🧭 비슷한 병과 구별법',item.distinguish],['🌦️ 잘 생기는 조건',item.conditions],['🌱 방제 방법',item.control],['⚠️ 주의',item.caution,'caution']]
         .filter((x)=>x[1]).map((x)=>`<div class="dis-sec ${x[2]||''}"><h3>${x[0]}</h3><p>${escDis(x[1])}</p></div>`).join('');
-      const credits=photos.map((p,i)=>`${i+1}. ${escDis(p.credit||'출처 미상')}${p.source_url?` · <a href="${escDis(p.source_url)}" target="_blank" rel="noopener">원본 보기</a>`:''}`).join('<br>');
+      const credits=photos.map((p,i)=>`${i+1}. ${p.title?escDis(p.title)+' — ':''}${escDis(p.credit||'출처 미상')}${p.source_url?` · <a href="${escDis(p.source_url)}" target="_blank" rel="noopener">원본 보기</a>`:''}`).join('<br>');
       document.getElementById('dis-detail-body').innerHTML=`
         <div class="dis-detail-head"><div>
           <span class="disease-badge ${getDiseaseBadgeClass(cat)}">${escDis(cat)}</span>
@@ -9349,6 +9357,9 @@
       }
     ];
 
+    const SEED_BASE_PHOTOS = [{"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, {"src": "./assets/seeds/seed-vine-pink.jpg", "credit": "ndrwfgg · CC BY", "source_url": "https://www.flickr.com/photos/69024001@N00/66458067", "title": "tomatoes"}, {"src": "./assets/seeds/seed-greenhouse.jpg", "credit": "U.S. Department of Agriculture · CC0 1.0", "source_url": "https://www.rawpixel.com/image/8731904/photo-image-plant-public-domain", "title": "Tomato plants, greenhouse farming"}, {"src": "./assets/seeds/seed-red-vine.jpg", "credit": "Jnzl's Photos · CC BY", "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544", "title": "Red tomato on vine"}, {"src": "./assets/seeds/seed-hydro.jpg", "credit": "Starr Environmental · CC BY", "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445", "title": "starr-220617-0294-Solanum_lycopersicum-fruit-Hydroponics_Greenhouse_Sand_Island-Midway_Atoll"}, {"src": "./assets/seeds/seed-large.jpg", "credit": "Muffet · CC BY", "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647", "title": "pile of red"}, {"src": "./assets/seeds/seed-seedlings.jpg", "credit": "jspatchwork · CC BY", "source_url": "https://www.flickr.com/photos/23126594@N00/388148303", "title": "20070212 tomato seedlings"}];
+    const SEED_PHOTO_FALLBACK = {"동양계": {"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, "서양계": {"src": "./assets/seeds/seed-cherry.jpg", "credit": "F. D. Richards · CC BY-SA", "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395", "title": "Solanum lycopersicum 'Gardener’s Delight' WW36 Tomato g2-"}, "ToBRFV 저항성": {"src": "./assets/seeds/seed-seedlings2.jpg", "credit": "RuTemple · CC BY", "source_url": "https://www.flickr.com/photos/25328365@N00/2422194072", "title": "seedlings-0414"}};
+    SEED_VARIETIES.forEach((s,i)=>{ if(SEED_BASE_PHOTOS[i]) s.photo=SEED_BASE_PHOTOS[i]; });
     let seedItems = [...SEED_VARIETIES];
     let currentSeedCat = '전체';
 
@@ -9399,8 +9410,10 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((s) => `
+      grid.innerHTML = filtered.map((s) => { const ph = s.photo || SEED_PHOTO_FALLBACK[s.category] || SEED_PHOTO_FALLBACK['서양계']; return `
         <div class="seed-card">
+          ${ph ? `<img class="seed-photo" src="${ph.src}" alt="${s.name} 대표 사진" loading="lazy" onerror="this.style.display='none'">` : ''}
+          ${ph ? `<div class="seed-photo-credit">대표 사진 (실제 품종 사진 아님) · ${ph.credit}${ph.source_url ? ` · <a href="${ph.source_url}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
           <div class="seed-card-head">
             <div class="seed-name">${s.link ? `<a href="${s.link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${s.name}</a>` : s.name}</div>
             <span class="disease-badge ${s.badgeClass || getSeedBadgeClass(s.category)}">${seedCatLabel(s.category)}</span>
@@ -9409,7 +9422,7 @@
           <div class="seed-desc">${formatSeedMeta(s.desc)}</div>
           <div class="seed-note">${s.note || ''}</div>
         </div>
-      `).join('');
+      `; }).join('');
     }
 
     fetch('./data/seeds.json?t=' + Date.now())

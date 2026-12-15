@@ -65,6 +65,73 @@ BASE_SEEDS = [
     }
 ]
 
+# 품종 대표 사진 (실제 품종 사진이 아닌 계통 대표 이미지, 출처 표기)
+SEED_PHOTOS = [
+    {
+        "src": "./assets/seeds/seed-pink.jpg",
+        "credit": "colleen_taugher · CC BY",
+        "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111",
+        "title": "Pink Tomatoes"
+    },
+    {
+        "src": "./assets/seeds/seed-vine-pink.jpg",
+        "credit": "ndrwfgg · CC BY",
+        "source_url": "https://www.flickr.com/photos/69024001@N00/66458067",
+        "title": "tomatoes"
+    },
+    {
+        "src": "./assets/seeds/seed-greenhouse.jpg",
+        "credit": "U.S. Department of Agriculture · CC0 1.0",
+        "source_url": "https://www.rawpixel.com/image/8731904/photo-image-plant-public-domain",
+        "title": "Tomato plants, greenhouse farming"
+    },
+    {
+        "src": "./assets/seeds/seed-red-vine.jpg",
+        "credit": "Jnzl's Photos · CC BY",
+        "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544",
+        "title": "Red tomato on vine"
+    },
+    {
+        "src": "./assets/seeds/seed-hydro.jpg",
+        "credit": "Starr Environmental · CC BY",
+        "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445",
+        "title": "starr-220617-0294-Solanum_lycopersicum-fruit-Hydroponics_Greenhouse_Sand_Island-Midway_Atoll"
+    },
+    {
+        "src": "./assets/seeds/seed-large.jpg",
+        "credit": "Muffet · CC BY",
+        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
+        "title": "pile of red"
+    },
+    {
+        "src": "./assets/seeds/seed-seedlings.jpg",
+        "credit": "jspatchwork · CC BY",
+        "source_url": "https://www.flickr.com/photos/23126594@N00/388148303",
+        "title": "20070212 tomato seedlings"
+    }
+]
+SEED_CATEGORY_PHOTOS = {
+    "동양계": {
+        "src": "./assets/seeds/seed-pink.jpg",
+        "credit": "colleen_taugher · CC BY",
+        "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111",
+        "title": "Pink Tomatoes"
+    },
+    "서양계": {
+        "src": "./assets/seeds/seed-cherry.jpg",
+        "credit": "F. D. Richards · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395",
+        "title": "Solanum lycopersicum 'Gardener’s Delight' WW36 Tomato g2-"
+    },
+    "ToBRFV 저항성": {
+        "src": "./assets/seeds/seed-seedlings2.jpg",
+        "credit": "RuTemple · CC BY",
+        "source_url": "https://www.flickr.com/photos/25328365@N00/2422194072",
+        "title": "seedlings-0414"
+    }
+}
+for _i, _seed in enumerate(BASE_SEEDS):
+    _seed["photo"] = SEED_PHOTOS[_i]
 
 def fetch_seed_news(query: str, max_items: int = 3):
     encoded = urllib.parse.quote(query)
@@ -89,7 +156,8 @@ def fetch_seed_news(query: str, max_items: int = 3):
                 "meta": f"자동 수집 종자·신품종 동향 ({pub_date[:16]})",
                 "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
                 "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-                "link": link
+                "link": link,
+                "photo": SEED_CATEGORY_PHOTOS.get(cat)
             })
     except Exception as e:
         print(f"[WARN] seed news fetch failed: {mask_secrets(e)}")

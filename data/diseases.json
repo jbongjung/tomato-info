@@ -1,628 +1,1182 @@
 [
- {
-  "name": "감자수염진딧물",
-  "category": "해충",
-  "image": "./diseases/d_01.jpg",
-  "source_file": "감자수염진딧물이 토마토 가해(열매).jpg",
-  "summary": "새순·잎 뒷면에 모여 즙을 빨고 그을음을 남겨요",
-  "symptoms": "새순과 잎 뒷면에 연녹색 진딧물이 모이고 잎이 오그라들며, 배설물에 그을음이 생겨요. 심하면 생육이 늦어져요.",
-  "distinguish": "몸이 길고 더듬이가 몸만큼 길며 다리가 길어요. 목화진딧물보다 크고 연한 녹색인 경우가 많아요.",
-  "conditions": "봄·가을 서늘할 때와 질소 비료가 많을 때 늘기 쉬워요. 하우스 안에서는 연중 번식할 수 있어요.",
-  "control": "끈끈이트랩과 새순을 자주 살펴보고, 발생 초기에 등록 약제를 잎 뒷면까지 닿게 뿌려요. 천적을 해치지 않는 약제를 골라요.",
-  "caution": "바이러스를 옮길 수 있어요. 약제 저항성이 생기기 쉬우니 같은 계통만 반복하지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_01_1.jpg",
-    "credit": "formicacid · CC0 1.0",
-    "source_url": "https://www.inaturalist.org/photos/65642862",
-    "title": "Macrosiphum euphorbiae"
-   },
-   {
-    "src": "./diseases/extra/d_01_2.jpg",
-    "credit": "formicacid · CC0 1.0",
-    "source_url": "https://www.inaturalist.org/photos/65642879",
-    "title": "Macrosiphum euphorbiae"
-   }
-  ]
- },
- {
-  "name": "검은점뿌리썩음병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_02.jpg",
-  "source_file": "지상부(기타).jpg",
-  "summary": "뿌리가 검게 썩고 낮에 시들어요",
-  "symptoms": "뿌리 표면에 검은 작은 점(균핵)이 생기고 뿌리가 갈색·검은색으로 썩어요. 지상부는 누렇게 되며 낮에 시들고 열매가 잘 크지 않아요.",
-  "distinguish": "뿌리를 뽑아 보면 검은 점이 촘촘히 박힌 것이 특징이에요. 풋마름병처럼 줄기에서 세균이 흘러나오지는 않아요.",
-  "conditions": "연작한 토양, 배수가 나쁘고 뿌리가 약해진 포장에서 잘 생겨요. 수확 후반에 눈에 띄는 경우가 많아요.",
-  "control": "병든 포기는 뿌리까지 제거하고, 다음 작기에는 돌려짓기와 토양 소독을 해요. 배수와 뿌리 활력 관리를 함께 해요.",
-  "caution": "탄저병균과 같은 균이라 병든 잔재를 하우스 안에 남기지 마세요."
- },
- {
-  "name": "겹무늬병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_03.jpg",
-  "source_file": "병든 과실(열매).jpg",
-  "summary": "아래 잎에 동심원 무늬 반점이 생겨요",
-  "symptoms": "아래 잎부터 갈색 반점이 생기고 안에 겹겹의 동심원 무늬가 보여요. 반점 둘레가 누렇게 되며 잎이 말라 떨어져요. 열매 꼭지 부근에도 검은 반점이 생길 수 있어요.",
-  "distinguish": "동심원 무늬가 가장 큰 특징이에요. 점무늬병은 반점이 더 작고 회색 중심에 검은 점이 보여요.",
-  "conditions": "따뜻하고 습하며 잎에 물방울이 오래 맺힐 때, 아래 잎이 노화할 때 잘 생겨요.",
-  "control": "병든 아래 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제를 번갈아 뿌려요.",
-  "caution": "잎이 많이 떨어지면 열매가 햇볕에 데일 수 있어요. 아래 잎을 한꺼번에 너무 많이 따지 마세요."
- },
- {
-  "name": "궤양병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_04.jpg",
-  "source_file": "과실(열매).jpg",
-  "summary": "잎 가장자리가 타고 줄기 속이 갈색으로 변해요",
-  "symptoms": "아래 잎 가장자리가 누렇게 타들어 가고 잎이 시들어요. 줄기를 자르면 속(물관)이 갈색으로 변하고, 열매에는 흰 테두리의 작은 반점(새눈 무늬)이 생길 수 있어요.",
-  "distinguish": "한쪽 잎만 시드는 모습과 줄기 속 갈변, 열매의 새눈 무늬가 단서예요. 시들음병과 비슷해 검사가 필요할 수 있어요.",
-  "conditions": "종자·묘로 들어오고, 곁순 제거·유인 작업의 상처와 물방울로 퍼져요. 따뜻하고 습할 때 빨라요.",
-  "control": "의심 포기는 작업 순서를 맨 뒤로 돌리고 도구 소독을 철저히 해요. 심한 포기는 봉투에 넣어 제거하고 농업기술센터에 상담해요.",
-  "caution": "치료가 어려워요. 병든 포기를 만진 손·가위로 건강한 포기를 바로 작업하지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_04_1.jpg",
-    "credit": "Mary Ann Hansen · BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=10669188",
-    "title": "File:Clavibacter michiganensis symptoms on tomato.jpg"
-   }
-  ]
- },
- {
-  "name": "균핵병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_05.jpg",
-  "source_file": "병든 과실(열매).jpg",
-  "summary": "줄기에 흰 솜 같은 곰팡이와 검은 균핵이 생겨요",
-  "symptoms": "줄기·가지에 물에 젖은 듯한 반점이 생기고 흰 솜 같은 곰팡이가 덮여요. 나중에 검고 단단한 균핵이 생기며 그 위쪽이 시들어요.",
-  "distinguish": "흰 곰팡이 뒤에 검은 쥐똥 같은 균핵이 생기는 것이 특징이에요. 잿빛곰팡이병은 회색 포자가 많아요.",
-  "conditions": "서늘하고 습하며 환기가 나쁠 때, 꽃잎이 떨어져 줄기에 붙을 때 잘 생겨요.",
-  "control": "병든 부위를 균핵까지 포함해 제거하고 환기·제습해요. 발생 초기에 등록 약제를 뿌려요.",
-  "caution": "균핵이 토양에 떨어지면 오래 살아요. 병든 잔재를 바닥에 떨어뜨리지 말고 바로 담아 내보내세요."
- },
- {
-  "name": "꽃노랑총채벌레",
-  "category": "해충",
-  "image": "./diseases/d_06.jpg",
-  "source_file": "꽃노랑총채벌레 토마토 잎 뒷면 피해(잎).jpg",
-  "summary": "꽃과 어린 열매에 은백색 상처를 남기고 바이러스를 옮겨요",
-  "symptoms": "꽃 속에 숨어 꽃잎을 갉고, 잎에는 은백색 줄무늬와 검은 배설물이 보여요. 어린 열매 표면이 거칠어지고 흉터가 남아요.",
-  "distinguish": "몸길이 1~2mm로 작고 노란색~갈색이에요. 파란 끈끈이트랩에 잘 잡혀요.",
-  "conditions": "따뜻하고 건조할 때 늘고, 꽃이 많을 때 피해가 커져요. 외부에서 날아 들어와요.",
-  "control": "방충망과 파란 트랩으로 예찰하고, 꽃이 피기 시작할 때부터 등록 약제를 번갈아 뿌려요. 잡초를 제거해요.",
-  "caution": "반점위조바이러스를 옮겨요. 트랩에 잡히기 시작하면 바로 방제 시기를 잡으세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_06_1.jpg",
-    "credit": "Frank Peairs, Colorado State University, Bugwood.org · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=11272182",
-    "title": "Frankliniella occidentalis 5364132-LGPT"
-   },
-   {
-    "src": "./diseases/extra/d_06_2.jpg",
-    "credit": "Dave Kirkeby · BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=63929356",
-    "title": "Frankliniella occidentalis 7899"
-   }
-  ]
- },
- {
-  "name": "담배가루이",
-  "category": "해충",
-  "image": "./diseases/d_07.jpg",
-  "source_file": "담배가루이 토마토 피해(잎).jpg",
-  "summary": "잎 뒷면에 하얀 가루이 무리가 붙고 황화잎말림병을 옮겨요",
-  "symptoms": "잎 뒷면에 작은 흰 날개벌레와 노란 약충이 붙어요. 잎이 누렇게 되고 배설물에 그을음이 생겨요. 건드리면 하얗게 날아올라요.",
-  "distinguish": "온실가루이보다 작고 날개가 몸에 붙어 삼각형에 가까워요. 약충이 납작해요.",
-  "conditions": "따뜻할 때 번식이 빠르고, 묘·잡초를 통해 들어와요.",
-  "control": "노란 끈끈이트랩으로 예찰하고 방충망을 점검해요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌리고 계통을 번갈아요.",
-  "caution": "황화잎말림바이러스의 매개충이에요. 약제 저항성이 강해 같은 약만 쓰면 금방 안 들어요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_07_1.jpg",
-    "credit": "division, CSIRO · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=35444809",
-    "title": "CSIRO ScienceImage 1357 An adult silverleaf whitefly Bemisia tabaci biotype B"
-   },
-   {
-    "src": "./diseases/extra/d_07_2.jpg",
-    "credit": "division, CSIRO · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=35445847",
-    "title": "CSIRO ScienceImage 1490 A silverleaf whitefly Bemisia tabaci biotype B nymph which has been parasitised by the tiny parasitic wasp Eretmocerus hayati"
-   }
-  ]
- },
- {
-  "name": "담배거세미나방",
-  "category": "해충",
-  "image": "./diseases/d_08.jpg",
-  "source_file": "담배거세미나방 방울토마토 열매와 유충(잎).jpg",
-  "summary": "밤에 잎과 열매를 크게 갉아먹어요",
-  "symptoms": "어린 유충은 잎 뒷면에서 무리 지어 갉고, 커지면 잎에 큰 구멍을 내고 열매도 파먹어요. 검은 배설물이 보여요.",
-  "distinguish": "유충 몸에 검은 반점 무늬가 있고, 건드리면 몸을 둥글게 말아요.",
-  "conditions": "따뜻한 시기, 외부에서 성충이 날아들 때 발생해요. 하우스 틈으로 들어와요.",
-  "control": "잎 뒷면 알덩이와 어린 유충을 찾아 제거해요. 발생 초기에 등록 약제를 저녁 무렵 뿌리면 효과가 좋아요.",
-  "caution": "큰 유충은 약이 잘 안 들어요. 어릴 때 잡는 것이 중요해요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_08_1.jpg",
-    "credit": "Donald Hobern from Canberra, Australia · BY 2.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=12624421",
-    "title": "Spodoptera litura 3"
-   }
-  ]
- },
- {
-  "name": "대만총채벌레",
-  "category": "해충",
-  "image": "./diseases/d_09.jpg",
-  "source_file": "토마토 피해(열매).jpg",
-  "summary": "잎·열매 표면을 긁어 은백색으로 만들어요",
-  "symptoms": "잎과 열매 표면에 은백색 상처와 검은 배설물이 생기고, 새순이 오그라들어요. 심하면 열매 상품성이 떨어져요.",
-  "distinguish": "꽃노랑총채벌레보다 몸이 어둡고 작아요. 잎 뒷면과 새순을 확대해 봐야 해요.",
-  "conditions": "따뜻하고 건조할 때, 외부 작물·잡초에서 옮아올 때 늘어요.",
-  "control": "파란·노란 트랩으로 예찰하고 방충망을 점검해요. 등록 약제를 계통을 바꿔가며 뿌려요.",
-  "caution": "총채벌레는 약제 저항성이 빨리 생겨요. 한 가지 약만 계속 쓰지 마세요."
- },
- {
-  "name": "덤불위축바이러스",
-  "category": "바이러스",
-  "image": "./diseases/d_10.jpg",
-  "source_file": "토마토_뒤틀리고 심한 모자이크_1(잎).jpg",
-  "summary": "생육이 멈추고 잎이 작아지며 덤불처럼 보여요",
-  "symptoms": "새순 생장이 멈추고 잎이 작고 오그라들며 포기 전체가 덤불처럼 보여요. 잎에 괴사 반점이 생길 수 있어요.",
-  "distinguish": "영양 부족과 달리 새순부터 이상해지고 포기마다 증상 차이가 커요. 정확한 확인은 검사가 필요해요.",
-  "conditions": "오염된 묘·도구·손 접촉으로 퍼질 수 있어요. 물과 토양을 통해서도 옮을 수 있어요.",
-  "control": "의심 포기는 격리하고 도구·손 소독을 해요. 심한 포기는 제거하고 농업기술센터에 상담해요.",
-  "caution": "바이러스는 치료약이 없어요. 의심 포기를 만진 뒤 건강한 포기를 바로 만지지 마세요."
- },
- {
-  "name": "도둑나방",
-  "category": "해충",
-  "image": "./diseases/d_11.jpg",
-  "source_file": "토마토 도둑나방_열매 피해증상(열매).jpg",
-  "summary": "유충이 잎을 갉고 열매 속으로 파고들어요",
-  "symptoms": "잎에 구멍이 생기고 유충이 열매 꼭지 부근을 파먹어 배설물이 나와요. 밤에 활동해 낮에는 숨어 있어요.",
-  "distinguish": "유충은 녹색~갈색이고 몸에 옅은 줄무늬가 있어요. 열매 피해 부위에 배설물이 뭉쳐요.",
-  "conditions": "외부에서 성충이 들어오는 시기에 발생해요. 하우스 문·틈이 열려 있을 때 주의해요.",
-  "control": "방충망과 문틈을 점검하고, 피해 열매와 유충을 제거해요. 발생 초기에 등록 약제를 뿌려요.",
-  "caution": "열매 속으로 들어가면 약이 닿지 않아요. 피해 열매는 바로 따서 버리세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_11_1.jpg",
-    "credit": "Adrian Tync · BY-SA 4.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=98830757",
-    "title": "Mamestra brassicae larva dorsal Bytom"
-   }
-  ]
- },
- {
-  "name": "모자이크병",
-  "category": "바이러스",
-  "image": "./diseases/d_12.jpg",
-  "source_file": "CMV(잎).jpg",
-  "summary": "잎에 연녹색·진녹색 얼룩무늬가 생겨요",
-  "symptoms": "잎에 모자이크 같은 얼룩이 생기고 잎이 가늘어지거나 오그라들어요. 열매 착색이 고르지 않을 수 있어요.",
-  "distinguish": "얼룩무늬가 잎 전체에 퍼지는 것이 특징이에요. 영양 부족은 보통 아래 잎부터 규칙적으로 나타나요.",
-  "conditions": "오염된 종자·묘, 손과 도구 접촉으로 퍼져요. 곁순 제거 작업 때 옮기 쉬워요.",
-  "control": "의심 포기는 맨 마지막에 작업하고 도구 소독을 해요. 심한 포기는 제거해요. 건강한 묘를 쓰는 것이 중요해요.",
-  "caution": "치료약이 없어요. 담배를 만진 손으로 작업하지 말고 손을 씻으세요."
- },
- {
-  "name": "목화진딧물",
-  "category": "해충",
-  "image": "./diseases/d_13.jpg",
-  "source_file": "목화진딧물 그을음 피해(잎).jpg",
-  "summary": "새순에 검거나 노란 진딧물이 모여 잎을 말아요",
-  "symptoms": "새순과 잎 뒷면에 노란색·검은색 진딧물이 모이고 잎이 심하게 오그라들어요. 그을음이 생기고 생육이 늦어져요.",
-  "distinguish": "몸이 작고 둥글며 색이 노랑~검정으로 다양해요. 감자수염진딧물보다 작아요.",
-  "conditions": "따뜻할 때 번식이 빠르고 잡초·외부에서 날아 들어와요.",
-  "control": "노란 트랩으로 예찰하고 새순을 살펴봐요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌려요.",
-  "caution": "바이러스를 옮길 수 있어요. 약제 저항성이 생기기 쉬우니 계통을 번갈아요."
- },
- {
-  "name": "반점위조바이러스",
-  "category": "바이러스",
-  "image": "./diseases/d_14.jpg",
-  "source_file": "토마토_고추 초기 퇴록링_1(잎).jpg",
-  "summary": "잎에 동심원 반점, 열매에 얼룩 고리가 생겨요",
-  "symptoms": "새순 잎에 갈색 동심원 반점과 괴사가 생기고 생장이 멈춰요. 열매에는 얼룩덜룩한 고리 무늬가 생겨 상품성이 떨어져요.",
-  "distinguish": "잎의 동심원 괴사와 열매 고리 무늬가 단서예요. 총채벌레 발생과 함께 나타나는 경우가 많아요.",
-  "conditions": "꽃노랑총채벌레가 옮겨요. 총채벌레가 늘고 꽃이 많을 때 위험해요.",
-  "control": "총채벌레 방제와 방충망·트랩 예찰을 함께 해요. 의심 포기는 제거하고 도구 소독을 해요.",
-  "caution": "치료약이 없어요. 총채벌레를 잡지 않으면 계속 퍼져요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_14_1.jpg",
-    "credit": "William M. Brown Jr., Bugwood.org · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=98908524",
-    "title": "Tomato spotted wilt virus 5356805-PPT"
-   }
-  ]
- },
- {
-  "name": "복숭아혹진딧물",
-  "category": "해충",
-  "image": "./diseases/d_15.jpg",
-  "source_file": "복숭아혹진딧물 피해(잎).jpg",
-  "summary": "잎 뒷면에 연녹색 진딧물이 모이고 잎이 누렇게 돼요",
-  "symptoms": "잎 뒷면과 새순에 연녹색 진딧물이 모여 잎이 누렇게 되고 오그라들어요. 그을음이 생길 수 있어요.",
-  "distinguish": "몸이 연녹색이고 이마에 혹 같은 돌기가 있어요. 목화진딧물보다 연한 색이 많아요.",
-  "conditions": "서늘한 시기에 늘고, 외부 식물에서 날아 들어와요.",
-  "control": "트랩과 새순 예찰을 하고 발생 초기에 등록 약제를 뿌려요. 천적이 있으면 약제 선택에 주의해요.",
-  "caution": "바이러스 매개 가능성이 있어요. 발생 초기에 잡으세요."
- },
- {
-  "name": "뿌리역병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_16.jpg",
-  "source_file": "병든과실(열매).jpg",
-  "summary": "뿌리와 줄기 밑동이 물러 썩고 시들어요",
-  "symptoms": "뿌리가 갈색으로 물러 썩고 줄기 밑동이 잘록해져요. 낮에 시들고 회복이 안 되며 심하면 포기 전체가 말라요.",
-  "distinguish": "뿌리가 물러 썩는 것이 특징이에요. 시들음병은 줄기 속이 갈색으로 변하는 경우가 많아요.",
-  "conditions": "물 빠짐이 나쁘고 과습하며 토양 온도가 낮거나 높을 때 잘 생겨요.",
-  "control": "배수를 좋게 하고 과습을 피하며, 병든 포기는 제거해요. 정식 전 토양 관리와 등록 약제 관주를 검토해요.",
-  "caution": "물을 많이 주면 더 번져요. 시든다고 물을 더 주지 마세요."
- },
- {
-  "name": "뿌리이상비대병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_17.jpg",
-  "source_file": "뿌리 이상비대병(뿌리).jpg",
-  "summary": "뿌리가 비정상적으로 굵어지고 생육이 나빠져요",
-  "symptoms": "뿌리가 굵고 울퉁불퉁해지며 잔뿌리가 줄어요. 지상부는 누렇게 되고 생육이 늦으며 낮에 시들 수 있어요.",
-  "distinguish": "뿌리 모양 자체가 비정상적으로 굵어진 것이 단서예요. 뿌리혹선충 피해와 비슷해 확인이 필요해요.",
-  "conditions": "연작 토양과 뿌리 상처, 토양 미생물 불균형이 있을 때 나타날 수 있어요.",
-  "control": "병든 포기는 제거하고 다음 작기 돌려짓기·토양 소독을 해요. 농업기술센터에 뿌리 사진을 보내 상담해요.",
-  "caution": "원인 확인 없이 약만 뿌리면 효과가 없을 수 있어요. 뿌리를 뽑아 사진으로 남겨 두세요."
- },
- {
-  "name": "세균점무늬병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_18.jpg",
-  "source_file": "토마토_세균점무늬병.jpg",
-  "summary": "잎에 작은 검은 점과 노란 테두리가 생겨요",
-  "symptoms": "잎에 작고 검은 반점이 생기고 둘레가 노랗게 변해요. 열매에는 작고 검은 딱지 같은 반점이 생겨요.",
-  "distinguish": "반점이 아주 작고 검으며 노란 테두리가 있어요. 곰팡이병보다 반점이 작고 딱딱해 보여요.",
-  "conditions": "서늘하고 습하며 잎에 물방울이 맺힐 때, 종자·묘로 들어올 때 잘 생겨요.",
-  "control": "병든 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제(구리계 등)를 안전사용기준에 맞게 뿌려요.",
-  "caution": "구리계 약제는 잎이 탈 수 있어요. 라벨 농도와 살포 시기를 지키세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_18_1.jpg",
-    "credit": "Chris Smart, NYSAES, Geneva NY · CC0 1.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=14542170",
-    "title": "File:Smart-tomato-speck.JPG"
-   }
-  ]
- },
- {
-  "name": "시들음병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_19.jpg",
-  "source_file": "병든 줄기(줄기).jpg",
-  "summary": "아래 잎부터 누렇게 되며 한쪽이 시들어요",
-  "symptoms": "아래 잎부터 누렇게 되고 한쪽 가지가 시들어요. 줄기를 자르면 속이 갈색으로 변해 있어요. 낮에 시들고 밤에 조금 회복하다 결국 말라요.",
-  "distinguish": "줄기 속 갈변과 한쪽 시듦이 특징이에요. 풋마름병은 갑자기 전체가 푸르게 시드는 경우가 많아요.",
-  "conditions": "연작 토양, 뿌리 상처, 따뜻한 토양에서 잘 생겨요.",
-  "control": "병든 포기는 뿌리까지 제거하고, 저항성 품종·접목묘와 돌려짓기를 검토해요. 토양 소독이 중요해요.",
-  "caution": "한 번 발생하면 토양에 오래 남아요. 병든 포기를 하우스 안에 버리지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_19_1.jpg",
-    "credit": "Victor M. Vicente Selvas · BY-SA 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=24348422",
-    "title": "File:Tomaquera amb Fusarium HV.JPG"
-   }
-  ]
- },
- {
-  "name": "아메리카잎굴파리",
-  "category": "해충",
-  "image": "./diseases/d_20.jpg",
-  "source_file": "아메리카잎굴파리 피해(토마토)(잎).jpg",
-  "summary": "잎 속에 하얀 구불구불한 굴이 생겨요",
-  "symptoms": "잎 속에 하얀 실 같은 굴이 구불구불 이어지고, 심하면 잎이 누렇게 말라요. 잎 표면에 작은 흰 점(산란·흡즙 흔적)이 보여요.",
-  "distinguish": "잎 속 굴 모양이 가장 큰 특징이에요. 다른 해충 피해와 쉽게 구별돼요.",
-  "conditions": "따뜻할 때 번식이 빠르고 외부에서 날아 들어와요.",
-  "control": "노란 트랩으로 예찰하고 피해 잎을 제거해요. 발생 초기에 등록 약제를 번갈아 뿌려요.",
-  "caution": "약제 저항성이 생기기 쉬워요. 트랩으로 발생 시기를 먼저 확인하세요."
- },
- {
-  "name": "온실가루이",
-  "category": "해충",
-  "image": "./diseases/d_21.jpg",
-  "source_file": "온실가루이 그을음 피해(잎).jpg",
-  "summary": "잎 뒷면에 하얀 가루이와 솜 같은 약충이 붙어요",
-  "symptoms": "잎 뒷면에 흰 날개벌레와 납작한 약충이 붙고, 배설물에 그을음이 생겨 잎이 누렇게 돼요.",
-  "distinguish": "담배가루이보다 크고 날개가 평평하게 펴져요. 약충 둘레에 흰 납 물질이 보여요.",
-  "conditions": "하우스 안에서 연중 번식하고, 묘와 함께 들어오기 쉬워요.",
-  "control": "노란 트랩 예찰과 방충망 점검을 해요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌리고, 온실가루이좀벌 같은 천적 활용도 검토해요.",
-  "caution": "그을음이 생기면 광합성이 떨어져요. 잎 뒷면을 자주 확인하세요."
- },
- {
-  "name": "왕담배나방",
-  "category": "해충",
-  "image": "./diseases/d_22.jpg",
-  "source_file": "왕담배나방 토마토 피해(열매).jpg",
-  "summary": "유충이 열매를 파먹어 구멍을 내요",
-  "symptoms": "잎과 꽃을 갉고 열매에 구멍을 내어 속을 파먹어요. 배설물이 구멍 밖으로 나와요.",
-  "distinguish": "유충 몸에 줄무늬와 반점이 있고 열매 피해가 커요. 도둑나방보다 열매를 깊이 파먹는 경우가 많아요.",
-  "conditions": "따뜻한 시기 외부에서 성충이 들어올 때 발생해요.",
-  "control": "피해 열매를 바로 제거하고 방충망을 점검해요. 어린 유충 시기에 등록 약제를 뿌려요.",
-  "caution": "열매 속 유충은 약이 닿지 않아요. 피해 열매를 남기지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_22_1.jpg",
-    "credit": "Gyorgy Csoka, Hungary Forest Research Institute, Bugwood.org · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=6615449",
-    "title": "Helicoverpa armigera larva"
-   },
-   {
-    "src": "./diseases/extra/d_22_2.jpg",
-    "credit": "Eric SYLVESTRE · BY 2.5",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=1142647",
-    "title": "Helicoverpa armigera"
-   }
-  ]
- },
- {
-  "name": "잎곰팡이병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_23.jpg",
-  "source_file": "병든잎 뒷면(잎).jpg",
-  "summary": "잎 앞면은 누렇게, 뒷면은 회갈색 벨벳 곰팡이가 생겨요",
-  "symptoms": "아래 잎 앞면에 담황색 반점이 생기고 뒷면에는 회갈색 곰팡이가 벨벳처럼 덮여요. 심하면 잎이 말라 떨어져요.",
-  "distinguish": "잎 뒷면의 벨벳 같은 곰팡이가 특징이에요. 잿빛곰팡이병은 회색 포자가 더 푸석하게 보여요.",
-  "conditions": "습도 90% 이상, 20~25℃, 밤낮 온도 차가 클 때 급속히 번져요.",
-  "control": "환기·제습하고 밀식을 피하며 병든 잎을 제거해요. 등록 약제를 잎 뒷면까지 닿게 뿌려요.",
-  "caution": "포자가 바람에 날려 전체로 퍼져요. 병든 잎은 봉투에 넣어 조심히 내보내세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_23_1.jpg",
-    "credit": "Elizabeth Bush, Virginia Polytechnic Institute and State University · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=37132956",
-    "title": "File:Tomato Leaf Mold.jpg"
-   }
-  ]
- },
- {
-  "name": "잎마름병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_24.jpg",
-  "source_file": "병든 잎(잎).jpg",
-  "summary": "잎 반점이 커지며 잎 전체가 말라요",
-  "symptoms": "잎에 갈색 반점이 생겨 커지고 잎 가장자리부터 말라 들어가요. 심하면 아래 잎부터 고사해요.",
-  "distinguish": "반점 모양만으로는 겹무늬병·점무늬병과 헷갈려요. 동심원 무늬가 있으면 겹무늬병, 작은 회색 반점이면 점무늬병을 의심해요.",
-  "conditions": "습하고 환기가 나쁘며 잎이 오래 젖어 있을 때 잘 생겨요.",
-  "control": "병든 잎 제거와 환기·제습을 하고, 발생 초기에 등록 약제를 뿌려요. 사진으로 농업기술센터 상담을 권해요.",
-  "caution": "이름이 비슷한 병이 많아요. 약을 고르기 전에 증상 사진을 남겨 확인하세요."
- },
- {
-  "name": "잎마름역병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_25.jpg",
-  "source_file": "병든과실(열매).jpg",
-  "summary": "물에 데친 듯한 반점이 빠르게 번져요",
-  "symptoms": "잎에 물에 데친 듯한 큰 반점이 생기고 뒷면에 흰 곰팡이가 보여요. 줄기와 열매도 갈색으로 썩으며 며칠 만에 전체로 번질 수 있어요.",
-  "distinguish": "번지는 속도가 매우 빠르고 잎 뒷면 흰 곰팡이가 단서예요. 겹무늬병보다 반점이 크고 물러요.",
-  "conditions": "서늘하고 습하며 결로가 심할 때, 환기창 주변부터 발생하기 쉬워요.",
-  "control": "발견 즉시 병든 잎·포기를 제거하고 환기·제습해요. 등록 약제를 초기에 계통을 바꿔 뿌려요.",
-  "caution": "가장 빠르게 번지는 병 중 하나예요. 의심되면 그날 바로 조치하세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_25_1.jpg",
-    "credit": "Plant pests and diseases · CC0 1.0",
-    "source_url": "https://www.flickr.com/photos/62295966@N07/21091798245",
-    "title": "Tomato: Late blight"
-   }
-  ]
- },
- {
-  "name": "잘록병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_26.jpg",
-  "source_file": "Pythium균(유묘).jpg",
-  "summary": "어린 묘 줄기 밑동이 잘록해져 쓰러져요",
-  "symptoms": "묘의 줄기 밑동이 가늘어지고 물러져 쓰러져요. 뿌리가 썩고 발아가 불균일해요.",
-  "distinguish": "어린 묘 시기에 줄기 밑동이 잘록한 것이 특징이에요.",
-  "conditions": "과습하고 통풍이 나쁘며 상토가 오염됐을 때 잘 생겨요.",
-  "control": "깨끗한 상토와 소독된 트레이를 쓰고 과습을 피하며 환기해요. 병든 묘는 제거해요.",
-  "caution": "병든 묘를 정식하면 하우스 전체로 퍼질 수 있어요. 약한 묘는 골라내세요."
- },
- {
-  "name": "잿빛곰팡이병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_27.jpg",
-  "source_file": "병든 과실(열매).jpg",
-  "summary": "잎·줄기·열매에 회색 곰팡이가 덮여요",
-  "symptoms": "잎에 갈색 큰 반점이 생기고 줄기·열매가 물러 썩으며 회색 곰팡이가 덮여요. 꽃잎이 붙은 자리에서 시작하는 경우가 많아요.",
-  "distinguish": "회색 포자가 푸석하게 날리는 것이 특징이에요. 균핵병은 흰 곰팡이 뒤 검은 균핵이 생겨요.",
-  "conditions": "20℃ 전후, 습도가 높고 밤낮 온도 차가 클 때, 상처가 많을 때 잘 생겨요.",
-  "control": "병든 부위를 제거하고 환기·제습해요. 등록 약제를 초기에 계통을 바꿔 뿌려요.",
-  "caution": "약제 저항성이 생기기 쉬워요. 같은 계통만 반복하지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_27_1.jpg",
-    "credit": "Plant pests and diseases · CC0 1.0",
-    "source_url": "https://www.flickr.com/photos/62295966@N07/5830204360",
-    "title": "tomato gray mold"
-   },
-   {
-    "src": "./diseases/extra/d_27_2.jpg",
-    "credit": "Plant pests and diseases · CC0 1.0",
-    "source_url": "https://www.flickr.com/photos/62295966@N07/11802419573",
-    "title": "Gray mold of tomato"
-   }
-  ]
- },
- {
-  "name": "점무늬병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_28.jpg",
-  "source_file": "병든 잎(잎).jpg",
-  "summary": "잎에 작은 회색 반점과 검은 점이 생겨요",
-  "symptoms": "아래 잎에 작은 둥근 반점이 생기고 중심이 회색으로 변하며 검은 작은 점이 보여요. 심하면 잎이 누렇게 말라 떨어져요.",
-  "distinguish": "반점이 작고 회색 중심에 검은 점이 있는 것이 특징이에요. 겹무늬병은 동심원 무늬가 커요.",
-  "conditions": "따뜻하고 습하며 아래 잎이 오래 젖을 때 잘 생겨요.",
-  "control": "병든 아래 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제를 뿌려요.",
-  "caution": "아래 잎부터 번지니 하엽을 자주 살펴보세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_28_1.jpg",
-    "credit": "Wolan268 · CC0 1.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=182157031",
-    "title": "Tomato septoria leaf spot 3047"
-   },
-   {
-    "src": "./diseases/extra/d_28_2.jpg",
-    "credit": "Wolan268 · CC0 1.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=182157027",
-    "title": "Tomato septoria leaf spot 3027"
-   }
-  ]
- },
- {
-  "name": "줄기끝마름병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_29.jpg",
-  "source_file": "중기(줄기).jpg",
-  "summary": "줄기 끝과 가지가 갈색으로 말라요",
-  "symptoms": "줄기 끝부분이 갈색으로 변해 마르고, 병든 부위 아래쪽으로 번질 수 있어요. 잎이 시들고 생장이 멈춰요.",
-  "distinguish": "줄기 끝부터 마르는 모습이 단서예요. 잿빛곰팡이병이면 회색 곰팡이가 함께 보여요.",
-  "conditions": "습하고 상처가 많으며 환기가 나쁠 때 잘 생겨요.",
-  "control": "병든 끝부분을 건강한 부위까지 잘라 제거하고 도구 소독을 해요. 환기·제습과 등록 약제 살포를 병행해요.",
-  "caution": "자른 병든 부위를 바닥에 버리지 마세요."
- },
- {
-  "name": "줄기무름병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_30.jpg",
-  "source_file": "줄기 내부(줄기).jpg",
-  "summary": "줄기가 물러 썩고 악취가 나요",
-  "symptoms": "줄기가 물에 젖은 듯 물러지고 속이 썩어 악취가 나요. 위쪽 잎이 시들고 포기가 쓰러질 수 있어요.",
-  "distinguish": "줄기가 무르고 냄새가 나는 것이 특징이에요. 줄기속썩음병은 속이 비고 갈색으로 변하는 경우가 많아요.",
-  "conditions": "고온 다습하고 상처가 많으며 과습할 때 잘 생겨요.",
-  "control": "병든 포기는 제거하고 환기·제습, 작업 상처를 줄여요. 도구 소독을 철저히 해요.",
-  "caution": "세균병이라 치료가 어려워요. 병든 포기를 만진 손으로 다른 포기를 만지지 마세요."
- },
- {
-  "name": "줄기속썩음병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_31.jpg",
-  "source_file": "줄기내부(줄기).jpg",
-  "summary": "줄기 속이 갈색으로 썩고 비어 있어요",
-  "symptoms": "줄기를 자르면 속이 갈색으로 변하고 비어 있으며, 겉에 갈색 줄무늬가 생겨요. 잎이 누렇게 되고 시들어요.",
-  "distinguish": "줄기 속이 비고 갈색인 것이 단서예요. 궤양병·시들음병과 비슷해 검사가 필요할 수 있어요.",
-  "conditions": "질소 비료가 많고 습하며 밤 온도가 낮을 때 잘 생겨요.",
-  "control": "질소 과다를 피하고 환기·제습해요. 병든 포기는 제거하고 도구 소독을 해요.",
-  "caution": "비료 과다가 원인이 될 수 있어요. 웃거름 양을 점검하세요."
- },
- {
-  "name": "차먼지응애",
-  "category": "해충",
-  "image": "./diseases/d_32.jpg",
-  "source_file": "토마토 차먼지응애 피해(생장점 가해)(줄기).jpg",
-  "summary": "새순 잎이 오그라들고 광택이 나며 말려요",
-  "symptoms": "새순과 어린 잎이 오그라들고 아래로 말리며 표면에 광택이 나요. 꽃과 어린 열매가 상하고 생장이 멈춰요.",
-  "distinguish": "응애가 아주 작아 눈으로 보기 어려워요. 새순만 이상하고 아래 잎은 멀쩡하면 의심해요.",
-  "conditions": "따뜻하고 습할 때 늘고, 묘와 함께 들어오기 쉬워요.",
-  "control": "새순을 확대경으로 확인하고, 발생 초기에 등록 약제를 새순까지 닿게 뿌려요. 피해 부위를 제거해요.",
-  "caution": "바이러스·약해와 헷갈려요. 새순 사진을 찍어 상담하면 좋아요."
- },
- {
-  "name": "탄저병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_33.jpg",
-  "source_file": "병든 과실(열매).jpg",
-  "summary": "익은 열매에 움푹한 동심원 반점이 생겨요",
-  "symptoms": "익어가는 열매에 물에 젖은 듯한 반점이 생기고 움푹 들어가며 동심원 무늬와 검은 점이 보여요. 잎·줄기에도 반점이 생길 수 있어요.",
-  "distinguish": "열매의 움푹한 동심원 반점이 특징이에요. 잿빛곰팡이병은 회색 곰팡이가 덮여요.",
-  "conditions": "따뜻하고 습하며 열매가 익을 때, 비·결로가 많을 때 잘 생겨요.",
-  "control": "병든 열매를 제거하고 환기·제습해요. 수확 전 등록 약제를 안전사용기준에 맞게 뿌려요.",
-  "caution": "수확 후에도 번질 수 있어요. 병든 열매는 따로 골라내세요."
- },
- {
-  "name": "토마토녹응애",
-  "category": "해충",
-  "image": "./diseases/d_34.jpg",
-  "source_file": "토마토 잎 고사(잎).jpg",
-  "summary": "줄기와 잎이 녹슨 듯 갈색으로 변해요",
-  "symptoms": "아래 잎과 줄기 표면이 녹슨 듯 갈색으로 변하고 거칠어져요. 잎이 마르고 열매 표면도 거칠어져 상품성이 떨어져요.",
-  "distinguish": "아래쪽부터 녹슨 색으로 변하는 것이 특징이에요. 응애 자체는 아주 작아 보기 어려워요.",
-  "conditions": "따뜻하고 건조할 때 늘고, 작업 도구·옷에 붙어 옮겨요.",
-  "control": "피해 부위를 제거하고 등록 약제를 아래 잎·줄기까지 닿게 뿌려요. 작업 순서를 건강한 포기부터 해요.",
-  "caution": "눈에 안 보여 늦게 발견하기 쉬워요. 아래 잎 색이 변하면 바로 확인하세요."
- },
- {
-  "name": "풋마름병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_35.jpg",
-  "source_file": "토마토_풋마름병_잎(잎).jpg",
-  "summary": "푸른 채로 갑자기 전체가 시들어요",
-  "symptoms": "낮에 잎이 시들고 밤에 조금 회복하다가, 더워지면 푸른 채로 전체가 축 늘어져요. 줄기를 자르면 세균이 흘러나올 수 있어요.",
-  "distinguish": "잎이 누렇게 되지 않고 푸르게 시드는 것이 특징이에요. 시들음병은 아래 잎부터 누렇게 돼요.",
-  "conditions": "고온 다습, 연작 토양, 뿌리 상처가 있을 때 잘 생겨요.",
-  "control": "병든 포기는 뿌리까지 제거하고, 돌려짓기·토양 소독·저항성 대목을 검토해요. 배수를 좋게 해요.",
-  "caution": "치료가 어려워요. 병든 포기를 뽑은 자리에 바로 다시 심지 마세요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_35_1.jpg",
-    "credit": "Clemson University · BY 3.0",
-    "source_url": "https://commons.wikimedia.org/w/index.php?curid=10669262",
-    "title": "File:Ralstonia solanacearum symptoms.jpg"
-   },
-   {
-    "src": "./diseases/extra/d_35_2.jpg",
-    "credit": "Plant pests and diseases · CC0 1.0",
-    "source_url": "https://www.flickr.com/photos/62295966@N07/12091835495",
-    "title": "Tomato: Bacterial wilt"
-   }
-  ]
- },
- {
-  "name": "황화잎말림바이러스",
-  "category": "바이러스",
-  "image": "./diseases/d_36.jpg",
-  "source_file": "토마토_심한 황화 및 잎말림_1(잎).jpg",
-  "summary": "새잎이 누렇게 말리고 생장이 멈춰요",
-  "symptoms": "새잎이 작아지고 가장자리가 위로 말리며 누렇게 변해요. 마디가 짧아지고 꽃이 떨어져 열매가 잘 맺히지 않아요.",
-  "distinguish": "새순부터 누렇게 말리는 것이 특징이에요. 영양 부족은 보통 아래 잎부터 나타나요.",
-  "conditions": "담배가루이가 옮겨요. 가루이가 많고 따뜻할 때 위험해요.",
-  "control": "담배가루이 방제와 방충망·트랩 예찰이 핵심이에요. 의심 포기는 제거하고 저항성 품종을 검토해요.",
-  "caution": "치료약이 없어요. 가루이를 잡지 않으면 계속 퍼져요.",
-  "photos": [
-   {
-    "src": "./diseases/extra/d_36_1.jpg",
-    "credit": "Plant pests and diseases · CC0 1.0",
-    "source_url": "https://www.flickr.com/photos/62295966@N07/28619919393",
-    "title": "Tomato yellow leaf curl virus"
-   }
-  ]
- },
- {
-  "name": "흰무늬병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_37.jpg",
-  "source_file": "병든 잎(잎).jpg",
-  "summary": "잎에 흰색~회색 무늬 반점이 생겨요",
-  "symptoms": "잎에 흰색 또는 회색 반점이 생기고 커지면서 잎이 말라요. 심하면 아래 잎부터 고사해요.",
-  "distinguish": "흰가루병은 잎 표면에 흰 가루가 덮이고, 흰무늬병은 반점 모양으로 나타나는 경우가 많아요. 사진 확인이 필요해요.",
-  "conditions": "습하고 환기가 나쁘며 잎이 오래 젖을 때 잘 생겨요.",
-  "control": "병든 잎 제거와 환기·제습을 하고 등록 약제를 초기에 뿌려요.",
-  "caution": "비슷한 병이 많아요. 잎 앞·뒷면 사진을 찍어 상담하세요."
- },
- {
-  "name": "흰비단병",
-  "category": "곰팡이·세균",
-  "image": "./diseases/d_38.jpg",
-  "source_file": "토마토_흰비단병_뿌리(뿌리).jpg",
-  "summary": "줄기 밑동에 흰 곰팡이와 갈색 균핵이 생겨요",
-  "symptoms": "줄기 밑동에 흰 비단 같은 곰팡이가 덮이고 갈색 작은 균핵이 생겨요. 포기가 시들고 말라요.",
-  "distinguish": "흰 곰팡이와 갈색 균핵이 줄기 밑동에 생기는 것이 특징이에요. 균핵병은 검은 균핵이 줄기 위쪽에 생겨요.",
-  "conditions": "고온 다습하고 토양에 잔재가 많을 때 잘 생겨요.",
-  "control": "병든 포기와 주변 흙을 제거하고, 돌려짓기와 토양 소독을 해요. 배수를 좋게 해요.",
-  "caution": "균핵이 토양에 오래 남아요. 병든 잔재를 하우스 안에 남기지 마세요."
- }
+  {
+    "name": "감자수염진딧물",
+    "category": "해충",
+    "image": "./diseases/d_01.jpg",
+    "source_file": "감자수염진딧물이 토마토 가해(열매).jpg",
+    "summary": "새순·잎 뒷면에 모여 즙을 빨고 그을음을 남겨요",
+    "symptoms": "새순과 잎 뒷면에 연녹색 진딧물이 모이고 잎이 오그라들며, 배설물에 그을음이 생겨요. 심하면 생육이 늦어져요.",
+    "distinguish": "몸이 길고 더듬이가 몸만큼 길며 다리가 길어요. 목화진딧물보다 크고 연한 녹색인 경우가 많아요.",
+    "conditions": "봄·가을 서늘할 때와 질소 비료가 많을 때 늘기 쉬워요. 하우스 안에서는 연중 번식할 수 있어요.",
+    "control": "끈끈이트랩과 새순을 자주 살펴보고, 발생 초기에 등록 약제를 잎 뒷면까지 닿게 뿌려요. 천적을 해치지 않는 약제를 골라요.",
+    "caution": "바이러스를 옮길 수 있어요. 약제 저항성이 생기기 쉬우니 같은 계통만 반복하지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_01_1.jpg",
+        "credit": "formicacid · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/photos/65642862",
+        "title": "Macrosiphum euphorbiae"
+      },
+      {
+        "src": "./diseases/extra/d_01_2.jpg",
+        "credit": "formicacid · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/photos/65642879",
+        "title": "Macrosiphum euphorbiae"
+      },
+      {
+        "src": "./diseases/extra/d_01_3.jpg",
+        "credit": "formicacid · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/photos/65642862",
+        "title": "Macrosiphum euphorbiae"
+      }
+    ]
+  },
+  {
+    "name": "검은점뿌리썩음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_02.jpg",
+    "source_file": "지상부(기타).jpg",
+    "summary": "뿌리가 검게 썩고 낮에 시들어요",
+    "symptoms": "뿌리 표면에 검은 작은 점(균핵)이 생기고 뿌리가 갈색·검은색으로 썩어요. 지상부는 누렇게 되며 낮에 시들고 열매가 잘 크지 않아요.",
+    "distinguish": "뿌리를 뽑아 보면 검은 점이 촘촘히 박힌 것이 특징이에요. 풋마름병처럼 줄기에서 세균이 흘러나오지는 않아요.",
+    "conditions": "연작한 토양, 배수가 나쁘고 뿌리가 약해진 포장에서 잘 생겨요. 수확 후반에 눈에 띄는 경우가 많아요.",
+    "control": "병든 포기는 뿌리까지 제거하고, 다음 작기에는 돌려짓기와 토양 소독을 해요. 배수와 뿌리 활력 관리를 함께 해요.",
+    "caution": "탄저병균과 같은 균이라 병든 잔재를 하우스 안에 남기지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_02_1.jpg",
+        "credit": "sbrobeson · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/403743281",
+        "title": "Colletotrichum coccodes"
+      },
+      {
+        "src": "./diseases/extra/d_02_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/15134067418",
+        "title": "Anthracnose of tomato leaves caused by Colletotrichum coccodes"
+      }
+    ]
+  },
+  {
+    "name": "겹무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_03.jpg",
+    "source_file": "병든 과실(열매).jpg",
+    "summary": "아래 잎에 동심원 무늬 반점이 생겨요",
+    "symptoms": "아래 잎부터 갈색 반점이 생기고 안에 겹겹의 동심원 무늬가 보여요. 반점 둘레가 누렇게 되며 잎이 말라 떨어져요. 열매 꼭지 부근에도 검은 반점이 생길 수 있어요.",
+    "distinguish": "동심원 무늬가 가장 큰 특징이에요. 점무늬병은 반점이 더 작고 회색 중심에 검은 점이 보여요.",
+    "conditions": "따뜻하고 습하며 잎에 물방울이 오래 맺힐 때, 아래 잎이 노화할 때 잘 생겨요.",
+    "control": "병든 아래 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제를 번갈아 뿌려요.",
+    "caution": "잎이 많이 떨어지면 열매가 햇볕에 데일 수 있어요. 아래 잎을 한꺼번에 너무 많이 따지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_03_1.jpg",
+        "credit": "photofarmer · CC BY",
+        "source_url": "https://www.flickr.com/photos/62528187@N00/7871930010",
+        "title": "Early blight on tomato leaves"
+      },
+      {
+        "src": "./diseases/extra/d_03_2.jpg",
+        "credit": "data_nerd · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/401344795",
+        "title": "Alternaria solani"
+      },
+      {
+        "src": "./diseases/extra/d_03_3.jpg",
+        "credit": "sardinemachine · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/296639588",
+        "title": "Alternaria solani"
+      }
+    ]
+  },
+  {
+    "name": "궤양병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_04.jpg",
+    "source_file": "과실(열매).jpg",
+    "summary": "잎 가장자리가 타고 줄기 속이 갈색으로 변해요",
+    "symptoms": "아래 잎 가장자리가 누렇게 타들어 가고 잎이 시들어요. 줄기를 자르면 속(물관)이 갈색으로 변하고, 열매에는 흰 테두리의 작은 반점(새눈 무늬)이 생길 수 있어요.",
+    "distinguish": "한쪽 잎만 시드는 모습과 줄기 속 갈변, 열매의 새눈 무늬가 단서예요. 시들음병과 비슷해 검사가 필요할 수 있어요.",
+    "conditions": "종자·묘로 들어오고, 곁순 제거·유인 작업의 상처와 물방울로 퍼져요. 따뜻하고 습할 때 빨라요.",
+    "control": "의심 포기는 작업 순서를 맨 뒤로 돌리고 도구 소독을 철저히 해요. 심한 포기는 봉투에 넣어 제거하고 농업기술센터에 상담해요.",
+    "caution": "치료가 어려워요. 병든 포기를 만진 손·가위로 건강한 포기를 바로 작업하지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_04_1.jpg",
+        "credit": "Mary Ann Hansen · BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=10669188",
+        "title": "File:Clavibacter michiganensis symptoms on tomato.jpg"
+      },
+      {
+        "src": "./diseases/extra/d_04_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/9777392932",
+        "title": "Bacterial canker of tomato caused by Corynebacterium michiganense pv. michiganense"
+      }
+    ]
+  },
+  {
+    "name": "균핵병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_05.jpg",
+    "source_file": "병든 과실(열매).jpg",
+    "summary": "줄기에 흰 솜 같은 곰팡이와 검은 균핵이 생겨요",
+    "symptoms": "줄기·가지에 물에 젖은 듯한 반점이 생기고 흰 솜 같은 곰팡이가 덮여요. 나중에 검고 단단한 균핵이 생기며 그 위쪽이 시들어요.",
+    "distinguish": "흰 곰팡이 뒤에 검은 쥐똥 같은 균핵이 생기는 것이 특징이에요. 잿빛곰팡이병은 회색 포자가 많아요.",
+    "conditions": "서늘하고 습하며 환기가 나쁠 때, 꽃잎이 떨어져 줄기에 붙을 때 잘 생겨요.",
+    "control": "병든 부위를 균핵까지 포함해 제거하고 환기·제습해요. 발생 초기에 등록 약제를 뿌려요.",
+    "caution": "균핵이 토양에 떨어지면 오래 살아요. 병든 잔재를 바닥에 떨어뜨리지 말고 바로 담아 내보내세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_05_1.jpg",
+        "credit": "Lukas Large · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/99278910@N00/41465790011",
+        "title": "Sclerotinia sclerotiorum"
+      },
+      {
+        "src": "./diseases/extra/d_05_2.jpg",
+        "credit": "Jie-Hao Ou · CC BY",
+        "source_url": "https://www.inaturalist.org/photos/259787360",
+        "title": "Sclerotinia sclerotiorum"
+      },
+      {
+        "src": "./diseases/extra/d_05_3.jpg",
+        "credit": "Hill Craddock · CC BY",
+        "source_url": "https://www.inaturalist.org/photos/160097620",
+        "title": "Sclerotinia sclerotiorum"
+      }
+    ]
+  },
+  {
+    "name": "꽃노랑총채벌레",
+    "category": "해충",
+    "image": "./diseases/d_06.jpg",
+    "source_file": "꽃노랑총채벌레 토마토 잎 뒷면 피해(잎).jpg",
+    "summary": "꽃과 어린 열매에 은백색 상처를 남기고 바이러스를 옮겨요",
+    "symptoms": "꽃 속에 숨어 꽃잎을 갉고, 잎에는 은백색 줄무늬와 검은 배설물이 보여요. 어린 열매 표면이 거칠어지고 흉터가 남아요.",
+    "distinguish": "몸길이 1~2mm로 작고 노란색~갈색이에요. 파란 끈끈이트랩에 잘 잡혀요.",
+    "conditions": "따뜻하고 건조할 때 늘고, 꽃이 많을 때 피해가 커져요. 외부에서 날아 들어와요.",
+    "control": "방충망과 파란 트랩으로 예찰하고, 꽃이 피기 시작할 때부터 등록 약제를 번갈아 뿌려요. 잡초를 제거해요.",
+    "caution": "반점위조바이러스를 옮겨요. 트랩에 잡히기 시작하면 바로 방제 시기를 잡으세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_06_1.jpg",
+        "credit": "Frank Peairs, Colorado State University, Bugwood.org · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=11272182",
+        "title": "Frankliniella occidentalis 5364132-LGPT"
+      },
+      {
+        "src": "./diseases/extra/d_06_2.jpg",
+        "credit": "Dave Kirkeby · BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=63929356",
+        "title": "Frankliniella occidentalis 7899"
+      },
+      {
+        "src": "./diseases/extra/d_06_3.jpg",
+        "credit": "Dr. Guido Bohne · CC BY-SA",
+        "source_url": "https://www.inaturalist.org/photos/44309117",
+        "title": "Frankliniella occidentalis"
+      }
+    ]
+  },
+  {
+    "name": "담배가루이",
+    "category": "해충",
+    "image": "./diseases/d_07.jpg",
+    "source_file": "담배가루이 토마토 피해(잎).jpg",
+    "summary": "잎 뒷면에 하얀 가루이 무리가 붙고 황화잎말림병을 옮겨요",
+    "symptoms": "잎 뒷면에 작은 흰 날개벌레와 노란 약충이 붙어요. 잎이 누렇게 되고 배설물에 그을음이 생겨요. 건드리면 하얗게 날아올라요.",
+    "distinguish": "온실가루이보다 작고 날개가 몸에 붙어 삼각형에 가까워요. 약충이 납작해요.",
+    "conditions": "따뜻할 때 번식이 빠르고, 묘·잡초를 통해 들어와요.",
+    "control": "노란 끈끈이트랩으로 예찰하고 방충망을 점검해요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌리고 계통을 번갈아요.",
+    "caution": "황화잎말림바이러스의 매개충이에요. 약제 저항성이 강해 같은 약만 쓰면 금방 안 들어요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_07_1.jpg",
+        "credit": "division, CSIRO · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=35444809",
+        "title": "CSIRO ScienceImage 1357 An adult silverleaf whitefly Bemisia tabaci biotype B"
+      },
+      {
+        "src": "./diseases/extra/d_07_2.jpg",
+        "credit": "division, CSIRO · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=35445847",
+        "title": "CSIRO ScienceImage 1490 A silverleaf whitefly Bemisia tabaci biotype B nymph which has been parasitised by the tiny parasitic wasp Eretmocerus hayati"
+      },
+      {
+        "src": "./diseases/extra/d_07_3.jpg",
+        "credit": "mihajlo2 · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/60075120",
+        "title": "Bemisia tabaci"
+      }
+    ]
+  },
+  {
+    "name": "담배거세미나방",
+    "category": "해충",
+    "image": "./diseases/d_08.jpg",
+    "source_file": "담배거세미나방 방울토마토 열매와 유충(잎).jpg",
+    "summary": "밤에 잎과 열매를 크게 갉아먹어요",
+    "symptoms": "어린 유충은 잎 뒷면에서 무리 지어 갉고, 커지면 잎에 큰 구멍을 내고 열매도 파먹어요. 검은 배설물이 보여요.",
+    "distinguish": "유충 몸에 검은 반점 무늬가 있고, 건드리면 몸을 둥글게 말아요.",
+    "conditions": "따뜻한 시기, 외부에서 성충이 날아들 때 발생해요. 하우스 틈으로 들어와요.",
+    "control": "잎 뒷면 알덩이와 어린 유충을 찾아 제거해요. 발생 초기에 등록 약제를 저녁 무렵 뿌리면 효과가 좋아요.",
+    "caution": "큰 유충은 약이 잘 안 들어요. 어릴 때 잡는 것이 중요해요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_08_1.jpg",
+        "credit": "Donald Hobern from Canberra, Australia · BY 2.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=12624421",
+        "title": "Spodoptera litura 3"
+      },
+      {
+        "src": "./diseases/extra/d_08_2.jpg",
+        "credit": "Dinesh Valke · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/91314344@N00/3804075966",
+        "title": "... moth caterpillar :: Spodoptera litura"
+      },
+      {
+        "src": "./diseases/extra/d_08_3.jpg",
+        "credit": "dhobern · CC BY",
+        "source_url": "https://www.flickr.com/photos/25401497@N02/5318861769",
+        "title": "Spodoptera litura"
+      }
+    ]
+  },
+  {
+    "name": "대만총채벌레",
+    "category": "해충",
+    "image": "./diseases/d_09.jpg",
+    "source_file": "토마토 피해(열매).jpg",
+    "summary": "잎·열매 표면을 긁어 은백색으로 만들어요",
+    "symptoms": "잎과 열매 표면에 은백색 상처와 검은 배설물이 생기고, 새순이 오그라들어요. 심하면 열매 상품성이 떨어져요.",
+    "distinguish": "꽃노랑총채벌레보다 몸이 어둡고 작아요. 잎 뒷면과 새순을 확대해 봐야 해요.",
+    "conditions": "따뜻하고 건조할 때, 외부 작물·잡초에서 옮아올 때 늘어요.",
+    "control": "파란·노란 트랩으로 예찰하고 방충망을 점검해요. 등록 약제를 계통을 바꿔가며 뿌려요.",
+    "caution": "총채벌레는 약제 저항성이 빨리 생겨요. 한 가지 약만 계속 쓰지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_09_1.jpg",
+        "credit": "GBIF · http://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://www.gbif.org/occurrence/6368549421",
+        "title": "Thrips palmi specimen (대만총채벌레 표본 확대)"
+      },
+      {
+        "src": "./diseases/extra/d_09_2.jpg",
+        "credit": "GBIF · http://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://www.gbif.org/occurrence/5899749170",
+        "title": "Thrips palmi specimen (대만총채벌레 표본 확대)"
+      },
+      {
+        "src": "./diseases/extra/d_09_3.jpg",
+        "credit": "GBIF · http://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://www.gbif.org/occurrence/5899862605",
+        "title": "Thrips palmi specimen (대만총채벌레 표본 확대)"
+      }
+    ]
+  },
+  {
+    "name": "덤불위축바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_10.jpg",
+    "source_file": "토마토_뒤틀리고 심한 모자이크_1(잎).jpg",
+    "summary": "생육이 멈추고 잎이 작아지며 덤불처럼 보여요",
+    "symptoms": "새순 생장이 멈추고 잎이 작고 오그라들며 포기 전체가 덤불처럼 보여요. 잎에 괴사 반점이 생길 수 있어요.",
+    "distinguish": "영양 부족과 달리 새순부터 이상해지고 포기마다 증상 차이가 커요. 정확한 확인은 검사가 필요해요.",
+    "conditions": "오염된 묘·도구·손 접촉으로 퍼질 수 있어요. 물과 토양을 통해서도 옮을 수 있어요.",
+    "control": "의심 포기는 격리하고 도구·손 소독을 해요. 심한 포기는 제거하고 농업기술센터에 상담해요.",
+    "caution": "바이러스는 치료약이 없어요. 의심 포기를 만진 뒤 건강한 포기를 바로 만지지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_10_1.jpg",
+        "credit": "Opabinia regalis · CC BY-SA",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2tbv_capsid_ray.png",
+        "title": "Tomato bushy stunt virus capsid model (바이러스 입자 모형, 증상 사진 아님)"
+      },
+      {
+        "src": "./diseases/extra/d_10_2.jpg",
+        "credit": "Opabinia regalis · CC BY-SA",
+        "source_url": "https://commons.wikimedia.org/wiki/File:1R9F_tombusvirus_p19.png",
+        "title": "Tombusvirus p19 protein model (바이러스 단백질 모형, 증상 사진 아님)"
+      }
+    ]
+  },
+  {
+    "name": "도둑나방",
+    "category": "해충",
+    "image": "./diseases/d_11.jpg",
+    "source_file": "토마토 도둑나방_열매 피해증상(열매).jpg",
+    "summary": "유충이 잎을 갉고 열매 속으로 파고들어요",
+    "symptoms": "잎에 구멍이 생기고 유충이 열매 꼭지 부근을 파먹어 배설물이 나와요. 밤에 활동해 낮에는 숨어 있어요.",
+    "distinguish": "유충은 녹색~갈색이고 몸에 옅은 줄무늬가 있어요. 열매 피해 부위에 배설물이 뭉쳐요.",
+    "conditions": "외부에서 성충이 들어오는 시기에 발생해요. 하우스 문·틈이 열려 있을 때 주의해요.",
+    "control": "방충망과 문틈을 점검하고, 피해 열매와 유충을 제거해요. 발생 초기에 등록 약제를 뿌려요.",
+    "caution": "열매 속으로 들어가면 약이 닿지 않아요. 피해 열매는 바로 따서 버리세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_11_1.jpg",
+        "credit": "Adrian Tync · BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=98830757",
+        "title": "Mamestra brassicae larva dorsal Bytom"
+      },
+      {
+        "src": "./diseases/extra/d_11_2.jpg",
+        "credit": "Cossus · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/155939562@N05/50417342127",
+        "title": "Mamestra brassicae (larva) - Cabbage moth (caterpillar) - Совка капустная (гусеница)"
+      },
+      {
+        "src": "./diseases/extra/d_11_3.jpg",
+        "credit": "Cossus · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/155939562@N05/50416484778",
+        "title": "Mamestra brassicae (larva) - Cabbage moth (caterpillar) - Совка капустная (гусеница)"
+      }
+    ]
+  },
+  {
+    "name": "모자이크병",
+    "category": "바이러스",
+    "image": "./diseases/d_12.jpg",
+    "source_file": "CMV(잎).jpg",
+    "summary": "잎에 연녹색·진녹색 얼룩무늬가 생겨요",
+    "symptoms": "잎에 모자이크 같은 얼룩이 생기고 잎이 가늘어지거나 오그라들어요. 열매 착색이 고르지 않을 수 있어요.",
+    "distinguish": "얼룩무늬가 잎 전체에 퍼지는 것이 특징이에요. 영양 부족은 보통 아래 잎부터 규칙적으로 나타나요.",
+    "conditions": "오염된 종자·묘, 손과 도구 접촉으로 퍼져요. 곁순 제거 작업 때 옮기 쉬워요.",
+    "control": "의심 포기는 맨 마지막에 작업하고 도구 소독을 해요. 심한 포기는 제거해요. 건강한 묘를 쓰는 것이 중요해요.",
+    "caution": "치료약이 없어요. 담배를 만진 손으로 작업하지 말고 손을 씻으세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_12_1.jpg",
+        "credit": "ncb1221 · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/368747251",
+        "title": "Cucumovirus cmv"
+      },
+      {
+        "src": "./diseases/extra/d_12_2.jpg",
+        "credit": "valentinkempf · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/369778819",
+        "title": "Cucumovirus cmv"
+      },
+      {
+        "src": "./diseases/extra/d_12_3.jpg",
+        "credit": "pieterhuy · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/113106224",
+        "title": "Cucumovirus cmv"
+      }
+    ]
+  },
+  {
+    "name": "목화진딧물",
+    "category": "해충",
+    "image": "./diseases/d_13.jpg",
+    "source_file": "목화진딧물 그을음 피해(잎).jpg",
+    "summary": "새순에 검거나 노란 진딧물이 모여 잎을 말아요",
+    "symptoms": "새순과 잎 뒷면에 노란색·검은색 진딧물이 모이고 잎이 심하게 오그라들어요. 그을음이 생기고 생육이 늦어져요.",
+    "distinguish": "몸이 작고 둥글며 색이 노랑~검정으로 다양해요. 감자수염진딧물보다 작아요.",
+    "conditions": "따뜻할 때 번식이 빠르고 잡초·외부에서 날아 들어와요.",
+    "control": "노란 트랩으로 예찰하고 새순을 살펴봐요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌려요.",
+    "caution": "바이러스를 옮길 수 있어요. 약제 저항성이 생기기 쉬우니 계통을 번갈아요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_13_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/15157898149",
+        "title": "Watermelon ('Sugar Baby'): Leaf curling and wrinkling due to feeding by melon aphids (Aphis gossypii)"
+      },
+      {
+        "src": "./diseases/extra/d_13_2.jpg",
+        "credit": "Flowersabc · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/63478863@N04/5778055544",
+        "title": "Aphis gossypii Бахчевая тля"
+      },
+      {
+        "src": "./diseases/extra/d_13_3.jpg",
+        "credit": "Flowersabc · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/63478863@N04/5778056946",
+        "title": "Aphis gossypii Бахчевая (хлопковая) тля"
+      }
+    ]
+  },
+  {
+    "name": "반점위조바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_14.jpg",
+    "source_file": "토마토_고추 초기 퇴록링_1(잎).jpg",
+    "summary": "잎에 동심원 반점, 열매에 얼룩 고리가 생겨요",
+    "symptoms": "새순 잎에 갈색 동심원 반점과 괴사가 생기고 생장이 멈춰요. 열매에는 얼룩덜룩한 고리 무늬가 생겨 상품성이 떨어져요.",
+    "distinguish": "잎의 동심원 괴사와 열매 고리 무늬가 단서예요. 총채벌레 발생과 함께 나타나는 경우가 많아요.",
+    "conditions": "꽃노랑총채벌레가 옮겨요. 총채벌레가 늘고 꽃이 많을 때 위험해요.",
+    "control": "총채벌레 방제와 방충망·트랩 예찰을 함께 해요. 의심 포기는 제거하고 도구 소독을 해요.",
+    "caution": "치료약이 없어요. 총채벌레를 잡지 않으면 계속 퍼져요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_14_1.jpg",
+        "credit": "William M. Brown Jr., Bugwood.org · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=98908524",
+        "title": "Tomato spotted wilt virus 5356805-PPT"
+      },
+      {
+        "src": "./diseases/extra/d_14_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/8244549483",
+        "title": "TSWV1"
+      },
+      {
+        "src": "./diseases/extra/d_14_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/8244550765",
+        "title": "left healthy. right TSWV"
+      }
+    ]
+  },
+  {
+    "name": "복숭아혹진딧물",
+    "category": "해충",
+    "image": "./diseases/d_15.jpg",
+    "source_file": "복숭아혹진딧물 피해(잎).jpg",
+    "summary": "잎 뒷면에 연녹색 진딧물이 모이고 잎이 누렇게 돼요",
+    "symptoms": "잎 뒷면과 새순에 연녹색 진딧물이 모여 잎이 누렇게 되고 오그라들어요. 그을음이 생길 수 있어요.",
+    "distinguish": "몸이 연녹색이고 이마에 혹 같은 돌기가 있어요. 목화진딧물보다 연한 색이 많아요.",
+    "conditions": "서늘한 시기에 늘고, 외부 식물에서 날아 들어와요.",
+    "control": "트랩과 새순 예찰을 하고 발생 초기에 등록 약제를 뿌려요. 천적이 있으면 약제 선택에 주의해요.",
+    "caution": "바이러스 매개 가능성이 있어요. 발생 초기에 잡으세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_15_1.jpg",
+        "credit": "Gilles San Martin · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/9082612@N05/51707463543",
+        "title": "Myzus persicae"
+      },
+      {
+        "src": "./diseases/extra/d_15_2.jpg",
+        "credit": "Gilles San Martin · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/9082612@N05/51707463653",
+        "title": "Myzus persicae"
+      },
+      {
+        "src": "./diseases/extra/d_15_3.jpg",
+        "credit": "Bennyboymothman · CC BY",
+        "source_url": "https://www.flickr.com/photos/33398884@N03/3256101156",
+        "title": "Peach-Potato Aphids (Myzus Persicae)"
+      }
+    ]
+  },
+  {
+    "name": "뿌리역병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_16.jpg",
+    "source_file": "병든과실(열매).jpg",
+    "summary": "뿌리와 줄기 밑동이 물러 썩고 시들어요",
+    "symptoms": "뿌리가 갈색으로 물러 썩고 줄기 밑동이 잘록해져요. 낮에 시들고 회복이 안 되며 심하면 포기 전체가 말라요.",
+    "distinguish": "뿌리가 물러 썩는 것이 특징이에요. 시들음병은 줄기 속이 갈색으로 변하는 경우가 많아요.",
+    "conditions": "물 빠짐이 나쁘고 과습하며 토양 온도가 낮거나 높을 때 잘 생겨요.",
+    "control": "배수를 좋게 하고 과습을 피하며, 병든 포기는 제거해요. 정식 전 토양 관리와 등록 약제 관주를 검토해요.",
+    "caution": "물을 많이 주면 더 번져요. 시든다고 물을 더 주지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_16_1.jpg",
+        "credit": "Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=1436051",
+        "title": "Phytophthora blight (Phytophthora nicotianae) on tobacco - Clemson University"
+      },
+      {
+        "src": "./diseases/extra/d_16_2.jpg",
+        "credit": "Gallup, C. A., Sullivan, M. J. & Shew, H. D. · CC0 1.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=53865905",
+        "title": "Black shank on tobacco stem (Phytophthora nicotianae, 담배 줄기 증상)"
+      }
+    ]
+  },
+  {
+    "name": "뿌리이상비대병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_17.jpg",
+    "source_file": "뿌리 이상비대병(뿌리).jpg",
+    "summary": "뿌리가 비정상적으로 굵어지고 생육이 나빠져요",
+    "symptoms": "뿌리가 굵고 울퉁불퉁해지며 잔뿌리가 줄어요. 지상부는 누렇게 되고 생육이 늦으며 낮에 시들 수 있어요.",
+    "distinguish": "뿌리 모양 자체가 비정상적으로 굵어진 것이 단서예요. 뿌리혹선충 피해와 비슷해 확인이 필요해요.",
+    "conditions": "연작 토양과 뿌리 상처, 토양 미생물 불균형이 있을 때 나타날 수 있어요.",
+    "control": "병든 포기는 제거하고 다음 작기 돌려짓기·토양 소독을 해요. 농업기술센터에 뿌리 사진을 보내 상담해요.",
+    "caution": "원인 확인 없이 약만 뿌리면 효과가 없을 수 있어요. 뿌리를 뽑아 사진으로 남겨 두세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_17_1.jpg",
+        "credit": "brandoncorder · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/145348383",
+        "title": "Rhizobium rhizogenes crown gall on woody stem (병원균이 만든 혹, 토마토 뿌리 증상 아님)"
+      },
+      {
+        "src": "./diseases/extra/d_17_2.jpg",
+        "credit": "gatorhawk · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/143525467",
+        "title": "Rhizobium rhizogenes crown gall on woody stem (병원균이 만든 혹, 토마토 뿌리 증상 아님)"
+      },
+      {
+        "src": "./diseases/extra/d_17_3.jpg",
+        "credit": "jeffdc · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/154558863",
+        "title": "Rhizobium rhizogenes crown gall on woody stem (병원균이 만든 혹, 토마토 뿌리 증상 아님)"
+      }
+    ]
+  },
+  {
+    "name": "세균점무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_18.jpg",
+    "source_file": "토마토_세균점무늬병.jpg",
+    "summary": "잎에 작은 검은 점과 노란 테두리가 생겨요",
+    "symptoms": "잎에 작고 검은 반점이 생기고 둘레가 노랗게 변해요. 열매에는 작고 검은 딱지 같은 반점이 생겨요.",
+    "distinguish": "반점이 아주 작고 검으며 노란 테두리가 있어요. 곰팡이병보다 반점이 작고 딱딱해 보여요.",
+    "conditions": "서늘하고 습하며 잎에 물방울이 맺힐 때, 종자·묘로 들어올 때 잘 생겨요.",
+    "control": "병든 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제(구리계 등)를 안전사용기준에 맞게 뿌려요.",
+    "caution": "구리계 약제는 잎이 탈 수 있어요. 라벨 농도와 살포 시기를 지키세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_18_1.jpg",
+        "credit": "Chris Smart, NYSAES, Geneva NY · CC0 1.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=14542170",
+        "title": "File:Smart-tomato-speck.JPG"
+      },
+      {
+        "src": "./diseases/extra/d_18_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/9101555371",
+        "title": "Bacterial speck of tomato"
+      }
+    ]
+  },
+  {
+    "name": "시들음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_19.jpg",
+    "source_file": "병든 줄기(줄기).jpg",
+    "summary": "아래 잎부터 누렇게 되며 한쪽이 시들어요",
+    "symptoms": "아래 잎부터 누렇게 되고 한쪽 가지가 시들어요. 줄기를 자르면 속이 갈색으로 변해 있어요. 낮에 시들고 밤에 조금 회복하다 결국 말라요.",
+    "distinguish": "줄기 속 갈변과 한쪽 시듦이 특징이에요. 풋마름병은 갑자기 전체가 푸르게 시드는 경우가 많아요.",
+    "conditions": "연작 토양, 뿌리 상처, 따뜻한 토양에서 잘 생겨요.",
+    "control": "병든 포기는 뿌리까지 제거하고, 저항성 품종·접목묘와 돌려짓기를 검토해요. 토양 소독이 중요해요.",
+    "caution": "한 번 발생하면 토양에 오래 남아요. 병든 포기를 하우스 안에 버리지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_19_1.jpg",
+        "credit": "Victor M. Vicente Selvas · BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=24348422",
+        "title": "File:Tomaquera amb Fusarium HV.JPG"
+      },
+      {
+        "src": "./diseases/extra/d_19_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/16858532106",
+        "title": "Tomato: Vascular necrosis"
+      },
+      {
+        "src": "./diseases/extra/d_19_3.jpg",
+        "credit": "F. D. Richards · CC BY-SA",
+        "source_url": "https://www.flickr.com/photos/50697352@N00/9202752748",
+        "title": "Tomatoes with Fusarium Wilt 2013"
+      }
+    ]
+  },
+  {
+    "name": "아메리카잎굴파리",
+    "category": "해충",
+    "image": "./diseases/d_20.jpg",
+    "source_file": "아메리카잎굴파리 피해(토마토)(잎).jpg",
+    "summary": "잎 속에 하얀 구불구불한 굴이 생겨요",
+    "symptoms": "잎 속에 하얀 실 같은 굴이 구불구불 이어지고, 심하면 잎이 누렇게 말라요. 잎 표면에 작은 흰 점(산란·흡즙 흔적)이 보여요.",
+    "distinguish": "잎 속 굴 모양이 가장 큰 특징이에요. 다른 해충 피해와 쉽게 구별돼요.",
+    "conditions": "따뜻할 때 번식이 빠르고 외부에서 날아 들어와요.",
+    "control": "노란 트랩으로 예찰하고 피해 잎을 제거해요. 발생 초기에 등록 약제를 번갈아 뿌려요.",
+    "caution": "약제 저항성이 생기기 쉬워요. 트랩으로 발생 시기를 먼저 확인하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_20_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/27863348262",
+        "title": "Tomato: Leafminers (Liriomyza sp.)"
+      },
+      {
+        "src": "./diseases/extra/d_20_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/27863348202",
+        "title": "Tomato: Leafminers (Liriomyza sp.)"
+      },
+      {
+        "src": "./diseases/extra/d_20_3.jpg",
+        "credit": "ma_sche · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/249279415",
+        "title": "Liriomyza sativae"
+      }
+    ]
+  },
+  {
+    "name": "온실가루이",
+    "category": "해충",
+    "image": "./diseases/d_21.jpg",
+    "source_file": "온실가루이 그을음 피해(잎).jpg",
+    "summary": "잎 뒷면에 하얀 가루이와 솜 같은 약충이 붙어요",
+    "symptoms": "잎 뒷면에 흰 날개벌레와 납작한 약충이 붙고, 배설물에 그을음이 생겨 잎이 누렇게 돼요.",
+    "distinguish": "담배가루이보다 크고 날개가 평평하게 펴져요. 약충 둘레에 흰 납 물질이 보여요.",
+    "conditions": "하우스 안에서 연중 번식하고, 묘와 함께 들어오기 쉬워요.",
+    "control": "노란 트랩 예찰과 방충망 점검을 해요. 발생 초기에 등록 약제를 잎 뒷면까지 뿌리고, 온실가루이좀벌 같은 천적 활용도 검토해요.",
+    "caution": "그을음이 생기면 광합성이 떨어져요. 잎 뒷면을 자주 확인하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_21_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/12119297175",
+        "title": "Tomato: Trialeurodes vaporariorum (greenhouse whiteflies)"
+      },
+      {
+        "src": "./diseases/extra/d_21_2.jpg",
+        "credit": "Eran Finkle · CC BY",
+        "source_url": "https://www.flickr.com/photos/32611380@N06/3739416648",
+        "title": "Greenhouse whitefly - כנימת עש החממות"
+      },
+      {
+        "src": "./diseases/extra/d_21_3.jpg",
+        "credit": "loarie · CC BY",
+        "source_url": "https://www.flickr.com/photos/57556735@N08/18827513824",
+        "title": "Greenhouse Whitefly Trialeurodes vaporariorum"
+      }
+    ]
+  },
+  {
+    "name": "왕담배나방",
+    "category": "해충",
+    "image": "./diseases/d_22.jpg",
+    "source_file": "왕담배나방 토마토 피해(열매).jpg",
+    "summary": "유충이 열매를 파먹어 구멍을 내요",
+    "symptoms": "잎과 꽃을 갉고 열매에 구멍을 내어 속을 파먹어요. 배설물이 구멍 밖으로 나와요.",
+    "distinguish": "유충 몸에 줄무늬와 반점이 있고 열매 피해가 커요. 도둑나방보다 열매를 깊이 파먹는 경우가 많아요.",
+    "conditions": "따뜻한 시기 외부에서 성충이 들어올 때 발생해요.",
+    "control": "피해 열매를 바로 제거하고 방충망을 점검해요. 어린 유충 시기에 등록 약제를 뿌려요.",
+    "caution": "열매 속 유충은 약이 닿지 않아요. 피해 열매를 남기지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_22_1.jpg",
+        "credit": "Gyorgy Csoka, Hungary Forest Research Institute, Bugwood.org · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=6615449",
+        "title": "Helicoverpa armigera larva"
+      },
+      {
+        "src": "./diseases/extra/d_22_2.jpg",
+        "credit": "Eric SYLVESTRE · BY 2.5",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=1142647",
+        "title": "Helicoverpa armigera"
+      },
+      {
+        "src": "./diseases/extra/d_22_3.jpg",
+        "credit": "dhobern · CC BY",
+        "source_url": "https://www.flickr.com/photos/25401497@N02/3166211702",
+        "title": "Helicoverpa armigera"
+      }
+    ]
+  },
+  {
+    "name": "잎곰팡이병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_23.jpg",
+    "source_file": "병든잎 뒷면(잎).jpg",
+    "summary": "잎 앞면은 누렇게, 뒷면은 회갈색 벨벳 곰팡이가 생겨요",
+    "symptoms": "아래 잎 앞면에 담황색 반점이 생기고 뒷면에는 회갈색 곰팡이가 벨벳처럼 덮여요. 심하면 잎이 말라 떨어져요.",
+    "distinguish": "잎 뒷면의 벨벳 같은 곰팡이가 특징이에요. 잿빛곰팡이병은 회색 포자가 더 푸석하게 보여요.",
+    "conditions": "습도 90% 이상, 20~25℃, 밤낮 온도 차가 클 때 급속히 번져요.",
+    "control": "환기·제습하고 밀식을 피하며 병든 잎을 제거해요. 등록 약제를 잎 뒷면까지 닿게 뿌려요.",
+    "caution": "포자가 바람에 날려 전체로 퍼져요. 병든 잎은 봉투에 넣어 조심히 내보내세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_23_1.jpg",
+        "credit": "Elizabeth Bush, Virginia Polytechnic Institute and State University · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=37132956",
+        "title": "File:Tomato Leaf Mold.jpg"
+      },
+      {
+        "src": "./diseases/extra/d_23_2.jpg",
+        "credit": "Kim Christensen 1959 · Public Domain",
+        "source_url": "https://www.flickr.com/photos/65943028@N03/53110619311",
+        "title": "Cladosporium fulvum-Leaf Mould Tomatoes"
+      },
+      {
+        "src": "./diseases/extra/d_23_3.jpg",
+        "credit": "mythical_mold · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/81374147",
+        "title": "Fulvia fulva"
+      }
+    ]
+  },
+  {
+    "name": "잎마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_24.jpg",
+    "source_file": "병든 잎(잎).jpg",
+    "summary": "잎 반점이 커지며 잎 전체가 말라요",
+    "symptoms": "잎에 갈색 반점이 생겨 커지고 잎 가장자리부터 말라 들어가요. 심하면 아래 잎부터 고사해요.",
+    "distinguish": "반점 모양만으로는 겹무늬병·점무늬병과 헷갈려요. 동심원 무늬가 있으면 겹무늬병, 작은 회색 반점이면 점무늬병을 의심해요.",
+    "conditions": "습하고 환기가 나쁘며 잎이 오래 젖어 있을 때 잘 생겨요.",
+    "control": "병든 잎 제거와 환기·제습을 하고, 발생 초기에 등록 약제를 뿌려요. 사진으로 농업기술센터 상담을 권해요.",
+    "caution": "이름이 비슷한 병이 많아요. 약을 고르기 전에 증상 사진을 남겨 확인하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_24_1.jpg",
+        "credit": "cooperj · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/1410419",
+        "title": "Alternaria alternata spores under microscope (현미경 사진)"
+      },
+      {
+        "src": "./diseases/extra/d_24_2.jpg",
+        "credit": "samantha_knight · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/414588053",
+        "title": "Alternaria alternata"
+      },
+      {
+        "src": "./diseases/extra/d_24_3.jpg",
+        "credit": "odonut · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/136398835",
+        "title": "Alternaria alternata"
+      }
+    ]
+  },
+  {
+    "name": "잎마름역병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_25.jpg",
+    "source_file": "병든과실(열매).jpg",
+    "summary": "물에 데친 듯한 반점이 빠르게 번져요",
+    "symptoms": "잎에 물에 데친 듯한 큰 반점이 생기고 뒷면에 흰 곰팡이가 보여요. 줄기와 열매도 갈색으로 썩으며 며칠 만에 전체로 번질 수 있어요.",
+    "distinguish": "번지는 속도가 매우 빠르고 잎 뒷면 흰 곰팡이가 단서예요. 겹무늬병보다 반점이 크고 물러요.",
+    "conditions": "서늘하고 습하며 결로가 심할 때, 환기창 주변부터 발생하기 쉬워요.",
+    "control": "발견 즉시 병든 잎·포기를 제거하고 환기·제습해요. 등록 약제를 초기에 계통을 바꿔 뿌려요.",
+    "caution": "가장 빠르게 번지는 병 중 하나예요. 의심되면 그날 바로 조치하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_25_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/21091798245",
+        "title": "Tomato: Late blight"
+      },
+      {
+        "src": "./diseases/extra/d_25_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/9567407772",
+        "title": "Late blight of tomato fruits"
+      },
+      {
+        "src": "./diseases/extra/d_25_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/21091798245",
+        "title": "Tomato: Late blight"
+      }
+    ]
+  },
+  {
+    "name": "잘록병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_26.jpg",
+    "source_file": "Pythium균(유묘).jpg",
+    "summary": "어린 묘 줄기 밑동이 잘록해져 쓰러져요",
+    "symptoms": "묘의 줄기 밑동이 가늘어지고 물러져 쓰러져요. 뿌리가 썩고 발아가 불균일해요.",
+    "distinguish": "어린 묘 시기에 줄기 밑동이 잘록한 것이 특징이에요.",
+    "conditions": "과습하고 통풍이 나쁘며 상토가 오염됐을 때 잘 생겨요.",
+    "control": "깨끗한 상토와 소독된 트레이를 쓰고 과습을 피하며 환기해요. 병든 묘는 제거해요.",
+    "caution": "병든 묘를 정식하면 하우스 전체로 퍼질 수 있어요. 약한 묘는 골라내세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_26_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/9720684022",
+        "title": "Damping off of coffee seedlings"
+      },
+      {
+        "src": "./diseases/extra/d_26_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/43091662514",
+        "title": "Coffee (Coffea arabica): Damping off, seedling"
+      },
+      {
+        "src": "./diseases/extra/d_26_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/41998967830",
+        "title": "Coffee (Coffea arabica): Damping off, seedlings"
+      }
+    ]
+  },
+  {
+    "name": "잿빛곰팡이병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_27.jpg",
+    "source_file": "병든 과실(열매).jpg",
+    "summary": "잎·줄기·열매에 회색 곰팡이가 덮여요",
+    "symptoms": "잎에 갈색 큰 반점이 생기고 줄기·열매가 물러 썩으며 회색 곰팡이가 덮여요. 꽃잎이 붙은 자리에서 시작하는 경우가 많아요.",
+    "distinguish": "회색 포자가 푸석하게 날리는 것이 특징이에요. 균핵병은 흰 곰팡이 뒤 검은 균핵이 생겨요.",
+    "conditions": "20℃ 전후, 습도가 높고 밤낮 온도 차가 클 때, 상처가 많을 때 잘 생겨요.",
+    "control": "병든 부위를 제거하고 환기·제습해요. 등록 약제를 초기에 계통을 바꿔 뿌려요.",
+    "caution": "약제 저항성이 생기기 쉬워요. 같은 계통만 반복하지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_27_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/5830204360",
+        "title": "tomato gray mold"
+      },
+      {
+        "src": "./diseases/extra/d_27_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/11802419573",
+        "title": "Gray mold of tomato"
+      },
+      {
+        "src": "./diseases/extra/d_27_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/5830204360",
+        "title": "tomato gray mold"
+      }
+    ]
+  },
+  {
+    "name": "점무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_28.jpg",
+    "source_file": "병든 잎(잎).jpg",
+    "summary": "잎에 작은 회색 반점과 검은 점이 생겨요",
+    "symptoms": "아래 잎에 작은 둥근 반점이 생기고 중심이 회색으로 변하며 검은 작은 점이 보여요. 심하면 잎이 누렇게 말라 떨어져요.",
+    "distinguish": "반점이 작고 회색 중심에 검은 점이 있는 것이 특징이에요. 겹무늬병은 동심원 무늬가 커요.",
+    "conditions": "따뜻하고 습하며 아래 잎이 오래 젖을 때 잘 생겨요.",
+    "control": "병든 아래 잎을 제거하고 환기·제습해요. 발생 초기에 등록 약제를 뿌려요.",
+    "caution": "아래 잎부터 번지니 하엽을 자주 살펴보세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_28_1.jpg",
+        "credit": "Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=1234187",
+        "title": "Stemphylium solani on tomato leaf (grey leaf spot) - Clemson University"
+      },
+      {
+        "src": "./diseases/extra/d_28_2.jpg",
+        "credit": "raingel · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/152812511",
+        "title": "Stemphylium lycopersici spore under microscope (현미경 사진)"
+      }
+    ]
+  },
+  {
+    "name": "줄기끝마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_29.jpg",
+    "source_file": "중기(줄기).jpg",
+    "summary": "줄기 끝과 가지가 갈색으로 말라요",
+    "symptoms": "줄기 끝부분이 갈색으로 변해 마르고, 병든 부위 아래쪽으로 번질 수 있어요. 잎이 시들고 생장이 멈춰요.",
+    "distinguish": "줄기 끝부터 마르는 모습이 단서예요. 잿빛곰팡이병이면 회색 곰팡이가 함께 보여요.",
+    "conditions": "습하고 상처가 많으며 환기가 나쁠 때 잘 생겨요.",
+    "control": "병든 끝부분을 건강한 부위까지 잘라 제거하고 도구 소독을 해요. 환기·제습과 등록 약제 살포를 병행해요.",
+    "caution": "자른 병든 부위를 바닥에 버리지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_29_1.jpg",
+        "credit": "jfox16 · cc-by",
+        "source_url": "https://www.inaturalist.org/observations/127733732",
+        "title": "Alternaria alternata"
+      },
+      {
+        "src": "./diseases/extra/d_29_2.jpg",
+        "credit": "odonut · cc-by",
+        "source_url": "https://www.inaturalist.org/observations/136398835",
+        "title": "Alternaria alternata"
+      },
+      {
+        "src": "./diseases/extra/d_29_3.jpg",
+        "credit": "raingel · cc-by",
+        "source_url": "https://www.inaturalist.org/observations/152603346",
+        "title": "Alternaria alternata culture (배양 사진)"
+      }
+    ]
+  },
+  {
+    "name": "줄기무름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_30.jpg",
+    "source_file": "줄기 내부(줄기).jpg",
+    "summary": "줄기가 물러 썩고 악취가 나요",
+    "symptoms": "줄기가 물에 젖은 듯 물러지고 속이 썩어 악취가 나요. 위쪽 잎이 시들고 포기가 쓰러질 수 있어요.",
+    "distinguish": "줄기가 무르고 냄새가 나는 것이 특징이에요. 줄기속썩음병은 속이 비고 갈색으로 변하는 경우가 많아요.",
+    "conditions": "고온 다습하고 상처가 많으며 과습할 때 잘 생겨요.",
+    "control": "병든 포기는 제거하고 환기·제습, 작업 상처를 줄여요. 도구 소독을 철저히 해요.",
+    "caution": "세균병이라 치료가 어려워요. 병든 포기를 만진 손으로 다른 포기를 만지지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_30_1.jpg",
+        "credit": "Gerald Holmes, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=5604370",
+        "title": "Bacterial soft rot (Pectobacterium carotovorum) - Gerald Holmes"
+      },
+      {
+        "src": "./diseases/extra/d_30_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/42052268375",
+        "title": "Onion (Allium cepa): Bacterial soft rot"
+      },
+      {
+        "src": "./diseases/extra/d_30_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/42052268595",
+        "title": "Onion (Allium cepa): Bacterial soft rot"
+      }
+    ]
+  },
+  {
+    "name": "줄기속썩음병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_31.jpg",
+    "source_file": "줄기내부(줄기).jpg",
+    "summary": "줄기 속이 갈색으로 썩고 비어 있어요",
+    "symptoms": "줄기를 자르면 속이 갈색으로 변하고 비어 있으며, 겉에 갈색 줄무늬가 생겨요. 잎이 누렇게 되고 시들어요.",
+    "distinguish": "줄기 속이 비고 갈색인 것이 단서예요. 궤양병·시들음병과 비슷해 검사가 필요할 수 있어요.",
+    "conditions": "질소 비료가 많고 습하며 밤 온도가 낮을 때 잘 생겨요.",
+    "control": "질소 과다를 피하고 환기·제습해요. 병든 포기는 제거하고 도구 소독을 해요.",
+    "caution": "비료 과다가 원인이 될 수 있어요. 웃거름 양을 점검하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_31_1.jpg",
+        "credit": "Gerald Holmes, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=1573610",
+        "title": "Bacterial pith necrosis of tomato (Pseudomonas corrugata) - Gerald Holmes"
+      },
+      {
+        "src": "./diseases/extra/d_31_2.jpg",
+        "credit": "Gerald Holmes, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=1573840",
+        "title": "Bacterial pith necrosis of tomato (Pseudomonas corrugata) - Gerald Holmes"
+      },
+      {
+        "src": "./diseases/extra/d_31_3.jpg",
+        "credit": "Gerald Holmes, Bugwood.org · CC BY 3.0",
+        "source_url": "https://www.forestryimages.org/browse/detail.cfm?imgnum=1573606",
+        "title": "Bacterial pith necrosis of tomato (Pseudomonas corrugata) - Gerald Holmes"
+      }
+    ]
+  },
+  {
+    "name": "차먼지응애",
+    "category": "해충",
+    "image": "./diseases/d_32.jpg",
+    "source_file": "토마토 차먼지응애 피해(생장점 가해)(줄기).jpg",
+    "summary": "새순 잎이 오그라들고 광택이 나며 말려요",
+    "symptoms": "새순과 어린 잎이 오그라들고 아래로 말리며 표면에 광택이 나요. 꽃과 어린 열매가 상하고 생장이 멈춰요.",
+    "distinguish": "응애가 아주 작아 눈으로 보기 어려워요. 새순만 이상하고 아래 잎은 멀쩡하면 의심해요.",
+    "conditions": "따뜻하고 습할 때 늘고, 묘와 함께 들어오기 쉬워요.",
+    "control": "새순을 확대경으로 확인하고, 발생 초기에 등록 약제를 새순까지 닿게 뿌려요. 피해 부위를 제거해요.",
+    "caution": "바이러스·약해와 헷갈려요. 새순 사진을 찍어 상담하면 좋아요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_32_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/14740502171",
+        "title": "Broad mite (Polyphagotarsonemus latus) feeding injury to leaves"
+      },
+      {
+        "src": "./diseases/extra/d_32_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/14557216947",
+        "title": "Broad mite (Polyphagotarsonemus latus) feeding injury to leaves"
+      },
+      {
+        "src": "./diseases/extra/d_32_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/9600606131",
+        "title": "Broad mites feeding injury to coffee leaf"
+      }
+    ]
+  },
+  {
+    "name": "탄저병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_33.jpg",
+    "source_file": "병든 과실(열매).jpg",
+    "summary": "익은 열매에 움푹한 동심원 반점이 생겨요",
+    "symptoms": "익어가는 열매에 물에 젖은 듯한 반점이 생기고 움푹 들어가며 동심원 무늬와 검은 점이 보여요. 잎·줄기에도 반점이 생길 수 있어요.",
+    "distinguish": "열매의 움푹한 동심원 반점이 특징이에요. 잿빛곰팡이병은 회색 곰팡이가 덮여요.",
+    "conditions": "따뜻하고 습하며 열매가 익을 때, 비·결로가 많을 때 잘 생겨요.",
+    "control": "병든 열매를 제거하고 환기·제습해요. 수확 전 등록 약제를 안전사용기준에 맞게 뿌려요.",
+    "caution": "수확 후에도 번질 수 있어요. 병든 열매는 따로 골라내세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_33_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/15134067418",
+        "title": "Anthracnose of tomato leaves caused by Colletotrichum coccodes"
+      },
+      {
+        "src": "./diseases/extra/d_33_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/15317503551",
+        "title": "Anthracnose of tomato leaves caused by Colletotrichum coccodes"
+      },
+      {
+        "src": "./diseases/extra/d_33_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/15320649305",
+        "title": "Anthracnose of tomato leaves caused by Colletotrichum coccodes"
+      }
+    ]
+  },
+  {
+    "name": "토마토녹응애",
+    "category": "해충",
+    "image": "./diseases/d_34.jpg",
+    "source_file": "토마토 잎 고사(잎).jpg",
+    "summary": "줄기와 잎이 녹슨 듯 갈색으로 변해요",
+    "symptoms": "아래 잎과 줄기 표면이 녹슨 듯 갈색으로 변하고 거칠어져요. 잎이 마르고 열매 표면도 거칠어져 상품성이 떨어져요.",
+    "distinguish": "아래쪽부터 녹슨 색으로 변하는 것이 특징이에요. 응애 자체는 아주 작아 보기 어려워요.",
+    "conditions": "따뜻하고 건조할 때 늘고, 작업 도구·옷에 붙어 옮겨요.",
+    "control": "피해 부위를 제거하고 등록 약제를 아래 잎·줄기까지 닿게 뿌려요. 작업 순서를 건강한 포기부터 해요.",
+    "caution": "눈에 안 보여 늦게 발견하기 쉬워요. 아래 잎 색이 변하면 바로 확인하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_34_1.jpg",
+        "credit": "naturalist97663 · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/213891014",
+        "title": "Aculops lycopersici"
+      },
+      {
+        "src": "./diseases/extra/d_34_2.jpg",
+        "credit": "naturalist173186 · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/368173674",
+        "title": "Aculops lycopersici"
+      },
+      {
+        "src": "./diseases/extra/d_34_3.jpg",
+        "credit": "gillessanmartin · CC BY-SA",
+        "source_url": "https://www.inaturalist.org/observations/177902706",
+        "title": "Aculops lycopersici"
+      }
+    ]
+  },
+  {
+    "name": "풋마름병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_35.jpg",
+    "source_file": "토마토_풋마름병_잎(잎).jpg",
+    "summary": "푸른 채로 갑자기 전체가 시들어요",
+    "symptoms": "낮에 잎이 시들고 밤에 조금 회복하다가, 더워지면 푸른 채로 전체가 축 늘어져요. 줄기를 자르면 세균이 흘러나올 수 있어요.",
+    "distinguish": "잎이 누렇게 되지 않고 푸르게 시드는 것이 특징이에요. 시들음병은 아래 잎부터 누렇게 돼요.",
+    "conditions": "고온 다습, 연작 토양, 뿌리 상처가 있을 때 잘 생겨요.",
+    "control": "병든 포기는 뿌리까지 제거하고, 돌려짓기·토양 소독·저항성 대목을 검토해요. 배수를 좋게 해요.",
+    "caution": "치료가 어려워요. 병든 포기를 뽑은 자리에 바로 다시 심지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_35_1.jpg",
+        "credit": "Clemson University · BY 3.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=10669262",
+        "title": "File:Ralstonia solanacearum symptoms.jpg"
+      },
+      {
+        "src": "./diseases/extra/d_35_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/12091835495",
+        "title": "Tomato: Bacterial wilt"
+      },
+      {
+        "src": "./diseases/extra/d_35_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/12091835495",
+        "title": "Tomato: Bacterial wilt (Pathogen: Ralstonia solanacearum)"
+      }
+    ]
+  },
+  {
+    "name": "황화잎말림바이러스",
+    "category": "바이러스",
+    "image": "./diseases/d_36.jpg",
+    "source_file": "토마토_심한 황화 및 잎말림_1(잎).jpg",
+    "summary": "새잎이 누렇게 말리고 생장이 멈춰요",
+    "symptoms": "새잎이 작아지고 가장자리가 위로 말리며 누렇게 변해요. 마디가 짧아지고 꽃이 떨어져 열매가 잘 맺히지 않아요.",
+    "distinguish": "새순부터 누렇게 말리는 것이 특징이에요. 영양 부족은 보통 아래 잎부터 나타나요.",
+    "conditions": "담배가루이가 옮겨요. 가루이가 많고 따뜻할 때 위험해요.",
+    "control": "담배가루이 방제와 방충망·트랩 예찰이 핵심이에요. 의심 포기는 제거하고 저항성 품종을 검토해요.",
+    "caution": "치료약이 없어요. 가루이를 잡지 않으면 계속 퍼져요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_36_1.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/28619919393",
+        "title": "Tomato yellow leaf curl virus"
+      },
+      {
+        "src": "./diseases/extra/d_36_2.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/38085478412",
+        "title": "Tomato: Tomato yellow leaf curl virus (TYLCV) (right)"
+      },
+      {
+        "src": "./diseases/extra/d_36_3.jpg",
+        "credit": "Plant pests and diseases · CC0 1.0",
+        "source_url": "https://www.flickr.com/photos/62295966@N07/8226402877",
+        "title": "Tomato yellow leaf curl"
+      }
+    ]
+  },
+  {
+    "name": "흰무늬병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_37.jpg",
+    "source_file": "병든 잎(잎).jpg",
+    "summary": "잎에 흰색~회색 무늬 반점이 생겨요",
+    "symptoms": "잎에 흰색 또는 회색 반점이 생기고 커지면서 잎이 말라요. 심하면 아래 잎부터 고사해요.",
+    "distinguish": "흰가루병은 잎 표면에 흰 가루가 덮이고, 흰무늬병은 반점 모양으로 나타나는 경우가 많아요. 사진 확인이 필요해요.",
+    "conditions": "습하고 환기가 나쁘며 잎이 오래 젖을 때 잘 생겨요.",
+    "control": "병든 잎 제거와 환기·제습을 하고 등록 약제를 초기에 뿌려요.",
+    "caution": "비슷한 병이 많아요. 잎 앞·뒷면 사진을 찍어 상담하세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_37_1.jpg",
+        "credit": "Wolan268 · CC0 1.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=182157031",
+        "title": "Septoria leaf spot on tomato (흰무늬병)"
+      },
+      {
+        "src": "./diseases/extra/d_37_2.jpg",
+        "credit": "Wolan268 · CC0 1.0",
+        "source_url": "https://commons.wikimedia.org/w/index.php?curid=182157027",
+        "title": "Septoria leaf spot on tomato (흰무늬병)"
+      },
+      {
+        "src": "./diseases/extra/d_37_3.jpg",
+        "credit": "kenkneidel · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/170945803",
+        "title": "Septoria lycopersici"
+      }
+    ]
+  },
+  {
+    "name": "흰비단병",
+    "category": "곰팡이·세균",
+    "image": "./diseases/d_38.jpg",
+    "source_file": "토마토_흰비단병_뿌리(뿌리).jpg",
+    "summary": "줄기 밑동에 흰 곰팡이와 갈색 균핵이 생겨요",
+    "symptoms": "줄기 밑동에 흰 비단 같은 곰팡이가 덮이고 갈색 작은 균핵이 생겨요. 포기가 시들고 말라요.",
+    "distinguish": "흰 곰팡이와 갈색 균핵이 줄기 밑동에 생기는 것이 특징이에요. 균핵병은 검은 균핵이 줄기 위쪽에 생겨요.",
+    "conditions": "고온 다습하고 토양에 잔재가 많을 때 잘 생겨요.",
+    "control": "병든 포기와 주변 흙을 제거하고, 돌려짓기와 토양 소독을 해요. 배수를 좋게 해요.",
+    "caution": "균핵이 토양에 오래 남아요. 병든 잔재를 하우스 안에 남기지 마세요.",
+    "photos": [
+      {
+        "src": "./diseases/extra/d_38_1.jpg",
+        "credit": "komille277 · CC BY-SA",
+        "source_url": "https://www.inaturalist.org/observations/150293838",
+        "title": "Agroathelia rolfsii"
+      },
+      {
+        "src": "./diseases/extra/d_38_2.jpg",
+        "credit": "mertensia · CC BY",
+        "source_url": "https://www.inaturalist.org/observations/231288044",
+        "title": "Agroathelia rolfsii"
+      },
+      {
+        "src": "./diseases/extra/d_38_3.jpg",
+        "credit": "plantpurrson · CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/172238961",
+        "title": "Agroathelia rolfsii"
+      }
+    ]
+  }
 ]
