@@ -1,0 +1,87 @@
+name: Maintenance Check
+
+# Muse 없이도 깨진 링크·오래된 데이터를 GitHub 안에서 발견하기 위한 점검.
+# 매주 월요일 링크(소독제·비료 구매 링크 포함)와 데이터 신선도를 확인하고,
+# 문제가 있으면 이슈를 열어 알린다. 가격 정확도 자체는 사람이 확인해야 한다.
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+    - cron: '47 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate data files and freshness
+        id: data
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, sys
+          from datetime import datetime, timezone, timedelta
+          problems = []
+          for path in ['data/prices.json','data/outbreaks.json','data/alerts.json','data/seeds.json','app-version.json']:
+              try:
+                  json.load(open(path))
+              except Exception as e:
+                  problems.append(f'{path} JSON 오류: {e}')
+          try:
+              raw = json.load(open('data/prices.json')).get('updated_at','')
+              kst = timezone(timedelta(hours=9))
+              updated = datetime.strptime(raw, '%Y-%m-%d %H:%M KST').replace(tzinfo=kst)
+              age_h = (datetime.now(kst) - updated).total_seconds() / 3600
+              print(f'prices updated_at={raw} age={age_h:.1f}h')
+              if age_h > 26:
+                  problems.append(f'시세 데이터가 {age_h:.0f}시간째 갱신되지 않았습니다 ({raw})')
+          except Exception as e:
+              problems.append(f'시세 신선도 확인 실패: {e}')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('problems<<EOF\n' + '\n'.join(problems) + '\nEOF\n')
+          PYEOF
+
+      - name: Check external links in index.html
+        id: links
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, urllib.request, urllib.error
+          html = open('index.html', encoding='utf-8').read()
+          urls = sorted(set(re.findall(r'https://[^\s"\'<>]+', html)))
+          # 템플릿·지도 타일·구글 시트 실행 주소는 제외
+          urls = [u for u in urls if '{' not in u and 'script.google' not in u and 'tile.openstreetmap' not in u]
+          broken = []
+          for url in urls:
+              req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}, method='GET')
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      code = resp.status
+              except urllib.error.HTTPError as e:
+                  code = e.code
+              except Exception as e:
+                  broken.append(f'{url} → {type(e).__name__}')
+                  continue
+              print(code, url)
+              # 상거래 사이트의 봇 차단(401/403/429)은 링크 깨짐으로 보지 않는다
+              if code in (404, 410) or code >= 500:
+                  broken.append(f'{url} → HTTP {code}')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('broken<<EOF\n' + '\n'.join(broken) + '\nEOF\n')
+          PYEOF
+
+      - name: Open issue if problems found
+        if: steps.data.outputs.problems != '' || steps.links.outputs.broken != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_PROBLEMS: ${{ steps.data.outputs.problems }}
+          BROKEN_LINKS: ${{ steps.links.outputs.broken }}
+        run: |
+          body=$(printf '자동 점검에서 문제가 발견됐습니다.\n\n## 데이터\n%s\n\n## 깨진 링크\n%s\n' "$DATA_PROBLEMS" "$BROKEN_LINKS")
+          gh issue create --title "자동 점검: 데이터·링크 문제 발견" --body "$body" || true
+          echo "::error::자동 점검 문제 발견. 이슈를 확인하세요."
+          exit 1

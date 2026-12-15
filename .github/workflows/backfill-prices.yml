@@ -17,6 +17,8 @@ on:
     # Offset from the regular update cron ('17 */4 * * *'); the shared
     # concurrency group below also serializes the two workflows.
     - cron: '47 */6 * * *'
+    # 예약 누락 대비 보조 슬롯 (동시 실행은 concurrency가 막는다)
+    - cron: '17 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
       start_date:
@@ -45,6 +47,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

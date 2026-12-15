@@ -2,9 +2,10 @@ name: Update Tomato Prices & Outbreaks
 
 on:
   schedule:
-    # 매시간 감시: 예약 실행이 누락돼도 다음 시간에 신선도를 확인해 재가동한다.
-    # 실제 수집은 아래 게이트에서 데이터가 3시간 이상 오래됐을 때만 돈다.
+    # 매시간 감시: GitHub 예약이 한 슬롯 누락돼도 30분 뒤 슬롯이 다시 확인한다.
+    # 실제 수집은 아래 게이트에서 데이터가 70분 이상 오래됐을 때만 돈다.
     - cron: '23 * * * *'
+    - cron: '53 * * * *'
   workflow_dispatch:
   # 수집 코드를 고치면 스케줄을 기다리지 않고 바로 수집해 반영한다.
   # 외부 감시는 GitHub 로그인 없이 .github/collect-trigger.txt를 SSH 푸시해 깨운다.
@@ -27,6 +28,7 @@ concurrency:
 jobs:
   update-all:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,8 +52,8 @@ jobs:
               age_h = (datetime.now(kst) - updated).total_seconds() / 3600
           except Exception as e:
               raw, age_h = f'파싱 실패({e})', 999.0
-          # 수동 실행·코드 푸시는 항상 수집, 예약 감시는 3시간 이상 오래됐을 때만 재가동
-          should = os.environ.get('EVENT_NAME') != 'schedule' or age_h >= 3
+          # 수동 실행·코드 푸시는 항상 수집, 예약 감시는 70분 이상 오래됐을 때만 재가동
+          should = os.environ.get('EVENT_NAME') != 'schedule' or age_h >= 70/60
           print(f"updated_at={raw} age={age_h:.2f}h event={os.environ.get('EVENT_NAME')} should_run={should}")
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write(f"should_run={'true' if should else 'false'}\n")
@@ -71,6 +73,9 @@ jobs:
         run: pip install requests
 
       - name: Fetch wholesale prices
+        id: wholesale
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        continue-on-error: true
         if: steps.freshness.outputs.should_run == 'true'
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
@@ -79,11 +84,17 @@ jobs:
           for attempt in 1 2 3; do python fetch_prices.py && exit 0; echo "가격 수집 실패 (시도 $attempt/3), 30초 뒤 재시도"; sleep 30; done; exit 1
 
       - name: Fetch outbreak news & map data
+        id: outbreak
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        continue-on-error: true
         if: steps.freshness.outputs.should_run == 'true'
         run: |
           for attempt in 1 2 3; do python fetch_outbreaks.py && exit 0; echo "바이러스 수집 실패 (시도 $attempt/3), 30초 뒤 재시도"; sleep 30; done; exit 1
 
       - name: Make push alert summary
+        id: alerts
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        continue-on-error: true
         if: steps.freshness.outputs.should_run == 'true'
         run: |
           for attempt in 1 2 3; do python make_alerts.py && exit 0; echo "알림 요약 실패 (시도 $attempt/3), 30초 뒤 재시도"; sleep 30; done; exit 1
@@ -133,7 +144,7 @@ jobs:
             python3 fetch_prices.py
             python3 fetch_outbreaks.py
             python3 make_alerts.py
-            python3 fetch_seeds.py
+            python3 fetch_seeds.py || true
             git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json
             if git diff --cached --quiet; then
               echo "No data changes after regeneration."
@@ -145,7 +156,16 @@ jobs:
 
       - name: Verify data refreshed
         if: steps.freshness.outputs.should_run == 'true'
+        env:
+          PRICES_OUTCOME: ${{ steps.wholesale.outcome }}
+          OUTBREAKS_OUTCOME: ${{ steps.outbreak.outcome }}
+          ALERTS_OUTCOME: ${{ steps.alerts.outcome }}
         run: |
+          echo "수집 결과: 시세=$PRICES_OUTCOME 바이러스=$OUTBREAKS_OUTCOME 알림=$ALERTS_OUTCOME"
+          if [ "$PRICES_OUTCOME" != "success" ]; then
+            echo "::error::시세 수집이 실패했습니다. 다른 수집 결과는 커밋됐을 수 있습니다."
+            exit 1
+          fi
           python3 - <<'PYEOF'
           import json, os, sys
           from datetime import datetime, timezone, timedelta
