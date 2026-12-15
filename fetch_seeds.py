@@ -86,69 +86,59 @@ BASE_SEEDS = [
     }
 ]
 
-# 품종 대표 사진: 종묘사 공식 사진은 저작권 때문에 직접 넣지 않고, 과실 형태가 맞는 CC 사진 + 공식 링크로 안내
+# 품종 스케치: 공식 사진을 베끼지 않고 과실 특징(색·크기·송이형)만 참고한 오리지널 연필 스케치
 SEED_PHOTOS = [
     {
-        "src": "./assets/seeds/seed-pink.jpg",
-        "credit": "colleen_taugher · CC BY",
-        "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111",
-        "title": "Pink Tomatoes"
+        "src": "./assets/seeds/sketch-dotaerang.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "분홍빛 납작 대과 스케치"
     },
     {
-        "src": "./assets/seeds/seed-beef.jpg",
-        "credit": "Andy Li · CC0",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Beef_Tomatoes_-_The_Fruit_Bowl,_Brighton_2024-03-16.jpg",
-        "title": "Beef Tomatoes"
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "선명한 적색 둥근 대과 스케치"
     },
     {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-tytrust.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "단단한 과육·슬라이스 스케치"
     },
     {
-        "src": "./assets/seeds/seed-red-vine.jpg",
-        "credit": "Jnzl's Photos · CC BY",
-        "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544",
-        "title": "Red tomato on vine"
+        "src": "./assets/seeds/sketch-dafnis.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "진한 적색 납작 대과 스케치"
     },
     {
-        "src": "./assets/seeds/seed-hydro.jpg",
-        "credit": "Starr Environmental · CC BY",
-        "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445",
-        "title": "Hydroponics greenhouse tomato fruit"
+        "src": "./assets/seeds/sketch-merlice.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "고른 송이형 스케치"
     },
     {
-        "src": "./assets/seeds/seed-cherry.jpg",
-        "credit": "F. D. Richards · CC BY-SA",
-        "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395",
-        "title": "Gardener's Delight tomato"
+        "src": "./assets/seeds/sketch-cappricia.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "윤기 있는 중소과 송이 스케치"
     },
     {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "다양한 과형·저항성 스케치"
     }
 ]
 SEED_CATEGORY_PHOTOS = {
     "동양계": {
-        "src": "./assets/seeds/seed-pink.jpg",
-        "credit": "colleen_taugher · CC BY",
-        "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111",
-        "title": "Pink Tomatoes"
+        "src": "./assets/seeds/sketch-dotaerang.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "분홍빛 납작 대과 스케치"
     },
     "서양계": {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "선명한 적색 둥근 대과 스케치"
     },
     "ToBRFV 저항성": {
-        "src": "./assets/seeds/seed-hydro.jpg",
-        "credit": "Starr Environmental · CC BY",
-        "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445",
-        "title": "Hydroponics greenhouse tomato fruit"
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "다양한 과형·저항성 스케치"
     }
 }
 for _i, _seed in enumerate(BASE_SEEDS):

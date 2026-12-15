@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 01:39 KST",
+  "updated_at": "2026-12-15 23:46 KST",
   "count": 10,
   "items": [
     {
@@ -12,10 +12,9 @@
       "official_url": "https://www.hortitimes.com/news/articleViewAmp.html?idxno=30729",
       "official_label": "도태랑 다이아 재배 기사 보기",
       "photo": {
-        "src": "./assets/seeds/seed-pink.jpg",
-        "credit": "colleen_taugher · CC BY",
-        "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111",
-        "title": "Pink Tomatoes"
+        "src": "./assets/seeds/sketch-dotaerang.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "분홍빛 납작 대과 스케치"
       }
     },
     {
@@ -28,10 +27,9 @@
       "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=128020",
       "official_label": "동오시드 다볼 소개 보기",
       "photo": {
-        "src": "./assets/seeds/seed-beef.jpg",
-        "credit": "Andy Li · CC0",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Beef_Tomatoes_-_The_Fruit_Bowl,_Brighton_2024-03-16.jpg",
-        "title": "Beef Tomatoes"
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "선명한 적색 둥근 대과 스케치"
       }
     },
     {
@@ -44,10 +42,9 @@
       "official_url": "https://kind.krx.co.kr/external/2026/08/14/003523/20260814012414/11012.htm",
       "official_label": "TY트러스트 재배 사례 보기",
       "photo": {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-tytrust.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "단단한 과육·슬라이스 스케치"
       }
     },
     {
@@ -60,10 +57,9 @@
       "official_url": "https://agronom.cc/en/sorta/solanum-lycopersicum/dafnis",
       "official_label": "데프니스 품종 정보 보기",
       "photo": {
-        "src": "./assets/seeds/seed-red-vine.jpg",
-        "credit": "Jnzl's Photos · CC BY",
-        "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544",
-        "title": "Red tomato on vine"
+        "src": "./assets/seeds/sketch-dafnis.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "진한 적색 납작 대과 스케치"
       }
     },
     {
@@ -76,10 +72,9 @@
       "official_url": "https://www.vegetables.bayer.com/gb/en-uk/products/tomato/details.html/tomato_merlice_united_kingdom_deruiter_all_high-tech_glasshouse_all.html",
       "official_label": "바이엘 공식 메를리스 사진·정보 보기",
       "photo": {
-        "src": "./assets/seeds/seed-hydro.jpg",
-        "credit": "Starr Environmental · CC BY",
-        "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445",
-        "title": "Hydroponics greenhouse tomato fruit"
+        "src": "./assets/seeds/sketch-merlice.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "고른 송이형 스케치"
       }
     },
     {
@@ -92,10 +87,9 @@
       "official_url": "https://www.hortidaily.com/article/6004479/endurance-of-cappricia-rz-makes-the-difference/",
       "official_label": "카프리 재배 기사 보기",
       "photo": {
-        "src": "./assets/seeds/seed-cherry.jpg",
-        "credit": "F. D. Richards · CC BY-SA",
-        "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395",
-        "title": "Gardener's Delight tomato"
+        "src": "./assets/seeds/sketch-cappricia.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "윤기 있는 중소과 송이 스케치"
       }
     },
     {
@@ -108,10 +102,22 @@
       "official_url": "https://webkiosk.enzazaden.com/vegetable-seed-catalogue/56495022/65",
       "official_label": "엔자자덴 공식 카탈로그 보기",
       "photo": {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "다양한 과형·저항성 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] [이슈] 토마토갈색주름과실바이러스 확산, 저항성 품종 조기보급이 해법 - 농경과원예",
+      "category": "ToBRFV 저항성",
+      "meta": "자동 수집 종자·신품종 동향 (Mon, 07 Dec 2026)",
+      "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40RTczd0NjTnJhNmtLUktaZS1ubHptZlZPUUZPQXpGeXl6S1M5VFltNlpVT1B6TzBkQmIzNnBCZmtzdEt3VXQtUTl3SEs0UXBweVQzcDAzak80UTFNTVl3WVN6NlM5NEd1cTNxd3p3?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "다양한 과형·저항성 스케치"
       }
     },
     {
@@ -122,24 +128,9 @@
       "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
       "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9SSlpBMHFkWFpoRWhldDdmcWN0NVJ5SG9aRzF5SWlUM1VBRGFFWjdUYW90Mkd4cXAzalRsalFjMkU5em44WWZV?oc=5",
       "photo": {
-        "src": "./assets/seeds/seed-hydro.jpg",
-        "credit": "Starr Environmental · CC BY",
-        "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445",
-        "title": "Hydroponics greenhouse tomato fruit"
-      }
-    },
-    {
-      "name": "[최신 소식] [특집] 국제종자박람회, 유망품종 열전! (1) - 농경과원예",
-      "category": "서양계",
-      "meta": "자동 수집 종자·신품종 동향 (Sat, 07 Nov 2026)",
-      "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44T2NUMUJPbGxXS0llb3MzRFRneHNpaUxDeEk0NzVUV2dIRzVTdWljdnlGSGwwVjR1VGhTNHNnZzF6ckI3QXF2bXZrUlllYmZiUlRSVWJ0aW10VmhhUl9ZZjR3cTQxQy1weXgzRi13?oc=5",
-      "photo": {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "다양한 과형·저항성 스케치"
       }
     },
     {
@@ -150,10 +141,9 @@
       "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lYkMyaTAzVDVXcGNHMkxIbThfb0M4RjRsUnozTHByZDh4Y05MNnJDV3Uzc3hER0N6V2ZDazRIREhpck9rTURxN2RlNzkySzNZTGJRM3dXTWhXbjJURDlFRnN2eVpZZ9IBakFVX3lxTE4yeVZXNXJ5Zk9QbXlTcW5VRUNPMlJsZkVSdXhvWjM5NkoydzBSVFNlMUlORml0YWNOSndKUVJVYWdEc0pMUFJSS3NyNk85Q1hqMFRtVFlWZ0F1Ujd4VF9jRjNYTVhlWXJYMlE?oc=5",
       "photo": {
-        "src": "./assets/seeds/seed-large.jpg",
-        "credit": "Muffet · CC BY",
-        "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647",
-        "title": "pile of red"
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 연필 스케치",
+        "title": "선명한 적색 둥근 대과 스케치"
       }
     }
   ]
