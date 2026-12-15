@@ -16,7 +16,7 @@
  * 새 서비스 워커가 활성화되면 열려 있는 화면을 한 번 새로고침해
  * 옛 HTML을 보고 있던 폰도 바로 새 화면으로 바꾼다.
  */
-const CACHE_VERSION = 'v119';
+const CACHE_VERSION = 'v120';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;

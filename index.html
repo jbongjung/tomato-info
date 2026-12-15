@@ -3167,7 +3167,7 @@
             <button type="button" class="changelog-close" onclick="closeWidgetBgPopup()" aria-label="위젯 배경 설정 닫기">✕</button>
           </div>
 
-                <p class="desc-text" style="margin:8px 0;">여기서 위젯 뒷배경 색과 투명도를 바꿔요. 아래 슬라이더를 움직이면 홈 화면 위젯에 바로 보여요.</p>
+                <p class="desc-text" style="margin:8px 0;">여기서 위젯 뒷배경 색과 투명도를 바꿔요. 칸 전체를 한 번에 바꾸거나 날씨·시세·할 일·뉴스 칸마다 따로 바꿀 수 있어요.</p>
         <div class="diary-kind-chips" role="group" aria-label="위젯 배경 색 고르기">
           <button type="button" class="diary-kind-chip" data-widget-bg="red">🍅 토마토 빨강</button>
           <button type="button" class="diary-kind-chip" data-widget-bg="white">⚪ 흰색</button>
@@ -3180,6 +3180,31 @@
           <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700;">
             <span>투명</span><span>진하게</span>
           </div>
+        </div>
+        <div class="diary-field" style="margin-top:14px;">
+          <label for="widget-alpha-all">칸 전체 진하기 (한 번에) <strong id="widget-alpha-all-label"></strong></label>
+          <input type="range" id="widget-alpha-all" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:48px;accent-color:var(--primary);" aria-label="위젯 칸 전체 진하기" />
+        </div>
+        <div class="diary-field" style="margin-top:6px;">
+          <label for="widget-alpha-weather">🌤️ 날씨 칸 진하기 <strong id="widget-alpha-weather-label"></strong></label>
+          <input type="range" id="widget-alpha-weather" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:44px;accent-color:var(--primary);" aria-label="위젯 🌤️ 날씨 칸 진하기" />
+        </div>
+        <div class="diary-field" style="margin-top:6px;">
+          <label for="widget-alpha-price">🍅 시세 칸 진하기 <strong id="widget-alpha-price-label"></strong></label>
+          <input type="range" id="widget-alpha-price" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:44px;accent-color:var(--primary);" aria-label="위젯 🍅 시세 칸 진하기" />
+        </div>
+        <div class="diary-field" style="margin-top:6px;">
+          <label for="widget-alpha-todo">🌱 할 일 칸 진하기 <strong id="widget-alpha-todo-label"></strong></label>
+          <input type="range" id="widget-alpha-todo" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:44px;accent-color:var(--primary);" aria-label="위젯 🌱 할 일 칸 진하기" />
+        </div>
+        <div class="diary-field" style="margin-top:6px;">
+          <label for="widget-alpha-news">📰 뉴스 칸 진하기 <strong id="widget-alpha-news-label"></strong></label>
+          <input type="range" id="widget-alpha-news" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:44px;accent-color:var(--primary);" aria-label="위젯 📰 뉴스 칸 진하기" />
         </div>
         <div id="widget-bg-preview" aria-hidden="true"
              style="margin-top:10px;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#d63a24,#8f1d14);color:#fff;">
@@ -3203,6 +3228,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.21 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 칸별 투명도</strong> — 위젯 ⚙ 팝업에서 칸 전체 진하기를 한 번에 바꾸거나, 날씨·시세·할 일·뉴스 칸마다 따로 바꿀 수 있어요. 칸이 옅어지면 글자색도 맞춰 바뀌어 잘 보여요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.20 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 설정 팝업</strong> — 위젯 ⚙를 누르면 메인 화면으로 가지 않고 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요. 오늘 탭 큰 카드도 작은 버튼으로 정리했어요.</li>
@@ -10230,6 +10259,45 @@
               bgAlpha = Math.max(0, Math.min(100, Number(slider.value) || 0));
               applyBg();
             });
+            /* 칸별 진하기: 전체 슬라이더는 네 칸을 한 번에 맞추고, 칸 슬라이더는 따로 조절 */
+            const secKeys = ['weather', 'price', 'todo', 'news'];
+            let secAlpha = [30, 100, 100, 100];
+            if (nativeAlarm.getWidgetSectionAlphas) {
+              try {
+                const got = String(nativeAlarm.getWidgetSectionAlphas()).split(',').map(Number);
+                if (got.length === 4 && got.every((n) => Number.isFinite(n))) secAlpha = got;
+              } catch (e) {}
+            }
+            const allSlider = $('widget-alpha-all'), allLabel = $('widget-alpha-all-label');
+            const secSliders = secKeys.map((k) => $('widget-alpha-' + k));
+            const secLabels = secKeys.map((k) => $('widget-alpha-' + k + '-label'));
+            let secTimer = null;
+            const renderSec = () => {
+              const allSame = secAlpha.every((n) => n === secAlpha[0]);
+              if (allSlider) allSlider.value = String(Math.round(secAlpha.reduce((a, b) => a + b, 0) / 40) * 10);
+              if (allLabel) allLabel.textContent = allSame ? secAlpha[0] + '%' : '칸마다 달라요';
+              secSliders.forEach((el, i) => { if (el) el.value = String(secAlpha[i]); });
+              secLabels.forEach((el, i) => { if (el) el.textContent = secAlpha[i] + '%'; });
+            };
+            const applySec = () => {
+              renderSec();
+              clearTimeout(secTimer);
+              secTimer = setTimeout(() => {
+                try { if (nativeAlarm.setWidgetSectionAlphas) nativeAlarm.setWidgetSectionAlphas(secAlpha.join(',')); } catch (e) {}
+              }, 200);
+            };
+            if (allSlider) allSlider.addEventListener('input', () => {
+              const v = Math.max(0, Math.min(100, Number(allSlider.value) || 0));
+              secAlpha = [v, v, v, v];
+              applySec();
+            });
+            secSliders.forEach((el, i) => {
+              if (el) el.addEventListener('input', () => {
+                secAlpha[i] = Math.max(0, Math.min(100, Number(el.value) || 0));
+                applySec();
+              });
+            });
+            renderSec();
             if (note) note.textContent = '고른 배경은 이 폰 위젯에만 적용돼요. 투명하게 하면 바탕화면이 비쳐 보여요.';
             renderBg();
           } catch (e) {}
@@ -10897,6 +10965,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        22: ['🖼️ 위젯 칸마다 투명도를 따로 바꿀 수 있어요 — 전체 한 번에도 돼요.'],
         21: ['🖼️ 위젯 ⚙를 누르면 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요.'],
         20: ['⚙ 위젯 오른쪽 위 톱니를 누르면 배경·투명도 설정으로 바로 가요.'],
         19: ['🔎 위젯 지금 할 일·다음 일정 글씨가 진해져 잘 보여요.', '🖼️ 위젯 배경·투명도 조절은 오늘 탭 위쪽 카드에서 해요.'],
