@@ -3186,6 +3186,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.19 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 ⚙ 설정 버튼</strong> — 홈 화면 위젯 오른쪽 위 ⚙를 누르면 배경·투명도 설정으로 바로 가요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.18 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 글씨 진하게</strong> — 지금 할 일과 다음 일정 글자가 연한 배경에서도 잘 보이게 진한 색으로 바꿨어요.</li>
@@ -9066,7 +9070,7 @@
          (#weather-section 등)도 해당 탭을 열어 그 위치로 이동한다. */
       const TAB_ORDER = ['today', 'weather', 'price', 'biosecurity', 'ledger', 'diary', 'guide'];
       const SECTION_TO_TAB = {
-        'today-briefing': 'today', 'family-photo-section': 'today',
+        'today-briefing': 'today', 'family-photo-section': 'today', 'widget-bg-settings': 'today',
         'weather-section': 'weather', 'hydro-section': 'weather',
         'price-section': 'price',
         'outbreak-section': 'biosecurity', 'news-section': 'biosecurity',
@@ -10872,6 +10876,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        20: ['⚙ 위젯 오른쪽 위 톱니를 누르면 배경·투명도 설정으로 바로 가요.'],
         19: ['🔎 위젯 지금 할 일·다음 일정 글씨가 진해져 잘 보여요.', '🖼️ 위젯 배경·투명도 조절은 오늘 탭 위쪽 카드에서 해요.'],
         18: ['🖼️ 위젯 배경을 바꿀 수 있어요 — 오늘 탭 카드에서 색과 투명도를 골라요.'],
         17: ['⏭️ 위젯 다음 할 일 줄이 잘리지 않고 보여요.'],
