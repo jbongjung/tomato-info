@@ -3163,6 +3163,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.17 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>위젯 배경 바꾸기</strong> — 일지 탭 작업 알람 아래 “홈 화면 위젯 배경”에서 토마토 빨강·흰색·투명과 진하기를 골라요. 고르면 위젯에 바로 보여요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.16 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>위젯 다음 할 일 보이기</strong> — 잘려 안 보이던 다음 할 일 줄이 목표 온도·습도 칩과 함께 보여요.</li>
@@ -4251,6 +4255,29 @@
         <label class="diary-check"><input type="checkbox" data-push-key="version" checked /> 새 앱 버전 소식</label>
         <button type="button" class="diary-sub-btn" id="push-test-btn" hidden>📣 소식 알림 테스트</button>
         <p class="diary-note" id="push-settings-note">소식 푸시는 안드로이드 앱에서만 와요. 앱으로 열어 주세요.</p>
+      </div>
+      <div class="diary-form" id="widget-bg-settings" style="margin-top:16px;">
+        <strong style="font-size:18px;">🖼️ 홈 화면 위젯 배경</strong>
+        <p class="desc-text" style="margin:8px 0;">위젯 뒷배경 색과 투명도를 바꿔요. 고르면 홈 화면 위젯에 바로 보여요. 밝은 배경에서는 글자가 자동으로 어두워져서 잘 보여요.</p>
+        <div class="diary-kind-chips" role="group" aria-label="위젯 배경 색 고르기">
+          <button type="button" class="diary-kind-chip" data-widget-bg="red">🍅 토마토 빨강</button>
+          <button type="button" class="diary-kind-chip" data-widget-bg="white">⚪ 흰색</button>
+          <button type="button" class="diary-kind-chip" data-widget-bg="clear">🫧 투명하게</button>
+        </div>
+        <div class="diary-field" style="margin-top:14px;">
+          <label for="widget-bg-alpha">배경 진하기 <strong id="widget-bg-alpha-label">100%</strong></label>
+          <input type="range" id="widget-bg-alpha" min="0" max="100" step="10" value="100"
+                 style="width:100%;height:48px;accent-color:var(--primary);" aria-label="위젯 배경 진하기" />
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700;">
+            <span>투명</span><span>진하게</span>
+          </div>
+        </div>
+        <div id="widget-bg-preview" aria-hidden="true"
+             style="margin-top:10px;border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,#d63a24,#8f1d14);color:#fff;">
+          <div style="font-size:17px;font-weight:800;">토마와 마토의 농촌라이프</div>
+          <div style="font-size:15px;opacity:.9;">영월 날씨 4.5°C · 찰 5kg 7,402원</div>
+        </div>
+        <p class="diary-note" id="widget-bg-note">위젯 배경은 안드로이드 앱에서만 바꿀 수 있어요. 앱으로 열어 주세요.</p>
       </div>
     </section>
 
@@ -10132,6 +10159,54 @@
             }
           } catch (e) {}
         }
+        /* 위젯 뒷배경 색·투명도: 고르면 저장하고 위젯을 바로 다시 그린다. */
+        if (nativeAlarm.setWidgetBackground && nativeAlarm.getWidgetBackground) {
+          try {
+            const parts = String(nativeAlarm.getWidgetBackground()).split(',');
+            let bgStyle = parts[0] === 'white' ? 'white' : 'red';
+            let bgAlpha = Math.max(0, Math.min(100, Number(parts[1]) || 0));
+            if (parts[1] === undefined || parts[1] === '') bgAlpha = 100;
+            const slider = $('widget-bg-alpha'), alphaLabel = $('widget-bg-alpha-label');
+            const preview = $('widget-bg-preview'), note = $('widget-bg-note');
+            const chips = document.querySelectorAll('[data-widget-bg]');
+            let applyTimer = null;
+            const renderBg = () => {
+              const active = bgAlpha === 0 ? 'clear' : bgStyle;
+              chips.forEach((c) => c.classList.toggle('active', c.dataset.widgetBg === active));
+              if (slider) slider.value = String(bgAlpha);
+              if (alphaLabel) alphaLabel.textContent = bgAlpha + '%';
+              if (preview) {
+                const a = bgAlpha / 100;
+                preview.style.background = bgStyle === 'white'
+                  ? 'linear-gradient(135deg,rgba(255,255,255,' + a + '),rgba(243,231,211,' + a + '))'
+                  : 'linear-gradient(135deg,rgba(214,58,36,' + a + '),rgba(143,29,20,' + a + '))';
+                preview.style.color = (bgStyle === 'white' || bgAlpha < 50) ? '#2e1c12' : '#fff';
+                preview.style.border = '1px dashed var(--hairline)';
+              }
+            };
+            const applyBg = () => {
+              renderBg();
+              clearTimeout(applyTimer);
+              applyTimer = setTimeout(() => {
+                try { nativeAlarm.setWidgetBackground(bgStyle, bgAlpha); } catch (e) {}
+              }, 200);
+            };
+            chips.forEach((c) => c.addEventListener('click', () => {
+              if (c.dataset.widgetBg === 'clear') { bgAlpha = 0; }
+              else { bgStyle = c.dataset.widgetBg; if (bgAlpha === 0) bgAlpha = 100; }
+              applyBg();
+            }));
+            if (slider) slider.addEventListener('input', () => {
+              bgAlpha = Math.max(0, Math.min(100, Number(slider.value) || 0));
+              applyBg();
+            });
+            if (note) note.textContent = '고른 배경은 이 폰 위젯에만 적용돼요. 투명하게 하면 바탕화면이 비쳐 보여요.';
+            renderBg();
+          } catch (e) {}
+        } else {
+          const note = $('widget-bg-note');
+          if (note) note.textContent = '앱을 최신 버전으로 올리면 위젯 배경을 바꿀 수 있어요.';
+        }
       }
       let timers = load(TIMER_KEY).filter((t) => t && t.endAt);
       timers.forEach((t) => {
@@ -10792,6 +10867,9 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        18: ['🖼️ 위젯 배경을 바꿀 수 있어요 — 일지 탭 작업 알람 아래에서 색과 투명도를 골라요.'],
+        17: ['⏭️ 위젯 다음 할 일 줄이 잘리지 않고 보여요.'],
+        16: ['⏭️ 위젯에 다음 할 일과 몇 시간 뒤인지 보여요.', '📰 위젯 뉴스를 누르면 원문이 바로 열려요.'],
         15: ['⚠️ 기상 주의 행동 알림 — 강풍·폭설·한파·폭염 예보 때 측창·보온덮개·난방 점검을 알려줘요.'],
         14: ['📰 위젯에 최신 바이러스 뉴스 1건이 떠요.', '🌱 지금 할 일 카드에 목표 온도·습도가 보여요.'],
         13: ['🎤 말로 일지 적기가 더 정확해졌어요 — 농장 말을 더 잘 알아들어요.'],
