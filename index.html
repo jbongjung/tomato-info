@@ -3302,6 +3302,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">품종 사진·정보 바로잡기 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>품종 사진이 과실 모습과 맞게 바뀌었어요</strong> — 하우스·모종 사진은 빼고 과실 클로즈업으로 바꿨고, 카드마다 과실 모습 설명과 종묘사 공식 사진·정보 링크를 넣었어요. 공식 사진은 저작권 때문에 앱에 직접 넣지 못해 링크로 안내해요.</li>
+        <li><strong>잘못 적힌 품종 정보를 고쳤어요</strong> — 다볼은 분홍 찰토마토가 아니라 적색 완숙, 카프리는 대과가 아니라 110~120g 송이형이에요. 방울토마토 품종이던 TY올스타는 뺐어요.</li>
+      </ul>
       <div class="changelog-ver">품종·병해충 도감 사진 보강 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>품종 안내마다 대표 사진을 넣었어요</strong> — 실제 품종 사진이 아닌 계통 대표 이미지라고 적고, 사진 출처와 원본 링크를 함께 보여줘요.</li>
@@ -9300,65 +9305,86 @@
     /* ===== 9. 토마토 주요 종자 · 품종별 특징 가이드 (6번 카드) ===== */
     const SEED_VARIETIES = [
       {
-        name: '도태랑 다이아 (도태랑 계열)',
-        category: '동양계',
-        badgeClass: 'cat-fungus',
-        meta: '분홍색 찰토마토 · 식미·당도 우수',
-        desc: '국내 찰토마토 대표 계통으로 과육이 쫀득하고 당산비 균형이 좋아 직거래 및 도매시장 선호도가 높습니다. 저온기 착과력과 비대력이 안정적입니다.',
-        note: '수경 관리 팁: 과습 시 열과가 생길 수 있어 흐린 날 관수량 조절과 칼슘 공급이 중요합니다.'
+            "name": "도태랑 다이아",
+            "category": "동양계",
+            "meta": "분홍 찰토마토 · 과중 230~240g · 코레곤",
+            "fruit": "과실 모습: 분홍빛, 둥글고 살짝 납작한 대과. 완숙하면 선홍빛이 돌아요.",
+            "desc": "당도와 식미가 우수한 완숙형 찰토마토예요. 잎곰팡이병에 강한 내병계로 알려져 있고, 착과성과 과비대력이 좋아요.",
+            "note": "유의사항: 극단적인 저온에서는 기형과가 생길 수 있어요. 야간온도는 최저 12°C 이상을 지켜 주세요.",
+            "official_url": "https://www.hortitimes.com/news/articleViewAmp.html?idxno=30729",
+            "official_label": "도태랑 다이아 재배 기사 보기",
+            "badgeClass": "cat-fungus"
       },
       {
-        name: '다볼 (Dabol)',
-        category: '동양계',
-        badgeClass: 'cat-fungus',
-        meta: '분홍색 찰토마토 · 다수확·저온 신장성',
-        desc: '겨울·촉성 재배에서 저온 착과성과 수량성이 뛰어나 시설 농가에서 널리 쓰입니다. 과형이 균일하고 초세가 안정적입니다.',
-        note: '유의사항: 초세가 강해질 수 있어 초기 질소 과다를 피하고 적정 EC 관리가 필요합니다.'
+            "name": "다볼 (Tabol)",
+            "category": "서양계",
+            "meta": "적색 완숙 · 과중 200~250g · 동오시드",
+            "fruit": "과실 모습: 선명한 적색, 둥글고 단단한 대과. 경도가 좋아 저장성이 뛰어나요.",
+            "desc": "장기재배에 맞는 무한생장형으로 복합내병성을 갖췄고, 황화잎말림바이러스(TYLCV) 저항성이 검증된 품종이에요.",
+            "note": "유의사항: 핑크계 찰토마토가 아니라 적색계예요. 출하처 선호 색상을 먼저 확인하세요.",
+            "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=128020",
+            "official_label": "동오시드 다볼 소개 보기",
+            "badgeClass": "cat-pest"
       },
       {
-        name: 'TY올스타 / TY트러스트 계열',
-        category: '동양계',
-        badgeClass: 'cat-fungus',
-        meta: 'TYLCV(황화잎말림) 내병성 찰토마토',
-        desc: '담배가루이가 옮기는 황화잎말림바이러스(TYLCV) 저항성을 갖춘 동양계 품종군으로, 여름·억제 작기나 가루이 밀도가 높은 시기에 유리합니다.',
-        note: '유의사항: TYLCV 저항성 품종이라도 토마토갈색주름과실바이러스(ToBRFV)와는 별개이므로 접촉 방역은 동일하게 유지해야 합니다.'
+            "name": "TY트러스트",
+            "category": "서양계",
+            "meta": "적색 완숙 · 내바이러스성 유럽계",
+            "fruit": "과실 모습: 적색, 과형이 고르고 과육이 단단해 슬라이스용으로 좋아요.",
+            "desc": "햄버거·샌드위치용으로 선호되는 단단한 유럽계 품종이에요. 자체 당도는 낮은 편이라 생식용 찰토마토와는 용도가 달라요.",
+            "note": "유의사항: 예전에 적혀 있던 TY올스타는 방울토마토 품종이라 뺐어요. TY 표기가 황화잎말림 저항성인지 카탈로그에서 확인하세요.",
+            "official_url": "https://kind.krx.co.kr/external/2026/08/14/003523/20260814012414/11012.htm",
+            "official_label": "TY트러스트 재배 사례 보기",
+            "badgeClass": "cat-pest"
       },
       {
-        name: '데프니스 (Daphnis)',
-        category: '서양계',
-        badgeClass: 'cat-pest',
-        meta: '적색 완숙토마토 · 수경재배 대표 유럽계',
-        desc: '네덜란드계 완숙토마토 중 국내 수경재배 하우스에서 가장 널리 재배되는 품종 중 하나입니다. 경도와 저장성이 뛰어나고 200~230g 내외의 균일한 과형을 유지합니다.',
-        note: '수경 관리 팁: 연속 착과력이 좋아 화방별 적과와 충분한 일조·양액 밸런스를 맞추면 상품과율이 높습니다.'
+            "name": "데프니스 (Dafnis)",
+            "category": "서양계",
+            "meta": "적색 완숙 · 과중 220~250g · 신젠타",
+            "fruit": "과실 모습: 진한 적색, 둥글고 살짝 납작해요. 착색이 균일하고 골패임이 적어요.",
+            "desc": "국내 수경재배에서 널리 쓰이는 유럽계 완숙토마토예요. 황화잎말림바이러스에 중도저항성을 보이고 경도와 저장성이 좋아요.",
+            "note": "수경 관리 팁: 화방별 적과와 양액 밸런스를 맞추면 상품과율이 높아요.",
+            "official_url": "https://agronom.cc/en/sorta/solanum-lycopersicum/dafnis",
+            "official_label": "데프니스 품종 정보 보기",
+            "badgeClass": "cat-pest"
       },
       {
-        name: '메를리스 / 엔자(Enza) 완숙 계열',
-        category: '서양계',
-        badgeClass: 'cat-pest',
-        meta: '적색 완숙 · 고경도·장기재배 적합',
-        desc: '장기 수경재배에 맞춰 육성된 유럽계 품종군으로, 상단 화방까지 과실 크기 편차가 적고 꼭지 빠짐·열과에 비교적 강합니다.',
-        note: '유의사항: 겨울철 저일조기에는 착색 지연을 막기 위해 야간 온도 편차와 환기 관리를 신경 써야 합니다.'
+            "name": "메를리스 (Merlice)",
+            "category": "서양계",
+            "meta": "적색 송이형 · 과중 150~160g · 바이엘 드루이터",
+            "fruit": "과실 모습: 적색 둥근 과실이 송이(화방)로 고르게 달려요. 낱개·송이 수확 모두 가능해요.",
+            "desc": "대형 송이형 중 생산성이 높은 품종으로, 흰가루병 저항성과 열과 내성이 강점이에요.",
+            "note": "유의사항: 데프니스보다 과실이 작아요(150~160g). 대과 출하가 목표면 과중을 먼저 비교하세요.",
+            "official_url": "https://www.vegetables.bayer.com/gb/en-uk/products/tomato/details.html/tomato_merlice_united_kingdom_deruiter_all_high-tech_glasshouse_all.html",
+            "official_label": "바이엘 공식 메를리스 사진·정보 보기",
+            "badgeClass": "cat-pest"
       },
       {
-        name: '타이탄 / 카프리 (대과 완숙 계열)',
-        category: '서양계',
-        badgeClass: 'cat-pest',
-        meta: '적색 대과종 · 단단한 과육·운송성 강점',
-        desc: '과실이 크고 단단해 장거리 도매시장(부산 등) 출하 시 물러짐이 적습니다. 생식용뿐 아니라 식자재·가공 수요에도 두루 쓰입니다.',
-        note: '유의사항: 대과 특성상 칼슘 결핍(배꼽썩음과) 예방을 위해 배지 수분 급변을 피해야 합니다.'
+            "name": "카프리 (Cappricia RZ)",
+            "category": "서양계",
+            "meta": "적색 송이형 · 과중 110~120g · 리크즈완",
+            "fruit": "과실 모습: 진한 적색, 둥글고 윤기 있는 중소과가 납작한 송이로 달려요.",
+            "desc": "송이 모양이 고르고 당도(Brix 4.7 안팎)가 좋은 품종이에요. 열과에 강하고 저장성이 좋아요.",
+            "note": "유의사항: 대과종이 아니에요. 과실이 135g을 넘게 굵어지면 열과 위험이 커져요.",
+            "official_url": "https://www.hortidaily.com/article/6004479/endurance-of-cappricia-rz-makes-the-difference/",
+            "official_label": "카프리 재배 기사 보기",
+            "badgeClass": "cat-pest"
       },
       {
-        name: '바이러스 저항성 신품종 (HR / IR 표기)',
-        category: 'ToBRFV 저항성',
-        badgeClass: 'cat-virus',
-        meta: '글로벌 종묘사(신젠타·바스프·엔자·리크즈완 등) 신규 라인업',
-        desc: '기존 토마토 모자이크 저항성(Tm-2²)만으로는 토마토갈색주름과실바이러스 감염을 막기 어렵기 때문에, 최근 종묘사들이 바이러스 고도저항성(HR) 또는 중도저항성(IR) 품종을 공급하고 있습니다.',
-        note: '도입 시 체크: 육묘장 주문 전 공식 카탈로그의 바이러스 저항성(HR/IR) 표기와 무병 종자 검정 여부를 확인하고, 저항성 품종이라도 인부·도구 소독은 병행해야 합니다.'
+            "name": "ToBRFV 저항성 신품종 (HR / IR 표기)",
+            "category": "ToBRFV 저항성",
+            "meta": "엔자 HREZ 등 글로벌 종묘사 신규 라인업",
+            "fruit": "과실 모습: 품종마다 달라요. 도입 전 공식 카탈로그 사진으로 과형·과중을 꼭 확인하세요.",
+            "desc": "토마토갈색주름과실바이러스(ToBRFV)에 고도저항성(HR) 또는 중도저항성(IR)을 갖춘 품종이 공급되고 있어요. 엔자자덴은 HREZ 표기로 구분해요.",
+            "note": "도입 시 체크: 육묘장 주문 전 공식 카탈로그의 ToBRFV(HR/IR) 표기와 무병 종자 검정 여부를 확인하고, 저항성 품종이라도 도구 소독은 병행하세요.",
+            "official_url": "https://webkiosk.enzazaden.com/vegetable-seed-catalogue/56495022/65",
+            "official_label": "엔자자덴 공식 카탈로그 보기",
+            "badgeClass": "cat-virus"
       }
-    ];
+];
 
-    const SEED_BASE_PHOTOS = [{"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, {"src": "./assets/seeds/seed-vine-pink.jpg", "credit": "ndrwfgg · CC BY", "source_url": "https://www.flickr.com/photos/69024001@N00/66458067", "title": "tomatoes"}, {"src": "./assets/seeds/seed-greenhouse.jpg", "credit": "U.S. Department of Agriculture · CC0 1.0", "source_url": "https://www.rawpixel.com/image/8731904/photo-image-plant-public-domain", "title": "Tomato plants, greenhouse farming"}, {"src": "./assets/seeds/seed-red-vine.jpg", "credit": "Jnzl's Photos · CC BY", "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544", "title": "Red tomato on vine"}, {"src": "./assets/seeds/seed-hydro.jpg", "credit": "Starr Environmental · CC BY", "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445", "title": "starr-220617-0294-Solanum_lycopersicum-fruit-Hydroponics_Greenhouse_Sand_Island-Midway_Atoll"}, {"src": "./assets/seeds/seed-large.jpg", "credit": "Muffet · CC BY", "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647", "title": "pile of red"}, {"src": "./assets/seeds/seed-seedlings.jpg", "credit": "jspatchwork · CC BY", "source_url": "https://www.flickr.com/photos/23126594@N00/388148303", "title": "20070212 tomato seedlings"}];
-    const SEED_PHOTO_FALLBACK = {"동양계": {"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, "서양계": {"src": "./assets/seeds/seed-cherry.jpg", "credit": "F. D. Richards · CC BY-SA", "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395", "title": "Solanum lycopersicum 'Gardener’s Delight' WW36 Tomato g2-"}, "ToBRFV 저항성": {"src": "./assets/seeds/seed-seedlings2.jpg", "credit": "RuTemple · CC BY", "source_url": "https://www.flickr.com/photos/25328365@N00/2422194072", "title": "seedlings-0414"}};
+    const SEED_BASE_PHOTOS = [{"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, {"src": "./assets/seeds/seed-beef.jpg", "credit": "Andy Li · CC0", "source_url": "https://commons.wikimedia.org/wiki/File:Beef_Tomatoes_-_The_Fruit_Bowl,_Brighton_2024-03-16.jpg", "title": "Beef Tomatoes"}, {"src": "./assets/seeds/seed-large.jpg", "credit": "Muffet · CC BY", "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647", "title": "pile of red"}, {"src": "./assets/seeds/seed-red-vine.jpg", "credit": "Jnzl's Photos · CC BY", "source_url": "https://www.flickr.com/photos/102748040@N03/20439257544", "title": "Red tomato on vine"}, {"src": "./assets/seeds/seed-hydro.jpg", "credit": "Starr Environmental · CC BY", "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445", "title": "Hydroponics greenhouse tomato fruit"}, {"src": "./assets/seeds/seed-cherry.jpg", "credit": "F. D. Richards · CC BY-SA", "source_url": "https://www.flickr.com/photos/50697352@N00/52337849395", "title": "Gardener's Delight tomato"}, {"src": "./assets/seeds/seed-large.jpg", "credit": "Muffet · CC BY", "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647", "title": "pile of red"}];
+    const SEED_PHOTO_FALLBACK = {"동양계": {"src": "./assets/seeds/seed-pink.jpg", "credit": "colleen_taugher · CC BY", "source_url": "https://www.flickr.com/photos/70268842@N00/3895010111", "title": "Pink Tomatoes"}, "서양계": {"src": "./assets/seeds/seed-large.jpg", "credit": "Muffet · CC BY", "source_url": "https://www.flickr.com/photos/53133240@N00/6968186647", "title": "pile of red"}, "ToBRFV 저항성": {"src": "./assets/seeds/seed-hydro.jpg", "credit": "Starr Environmental · CC BY", "source_url": "https://www.flickr.com/photos/97499887@N06/52457709445", "title": "Hydroponics greenhouse tomato fruit"}};
     SEED_VARIETIES.forEach((s,i)=>{ if(SEED_BASE_PHOTOS[i]) s.photo=SEED_BASE_PHOTOS[i]; });
     let seedItems = [...SEED_VARIETIES];
     let currentSeedCat = '전체';
@@ -9413,13 +9439,15 @@
       grid.innerHTML = filtered.map((s) => { const ph = s.photo || SEED_PHOTO_FALLBACK[s.category] || SEED_PHOTO_FALLBACK['서양계']; return `
         <div class="seed-card">
           ${ph ? `<img class="seed-photo" src="${ph.src}" alt="${s.name} 대표 사진" loading="lazy" onerror="this.style.display='none'">` : ''}
-          ${ph ? `<div class="seed-photo-credit">대표 사진 (실제 품종 사진 아님) · ${ph.credit}${ph.source_url ? ` · <a href="${ph.source_url}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
+          ${ph ? `<div class="seed-photo-credit">과실 형태 대표 사진 (실제 품종 사진 아님 · 공식 사진은 아래 링크) · ${ph.credit}${ph.source_url ? ` · <a href="${ph.source_url}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
           <div class="seed-card-head">
             <div class="seed-name">${s.link ? `<a href="${s.link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${s.name}</a>` : s.name}</div>
             <span class="disease-badge ${s.badgeClass || getSeedBadgeClass(s.category)}">${seedCatLabel(s.category)}</span>
           </div>
           <div class="seed-meta">${formatSeedMeta(s.meta)}</div>
+          ${s.fruit ? `<div class="seed-desc"><strong>${s.fruit}</strong></div>` : ''}
           <div class="seed-desc">${formatSeedMeta(s.desc)}</div>
+          ${s.official_url ? `<div class="seed-note"><a href="${s.official_url}" target="_blank" rel="noopener" style="color:#2f6b35;font-weight:800;">${s.official_label || '공식 품종 사진·정보 보기'} ↗</a></div>` : ''}
           <div class="seed-note">${s.note || ''}</div>
         </div>
       `; }).join('');
