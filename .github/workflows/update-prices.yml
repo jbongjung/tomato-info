@@ -7,6 +7,7 @@ on:
     - cron: '23 * * * *'
   workflow_dispatch:
   # 수집 코드를 고치면 스케줄을 기다리지 않고 바로 수집해 반영한다.
+  # 외부 감시는 GitHub 로그인 없이 .github/collect-trigger.txt를 SSH 푸시해 깨운다.
   # 데이터 커밋(data/만 변경)은 이 경로에 걸리지 않아 재실행 루프가 없다.
   push:
     paths:
@@ -14,6 +15,7 @@ on:
       - 'fetch_outbreaks.py'
       - 'fetch_seeds.py'
       - 'make_alerts.py'
+      - '.github/collect-trigger.txt'
 
 permissions:
   contents: write
