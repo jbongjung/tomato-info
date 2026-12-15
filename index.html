@@ -7,6 +7,7 @@
   <meta name="description" content="토마와 마토의 농촌라이프 — 영월 무릉도원면 토마토 농장 오늘 소식 — 날씨, 도매 시세, 바이러스 방역, 출하장부" />
   <meta name="theme-color" content="#c52218" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/toma-mato-favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/toma-mato-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/toma-mato-apple-180.png" />
@@ -56,7 +57,7 @@
         var at = staleAt || storedOk();
         var text = document.getElementById('offline-bar-text');
         if (text) {
-          text.textContent = '📴 인터넷이 끊겨 마지막으로 받은 내용을 보여드려요' +
+          text.textContent = '📴 인터넷이 끊겼어요. 마지막으로 받은 내용을 보여줘요' +
             (at ? ' · ' + fmt(at) + ' 기준' : ' · 기준 시각을 알 수 없어요');
         }
       }
@@ -3058,12 +3059,26 @@
     .undo-toast-btn:disabled{opacity:.65}
     html.big-contrast .undo-toast{background:#000000;color:#ffffff;border:2.5px solid #000000;font-size:19px}
     @media print{.undo-toast{display:none !important}}
+    /* unslop 다듬기 (2026-12-15): 수채화 배너만 주인공, 나머지는 조용하게.
+       영월 온실의 아침. 토마토 빨강은 주요 동작에만, 꼭지 초록은 보조로.
+       큰 글씨·고대비·토마토 톤 유지. 접근성: 보이는 포커스, 움직임 줄이기, 48px 터치. */
+    body{background-image:none;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+    h1,h2,h3{text-wrap:balance;letter-spacing:-0.01em}
+    .section,.briefing-card,.photo-showcase,.summary-box{box-shadow:0 1px 3px rgba(66,24,16,.07)}
+    button,a,input,select,textarea{font-variant-numeric:tabular-nums}
+    button{min-height:48px}
+    :focus-visible{outline:3px solid var(--stem);outline-offset:2px}
+    .hero{background:#7f1d1d}
+    .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    }
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
 <body>
   <div class="offline-bar" id="offline-bar" role="status" aria-live="polite" hidden>
-    <span id="offline-bar-text">📴 인터넷이 끊겨 마지막으로 받은 내용을 보여드려요</span>
+    <span id="offline-bar-text">📴 인터넷이 끊겼어요. 마지막으로 받은 내용을 보여줘요</span>
     <button type="button" class="offline-refresh" onclick="location.reload()">새로고침</button>
   </div>
   <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
@@ -3144,95 +3159,100 @@
     <div class="changelog-overlay" id="changelog-overlay" style="display:none" hidden onclick="if(event.target===this)closeChangelog()">
     <section class="changelog-card" id="changelog-card" role="dialog" aria-modal="true" aria-label="새로워진 점">
       <div class="changelog-head">
-        <h2>✨ 새로워진 점</h2>
+        <h2>새로워진 점</h2>
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
-      <p class="changelog-sub">앱이 업데이트될 때마다 뭐가 좋아졌는지 여기에 적어둘게요.</p>
+      <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">화면 다듬기 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li><strong>화면을 차분하게 정리했어요</strong> — 장식 그림과 그림자를 줄이고 글자 간격과 줄바꿈을 맞췄어요. 큰 글씨와 고대비는 그대로예요.</li>
+        <li><strong>문구를 다듬었어요</strong> — 딱딱한 표현을 부모님이 읽기 편한 말로 바꿨어요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.14 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>⚠️ <strong>기상 주의 행동 알림</strong> — 강풍·폭설·한파·폭염이 예보되면 측창 점검, 보온덮개·난방 확인처럼 지금 할 일을 알림과 오늘·날씨 탭 카드로 알려줘요. (공식 특보가 아니라 예보를 보고 미리 챙기는 주의예요.)</li>
+        <li><strong>기상 주의 행동 알림</strong> — 강풍·폭설·한파·폭염이 예보되면 측창 점검, 보온덮개·난방 확인처럼 지금 할 일을 알림과 오늘·날씨 탭 카드로 알려줘요. (공식 특보가 아니라 예보를 보고 미리 챙기는 주의예요.)</li>
       </ul>
       <div class="changelog-ver">앱 1.13 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>📰 <strong>위젯에 최신 뉴스</strong> — 최신 바이러스 소식 1건이 위젯에 떠요. 누르면 방역 탭으로 바로 가요.</li>
-        <li>🌱 <strong>지금 할 일 카드</strong> — 목표 온도·습도가 칩으로 보여 한눈에 확인해요.</li>
+        <li><strong>위젯에 최신 뉴스</strong> — 최신 바이러스 소식 1건이 위젯에 떠요. 누르면 방역 탭으로 바로 가요.</li>
+        <li><strong>지금 할 일 카드</strong> — 목표 온도·습도가 칩으로 보여 한눈에 확인해요.</li>
       </ul>
       <div class="changelog-ver">앱 1.12 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>🎤 <strong>말로 일지 적기가 더 정확해졌어요</strong> — 양액·보온커튼·환기·소독 같은 농장 말을 더 잘 알아듣고, 중간에 끊겨도 들은 만큼 적어줘요.</li>
+        <li><strong>말로 일지 적기가 더 정확해졌어요</strong> — 양액·보온커튼·환기·소독 같은 농장 말을 더 잘 알아듣고, 중간에 끊겨도 들은 만큼 적어줘요.</li>
       </ul>
       <div class="changelog-ver">앱 1.11 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>🎤 <strong>말로 일지 적기 고쳤어요</strong> — 버튼을 누르면 마이크 허용 창이 뜨고, 허용하면 바로 말씀하실 수 있어요.</li>
+        <li><strong>말로 일지 적기 고쳤어요</strong> — 버튼을 누르면 마이크 허용 창이 뜨고, 허용하면 바로 말씀하실 수 있어요.</li>
       </ul>
       <div class="changelog-ver">앱 1.10 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>🏪 <strong>위젯이 고른 시장을 따라가요</strong> — 앱에서 시장·청과를 바꾸거나 “이 시장으로 고정”하면 위젯 시세와 시장 이름이 바로 바뀌어요.</li>
-        <li>🍅 <strong>품종·규격·등급·크기도 반영</strong> — 고른 조건의 가격을 위젯 카드에 보여줘요.</li>
+        <li><strong>위젯이 고른 시장을 따라가요</strong> — 앱에서 시장·청과를 바꾸거나 “이 시장으로 고정”하면 위젯 시세와 시장 이름이 바로 바뀌어요.</li>
+        <li><strong>품종·규격·등급·크기도 반영</strong> — 고른 조건의 가격을 위젯 카드에 보여줘요.</li>
       </ul>
       <div class="changelog-ver">앱 1.9 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>🛠️ <strong>위젯 오류 수정</strong> — “위젯을 추가할 수 없습니다”가 안 떠요.</li>
-        <li>🔲 <strong>크기별 위젯</strong> — 위젯 목록에서 1×1·2×2·4×2·4×4를 따로 골라 바로 추가해요.</li>
+        <li><strong>위젯 오류 수정</strong> — “위젯을 추가할 수 없습니다”가 안 떠요.</li>
+        <li><strong>크기별 위젯</strong> — 위젯 목록에서 1×1·2×2·4×2·4×4를 따로 골라 바로 추가해요.</li>
       </ul>
       <div class="changelog-ver">앱 1.8 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>📱 <strong>위젯 대시보드</strong> — 메모장 같던 위젯이 토마토색 대시보드로 바뀌었어요.</li>
-        <li>🔲 <strong>크기별 위젯</strong> — 1×1은 기온만, 2×2는 기온·시세, 4×2는 지금 할 일까지, 4×4는 날씨·시세·바이러스·할 일을 한 번에 봐요. 위젯을 길게 눌러 크기를 조절해 보세요.</li>
+        <li><strong>위젯 대시보드</strong> — 메모장 같던 위젯이 토마토색 대시보드로 바뀌었어요.</li>
+        <li><strong>크기별 위젯</strong> — 1×1은 기온만, 2×2는 기온·시세, 4×2는 지금 할 일까지, 4×4는 날씨·시세·바이러스·할 일을 한 번에 봐요. 위젯을 길게 눌러 크기를 조절해 보세요.</li>
       </ul>
       <div class="changelog-ver">앱 1.7 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>🔊 <strong>오늘 브리핑 읽어주기</strong> — 버튼 하나로 날씨·시세를 소리로 들어요.</li>
-        <li>💬 <strong>시세 카톡 공유</strong> — 오늘 시세를 가족방에 바로 보내요.</li>
-        <li>📱 <strong>홈 화면 위젯</strong> — 바탕화면에서 영월 기온과 시세를 바로 봐요. (홈 화면 길게 누르기 → 위젯 → 토마와 마토)</li>
-        <li>🧾 <strong>영수증 사진 채우기</strong> — 경비 입력에서 영수증을 찍으면 금액을 읽어 채워줘요.</li>
-        <li>📅 <strong>작년 같은 달 비교</strong> — 작년 이맘때 시세와 비교해 보여줘요. (과거 시세 채우는 중)</li>
+        <li><strong>오늘 브리핑 읽어주기</strong> — 버튼 하나로 날씨·시세를 소리로 들어요.</li>
+        <li><strong>시세 카톡 공유</strong> — 오늘 시세를 가족방에 바로 보내요.</li>
+        <li><strong>홈 화면 위젯</strong> — 바탕화면에서 영월 기온과 시세를 바로 봐요. (홈 화면 길게 누르기 → 위젯 → 토마와 마토)</li>
+        <li><strong>영수증 사진 채우기</strong> — 경비 입력에서 영수증을 찍으면 금액을 읽어 채워줘요.</li>
+        <li><strong>작년 같은 달 비교</strong> — 작년 이맘때 시세와 비교해 보여줘요. (과거 시세 채우는 중)</li>
       </ul>
       <div class="changelog-ver">화면(웹) 새 기능 <span class="changelog-date">2026년 12월 14일</span></div>
       <ul class="changelog-list">
-        <li>📴 <strong>오프라인 기준시각</strong> — 인터넷이 끊기면 마지막으로 받은 내용이 몇 시 기준인지 맨 위에 보여주고, 새로고침 버튼이 떠요.</li>
+        <li><strong>오프라인 기준시각</strong> — 인터넷이 끊기면 마지막으로 받은 내용이 몇 시 기준인지 맨 위에 보여주고, 새로고침 버튼이 떠요.</li>
         <li>↩️ <strong>방금 입력 취소</strong> — 일지·장부를 저장한 직후 10초 동안 “방금 입력 취소” 버튼이 떠서 실수를 바로 되돌릴 수 있어요.</li>
-        <li>🍅 <strong>농약 수확 가능일</strong> — 일지에 방제 약제와 수확 전 사용금지 일수를 적으면, 오늘 탭에서 수확해도 되는지 D-day로 알려줘요.</li>
-        <li>🔆 <strong>큰 글씨·고대비 모드</strong> — 맨 위 “가+” 버튼을 누르면 글자가 커지고 대비가 진해져 햇빛 아래에서도 잘 보여요.</li>
-        <li>🎤 <strong>음성 일지</strong> — “물 양액 30분 줬어”처럼 말하면 일지에 적혀요.</li>
-        <li>🛡️ 방역 탭을 <strong>확산 지도 · 최신 소식 · 소독제 · 체크리스트</strong>로 나눠 짧게 봤어요.</li>
-        <li>🕐 날씨 타임라인의 “지금” 단계가 시간이 지나면 자동으로 넘어가요.</li>
-        <li>🔄 시세·소식 수집이 멈추면 스스로 다시 시작해요.</li>
+        <li><strong>농약 수확 가능일</strong> — 일지에 방제 약제와 수확 전 사용금지 일수를 적으면, 오늘 탭에서 수확해도 되는지 D-day로 알려줘요.</li>
+        <li><strong>큰 글씨·고대비 모드</strong> — 맨 위 “가+” 버튼을 누르면 글자가 커지고 대비가 진해져 햇빛 아래에서도 잘 보여요.</li>
+        <li><strong>음성 일지</strong> — “물 양액 30분 줬어”처럼 말하면 일지에 적혀요.</li>
+        <li>방역 탭을 <strong>확산 지도 · 최신 소식 · 소독제 · 체크리스트</strong>로 나눠 짧게 봤어요.</li>
+        <li>날씨 타임라인의 “지금” 단계가 시간이 지나면 자동으로 넘어가요.</li>
+        <li>시세·소식 수집이 멈추면 스스로 다시 시작해요.</li>
       </ul>
       <details class="changelog-more">
         <summary>이전 버전 바뀐 점 보기</summary>
         <div class="changelog-ver">앱 1.6 <span class="changelog-date">2026년 12월 13일</span></div>
         <ul class="changelog-list"><li>⏰ 갤럭시 시계에 알람 등록이 다시 잘 돼요. 앱 알람과 시계 알람 시각도 딱 맞췄어요.</li></ul>
         <div class="changelog-ver">앱 1.5 <span class="changelog-date">2026년 12월 13일</span></div>
-        <ul class="changelog-list"><li>🔐 권한을 줄인 시험 버전이었어요. (1.6에서 시계 등록을 되살렸어요.)</li></ul>
+        <ul class="changelog-list"><li>권한을 줄인 시험 버전이었어요. (1.6에서 시계 등록을 되살렸어요.)</li></ul>
         <div class="changelog-ver">앱 1.4 <span class="changelog-date">2026년 12월 12일</span></div>
         <ul class="changelog-list">
-          <li>🌤️ 날씨에 맞춘 하우스 할 일을 알림으로 보내요. (커튼·환기·물·양액 등)</li>
-          <li>🦠 바이러스 확진·예방 <strong>새 소식만</strong> 전국으로 알려줘요. 옛 뉴스는 안 보내요.</li>
+          <li>날씨에 맞춘 하우스 할 일을 알림으로 보내요. (커튼·환기·물·양액 등)</li>
+          <li>바이러스 확진·예방 <strong>새 소식만</strong> 전국으로 알려줘요. 옛 뉴스는 안 보내요.</li>
         </ul>
         <div class="changelog-ver">앱 1.3 <span class="changelog-date">2026년 12월 12일</span></div>
-        <ul class="changelog-list"><li>🔔 바이러스 소식, 한파, 시세 큰 변동, 새 앱 버전을 알림으로 보내요.</li></ul>
+        <ul class="changelog-list"><li>바이러스 소식, 한파, 시세 큰 변동, 새 앱 버전을 알림으로 보내요.</li></ul>
         <div class="changelog-ver">앱 1.2 <span class="changelog-date">2026년 12월 12일</span></div>
         <ul class="changelog-list"><li>⬇️ 업데이트 팝업의 내려받기 버튼이 잘 눌리게 고쳤어요.</li></ul>
         <div class="changelog-ver">앱 1.1 <span class="changelog-date">2026년 12월 12일</span></div>
         <ul class="changelog-list">
-          <li>🔔 알람이 소리·진동으로 확실히 울리고, 확인할 때까지 계속 울려요.</li>
-          <li>✅ 알람이 울리게 허용하는 방법을 앱 안에서 안내해요.</li>
+          <li>알람이 소리·진동으로 확실히 울리고, 확인할 때까지 계속 울려요.</li>
+          <li>알람이 울리게 허용하는 방법을 앱 안에서 안내해요.</li>
           <li>⏰ 원하면 갤럭시 시계에도 같이 등록할 수 있어요.</li>
         </ul>
         <div class="changelog-ver">앱 1.0 <span class="changelog-date">2026년 12월 12일</span></div>
         <ul class="changelog-list">
-          <li>📱 토마와 마토 앱 첫 버전이에요.</li>
+          <li>토마와 마토 앱 첫 버전이에요.</li>
           <li>⏰ 화면이 꺼져 있어도 작업 알람이 울려요.</li>
-          <li>🔄 새 앱 버전이 나오면 팝업으로 알려줘요. 날씨·시세 같은 화면 내용은 자동으로 최신이에요.</li>
+          <li>새 앱 버전이 나오면 팝업으로 알려줘요. 날씨·시세 같은 화면 내용은 자동으로 최신이에요.</li>
         </ul>
         <div class="changelog-ver">화면(웹) 주요 기능</div>
         <ul class="changelog-list">
-          <li>🍅 시세를 <strong>등급 × 크기</strong> 표로 보고, 도매시장끼리 당일·7일·30일 비교해요.</li>
-          <li>📒 장부에 출하와 경비(난방·전기·양액 등)를 따로 적고 순수익을 봐요.</li>
-          <li>📓 일지·작업 알람·하루 일정이 두 분 폰에 같이 공유돼요.</li>
-          <li>🧴 소독제 고르기와 희석 계산기(배율·ppm·%·ml)가 있어요.</li>
-          <li>🗺️ 바이러스 확산 지도와 소식 검색·날짜·지역 필터가 있어요.</li>
+          <li>시세를 <strong>등급 × 크기</strong> 표로 보고, 도매시장끼리 당일·7일·30일 비교해요.</li>
+          <li>장부에 출하와 경비(난방·전기·양액 등)를 따로 적고 순수익을 봐요.</li>
+          <li>일지·작업 알람·하루 일정이 두 분 폰에 같이 공유돼요.</li>
+          <li>소독제 고르기와 희석 계산기(배율·ppm·%·ml)가 있어요.</li>
+          <li>바이러스 확산 지도와 소식 검색·날짜·지역 필터가 있어요.</li>
         </ul>
       </details>
       <button type="button" class="changelog-done" onclick="closeChangelog()">확인했어요</button>
@@ -3244,7 +3264,7 @@
       <div class="photo-showcase-header">
         <div>
           <div class="photo-showcase-title">우리 가족 추억 사진첩</div>
-          <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진을 먼저 골라 보여드려요 · 사진을 누르면 크게 볼 수 있어요</span>
+          <span class="photo-showcase-sub" id="photo-status">인물이 나온 사진부터 보여줘요 · 사진을 누르면 크게 볼 수 있어요</span>
         </div>
         <button type="button" class="photo-refresh" id="photo-refresh" onclick="pickRandomPhotos(true)">다른 추억 보기</button>
       </div>
@@ -3429,7 +3449,7 @@
 
       <div class="price-panel" data-price-panel="compare" hidden>
         <p class="desc-text" style="margin-bottom:14px;">
-          어느 도매시장에 납품하면 좋을지, 시장별 평균가를 높은 순으로 보여드려요.
+          어느 시장에 내면 좋을지, 시장별 평균가를 높은 순으로 보여줘요.
         </p>
         <div class="cmp-period" role="group" aria-label="비교 기간 선택">
           <button type="button" data-cmp-period="1" aria-pressed="false" onclick="setComparePeriod(1)">당일</button>
@@ -3557,7 +3577,7 @@
         최신 바이러스 소식
       </h2>
       <div id="news-box">
-        <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여드려요. 비슷한 보도는 접어 두었습니다. 대책 안내는 아래에 있어요.</p>
+        <p style="font-size:13.5px; color:#63483d; margin-bottom:10px;">날짜별로 모아 보여줘요. 비슷한 보도는 접어 뒀어요. 대책 안내는 아래에 있어요.</p>
         <div class="news-tools">
           <input type="search" id="news-search" class="news-search" placeholder="제목이나 지역으로 찾기 (예: 해남)" aria-label="바이러스 소식 검색" />
           <div class="news-filter-panel">
@@ -3660,7 +3680,7 @@
 
       <div class="bio-panel" data-bio-panel="choose">
         <p id="bio-disinfectant-summary" class="bio-note" style="margin:0 2px 12px;">
-          농촌진흥청 방역 안내와 현장 활용 기준을 바탕으로 상황별 우선순위를 정리했습니다. (공식 '제품 랭킹'은 별도 존재하지 않으며, 아래 순위는 현장 적합도·범용성 기준 추천입니다.)
+          농촌진흥청 방역 안내와 현장 기준을 보고 상황별로 순서를 정했어요. (공식 '제품 랭킹'은 별도 존재하지 않으며, 아래 순위는 현장 적합도·범용성 기준 추천입니다.)
         </p>
         <div id="disinfectant-ranking-box" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
@@ -4068,14 +4088,14 @@
       <div class="ledger-panel" data-ledger-panel="expense" hidden>
       <form class="ledger-form" id="expense-form" onsubmit="submitExpenses(event)">
         <div class="ledger-form-title">경비 기록하기</div>
-        <div class="ledger-form-help">난방·전기·양액·인건비처럼 출하와 상관없이 드는 농사 경비를 항목별로 적어 주세요. 행을 추가해 여러 경비를 한 번에 저장할 수 있고, 요약 순수익에 자동으로 반영돼요.</div>
+        <div class="ledger-form-help">난방·전기·양액·인건비처럼 출하와 상관없이 드는 농사 경비를 항목별로 적어 주세요. 행을 더하면 여러 경비를 한 번에 저장할 수 있어요. 요약 순수익에도 바로 들어가요.</div>
         <div class="form-field span-2">
           <label for="e-date">경비 날짜</label>
           <input type="date" id="e-date" required />
         </div>
         <div class="receipt-box">
           <div class="ledger-form-title">📷 영수증·경매전표 사진으로 채우기</div>
-          <div class="ledger-form-help">사진을 찍으면 금액·날짜를 읽어 아래 경비 행에 채워요. 저장 전에 꼭 확인해 주세요. 사진은 폰 밖으로 보내지 않아요.</div>
+          <div class="ledger-form-help">사진을 찍으면 금액과 날짜를 읽어 아래 칸에 채워요. 저장하기 전에 꼭 봐 주세요. 사진은 폰 밖으로 보내지 않아요.</div>
           <label class="receipt-btn" for="receipt-photo">영수증 사진 찍기·고르기</label>
           <input type="file" id="receipt-photo" accept="image/*" capture="environment" hidden onchange="handleReceiptPhoto(this)" />
           <div id="receipt-status" aria-live="polite"></div>
@@ -4348,7 +4368,7 @@
     </div>
 
     <footer class="footer-meta">
-      토마와 마토의 농촌라이프 · 날씨와 시세는 자동으로 확인합니다<br />
+      토마와 마토의 농촌라이프 · 날씨와 시세는 알아서 새로 받아요<br />
       <button class="print-btn" style="margin-top:10px;" onclick="window.print()">인쇄 / PDF 저장</button>
     </footer>
   </div>
@@ -8075,7 +8095,7 @@
       const humid = cur.relative_humidity_2m, wind = cur.wind_speed_10m;
       if (kind === 'storm') return { mood:'warn', title:'⛈️ 천둥·번개가 칠 수 있어요!', text:'하우스 문과 전기를 먼저 살펴봐 주세요. 비닐이 펄럭이지 않게 단단히 닫아 두는 게 좋아요.' };
       if (kind === 'snow') return { mood:'cold', title:'❄️ 눈이 와요, 지붕을 살펴봐 주세요', text:'눈이 쌓이면 하우스가 무거워져요. 보온커튼과 난방도 함께 점검해 주세요.' };
-      if (todayMin <= 0) return { mood:'cold', title:`🥶 오늘 밤 영하 ${Math.abs(todayMin)}도까지 떨어져요!`, text:'토마토가 추워해요. 보온커튼을 빈틈없이 닫고, 난방기가 잘 도는지 꼭 확인해 주세요.' };
+      if (todayMin <= 0) return { mood:'cold', title:`🥶 오늘 밤 영하 ${Math.abs(todayMin)}도까지 떨어져요.`, text:'토마토가 추워해요. 보온커튼을 빈틈없이 닫고, 난방기가 잘 도는지 꼭 확인해 주세요.' };
       if (todayMax >= 32 || cur.temperature_2m >= 30) return { mood:'hot', title:'🥵 오늘은 하우스가 뜨거워져요!', text:'천창을 열어 바람이 통하게 하고, 차광막이 있으면 쳐 주세요. 물 주는 양도 조금 늘려 주세요.' };
       if (Number(todayRain) >= 3 || kind === 'rain') return { mood:'wet', title:'🌧️ 비가 와서 하우스가 습해져요', text:'습하면 곰팡이병이 생기기 쉬워요. 낮에 잠깐씩 환기해서 물기를 말려 주세요.' };
       if (wind >= 30) return { mood:'warn', title:'💨 바람이 세게 불어요!', text:'하우스 문과 비닐이 펄럭이지 않게 단단히 닫아 주세요. 느슨한 끈도 조여 주세요.' };
@@ -9755,7 +9775,7 @@
       }
       window.addEventListener('tomato-sheet-loaded', (ev) => {
         if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); processSheetAlarms(); processSheetSchedules(); }
-        else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여드려요.');
+        else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여줘요.');
       });
       window.addEventListener('online', () => { if (sheetDiary) sheetDiary.reload(); });
       const refreshBtn = $('diary-refresh-btn');
