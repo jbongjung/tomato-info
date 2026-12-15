@@ -1383,6 +1383,31 @@
       line-height: 1.4;
     }
 
+
+    .disease-count{font-size:12px;font-weight:800;color:#2f6b35}
+    .dis-detail-overlay{position:fixed;inset:0;z-index:9997;display:none;align-items:flex-end;background:rgba(30,18,8,.55)}
+    .dis-detail-overlay.open{display:flex}
+    .dis-detail-card{background:#fffdf7;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 28px;box-sizing:border-box}
+    @media(min-width:681px){.dis-detail-overlay{align-items:center;justify-content:center;padding:20px}.dis-detail-card{max-width:720px;border-radius:22px}}
+    .dis-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .dis-detail-head h2{margin:4px 0 2px;font-size:26px;color:var(--primary-dark)}
+    .dis-detail-summary{margin:0 0 12px;font-size:17px;line-height:1.55;color:#5b4030}
+    .dis-gallery-main{position:relative}
+    .dis-gallery-main img{width:100%;max-height:46vh;object-fit:contain;background:#f7ead9;border-radius:16px;display:block;cursor:zoom-in}
+    .dis-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,253,247,.92);font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+    .dis-nav.prev{left:8px}.dis-nav.next{right:8px}
+    .dis-photo-meta{display:flex;justify-content:space-between;gap:10px;margin:8px 2px;font-size:14px;color:#6b4a38}
+    .dis-thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+    .dis-thumbs button{flex:0 0 auto;padding:0;border:3px solid transparent;border-radius:12px;background:none;cursor:pointer}
+    .dis-thumbs button.active{border-color:var(--primary)}
+    .dis-thumbs img{width:76px;height:58px;object-fit:cover;border-radius:9px;display:block}
+    .dis-sec{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid var(--hairline,#ead9c8);border-radius:16px}
+    .dis-sec h3{margin:0 0 6px;font-size:19px;color:var(--primary-dark)}
+    .dis-sec p{margin:0;font-size:17px;line-height:1.65;color:#2e1c12}
+    .dis-sec.caution{background:#fdf3f0}
+    .dis-credits{margin-top:14px;font-size:13.5px;line-height:1.6;color:#6b4a38}
+    .dis-credits a{color:#2f6b35;font-weight:700}
+
     @media (max-width: 680px) {
       .disease-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -3278,6 +3303,11 @@
       <ul class="changelog-list">
         <li><strong>위젯 목표도 매일 바뀌어요</strong> — 홈 위젯 지금 할 일 카드의 목표 온도·습도 칩이 고정값이 아니라 날씨 탭과 같은 계산으로 계절·예보·생육단계를 보고 정해져요.</li>
       </ul>
+      <div class="changelog-ver">병해충 도감 풍성하게 <span class="changelog-date">2026년 12월 15일</span></div>
+      <ul class="changelog-list">
+        <li>병해충 38종 모두 증상·구별법·잘 생기는 조건·방제·주의 설명을 넣었어요.</li>
+        <li>주요 병해충은 출처를 밝힌 사진을 여러 장 넣어 넘겨 보며 비교할 수 있어요.</li>
+      </ul>
       <div class="changelog-ver">하우스 목표 자동 조정 <span class="changelog-date">2026년 12월 15일</span></div>
       <ul class="changelog-list">
         <li><strong>목표 온도·습도·CO₂가 매일 바뀌어요</strong> — 고정값이 아니라 계절, 낮 길이, 오늘 예보, 햇빛 세기를 보고 정하고, 왜 그렇게 정했는지도 같이 보여줘요. 날씨 탭에서 생육단계(모종·생육기·결실기·수확기)를 고르면 그 기준으로 다시 맞춰요.</li>
@@ -4025,7 +4055,7 @@
           type="text"
           id="disease-search"
           class="disease-search"
-          placeholder="병해충 이름 검색 (예: 잿빛, 모자이크)"
+          placeholder="이름·증상 검색 (예: 잿빛, 잎 말림, 흰 곰팡이)"
           oninput="renderDiseases()"
         />
       </div>
@@ -4549,6 +4579,13 @@
     </div>
   </div>
 
+
+  <div class="dis-detail-overlay" id="dis-detail-overlay" onclick="if(event.target===this)closeDiseaseDetail()">
+    <section class="dis-detail-card" role="dialog" aria-modal="true" aria-label="병해충 상세">
+      <div id="dis-detail-body"></div>
+      <button type="button" class="changelog-done" onclick="closeDiseaseDetail()">닫기</button>
+    </section>
+  </div>
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
     <div class="lightbox-stage" onclick="if(event.target === this) closeLightbox()">
       <img id="lightbox-img" src="" alt="확대 사진" />
@@ -8823,37 +8860,74 @@
       return 'cat-fungus';
     }
 
+    function escDis(t){return String(t||'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function diseasePhotos(item){
+      const extra=Array.isArray(item.photos)?item.photos:[];
+      return [{src:item.image,credit:'기존 도감 사진',source_url:''},...extra];
+    }
+    let disDetailIdx=-1, disPhotoIdx=0;
+    function openDiseaseDetail(idx){
+      disDetailIdx=idx; disPhotoIdx=0; renderDiseaseDetail();
+      document.getElementById('dis-detail-overlay').classList.add('open');
+    }
+    function closeDiseaseDetail(){document.getElementById('dis-detail-overlay').classList.remove('open');}
+    function moveDiseasePhoto(d){
+      const item=diseaseItems[disDetailIdx]; if(!item)return;
+      const n=diseasePhotos(item).length;
+      disPhotoIdx=(disPhotoIdx+d+n)%n; renderDiseaseDetail();
+    }
+    function setDiseasePhoto(i){disPhotoIdx=i; renderDiseaseDetail();}
+    function renderDiseaseDetail(){
+      const item=diseaseItems[disDetailIdx]; if(!item)return;
+      const cat=(item.name||'').includes('총채벌레')?'해충':item.category;
+      const photos=diseasePhotos(item); const ph=photos[disPhotoIdx]||photos[0];
+      const secs=[['🔍 증상',item.symptoms],['🧭 비슷한 병과 구별법',item.distinguish],['🌦️ 잘 생기는 조건',item.conditions],['🌱 방제 방법',item.control],['⚠️ 주의',item.caution,'caution']]
+        .filter((x)=>x[1]).map((x)=>`<div class="dis-sec ${x[2]||''}"><h3>${x[0]}</h3><p>${escDis(x[1])}</p></div>`).join('');
+      const credits=photos.map((p,i)=>`${i+1}. ${escDis(p.credit||'출처 미상')}${p.source_url?` · <a href="${escDis(p.source_url)}" target="_blank" rel="noopener">원본 보기</a>`:''}`).join('<br>');
+      document.getElementById('dis-detail-body').innerHTML=`
+        <div class="dis-detail-head"><div>
+          <span class="disease-badge ${getDiseaseBadgeClass(cat)}">${escDis(cat)}</span>
+          <h2>${escDis(item.name)}</h2>
+          <p class="dis-detail-summary">${escDis(item.summary||getDiseaseTip(cat))}</p>
+        </div><button type="button" class="changelog-close" onclick="closeDiseaseDetail()" aria-label="닫기">✕</button></div>
+        <div class="dis-gallery-main">
+          <img src="${escDis(ph.src)}" alt="${escDis(item.name)} 사진 ${disPhotoIdx+1}" onclick="openLightbox('${escDis(ph.src)}')" onerror="this.style.display='none'" />
+          ${photos.length>1?`<button type="button" class="dis-nav prev" onclick="moveDiseasePhoto(-1)" aria-label="이전 사진">‹</button><button type="button" class="dis-nav next" onclick="moveDiseasePhoto(1)" aria-label="다음 사진">›</button>`:''}
+        </div>
+        <div class="dis-photo-meta"><span>사진 ${disPhotoIdx+1} / ${photos.length} · 눌러서 크게 보기</span><span>${escDis(ph.credit||'')}</span></div>
+        ${photos.length>1?`<div class="dis-thumbs">${photos.map((p,i)=>`<button type="button" class="${i===disPhotoIdx?'active':''}" onclick="setDiseasePhoto(${i})" aria-label="사진 ${i+1}"><img src="${escDis(p.src)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" /></button>`).join('')}</div>`:''}
+        ${secs}
+        <div class="dis-sec"><h3>🩺 확실하지 않을 때</h3><p>사진만으로 단정하기 어려워요. 잎 앞·뒷면과 줄기·열매 사진을 찍어 농업기술센터에 상담해 주세요. 약제는 토마토에 등록된 것만 라벨의 희석 배율과 수확 전 사용금지 일수를 지켜 써 주세요.</p></div>
+        <div class="dis-credits"><b>사진 출처</b><br>${credits}</div>`;
+    }
+
     function renderDiseases() {
       const grid = document.getElementById('disease-grid');
       const query = (document.getElementById('disease-search').value || '').trim().toLowerCase();
-
-      const filtered = diseaseItems.filter((item) => {
+      const filtered = diseaseItems.map((item,idx)=>({item,idx})).filter(({item}) => {
         const itemCat = (item.name || '').includes('총채벌레') ? '해충' : item.category;
         const matchCat = currentDiseaseCat === '전체' || itemCat === currentDiseaseCat;
-        const matchQuery = !query || (item.name || '').toLowerCase().includes(query);
-        return matchCat && matchQuery;
+        const hay=[item.name,item.summary,item.symptoms,item.distinguish].join(' ').toLowerCase();
+        return matchCat && (!query || hay.includes(query));
       });
-
       if (!filtered.length) {
-        grid.innerHTML =
-          '<p style="grid-column: 1 / -1; color: #63483d; font-size: 13.5px; padding: 12px 0;">조건에 맞는 병해충 항목이 없습니다.</p>';
+        grid.innerHTML = '<p style="grid-column: 1 / -1; color: #63483d; font-size: 13.5px; padding: 12px 0;">조건에 맞는 병해충 항목이 없습니다.</p>';
         return;
       }
-
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-          <div class="disease-card" onclick="openLightbox('${item.image}')">
-            <img class="disease-thumb" src="${item.image}" alt="${item.name}" loading="lazy" />
+      grid.innerHTML = filtered.map(({item,idx}) => {
+        const cat=(item.name||'').includes('총채벌레')?'해충':item.category;
+        const n=diseasePhotos(item).length;
+        return `
+          <div class="disease-card" onclick="openDiseaseDetail(${idx})" role="button" tabindex="0" aria-label="${escDis(item.name)} 자세히 보기">
+            <img class="disease-thumb" src="${escDis(item.image)}" alt="${escDis(item.name)}" loading="lazy" onerror="this.style.display='none'" />
             <div class="disease-info">
-              <span class="disease-badge ${getDiseaseBadgeClass((item.name || '').includes('총채벌레') ? '해충' : item.category)}">${(item.name || '').includes('총채벌레') ? '해충' : item.category}</span>
-              <div class="disease-name">${item.name}</div>
-              <div class="disease-tip">${getDiseaseTip((item.name || '').includes('총채벌레') ? '해충' : item.category)}</div>
+              <span class="disease-badge ${getDiseaseBadgeClass(cat)}">${escDis(cat)}</span>
+              <div class="disease-name">${escDis(item.name)}</div>
+              <div class="disease-tip">${escDis(item.summary||getDiseaseTip(cat))}</div>
+              <div class="disease-count">📷 사진 ${n}장 · 눌러서 자세히 보기</div>
             </div>
-          </div>
-        `
-        )
-        .join('');
+          </div>`;
+      }).join('');
     }
 
     fetch('./data/diseases.json?t=' + Date.now())
@@ -8864,7 +8938,7 @@
       .then((data) => {
         diseaseItems = Array.isArray(data) ? data : [];
         document.getElementById('disease-meta').textContent =
-          `총 ${diseaseItems.length}종 등록됨 · 의심 증상이 보이면 사진을 눌러 크게 비교해 보세요.`;
+          `총 ${diseaseItems.length}종 · 카드를 누르면 사진 여러 장과 증상·구별법·방제 방법을 볼 수 있어요. 이름뿐 아니라 증상 말로도 검색돼요.`;
         renderDiseases();
       })
       .catch(() => {
