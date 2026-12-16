@@ -1,9 +1,13 @@
+import hashlib
 import json
 import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html import unescape
 import requests
 
 
@@ -729,52 +733,402 @@ SEED_CATEGORY_PHOTOS = {
     "ToBRFV 저항성": {"src": "./assets/seeds/sketch-tobrfv.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "저항성 품종 스케치"}
 }
 
-def fetch_seed_news(query: str, max_items: int = 3):
-    encoded = urllib.parse.quote(query)
-    url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
-    results = []
-    try:
-        resp = requests.get(url, timeout=15)
-        resp.raise_for_status()
-        root = ET.fromstring(resp.text)
-        for item in root.findall(".//item")[:30]:
-            if len(results) >= max_items:
-                break
-            title = (item.findtext("title") or "").strip()
+# 종묘사가 새 품종을 홍보할 때 쓰는 제목은 "신품종"만으로 잡히지 않는다.
+# 출시·선보여·추천품종·평가회 같은 표현과 회사명을 따로 검색해 합친다.
+# GitHub Actions의 시간별 수집이 이 검색을 반복하므로 별도 감시 없이 갱신된다.
+SEED_COMPANIES = {
+    "NH농우바이오": ("NH농우바이오", "농우바이오"),
+    "팜한농": ("팜한농",),
+    "아시아종묘": ("아시아종묘",),
+    "코레곤": ("코레곤",),
+    "동오시드": ("동오시드", "경농 동오시드"),
+    "더기반": ("더기반",),
+    "대농씨드": ("대농씨드",),
+    "가나종묘": ("가나종묘",),
+    "세계종묘": ("세계종묘",),
+    "신젠타": ("신젠타종묘", "신젠타"),
+    "바이엘": ("바이엘 드루이터", "드루이터", "바이엘"),
+    "엔자자덴": ("엔자자덴", "엔자 자덴"),
+    "리크즈완": ("리크즈완", "라이크즈완", "Rijk Zwaan"),
+    "사카타코리아": ("사카타코리아", "사카타"),
+    "다끼이종묘": ("다끼이종묘", "다키이종묘", "다끼이"),
+    "미푸코": ("미푸코",),
+}
+
+SEED_NEWS_QUERIES = [
+    # 일반 신품종·저항성 소식
+    '"토마토" ("신품종" OR "저항성 품종" OR "품종 개발" OR "품종 육성")',
+    '"토마토" ("추천품종" OR "추천 품종" OR "이달의 추천품종")',
+    '"토마토" 품종 ("출시" OR "선보여" OR "선보인" OR "공개" OR "평가회" OR "품종보호 출원") (종묘 OR 종자)',
+    # 국내 주요 종묘사 홍보 기사
+    '(NH농우바이오 OR 농우바이오 OR 팜한농 OR 아시아종묘 OR 코레곤) 토마토 (신품종 OR 출시 OR 선보여 OR 추천품종 OR 추천 OR 소개 OR 평가회)',
+    '(동오시드 OR 더기반 OR 대농씨드 OR 가나종묘 OR 세계종묘) 토마토 (신품종 OR 출시 OR 선보여 OR 추천품종 OR 추천 OR 소개 OR 평가회)',
+    # 글로벌 종묘사·수입 품종 홍보 기사
+    '(신젠타 OR 바이엘 OR 드루이터 OR 엔자자덴 OR 리크즈완 OR 사카타코리아 OR 다끼이종묘 OR 미푸코) 토마토 (신품종 OR 출시 OR 선보여 OR 추천품종 OR 추천 OR 소개 OR 평가회)',
+    # 농업 전문지 종자 소개 지면
+    '(site:hortitimes.com OR site:aflnews.co.kr OR site:nongmin.com OR site:palnews.co.kr) 토마토 (신품종 OR 추천품종 OR 출시 OR 선보여)',
+    '"이달의 추천품종" 토마토',
+    '"업체 소식" 토마토 품종 (종묘 OR 종자)',
+    '"주목받는 신품종" 토마토',
+    '(NH농우바이오 OR 아시아종묘) 토마토 (추천품종 OR 신품종 OR 출시 OR 선보여 OR 눈길)',
+    '(팜한농 OR 코레곤 OR 더기반) 토마토 (추천품종 OR 신품종 OR 출시 OR 선보여 OR 눈길)',
+    # 종묘사 공식 사이트가 뉴스 색인에 잡히는 경우까지 확인한다.
+    '(site:nongwoobio.nonghyup.com OR site:asiaseed.net OR site:farmhannong.com OR site:thekiban.com) 토마토 품종',
+    '(site:syngenta.co.kr OR site:vegetables.bayer.com OR site:enzazaden.com OR site:rijkzwaan.com OR site:rijkzwaan.asia) 토마토 품종',
+]
+
+CHERRY_TERMS = (
+    "방울토마토", "대추방울", "대추형", "미니토마토", "체리토마토",
+    "TS판타지", "TY타이탄", "티티찰", "미니찰", "TY토마시아",
+    "신슈가옐로우", "신슈가블랙", "미니흑수", "골드미니찰",
+)
+PROMO_TERMS = (
+    "신품종", "출시", "선보여", "선보인", "선보인다", "공개", "추천품종",
+    "추천 품종", "추천", "소개", "눈길", "주목", "평가회", "현장평가",
+    "품종보호 출원", "품종 개발", "품종개발", "육성", "보급", "판매 개시",
+    "론칭", "런칭", "신제품", "저항성 품종", "내병성 품종",
+)
+GENERIC_TERMS = (
+    "디지털육종", "K-종자", "종자기업", "업무협약", "수출탑", "주가",
+    "실적", "매출", "지원사업", "과제 선정", "우수과제", "계통 선정",
+    "스테비아", "부당광고", "가공식품", "허위 광고", "적발", "뿔나방",
+    "살충제", "유전자가위",
+)
+
+
+def _clean_news_text(value):
+    text = unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _seed_company(text):
+    for company, aliases in SEED_COMPANIES.items():
+        if any(alias.lower() in text.lower() for alias in aliases):
+            return company
+    return ""
+
+
+def _is_seed_promo(title, description=""):
+    text = f"{title} {description}"
+    if not title or any(term in text for term in CHERRY_TERMS):
+        return False
+    if "토마토" not in title:
+        return False
+    # 회사·사업 일반 기사는 제목에 실제 품종 홍보 표현이 있을 때만 남긴다.
+    if any(term in title for term in GENERIC_TERMS):
+        return False
+    if "등 신품종" in title and not _seed_company(title):
+        return False
+    if any(term in title for term in ("확산", "방제", "비상")) and not any(
+        term in title for term in ("신품종", "출시", "선보여", "품종 개발", "저항성 품종")
+    ):
+        return False
+    return any(term in title for term in PROMO_TERMS) or bool(_seed_company(title))
+
+
+def _seed_news_category(title):
+    if any(term in title for term in ("ToBRFV", "토마토갈색주름", "저항성", "내병성", "바이러스")):
+        return "ToBRFV 저항성"
+    if any(term in title for term in ("송이", "화방")):
+        return "송이형"
+    if any(term in title for term in ("찰토마토", "도태랑", "동양계", "분홍", "핑크")):
+        return "동양계"
+    if any(term in title for term in ("흑토마토", "검은 토마토", "컬러", "노랑", "황색")):
+        return "컬러·특수"
+    return "서양계"
+
+
+def fetch_seed_news(max_items: int = 6):
+    """종묘사 신품종 홍보와 추천품종 기사를 모아 최신순으로 돌려준다."""
+    candidates = {}
+    failed_queries = 0
+    now = datetime.now(KST)
+
+    for query_index, query in enumerate(SEED_NEWS_QUERIES):
+        if query_index:
+            time.sleep(0.6)
+        url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=ko&gl=KR&ceid=KR:ko"
+        )
+        try:
+            resp = requests.get(
+                url,
+                timeout=15,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; TomatoInfoSeedMonitor/1.0)"},
+            )
+            resp.raise_for_status()
+            root = ET.fromstring(resp.text)
+        except Exception as e:
+            failed_queries += 1
+            print(f"[WARN] seed news query failed: {mask_secrets(e)}")
+            continue
+
+        for item in root.findall(".//item")[:50]:
+            raw_title = _clean_news_text(item.findtext("title"))
+            source = _clean_news_text(item.findtext("source"))
+            title = raw_title
+            if source and title.endswith(f" - {source}"):
+                title = title[: -len(source) - 3].strip()
+            description = _clean_news_text(item.findtext("description"))
             link = (item.findtext("link") or "").strip()
-            pub_date = (item.findtext("pubDate") or "").strip()
-            # 품종 안내에 섞이는 소식은 토마토 신품종·저항성 기사만 남긴다.
-            # 일반 종자·육종 기사까지 넣으면 47종 목록이 엉뚱한 뉴스로 부풀어 보인다.
-            if not title or "방울토마토" in title or "대추방울" in title:
+            if not link or not _is_seed_promo(title, description):
                 continue
-            if "토마토" not in title:
+            try:
+                published = parsedate_to_datetime(item.findtext("pubDate") or "")
+                if published.tzinfo is None:
+                    published = published.replace(tzinfo=timezone.utc)
+                published = published.astimezone(KST)
+            except Exception:
                 continue
-            if not any(k in title for k in ("신품종", "ToBRFV", "저항성 품종", "품종 개발", "품종개발")):
+            # 오래된 홍보를 최신 소식처럼 보여주지 않는다.
+            if published < now - timedelta(days=730) or published > now + timedelta(days=2):
                 continue
-            cat = "ToBRFV 저항성" if ("ToBRFV" in title or "저항성" in title or "바이러스" in title) else "서양계"
-            if "찰토마토" in title or "도태랑" in title or "동양" in title:
-                cat = "동양계"
-            results.append({
-                "name": f"[최신 소식] {title}",
-                "category": cat,
-                "meta": f"자동 수집 종자·신품종 동향 ({pub_date[:16]})",
-                "desc": "구글 뉴스 RSS에서 자동 수집된 토마토 신품종·저항성 품종 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
-                "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+
+            company = _seed_company(f"{title} {description} {source}")
+            score = (3 if company else 0) + sum(
+                2 if term in title else 0
+                for term in ("신품종", "출시", "선보여", "추천품종", "ToBRFV")
+            )
+            key = re.sub(r"[^0-9a-z가-힣]", "", title.lower())
+            candidate = {
+                "title": title,
                 "link": link,
-                "photo": SEED_CATEGORY_PHOTOS.get(cat)
-            })
-    except Exception as e:
-        print(f"[WARN] seed news fetch failed: {mask_secrets(e)}")
+                "source": source,
+                "company": company,
+                "published": published,
+                "score": score,
+            }
+            old = candidates.get(key)
+            if old is None or (published, score) > (old["published"], old["score"]):
+                candidates[key] = candidate
+
+    ranked = sorted(
+        candidates.values(),
+        key=lambda item: (item["published"], item["score"]),
+        reverse=True,
+    )[:max_items]
+
+    results = []
+    for item in ranked:
+        cat = _seed_news_category(item["title"])
+        meta_parts = [part for part in (item["company"], item["source"]) if part]
+        meta_parts.append(item["published"].strftime("%Y년 %m월 %d일"))
+        results.append({
+            "name": f"[최신 소식] {item['title']}",
+            "category": cat,
+            "meta": " · ".join(meta_parts),
+            "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+            "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+            "link": item["link"],
+            "photo": SEED_CATEGORY_PHOTOS.get(cat),
+        })
+
+    if not results and failed_queries == len(SEED_NEWS_QUERIES):
+        # 모든 검색이 실패한 시간에는 직전 소식 중 조건에 맞는 것만 유지한다.
+        try:
+            previous = json.load(open("data/seeds.json", encoding="utf-8")).get("items", [])
+            results = [
+                item for item in previous
+                if str(item.get("name", "")).startswith("[최신 소식]")
+                and _is_seed_promo(str(item["name"]).replace("[최신 소식] ", "", 1))
+            ][:max_items]
+        except Exception:
+            pass
     return results
+
+
+# 종묘사 카탈로그 페이지 변경 감지.
+# 시간별 GitHub 수집이 공식 카탈로그를 다시 읽어 직전 상태 파일과 비교한다.
+# 새 품종 링크가 생기면 품종 소식 맨 앞에 30일간 표시하고, 접근이 막힌
+# 페이지는 옛 상태를 유지해 차단 화면을 변경으로 오인하지 않는다.
+CATALOG_PAGES = [
+    {"company": "더기반", "urls": [
+        "https://www.thekiban.com/Tomato?page=1",
+        "https://www.thekiban.com/Tomato?page=2",
+        "https://www.thekiban.com/Tomato?page=3",
+    ]},
+    {"company": "엔자자덴", "urls": [
+        "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato",
+    ]},
+    {"company": "NH농우바이오", "urls": ["https://nongwoobio.nonghyup.com/"]},
+    {"company": "아시아종묘", "urls": ["http://www.asiaseed.net/"]},
+    {"company": "팜한농", "urls": [
+        "https://www.farmhannong.com/kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305",
+    ]},
+    {"company": "코레곤", "urls": ["https://www.koregon.co.kr/"]},
+    {"company": "신젠타", "urls": ["https://www.syngenta.co.kr/"]},
+    {"company": "바이엘", "urls": [
+        "https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html",
+    ]},
+    {"company": "리크즈완", "urls": ["https://www.rijkzwaan.asia/"]},
+]
+CATALOG_STATE_PATH = "data/seed-catalog-state.json"
+CATALOG_BLOCK_TERMS = (
+    "prove that you are human", "just a moment", "harmful activity",
+    "request blocked", "enable javascript and cookies",
+)
+CATALOG_NAV_LABELS = {
+    "토마토", "tomato", "tomatoes", "products", "our products", "제품", "품종",
+    "자세히보기", "read more", "home", "menu", "한국어", "english",
+}
+
+
+def _catalog_items(company, urls):
+    items = {}
+    headings = set()
+    for url in urls:
+        resp = requests.get(
+            url,
+            timeout=20,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; TomatoInfoCatalogMonitor/1.0)"},
+        )
+        resp.raise_for_status()
+        html = resp.text
+        visible = _clean_news_text(html).lower()
+        if any(term in visible for term in CATALOG_BLOCK_TERMS):
+            raise RuntimeError(f"catalog access blocked: {company}")
+        for heading in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", html, flags=re.S | re.I):
+            text = _clean_news_text(heading)
+            if 2 <= len(text) <= 100:
+                headings.add(text)
+        for href, label_html in re.findall(
+            r'href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, flags=re.S | re.I
+        ):
+            label = _clean_news_text(label_html)
+            label = re.sub(r"\s*(가격문의|NEW\s*-->|NEW)\s*$", "", label).strip()
+            full_url = urllib.parse.urljoin(url, unescape(href))
+            haystack = f"{full_url} {label}".lower()
+            is_product_link = any(
+                term in haystack
+                for term in ("tomato", "토마토", "/product", "shop_view", "idx=", "품종")
+            )
+            if (
+                not is_product_link
+                or not (2 <= len(label) <= 90)
+                or label.lower() in CATALOG_NAV_LABELS
+                or full_url.startswith("javascript:")
+            ):
+                continue
+            items[full_url] = {"name": label, "url": full_url}
+    if not items and not headings:
+        raise RuntimeError(f"catalog page had no readable items: {company}")
+    item_list = sorted(items.values(), key=lambda item: (item["name"], item["url"]))
+    fingerprint_source = json.dumps(
+        {"items": item_list, "headings": sorted(headings)},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    return {
+        "hash": hashlib.sha256(fingerprint_source.encode("utf-8")).hexdigest(),
+        "items": item_list,
+        "headings": sorted(headings),
+    }
+
+
+def _is_cherry_catalog_name(name):
+    return any(term in name for term in CHERRY_TERMS + ("미니", "대추", "방울"))
+
+
+def monitor_seed_catalogs(now_kst):
+    try:
+        state = json.load(open(CATALOG_STATE_PATH, encoding="utf-8"))
+    except Exception:
+        state = {"catalogs": {}}
+    catalogs = state.get("catalogs") if isinstance(state.get("catalogs"), dict) else {}
+    news = []
+
+    for page in CATALOG_PAGES:
+        company = page["company"]
+        old = catalogs.get(company) if isinstance(catalogs.get(company), dict) else {}
+        entry = dict(old)
+        entry.update({
+            "company": company,
+            "urls": page["urls"],
+            "checked_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+        })
+        try:
+            snapshot = _catalog_items(company, page["urls"])
+        except Exception as e:
+            entry["status"] = "접근 실패(직전 상태 유지)"
+            entry["error"] = mask_secrets(e)[:160]
+            catalogs[company] = entry
+            print(f"[WARN] catalog monitor failed ({company}): {mask_secrets(e)}")
+        else:
+            old_items = {
+                item.get("url"): item.get("name", "")
+                for item in old.get("items", []) if isinstance(item, dict)
+            }
+            new_items = {item["url"]: item["name"] for item in snapshot["items"]}
+            added = [
+                name for url, name in new_items.items()
+                if url not in old_items and not _is_cherry_catalog_name(name)
+            ]
+            removed = [
+                name for url, name in old_items.items()
+                if url not in new_items and not _is_cherry_catalog_name(name)
+            ]
+            entry.update(snapshot)
+            entry["status"] = "확인 완료"
+            entry.pop("error", None)
+            # 첫 확인은 기준선만 저장한다. 이후 품종 링크가 늘거나 줄면 소식으로 남긴다.
+            if old.get("hash") and old.get("hash") != snapshot["hash"] and (added or removed):
+                if added:
+                    summary = f"{company} 토마토 카탈로그에 새 품종 {', '.join(added[:4])} 추가"
+                    if len(added) > 4:
+                        summary += f" 외 {len(added) - 4}종"
+                else:
+                    summary = f"{company} 토마토 카탈로그 품종 목록 변경"
+                entry["last_change"] = {
+                    "detected_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+                    "summary": summary,
+                    "added": added,
+                    "removed": removed,
+                    "url": page["urls"][0],
+                }
+            catalogs[company] = entry
+
+        change = entry.get("last_change") if isinstance(entry.get("last_change"), dict) else None
+        if change:
+            try:
+                detected = datetime.strptime(
+                    change.get("detected_at", ""), "%Y-%m-%d %H:%M KST"
+                ).replace(tzinfo=KST)
+            except Exception:
+                detected = None
+            if detected and detected >= now_kst - timedelta(days=30):
+                cat = _seed_news_category(change.get("summary", ""))
+                news.append({
+                    "name": f"[카탈로그 변경] {change.get('summary', company + ' 카탈로그 변경')}",
+                    "category": cat,
+                    "meta": f"{company} 공식 카탈로그 · {detected.strftime('%Y년 %m월 %d일')} 감지",
+                    "desc": "종묘사 공식 카탈로그 페이지가 바뀐 것을 자동으로 감지했어요. 제목을 누르면 카탈로그로 이동합니다.",
+                    "note": "새 품종은 재배 작형·내병성(HR/IR)·종자 공급 여부를 공식 카탈로그에서 최종 확인하세요.",
+                    "link": change.get("url") or page["urls"][0],
+                    "photo": SEED_CATEGORY_PHOTOS.get(cat),
+                })
+
+    os.makedirs("data", exist_ok=True)
+    with open(CATALOG_STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+                "catalogs": catalogs,
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
+    return news
 
 
 def main():
     now_kst = datetime.now(KST)
-    items = list(BASE_SEEDS)
-
-    # 매일 최신 토마토 신품종 / ToBRFV 저항성 종자 소식을 자동 추가
-    news_items = fetch_seed_news("토마토 신품종 OR ToBRFV 저항성 품종", max_items=3)
-    items.extend(news_items)
+    # 최신 종묘사 홍보를 먼저 보여주고, 검증된 기본 품종 목록을 뒤에 둔다.
+    catalog_items = monitor_seed_catalogs(now_kst)
+    news_items = fetch_seed_news(max_items=6)
+    items = catalog_items + news_items + list(BASE_SEEDS)
 
     payload = {
         "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),

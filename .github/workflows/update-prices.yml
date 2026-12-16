@@ -115,7 +115,7 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           # Only the files the fetch steps write; never stage the
           # backfill aggregates or disease data from this workflow.
-          git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json
+          git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json data/seed-catalog-state.json
           if git diff --cached --quiet; then
             echo "No data changes to push."
             exit 0
@@ -145,7 +145,7 @@ jobs:
             python3 fetch_outbreaks.py
             python3 make_alerts.py
             python3 fetch_seeds.py || true
-            git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json
+            git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json data/seed-catalog-state.json
             if git diff --cached --quiet; then
               echo "No data changes after regeneration."
               exit 0

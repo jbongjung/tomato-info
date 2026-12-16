@@ -1,7 +1,85 @@
 {
-  "updated_at": "2026-12-16 17:39 KST",
-  "count": 50,
+  "updated_at": "2026-12-16 19:00 KST",
+  "count": 53,
   "items": [
+    {
+      "name": "[최신 소식] [이슈] 토마토갈색주름과실바이러스 확산, 저항성 품종 조기보급이 해법",
+      "category": "ToBRFV 저항성",
+      "meta": "농경과원예 · 2026년 12월 07일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40RTczd0NjTnJhNmtLUktaZS1ubHptZlZPUUZPQXpGeXl6S1M5VFltNlpVT1B6TzBkQmIzNnBCZmtzdEt3VXQtUTl3SEs0UXBweVQzcDAzak80UTFNTVl3WVN6NlM5NEd1cTNxd3p3?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "저항성 품종 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] 충남농업기술원, ‘2026 토마토 신품종 데이(Day)’ 개최",
+      "category": "서양계",
+      "meta": "특급뉴스 · 2026년 05월 27일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBDbTdDWWlNM1I5UW50SWdzbVBOWXJpS2hSdG1randpUm04c1B4dHZwSEtWT0dtbEU1b2FGSmxHeF91WmthVFF4Z2xCTy1hdVJFU0pXSWRGSzFkclFwSW5PQm5UMlk2YWQxQkZaWVphZ2Fkdw?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "적색 완숙 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] 아시아종묘, ‘TY빅핑크’ 토마토 눈길",
+      "category": "동양계",
+      "meta": "아시아종묘 · 농업인신문 · 2026년 04월 17일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE01djlEZGZkSXg0ZXN0bUNnUnNfTWhXU1lvMGxLcU1EMG9qLVpMS2E3b1JUMldpdkp3ZzZGMVZpRHVqWkhUdklLNnVNcTU5M05ybml0emhkcGlzeFM0M0pkeXRVOFd4aGhtZzRubm93?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-dotaerang.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "분홍 찰토마토 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] '토마토황화잎말림' 바이러스병 신규 저항성 품종 개발",
+      "category": "ToBRFV 저항성",
+      "meta": "전업농신문 · 2025년 11월 28일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ObUhlUXZDb3ZrMW5KR1gxRkpDT2Fldnd3TEppRjVLYWZCRTZLLTJoNXlzc1BfLTQ4djNLZHFfYlBsZkRGS1lIYjNjV3BDWWZtQU16SGhwS25nckh1bmRpRVNab0pOd19SYmFweA?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "저항성 품종 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] 토마토황화잎말림바이러스병(TYLCV) 대응 신규 저항성 품종 개발 성공",
+      "category": "ToBRFV 저항성",
+      "meta": "월간친환경 · 2025년 11월 27일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5UQ25jUTdiZ0Nhc0tyMnpfUFBkOUlpR2FOT3NUVDNTRUVyNnBkZ2tYdm9VMGluMmxfMUgyMlhzTTR4NHB5RXNrbHlJdldiWWgyTFRDRi00NzdTNkQ3UGVJSndjRFBheFVSSHBIOGtMeldSUQ?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-tobrfv.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "저항성 품종 스케치"
+      }
+    },
+    {
+      "name": "[최신 소식] NH농우바이오, 7월 추천품종 가을스타 배추·청명가을 배추·더하드 토마토 소개",
+      "category": "서양계",
+      "meta": "NH농우바이오 · livesnews.com · 2025년 06월 30일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE85OUwwZVZxUHVyQjg2aXFSa1EwUUN3Mmd3Z2ZERjR0MXNTeTdXSG9SOGoyQ1NXWXRwV19yOXZIRDdRYktpT0NZZnRRYUdpem5oWUJXTnlwMWpDY0FLWkVxc3l3?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "적색 완숙 스케치"
+      }
+    },
     {
       "name": "도태랑 다이아",
       "category": "동양계",
@@ -705,45 +783,6 @@
         "src": "./assets/seeds/sketch-tobrfv.jpg",
         "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "ToBRFV 저항성 신품종 (HR / IR 표기) 스케치"
-      }
-    },
-    {
-      "name": "[최신 소식] [이슈] 토마토갈색주름과실바이러스 확산, 저항성 품종 조기보급이 해법 - 농경과원예",
-      "category": "ToBRFV 저항성",
-      "meta": "자동 수집 종자·신품종 동향 (Mon, 07 Dec 2026)",
-      "desc": "구글 뉴스 RSS에서 자동 수집된 토마토 신품종·저항성 품종 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40RTczd0NjTnJhNmtLUktaZS1ubHptZlZPUUZPQXpGeXl6S1M5VFltNlpVT1B6TzBkQmIzNnBCZmtzdEt3VXQtUTl3SEs0UXBweVQzcDAzak80UTFNTVl3WVN6NlM5NEd1cTNxd3p3?oc=5",
-      "photo": {
-        "src": "./assets/seeds/sketch-tobrfv.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
-        "title": "저항성 품종 스케치"
-      }
-    },
-    {
-      "name": "[최신 소식] 철원군 토마토 농가 비상! ‘토마토갈색주름과실바이러스(ToBRFV)’ 확산 방지 대응 - 코리아투데이뉴스",
-      "category": "ToBRFV 저항성",
-      "meta": "자동 수집 종자·신품종 동향 (Tue, 10 Nov 2026)",
-      "desc": "구글 뉴스 RSS에서 자동 수집된 토마토 신품종·저항성 품종 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9SSlpBMHFkWFpoRWhldDdmcWN0NVJ5SG9aRzF5SWlUM1VBRGFFWjdUYW90Mkd4cXAzalRsalFjMkU5em44WWZV?oc=5",
-      "photo": {
-        "src": "./assets/seeds/sketch-tobrfv.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
-        "title": "저항성 품종 스케치"
-      }
-    },
-    {
-      "name": "[최신 소식] ToBRFV 내성을 가진 새로운 토마토 품종 솔루션 - 테크데일리",
-      "category": "ToBRFV 저항성",
-      "meta": "자동 수집 종자·신품종 동향 (Thu, 05 Jun 2025)",
-      "desc": "구글 뉴스 RSS에서 자동 수집된 토마토 신품종·저항성 품종 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZMjNuV0QycnYxbHlzem5UbEZNV1NpQl91akZHWENrdVkybzRDWW9POFVhOThGeHd3NE45UHZqRTNiTmk5Q3ViM3BTRno3RFp2MF9PYzAydUJYT2MyRWxVRWZxTDdnTjRiRmRuTTBR0gFyQVVfeXFMTWZEbEZiSU1LWXgyU19SVEk4RWRUeTVLTDdmSHhSRkI3Q0NVMHFvTXM0UXYteUJRME5GVTdPV1FNN3hIdHdRajRBLTNlU19mcnMtbnlRalkwWUlPelFJMDFWV3BCUEF4VER3TFlvWDZTaHpB?oc=5",
-      "photo": {
-        "src": "./assets/seeds/sketch-tobrfv.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
-        "title": "저항성 품종 스케치"
       }
     }
   ]

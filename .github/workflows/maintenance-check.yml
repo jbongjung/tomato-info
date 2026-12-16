@@ -27,7 +27,7 @@ jobs:
           import json, os, sys
           from datetime import datetime, timezone, timedelta
           problems = []
-          for path in ['data/prices.json','data/outbreaks.json','data/alerts.json','data/seeds.json','app-version.json']:
+          for path in ['data/prices.json','data/outbreaks.json','data/alerts.json','data/seeds.json','data/seed-catalog-state.json','app-version.json']:
               try:
                   json.load(open(path))
               except Exception as e:

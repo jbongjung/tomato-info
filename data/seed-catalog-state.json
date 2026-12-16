@@ -1,0 +1,366 @@
+{
+  "updated_at": "2026-12-16 19:00 KST",
+  "catalogs": {
+    "더기반": {
+      "company": "더기반",
+      "urls": [
+        "https://www.thekiban.com/Tomato?page=1",
+        "https://www.thekiban.com/Tomato?page=2",
+        "https://www.thekiban.com/Tomato?page=3"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "hash": "07132f6715b0982142d5be3ab5b4ad5ec75f9eb785a15aaf2280cd07feb0db5f",
+      "items": [
+        {
+          "name": "TS핑크스타",
+          "url": "https://www.thekiban.com/Tomato/?idx=188"
+        },
+        {
+          "name": "TY545",
+          "url": "https://www.thekiban.com/Tomato/?idx=173"
+        },
+        {
+          "name": "TY대세",
+          "url": "https://www.thekiban.com/Tomato/?idx=172"
+        },
+        {
+          "name": "TY대월",
+          "url": "https://www.thekiban.com/Tomato/?idx=144"
+        },
+        {
+          "name": "TY대풍",
+          "url": "https://www.thekiban.com/Tomato/?idx=200"
+        },
+        {
+          "name": "TY샤르망",
+          "url": "https://www.thekiban.com/Tomato/?idx=54"
+        },
+        {
+          "name": "TY아이템",
+          "url": "https://www.thekiban.com/Tomato/?idx=52"
+        },
+        {
+          "name": "TY아이템플러스",
+          "url": "https://www.thekiban.com/Tomato/?idx=174"
+        },
+        {
+          "name": "TY캐슬",
+          "url": "https://www.thekiban.com/Tomato/?idx=51"
+        },
+        {
+          "name": "TY타이틀",
+          "url": "https://www.thekiban.com/Tomato/?idx=42"
+        },
+        {
+          "name": "TY토박이",
+          "url": "https://www.thekiban.com/Tomato/?idx=191"
+        },
+        {
+          "name": "기반아맛나",
+          "url": "https://www.thekiban.com/Tomato/?idx=175"
+        },
+        {
+          "name": "뉴시즌",
+          "url": "https://www.thekiban.com/Tomato/?idx=43"
+        },
+        {
+          "name": "러브썬",
+          "url": "https://www.thekiban.com/Tomato/?idx=56"
+        },
+        {
+          "name": "레드382",
+          "url": "https://www.thekiban.com/Tomato/?idx=159"
+        },
+        {
+          "name": "레드피아",
+          "url": "https://www.thekiban.com/Tomato/?idx=45"
+        },
+        {
+          "name": "미니드림",
+          "url": "https://www.thekiban.com/Tomato/?idx=49"
+        },
+        {
+          "name": "미니탑",
+          "url": "https://www.thekiban.com/Tomato/?idx=50"
+        },
+        {
+          "name": "새콤달콤",
+          "url": "https://www.thekiban.com/Tomato/?idx=190"
+        },
+        {
+          "name": "심포니",
+          "url": "https://www.thekiban.com/Tomato/?idx=189"
+        },
+        {
+          "name": "이지스",
+          "url": "https://www.thekiban.com/Tomato/?idx=41"
+        },
+        {
+          "name": "토박이플러스",
+          "url": "https://www.thekiban.com/Tomato/?idx=202"
+        },
+        {
+          "name": "토송이",
+          "url": "https://www.thekiban.com/Tomato/?idx=47"
+        },
+        {
+          "name": "핑크스타",
+          "url": "https://www.thekiban.com/Tomato/?idx=48"
+        },
+        {
+          "name": "핑크스타골드",
+          "url": "https://www.thekiban.com/Tomato/?idx=201"
+        },
+        {
+          "name": "핑크프라임",
+          "url": "https://www.thekiban.com/Tomato/?idx=44"
+        },
+        {
+          "name": "허니TS",
+          "url": "https://www.thekiban.com/Tomato/?idx=53"
+        },
+        {
+          "name": "황제토마토",
+          "url": "https://www.thekiban.com/Tomato/?idx=55"
+        },
+        {
+          "name": "흑보석",
+          "url": "https://www.thekiban.com/Tomato/?idx=46"
+        }
+      ],
+      "headings": [
+        "TS핑크스타",
+        "TY545",
+        "TY대세",
+        "TY대월",
+        "TY대풍",
+        "TY샤르망",
+        "TY아이템",
+        "TY아이템플러스",
+        "TY캐슬",
+        "TY타이틀",
+        "TY토박이",
+        "기반아맛나",
+        "뉴시즌",
+        "러브썬",
+        "레드382",
+        "레드피아",
+        "미니드림",
+        "미니탑",
+        "새콤달콤",
+        "심포니",
+        "이지스",
+        "토박이플러스",
+        "토송이",
+        "핑크스타",
+        "핑크스타골드",
+        "핑크프라임",
+        "허니TS",
+        "황제토마토",
+        "흑보석"
+      ],
+      "status": "확인 완료"
+    },
+    "엔자자덴": {
+      "company": "엔자자덴",
+      "urls": [
+        "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "hash": "6beca16f5c3798cd6359ee5aa2eb2795f6dc403101639ff71d7918a783c73e1e",
+      "items": [
+        {
+          "name": "Africa",
+          "url": "https://www.enzazaden.com/za/products-and-services/our-local-varieties/tomatoes"
+        },
+        {
+          "name": "Australia",
+          "url": "https://www.enzazaden.com/aus/products-and-services/our-local-varieties/tomatoes"
+        },
+        {
+          "name": "Brazil",
+          "url": "https://www.enzazaden.com/br/products-and-services/our-products/tomatoes"
+        },
+        {
+          "name": "Concepts & Brands",
+          "url": "https://www.enzazaden.com/products-and-services/concepts-and-brands"
+        },
+        {
+          "name": "Conditions & certifications",
+          "url": "https://www.enzazaden.com/products-and-services/sales-conditions-and-certifications"
+        },
+        {
+          "name": "Cookies",
+          "url": "https://www.enzazaden.com/products-and-services/sales-conditions-and-certifications/cookies"
+        },
+        {
+          "name": "Croatia",
+          "url": "https://www.enzazaden.com/hr/products-and-services/our-products/rajcice"
+        },
+        {
+          "name": "Enza Zaden Global",
+          "url": "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato"
+        },
+        {
+          "name": "Facebook icon >",
+          "url": "https://www.facebook.com/dialog/share?app_id=1102368296497859&display=popup&href=https://www.enzazaden.com/products-and-services/our-globalproducts/tomato?638762611820000000&redirect_uri=https://www.enzazaden.com/products-and-services/our-globalproducts/tomato?638762611820000000"
+        },
+        {
+          "name": "France",
+          "url": "https://www.enzazaden.com/fr/products-and-services/our-products/tomate"
+        },
+        {
+          "name": "Germany",
+          "url": "https://www.enzazaden.com/de/products-and-services/our-products/tomaten"
+        },
+        {
+          "name": "Kazakhstan",
+          "url": "https://www.enzazaden.com/kz/products-and-services/our-products/tomato"
+        },
+        {
+          "name": "LinkedIn icon",
+          "url": "https://www.linkedin.com/shareArticle?mini=true&url=https://www.enzazaden.com/products-and-services/our-globalproducts/tomato?638762611820000000"
+        },
+        {
+          "name": "Mexico",
+          "url": "https://www.enzazaden.com/mx/products-and-services/our-products/tomates"
+        },
+        {
+          "name": "Middle-East",
+          "url": "https://www.enzazaden.com/middle-east/products-and-services/our-products/tomato"
+        },
+        {
+          "name": "Morocco",
+          "url": "https://www.enzazaden.com/ma/products-and-services/our-products/tomaten"
+        },
+        {
+          "name": "New Zealand",
+          "url": "https://www.enzazaden.com/nz/products-and-services/our-local-varieties/tomato"
+        },
+        {
+          "name": "Our sales representatives worldwide",
+          "url": "https://www.enzazaden.com/products-and-services/our-sales-representatives"
+        },
+        {
+          "name": "Portugal",
+          "url": "https://www.enzazaden.com/pt/produtos-e-servicos/our-products/tomatoes"
+        },
+        {
+          "name": "Post-harvest research",
+          "url": "https://www.enzazaden.com/products-and-services/post-harvest"
+        },
+        {
+          "name": "Privacy Policy",
+          "url": "https://www.enzazaden.com/products-and-services/sales-conditions-and-certifications/privacy-policy"
+        },
+        {
+          "name": "Products & Concepts",
+          "url": "https://www.enzazaden.com/products-and-services"
+        },
+        {
+          "name": "Resistance terminology",
+          "url": "https://www.enzazaden.com/products-and-services/resistance-terminology"
+        },
+        {
+          "name": "Russia",
+          "url": "https://www.enzazaden.com/ru/products-and-services/our-products/tomato"
+        },
+        {
+          "name": "South America",
+          "url": "https://www.enzazaden.com/south-america/productos-y-servicios/nuestros-productos/tomates"
+        },
+        {
+          "name": "Spain",
+          "url": "https://www.enzazaden.com/es/productos-y-servicios/nuestros-productos/tomates"
+        },
+        {
+          "name": "The Netherlands",
+          "url": "https://www.enzazaden.com/nl/producten-en-diensten/onze-producten/tomaat"
+        },
+        {
+          "name": "USA",
+          "url": "https://www.enzazaden.com/us/products-and-services/our-products/tomato"
+        },
+        {
+          "name": "Ukraine",
+          "url": "https://www.enzazaden.com/ua/products-and-services/our-products/tomatoes"
+        },
+        {
+          "name": "United Kingdom",
+          "url": "https://www.enzazaden.com/uk/products-and-services/our-products/tomato"
+        }
+      ],
+      "headings": [
+        "HREZ",
+        "Information about our varieties",
+        "Our tomato types",
+        "Tomato",
+        "Tomorrow’s tomatoes, today"
+      ],
+      "status": "확인 완료"
+    },
+    "NH농우바이오": {
+      "company": "NH농우바이오",
+      "urls": [
+        "https://nongwoobio.nonghyup.com/"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "400 Client Error: Bad Request for url: https://nongwoobio.nonghyup.com/"
+    },
+    "아시아종묘": {
+      "company": "아시아종묘",
+      "urls": [
+        "http://www.asiaseed.net/"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "catalog access blocked: 아시아종묘"
+    },
+    "팜한농": {
+      "company": "팜한농",
+      "urls": [
+        "https://www.farmhannong.com/kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "HTTPSConnectionPool(host='www.farmhannong.com', port=443): Max retries exceeded with url: /kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305 (Caused by"
+    },
+    "코레곤": {
+      "company": "코레곤",
+      "urls": [
+        "https://www.koregon.co.kr/"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "catalog page had no readable items: 코레곤"
+    },
+    "신젠타": {
+      "company": "신젠타",
+      "urls": [
+        "https://www.syngenta.co.kr/"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "HTTPSConnectionPool(host='www.syngenta.co.kr', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnecte"
+    },
+    "바이엘": {
+      "company": "바이엘",
+      "urls": [
+        "https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "403 Client Error: Forbidden for url: https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html"
+    },
+    "리크즈완": {
+      "company": "리크즈완",
+      "urls": [
+        "https://www.rijkzwaan.asia/"
+      ],
+      "checked_at": "2026-12-16 19:00 KST",
+      "status": "접근 실패(직전 상태 유지)",
+      "error": "(\"Connection broken: InvalidChunkLength(got length b'', 0 bytes read)\", InvalidChunkLength(got length b'', 0 bytes read))"
+    }
+  }
+}

@@ -18,7 +18,7 @@
  * 페이지는 5분마다 reg.update()로 새 버전을 확인하므로,
  * 앱을 켜 둔 상태에서도 업데이트가 반영된다.
  */
-const CACHE_VERSION = 'v139';
+const CACHE_VERSION = 'v140';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
