@@ -904,6 +904,47 @@ def fetch_seed_news(max_items: int = 6):
             if old is None or (published, score) > (old["published"], old["score"]):
                 candidates[key] = candidate
 
+    # 검색 결과가 시간마다 조금씩 달라 최근 기사가 갑자기 빠지지 않게
+    # 직전 소식 중 조건에 맞는 항목을 후보에 병합한다. 날짜순 상위만 남으므로
+    # 오래된 소식은 새 소식이 쌓이면 자연히 밀려난다.
+    try:
+        previous = json.load(open("data/seeds.json", encoding="utf-8")).get("items", [])
+    except Exception:
+        previous = []
+    for item in previous:
+        name = str(item.get("name", ""))
+        if not name.startswith("[최신 소식]"):
+            continue
+        title = name.replace("[최신 소식] ", "", 1).strip()
+        if not _is_seed_promo(title):
+            continue
+        meta = str(item.get("meta", ""))
+        date_match = re.search(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일", meta)
+        if not date_match:
+            continue
+        published = datetime(
+            int(date_match.group(1)), int(date_match.group(2)), int(date_match.group(3)),
+            tzinfo=KST,
+        )
+        if published < now - timedelta(days=730):
+            continue
+        key = re.sub(r"[^0-9a-z가-힣]", "", title.lower())
+        if key in candidates:
+            continue
+        meta_parts = [part.strip() for part in meta.split("·") if part.strip()]
+        company = _seed_company(f"{title} {meta}")
+        source = meta_parts[-2] if len(meta_parts) >= 2 else ""
+        if source == company:
+            source = ""
+        candidates[key] = {
+            "title": title,
+            "link": item.get("link", ""),
+            "source": source,
+            "company": company,
+            "published": published,
+            "score": 3 if company else 0,
+        }
+
     ranked = sorted(
         candidates.values(),
         key=lambda item: (item["published"], item["score"]),
