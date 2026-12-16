@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:05 KST",
+  "updated_at": "2026-12-16 13:06 KST",
   "new_detected_count": 1,
   "new_watch_count": 3,
   "stages": [
@@ -290,16 +290,6 @@
       "is_alert": true
     },
     {
-      "title": "화성특례시, ‘토마토갈색주름과실바이러스’ 유입 차단 총력 - 경기평화신문",
-      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9fYjVsUmV3bGVZYkxReVNBWWNDNUtKSmNqaG9jLUZxWGF4VThJRTUxNy1LUl9zWkFnd0VyVTVtUlB0Q1ZJc2ZsNWFR?oc=5",
-      "date": "2026-12-16",
-      "source": "경기평화신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -556,6 +546,18 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 시사코리아저널",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CN1dqYm5CYXM5cjBWUkI2bWE1VXhjY2RYVGtrc01qZWNlTmRMU0V5Tmd3bW1YLU5RQnRwMHk1RV9senJuel9HLWg0c2xzeU1GRkxCdDQzVU05MHkwVUR5MFZzNk15cVZQVVA0?oc=5",
+      "date": "2026-12-11",
+      "source": "시사코리아저널",
+      "regions": [
+        "함안"
+      ],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
     },
     {
       "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:05 KST",
+  "updated_at": "2026-12-16 13:06 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,14 +19,6 @@
       "kind": "detected",
       "regions": [],
       "source": "농수축산신문"
-    },
-    {
-      "title": "화성특례시, ‘토마토갈색주름과실바이러스’ 유입 차단 총력 - 경기평화신문",
-      "date": "2026-12-16",
-      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9fYjVsUmV3bGVZYkxReVNBWWNDNUtKSmNqaG9jLUZxWGF4VThJRTUxNy1LUl9zWkFnd0VyVTVtUlB0Q1ZJc2ZsNWFR?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "경기평화신문"
     },
     {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
@@ -181,6 +173,16 @@
       "kind": "detected",
       "regions": [],
       "source": "대한민국 정책브리핑"
+    },
+    {
+      "title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화 - 농민신문",
+      "date": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "경주"
+      ],
+      "source": "농민신문"
     }
   ],
   "price": {
