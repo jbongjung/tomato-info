@@ -13,10 +13,12 @@
  * 캐시 버전을 올리면 옛 캐시는 활성화 때 지워진다.
  * 페이지·데이터 요청은 HTTP 캐시까지 우회(no-store)해서,
  * 배포 직후에도 옛 화면(예: 숨긴 카드)이 남지 않게 한다.
- * 새 서비스 워커가 활성화되면 열려 있는 화면을 한 번 새로고침해
- * 옛 HTML을 보고 있던 폰도 바로 새 화면으로 바꾼다.
+ * 새 서비스 워커가 활성화되면 페이지가 controllerchange를 받아
+ * 입력 중이 아닐 때 새로고침해 새 화면으로 바꾼다.
+ * 페이지는 5분마다 reg.update()로 새 버전을 확인하므로,
+ * 앱을 켜 둔 상태에서도 업데이트가 반영된다.
  */
-const CACHE_VERSION = 'v138';
+const CACHE_VERSION = 'v139';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
@@ -53,12 +55,8 @@ self.addEventListener('activate', (event) => {
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
-      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
-      .then((clients) => Promise.all(clients.map((client) => {
-        // 옛 HTML을 보고 있던 화면을 새 화면으로 한 번 갈아탄다.
-        // (새 버전이 설치될 때만 실행되므로 새로고침이 반복되지 않는다.)
-        try { return client.navigate(client.url); } catch (err) { return null; }
-      })))
+      // 화면 새로고침은 페이지가 맡는다. 입력 중이면 미뤘다가 끝나면 바꾸므로,
+      // 여기서 강제로 navigate하면 적던 글이 날아갈 수 있어 하지 않는다.
   );
 });
 

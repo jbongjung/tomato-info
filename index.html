@@ -3305,6 +3305,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">켜 둔 앱도 자동 업데이트 <span class="changelog-date">2026년 12월 16일</span></div>
+      <ul class="changelog-list">
+        <li><strong>앱을 껐다 켜지 않아도 새 화면으로 바뀌어요</strong> — 켜 둔 상태에서도 5분마다 새 버전을 확인해 자동으로 새로고침해요. 글자를 입력 중이거나 팝업이 떠 있으면 방해하지 않고, 입력이 끝나거나 화면을 벗어날 때 조용히 바뀌며 보던 자리로 돌아와요.</li>
+      </ul>
       <div class="changelog-ver">방울토마토 품종 제외 <span class="changelog-date">2026년 12월 16일</span></div>
       <ul class="changelog-list">
         <li><strong>방울토마토 품종을 품종 안내에서 뺐어요</strong> — 재배하지 않으셔서 방울토마토 종류 버튼과 컬러 방울 품종까지 모두 제외했어요. 찰토마토·완숙·송이형·컬러·특수·바이러스 저항성 품종만 보여요.</li>
@@ -10389,27 +10393,150 @@
   <script>
     /* ===== 서비스 워커 등록 + 안드로이드 앱 다운로드 버튼 ===== */
     (function initPwa() {
+      /* 앱을 켜 둔 상태에서도 웹 업데이트가 반영되게 한다.
+         5분마다 + 화면으로 돌아올 때 + 인터넷이 다시 붙을 때 새 버전을 확인하고,
+         새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
+         입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
+         입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
+      const PAGE_VERSION = 'v139';
+      let pendingReload = false;
+      let reloadTimer = null;
+      let toastShown = false;
+
+      function isEditing() {
+        const el = document.activeElement;
+        if (el && (el.isContentEditable ||
+            /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''))) return true;
+        /* 사용자가 직접 적어 둔 내용이 남아 있으면 새로고침으로 지우지 않는다. */
+        const edited = document.querySelectorAll('[data-user-edited="1"]');
+        for (const f of edited) {
+          if ((f.value || f.textContent || '').trim()) return true;
+        }
+        return false;
+      }
+      function popupOpen() {
+        if (document.querySelector('.changelog-overlay.open')) return true;
+        const dialogs = document.querySelectorAll('[role="alertdialog"], [role="dialog"]');
+        for (const d of dialogs) {
+          if (d.offsetParent !== null || getComputedStyle(d).display !== 'none' &&
+              d.getClientRects().length) return true;
+        }
+        return false;
+      }
+      function safeToReload() {
+        if (document.hidden) return true; /* 화면을 안 보고 있을 때는 바로 바꾼다 */
+        return !isEditing() && !popupOpen();
+      }
+      function doReload() {
+        try {
+          const last = Number(sessionStorage.getItem('tomato_sw_reload_at') || 0);
+          if (Date.now() - last < 15000) return;
+          sessionStorage.setItem('tomato_sw_reload_at', String(Date.now()));
+          sessionStorage.setItem('tomato_sw_reload_scroll', String(window.scrollY || 0));
+          sessionStorage.setItem('tomato_sw_reload_hash', location.hash || '');
+        } catch (e) { /* 저장 못 해도 새로고침은 한다 */ }
+        window.location.reload();
+      }
+      function showPendingToast() {
+        if (toastShown || document.hidden) return;
+        toastShown = true;
+        const bar = document.createElement('div');
+        bar.setAttribute('role', 'status');
+        bar.style.cssText = 'position:fixed;left:14px;right:14px;bottom:96px;z-index:10010;' +
+          'display:flex;align-items:center;gap:10px;background:#3a2418;color:#fff8ec;' +
+          'border-radius:16px;padding:12px 14px;font-size:16px;font-weight:700;' +
+          'box-shadow:0 10px 30px rgba(40,20,10,.35);';
+        const msg = document.createElement('span');
+        msg.textContent = '새 화면이 준비됐어요. 입력이 끝나면 자동으로 바뀔게요.';
+        msg.style.cssText = 'flex:1;line-height:1.4;';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '지금 새로고침';
+        btn.style.cssText = 'flex:0 0 auto;background:#bf2b20;color:#fff;border:0;' +
+          'border-radius:12px;padding:12px 14px;font-size:16px;font-weight:800;cursor:pointer;';
+        btn.addEventListener('click', doReload);
+        bar.append(msg, btn);
+        document.body.appendChild(bar);
+      }
+      function tryPendingReload() {
+        if (!pendingReload) return;
+        if (safeToReload()) { pendingReload = false; doReload(); return; }
+        showPendingToast();
+        clearTimeout(reloadTimer);
+        reloadTimer = setTimeout(tryPendingReload, 15000);
+      }
+      function markPendingReload() {
+        if (pendingReload) return;
+        pendingReload = true;
+        tryPendingReload();
+      }
+      document.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t && /^(INPUT|TEXTAREA)$/.test(t.tagName || '')) {
+          if ((t.value || '').trim()) t.dataset.userEdited = '1';
+          else delete t.dataset.userEdited;
+        }
+      }, true);
+      document.addEventListener('focusout', () => setTimeout(tryPendingReload, 600), true);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) tryPendingReload();
+      });
+
+      /* 새로고침 뒤 보던 자리로 돌아온다. */
+      try {
+        const savedScroll = sessionStorage.getItem('tomato_sw_reload_scroll');
+        if (savedScroll !== null) {
+          sessionStorage.removeItem('tomato_sw_reload_scroll');
+          sessionStorage.removeItem('tomato_sw_reload_hash');
+          const y = Number(savedScroll) || 0;
+          if (y > 0) setTimeout(() => window.scrollTo(0, y), 350);
+        }
+      } catch (e) {}
+
       if ('serviceWorker' in navigator) {
-        // 새 서비스 워커가 자리를 잡으면 화면을 한 번 새로고침해
-        // 옛 HTML(숨긴 카드 등)이 남아 있지 않게 한다. 반복 방지 가드 포함.
         let hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!hadController) { hadController = true; return; }
-          try {
-            const last = Number(sessionStorage.getItem('tomato_sw_reload_at') || 0);
-            if (Date.now() - last < 15000) return;
-            sessionStorage.setItem('tomato_sw_reload_at', String(Date.now()));
-          } catch (e) { /* 저장 못 해도 한 번은 새로고침한다 */ }
-          window.location.reload();
+          markPendingReload();
         });
+        let registration = null;
+        let lastCheckAt = 0;
+        function checkForUpdate() {
+          if (!registration || !navigator.onLine) return;
+          if (Date.now() - lastCheckAt < 60000) return;
+          lastCheckAt = Date.now();
+          registration.update().catch(() => {});
+        }
         window.addEventListener('load', () => {
-          // updateViaCache:'none'이라 sw.js를 HTTP 캐시에서 읽지 않고,
-          // update()로 새 배포가 있는지 앱 열 때마다 바로 확인한다.
           navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-            .then((reg) => reg.update())
-            .catch(() => {
-              /* 등록에 실패해도 페이지는 그대로 동작한다 */
-            });
+            .then((reg) => {
+              registration = reg;
+              lastCheckAt = Date.now();
+              return reg.update();
+            })
+            .catch(() => { /* 등록에 실패해도 페이지는 그대로 동작한다 */ });
+        });
+        setInterval(checkForUpdate, 5 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) checkForUpdate();
+        });
+        window.addEventListener('focus', checkForUpdate);
+        window.addEventListener('online', checkForUpdate);
+      } else {
+        /* 서비스 워커가 없는 환경에서는 버전 파일만 주기적으로 비교한다. */
+        function checkVersionFile() {
+          if (!navigator.onLine || document.hidden) return;
+          fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' })
+            .then((r) => (r.ok ? r.text() : ''))
+            .then((text) => {
+              const m = text.match(/CACHE_VERSION\s*=\s*'(v\d+)'/);
+              if (m && m[1] !== PAGE_VERSION) markPendingReload();
+            })
+            .catch(() => {});
+        }
+        setInterval(checkVersionFile, 5 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) checkVersionFile();
         });
       }
 
