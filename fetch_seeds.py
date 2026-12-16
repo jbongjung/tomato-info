@@ -980,91 +980,118 @@ def fetch_seed_news(max_items: int = 6):
     return results
 
 
-# 종묘사 카탈로그 페이지 변경 감지.
-# 시간별 GitHub 수집이 공식 카탈로그를 다시 읽어 직전 상태 파일과 비교한다.
-# 새 품종 링크가 생기면 품종 소식 맨 앞에 30일간 표시하고, 접근이 막힌
-# 페이지는 옛 상태를 유지해 차단 화면을 변경으로 오인하지 않는다.
+# 종묘사 카탈로그 변경 감지 (파서 v2).
+# 원칙: 회사별 공식 품종 페이지에서 "품종 상세 링크" 패턴에 맞는 것만 품종으로 센다.
+# 메뉴·국가·회사소개 링크는 절대 품종으로 세지 않는다. 상세 링크를 충분히
+# 읽지 못하면 그 회사는 "소식 검색으로 보완" 상태로 명확히 남기고, 차단 화면이나
+# 메뉴 목록을 변경으로 오인하지 않는다. 소식 검색(fetch_seed_news)은 모든 회사에
+# 항상 함께 돌아가므로, 직접 감지가 안 되는 회사도 홍보 소식으로는 잡힌다.
+CATALOG_PARSER_VERSION = 2
 CATALOG_PAGES = [
+    # 더기반: 공식 토마토 목록, 상세는 /Tomato/?idx=번호 (직접 확인됨)
     {"company": "더기반", "urls": [
         "https://www.thekiban.com/Tomato?page=1",
         "https://www.thekiban.com/Tomato?page=2",
         "https://www.thekiban.com/Tomato?page=3",
-    ]},
+    ], "link_pattern": r"thekiban\.com/Tomato/\?idx=\d+", "min_items": 5},
+    # 엔자자덴: 글로벌/아시아 페이지에 국내 품종 목록이 없어 직접 감지 불가.
+    # 상세 패턴만 걸어두고, 목록이 생기면 자동으로 직접 감지로 넘어간다.
     {"company": "엔자자덴", "urls": [
         "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato",
-    ]},
-    {"company": "NH농우바이오", "urls": ["https://nongwoobio.nonghyup.com/"]},
-    {"company": "아시아종묘", "urls": ["http://www.asiaseed.net/"]},
+    ], "link_pattern": r"enzazaden\.com/[^\"']*/our-products/tomato/[^/?#]+$",
+     "min_items": 3, "news_only_reason": "공식 페이지에 국내 품종 목록이 없어 소식 검색으로 보완"},
+    # NH농우바이오: 공식 홈페이지. 품종 상세 링크 패턴에 맞는 것만 센다.
+    {"company": "NH농우바이오", "urls": ["https://nongwoobio.nonghyup.com/"],
+     "link_pattern": r"nongwoobio\.nonghyup\.com/[^\"']*(product|goods|variety|품종)[^\"']*",
+     "min_items": 3},
+    # 아시아종묘: 자동 접근 시 사람 확인 화면이 떠 직접 감지가 막힐 수 있다.
+    {"company": "아시아종묘", "urls": ["http://www.asiaseed.net/"],
+     "link_pattern": r"asiaseed\.net/[^\"']*(product|goods|variety|품종)[^\"']*",
+     "min_items": 3},
+    # 팜한농: 종자 목록 페이지. 상세(view) 링크만 센다.
     {"company": "팜한농", "urls": [
         "https://www.farmhannong.com/kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305",
-    ]},
-    {"company": "코레곤", "urls": ["https://www.koregon.co.kr/"]},
-    {"company": "신젠타", "urls": ["https://www.syngenta.co.kr/"]},
+    ], "link_pattern": r"farmhannong\.com/[^\"']*view\.do\?[^\"']*(product|goods)",
+     "min_items": 3},
+    # 코레곤: 공식 홈페이지는 대표 이미지 위주라 품종 목록이 없을 수 있다.
+    {"company": "코레곤", "urls": ["https://www.koregon.co.kr/"],
+     "link_pattern": r"koregon\.co\.kr/[^\"']*(product|goods|variety|품종)[^\"']*",
+     "min_items": 3, "news_only_reason": "공식 홈페이지에 품종 목록이 없어 소식 검색으로 보완"},
+    {"company": "신젠타", "urls": ["https://www.syngenta.co.kr/"],
+     "link_pattern": r"syngenta\.co\.kr/[^\"']*(product|variety|tomato)[^\"']*",
+     "min_items": 3},
     {"company": "바이엘", "urls": [
         "https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html",
-    ]},
-    {"company": "리크즈완", "urls": ["https://www.rijkzwaan.asia/"]},
+    ], "link_pattern": r"vegetables\.bayer\.com/[^\"']*/products/tomato/[^/?#]+",
+     "min_items": 3},
+    {"company": "리크즈완", "urls": ["https://www.rijkzwaan.asia/"],
+     "link_pattern": r"rijkzwaan\.[^\"']*/[^\"']*(product|variety|tomato)[^\"']*",
+     "min_items": 3},
 ]
 CATALOG_STATE_PATH = "data/seed-catalog-state.json"
 CATALOG_BLOCK_TERMS = (
     "prove that you are human", "just a moment", "harmful activity",
-    "request blocked", "enable javascript and cookies",
+    "request blocked", "enable javascript and cookies", "자동등록방지",
+    "보안절차를 거치고",
 )
+# 메뉴·국가·일반 링크 라벨은 품종이 아니다.
 CATALOG_NAV_LABELS = {
     "토마토", "tomato", "tomatoes", "products", "our products", "제품", "품종",
-    "자세히보기", "read more", "home", "menu", "한국어", "english",
+    "자세히보기", "read more", "home", "menu", "한국어", "english", "기타",
+    "비료", "농자재", "작물보호제", "종자", "신품종", "추천품종", "제품소개",
+    "회사소개", "본문바로가기", "fmc 제품", "바이엘 제품", "신젠타 종자",
+    "유기농업자재", "작물보호제 원제", "concepts & brands",
+    "conditions & certifications", "cookies", "facebook icon >",
+    "africa", "asia", "australia", "brazil", "canada", "croatia", "france",
+    "germany", "italy", "kazakhstan", "mexico", "morocco", "new zealand",
+    "nordics", "poland", "portugal", "russia", "spain", "turkey", "ukraine",
+    "united kingdom", "united states", "worldwide", "enza zaden global",
 }
 
 
-def _catalog_items(company, urls):
+def _catalog_items(page):
+    """공식 품종 페이지에서 품종 상세 링크만 읽는다. 부족하면 예외."""
+    company = page["company"]
+    pattern = re.compile(page["link_pattern"], re.I)
     items = {}
-    headings = set()
-    for url in urls:
+    for url in page["urls"]:
         resp = requests.get(
             url,
             timeout=20,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; TomatoInfoCatalogMonitor/1.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; TomatoInfoCatalogMonitor/2.0)"},
         )
         resp.raise_for_status()
         html = resp.text
         visible = _clean_news_text(html).lower()
         if any(term in visible for term in CATALOG_BLOCK_TERMS):
             raise RuntimeError(f"catalog access blocked: {company}")
-        for heading in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", html, flags=re.S | re.I):
-            text = _clean_news_text(heading)
-            if 2 <= len(text) <= 100:
-                headings.add(text)
         for href, label_html in re.findall(
             r'href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, flags=re.S | re.I
         ):
+            full_url = urllib.parse.urljoin(url, unescape(href)).split("#")[0]
+            if not pattern.search(full_url):
+                continue
             label = _clean_news_text(label_html)
             label = re.sub(r"\s*(가격문의|NEW\s*-->|NEW)\s*$", "", label).strip()
-            full_url = urllib.parse.urljoin(url, unescape(href))
-            haystack = f"{full_url} {label}".lower()
-            is_product_link = any(
-                term in haystack
-                for term in ("tomato", "토마토", "/product", "shop_view", "idx=", "품종")
-            )
+            label = re.sub(r"\s*가격문의$", "", label).strip()
+            # 상세 링크 라벨에 작형·저항성 설명이 붙는 회사는 첫 토막만 품종명으로.
+            label = re.split(r"\s+(Crop Type|Resistance|HR:|IR:)", label)[0].strip()
             if (
-                not is_product_link
-                or not (2 <= len(label) <= 90)
+                not (2 <= len(label) <= 60)
                 or label.lower() in CATALOG_NAV_LABELS
                 or full_url.startswith("javascript:")
             ):
                 continue
-            items[full_url] = {"name": label, "url": full_url}
-    if not items and not headings:
-        raise RuntimeError(f"catalog page had no readable items: {company}")
+            items.setdefault(full_url, {"name": label, "url": full_url})
+    if len(items) < page.get("min_items", 3):
+        raise RuntimeError(
+            f"catalog variety links too few: {company} ({len(items)}개)"
+        )
     item_list = sorted(items.values(), key=lambda item: (item["name"], item["url"]))
-    fingerprint_source = json.dumps(
-        {"items": item_list, "headings": sorted(headings)},
-        ensure_ascii=False,
-        sort_keys=True,
-    )
+    fingerprint = json.dumps(item_list, ensure_ascii=False, sort_keys=True)
     return {
-        "hash": hashlib.sha256(fingerprint_source.encode("utf-8")).hexdigest(),
+        "hash": hashlib.sha256(fingerprint.encode("utf-8")).hexdigest(),
         "items": item_list,
-        "headings": sorted(headings),
     }
 
 
@@ -1083,19 +1110,31 @@ def monitor_seed_catalogs(now_kst):
     for page in CATALOG_PAGES:
         company = page["company"]
         old = catalogs.get(company) if isinstance(catalogs.get(company), dict) else {}
-        entry = dict(old)
-        entry.update({
+        # 파서 규칙이 바뀌면 옛 기준선(메뉴 링크 등)은 버리고 새로 잡는다.
+        if old.get("parser_version") != CATALOG_PARSER_VERSION:
+            old = {}
+        entry = {
             "company": company,
             "urls": page["urls"],
+            "parser_version": CATALOG_PARSER_VERSION,
             "checked_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
-        })
+        }
+        if old.get("last_change"):
+            entry["last_change"] = old["last_change"]
         try:
-            snapshot = _catalog_items(company, page["urls"])
+            snapshot = _catalog_items(page)
         except Exception as e:
-            entry["status"] = "접근 실패(직전 상태 유지)"
+            # 직접 감지 불가: 옛 품종 목록이 있으면 유지, 없으면 비워 둔다.
+            # 상태는 "소식 검색으로 보완"으로 명확히 적는다.
+            entry["mode"] = "news_only"
+            entry["status"] = "직접 감지 불가 · 소식 검색으로 보완"
+            entry["reason"] = page.get("news_only_reason") or "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완"
             entry["error"] = mask_secrets(e)[:160]
+            entry["items"] = old.get("items", [])
+            if old.get("hash"):
+                entry["hash"] = old["hash"]
             catalogs[company] = entry
-            print(f"[WARN] catalog monitor failed ({company}): {mask_secrets(e)}")
+            print(f"[WARN] catalog monitor news-only ({company}): {mask_secrets(e)}")
         else:
             old_items = {
                 item.get("url"): item.get("name", "")
@@ -1111,9 +1150,9 @@ def monitor_seed_catalogs(now_kst):
                 if url not in new_items and not _is_cherry_catalog_name(name)
             ]
             entry.update(snapshot)
-            entry["status"] = "확인 완료"
-            entry.pop("error", None)
-            # 첫 확인은 기준선만 저장한다. 이후 품종 링크가 늘거나 줄면 소식으로 남긴다.
+            entry["mode"] = "direct"
+            entry["status"] = f"공식 품종 페이지 직접 감지 중 ({len(snapshot['items'])}종)"
+            # 첫 확인은 기준선만 저장한다. 이후 품종이 늘거나 줄면 소식으로 남긴다.
             if old.get("hash") and old.get("hash") != snapshot["hash"] and (added or removed):
                 if added:
                     summary = f"{company} 토마토 카탈로그에 새 품종 {', '.join(added[:4])} 추가"
@@ -1144,7 +1183,7 @@ def monitor_seed_catalogs(now_kst):
                     "name": f"[카탈로그 변경] {change.get('summary', company + ' 카탈로그 변경')}",
                     "category": cat,
                     "meta": f"{company} 공식 카탈로그 · {detected.strftime('%Y년 %m월 %d일')} 감지",
-                    "desc": "종묘사 공식 카탈로그 페이지가 바뀐 것을 자동으로 감지했어요. 제목을 누르면 카탈로그로 이동합니다.",
+                    "desc": "종묘사 공식 품종 페이지에서 품종 목록이 바뀐 것을 자동으로 감지했어요. 제목을 누르면 카탈로그로 이동합니다.",
                     "note": "새 품종은 재배 작형·내병성(HR/IR)·종자 공급 여부를 공식 카탈로그에서 최종 확인하세요.",
                     "link": change.get("url") or page["urls"][0],
                     "photo": SEED_CATEGORY_PHOTOS.get(cat),
@@ -1155,6 +1194,7 @@ def monitor_seed_catalogs(now_kst):
         json.dump(
             {
                 "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+                "parser_version": CATALOG_PARSER_VERSION,
                 "catalogs": catalogs,
             },
             f,
