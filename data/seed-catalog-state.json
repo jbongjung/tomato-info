@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 19:04 KST",
+  "updated_at": "2026-12-16 19:05 KST",
   "catalogs": {
     "더기반": {
       "company": "더기반",
@@ -8,7 +8,7 @@
         "https://www.thekiban.com/Tomato?page=2",
         "https://www.thekiban.com/Tomato?page=3"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "hash": "07132f6715b0982142d5be3ab5b4ad5ec75f9eb785a15aaf2280cd07feb0db5f",
       "items": [
         {
@@ -166,7 +166,7 @@
       "urls": [
         "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "hash": "6beca16f5c3798cd6359ee5aa2eb2795f6dc403101639ff71d7918a783c73e1e",
       "items": [
         {
@@ -304,7 +304,7 @@
       "urls": [
         "https://nongwoobio.nonghyup.com/"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
       "error": "400 Client Error: Bad Request for url: https://nongwoobio.nonghyup.com/"
     },
@@ -313,7 +313,7 @@
       "urls": [
         "http://www.asiaseed.net/"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
       "error": "catalog access blocked: 아시아종묘"
     },
@@ -322,8 +322,8 @@
       "urls": [
         "https://www.farmhannong.com/kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
-      "status": "접근 실패(직전 상태 유지)",
+      "checked_at": "2026-12-16 19:05 KST",
+      "status": "확인 완료",
       "hash": "d2454775a797332270e2a6594110453842f49f320d2bbb03aea6fdcc0119041a",
       "items": [
         {
@@ -397,15 +397,14 @@
       ],
       "headings": [
         "종자"
-      ],
-      "error": "HTTPSConnectionPool(host='www.farmhannong.com', port=443): Max retries exceeded with url: /kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305 (Caused by"
+      ]
     },
     "코레곤": {
       "company": "코레곤",
       "urls": [
         "https://www.koregon.co.kr/"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
       "error": "catalog page had no readable items: 코레곤"
     },
@@ -414,16 +413,16 @@
       "urls": [
         "https://www.syngenta.co.kr/"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
-      "error": "HTTPSConnectionPool(host='www.syngenta.co.kr', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnecte"
+      "error": "403 Client Error: Forbidden for url: https://www.syngenta.co.kr/"
     },
     "바이엘": {
       "company": "바이엘",
       "urls": [
         "https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
       "error": "403 Client Error: Forbidden for url: https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html"
     },
@@ -432,9 +431,9 @@
       "urls": [
         "https://www.rijkzwaan.asia/"
       ],
-      "checked_at": "2026-12-16 19:04 KST",
+      "checked_at": "2026-12-16 19:05 KST",
       "status": "접근 실패(직전 상태 유지)",
-      "error": "HTTPSConnectionPool(host='www.rijkzwaan.asia', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnecte"
+      "error": "403 Client Error: Forbidden for url: https://www.rijkzwaan.asia/"
     }
   }
 }
