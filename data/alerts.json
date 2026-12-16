@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-16 08:51 KST",
+  "updated_at": "2026-12-16 10:39 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화 - LG헬로비전",
+      "date": "2026-12-16",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4yY0JEck53ZW9LY3lDNFY2Mk4taDJGUmcxLUFkZEp0M3Z4NXAzam9aN2dVU1NrWW5CVzBoNF9MZUFtZ0NneEM3aFEzS0NGdFJzaHNrUEt3TS03cDRPbjlTZWJPUHdwWGNQb3h5Zy1mcXhzNXPSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5",
+      "kind": "watch",
+      "regions": [
+        "경주"
+      ],
+      "source": "LG헬로비전"
+    },
+    {
+      "title": "대저농협, 토마토 바이러스 피해 농가에 따뜻한 동행 - 농수축산신문",
+      "date": "2026-12-16",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Bbk5SVEl0TzVkM28xMi1QUkxRRXRtT2pNUUVXY2xDTWVZbVUxcm9EZlA0NDhSS0ZVbFdBZHRpMFFpWHdtYUpKWjQ1WklXZ1RzdFlSc19sa2xiMVBxeUMwWE1NR1NuZ1ZCVlRrdA?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "농수축산신문"
+    },
+    {
+      "title": "화성특례시, ‘토마토갈색주름과실바이러스’ 유입 차단 총력 - 경기평화신문",
+      "date": "2026-12-16",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9fYjVsUmV3bGVZYkxReVNBWWNDNUtKSmNqaG9jLUZxWGF4VThJRTUxNy1LUl9zWkFnd0VyVTVtUlB0Q1ZJc2ZsNWFR?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "경기평화신문"
+    },
     {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "date": "2026-12-15",
@@ -19,20 +45,20 @@
       "source": "영농자재신문"
     },
     {
-      "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농어민신문"
-    },
-    {
       "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
       "date": "2026-12-15",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "뉴스탭"
+    },
+    {
+      "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
+      "date": "2026-12-15",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "한국농어민신문"
     },
     {
       "title": "경기도, 토마토갈색주름과실바이러스 도내 첫 발생…확산 차단 총력 - 경기도뉴스포털",
@@ -101,16 +127,6 @@
       "source": "이로운넷"
     },
     {
-      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 노컷뉴스",
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yTHlzY2tjNHZDQ0NobGU4bXRGM0cxb2FqaXQ1aGpDdHB5bkRsQ3hLYTZDV3ZIRklUQkdvaWdLejM3OURFbmtvb2NVOE8zQl8wNHc?oc=5",
-      "kind": "watch",
-      "regions": [
-        "함안"
-      ],
-      "source": "노컷뉴스"
-    },
-    {
       "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
       "date": "2026-12-14",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
@@ -119,6 +135,16 @@
         "정읍"
       ],
       "source": "더펜뉴스"
+    },
+    {
+      "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 노컷뉴스",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yTHlzY2tjNHZDQ0NobGU4bXRGM0cxb2FqaXQ1aGpDdHB5bkRsQ3hLYTZDV3ZIRklUQkdvaWdLejM3OURFbmtvb2NVOE8zQl8wNHc?oc=5",
+      "kind": "watch",
+      "regions": [
+        "함안"
+      ],
+      "source": "노컷뉴스"
     },
     {
       "title": "함안군, 토마토갈색주름과실바이러스 차단 예방 나서 - 경남매일일보",
@@ -155,32 +181,6 @@
       "kind": "detected",
       "regions": [],
       "source": "대한민국 정책브리핑"
-    },
-    {
-      "title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화 - 농민신문",
-      "date": "2026-12-11",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5",
-      "kind": "watch",
-      "regions": [
-        "경주"
-      ],
-      "source": "농민신문"
-    },
-    {
-      "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
-      "date": "2026-12-11",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "강원일보"
-    },
-    {
-      "title": "강원도농기원, 토마토갈색주름과실바이러스 확산 차단 총력 - 농민신문",
-      "date": "2026-12-11",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zSmlWM0k5dXlIejlHUnZONWlpNEoxd1ByWDlCbm91dGtTNEh1V1huYndQRlBkWFI3M3o4QjFRWGUxMHVDVWpKWFpCYmFfd213b1dHTDhJbV9FUQ?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "농민신문"
     }
   ],
   "price": {
