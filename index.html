@@ -2150,6 +2150,9 @@
 
     /* Reveal on scroll + map pulse */
     body.anim-ready .reveal { opacity: 0; transform: translateY(18px); }
+    /* 긴 도감 패널은 화면보다 훨씬 길어 등장 판정이 안 될 수 있어 항상 보이게 */
+    body.anim-ready .guide-subpanel.reveal { opacity: 1; transform: none; }
+    .seed-more-btn { width:100%; min-height:56px; margin-top:14px; border:1.5px solid var(--border); border-radius:14px; background:#fff; color:var(--primary-dark); font-size:17px; font-weight:800; font-family:inherit; cursor:pointer; }
     body.anim-ready .reveal.in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
 
     /* Map news card (above the map) + playback speech bubble */
@@ -3302,6 +3305,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">품종 안내 안 보이던 문제 고침 <span class="changelog-date">2026년 12월 16일</span></div>
+      <ul class="changelog-list">
+        <li><strong>품종 안내가 투명하게 비어 보이던 문제를 고쳤어요</strong> — 목록이 길어져 등장 애니메이션이 켜지지 않던 것이 원인이에요. 이제 바로 보이고, 처음에는 24종만 보여 화면이 너무 길어지지 않으며 아래 버튼으로 더 볼 수 있어요.</li>
+      </ul>
       <div class="changelog-ver">품종 안내 대폭 확대 <span class="changelog-date">2026년 12월 16일</span></div>
       <ul class="changelog-list">
         <li><strong>품종을 66종으로 늘렸어요</strong> — 찰토마토 18종, 완숙 14종, 송이형 11종, 방울토마토 14종, 컬러·특수 8종과 바이러스 저항성 안내를 모았고, 위쪽 버튼으로 종류별로 골라 보거나 이름·회사·특징으로 검색할 수 있어요.</li>
@@ -4191,11 +4198,12 @@
           id="seed-search"
           class="disease-search"
           placeholder="품종·회사·특징 검색 (예: 데프니스, 송이, 노랑)"
-          oninput="renderSeeds()"
+          oninput="seedVisibleCount=24; renderSeeds()"
         />
       </div>
 
       <div class="seed-grid" id="seed-grid"></div>
+      <button type="button" class="seed-more-btn" id="seed-more-btn" hidden onclick="showMoreSeeds()">품종 더 보기</button>
     </section>
 
     </div>
@@ -10314,6 +10322,8 @@
     const SEED_PHOTO_FALLBACK = {"동양계":{"src":"./assets/seeds/sketch-dotaerang.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"분홍 찰토마토 스케치"},"서양계":{"src":"./assets/seeds/sketch-dabol.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"적색 완숙 스케치"},"송이형":{"src":"./assets/seeds/sketch-merlice.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"송이형 스케치"},"방울토마토":{"src":"./assets/seeds/sketch-cherry1.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"대추방울 스케치"},"컬러·특수":{"src":"./assets/seeds/sketch-cherry9.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"컬러 방울 스케치"},"ToBRFV 저항성":{"src":"./assets/seeds/sketch-tobrfv.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"저항성 품종 스케치"}};
     let seedItems = [...SEED_VARIETIES];
     let currentSeedCat = '전체';
+    let seedVisibleCount = 24;
+    function showMoreSeeds() { seedVisibleCount += 24; renderSeeds(); }
 
     function getSeedBadgeClass(cat) {
       if (cat === 'ToBRFV 저항성') return 'cat-virus';
@@ -10325,6 +10335,7 @@
       currentSeedCat = cat;
       document.querySelectorAll('#seed-cat-tabs .cat-tab').forEach((b) => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      seedVisibleCount = 24;
       renderSeeds();
     }
 
@@ -10363,11 +10374,19 @@
       });
 
       if (!filtered.length) {
+        const mb = document.getElementById('seed-more-btn'); if (mb) mb.hidden = true;
         grid.innerHTML = '<p style="grid-column:1/-1; color:#63483d; font-size:13.5px; padding:10px 0;">조건에 맞는 품종 정보가 없습니다.</p>';
         return;
       }
 
-      grid.innerHTML = filtered.map((s) => { const ph = s.photo || SEED_PHOTO_FALLBACK[s.category] || SEED_PHOTO_FALLBACK['서양계']; return `
+      const visibleSeeds = filtered.slice(0, seedVisibleCount);
+      const moreBtn = document.getElementById('seed-more-btn');
+      if (moreBtn) {
+        const remain = filtered.length - visibleSeeds.length;
+        moreBtn.hidden = remain <= 0;
+        moreBtn.textContent = remain > 0 ? `품종 더 보기 (${visibleSeeds.length}/${filtered.length}종)` : '품종 더 보기';
+      }
+      grid.innerHTML = visibleSeeds.map((s) => { const ph = s.photo || SEED_PHOTO_FALLBACK[s.category] || SEED_PHOTO_FALLBACK['서양계']; return `
         <div class="seed-card">
           ${ph ? `<img class="seed-photo" src="${ph.src}" alt="${s.name} 과실 연필 스케치" loading="lazy" onerror="this.style.display='none'">` : ''}
           ${ph ? `<div class="seed-photo-credit">${ph.credit} (실제 품종 사진 아님 · 공식 사진은 아래 링크)${ph.source_url ? ` · <a href="${ph.source_url}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
@@ -10431,7 +10450,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
         revealEls.forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--reveal-delay', String((i % 4) * 55) + 'ms'); io.observe(el); });
       }
       /* ===== 탭별 화면 전환 =====
@@ -10513,6 +10532,7 @@
         guidePanels.forEach((el) => {
           const on = el.dataset.guidePanel === kind;
           el.hidden = !on;
+          if (on) el.classList.add('in');
           el.classList.remove('guide-in');
           if (on && animate && !prefersReducedMotion) {
             void el.offsetWidth;
