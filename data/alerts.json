@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16 10:39 KST",
+  "updated_at": "2026-12-16 13:05 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
       "title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화 - LG헬로비전",
       "date": "2026-12-16",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4yY0JEck53ZW9LY3lDNFY2Mk4taDJGUmcxLUFkZEp0M3Z4NXAzam9aN2dVU1NrWW5CVzBoNF9MZUFtZ0NneEM3aFEzS0NGdFJzaHNrUEt3TS03cDRPbjlTZWJPUHdwWGNQb3h5Zy1mcXhzNXPSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9nNmtCa3FOdjZ6RUs5Vl9aQWRkQVdxYUlHMmQtY19ta0QySUNyUWFjcURFWVNsMHpiR0R4enV1STNXYWVZVXpodEdtTEdyMW0zWnZ4d2ZwZ0J0S3hoRXIteFRFbUpHWVZPdjN6QXpJYXlXQdIBdkFVX3lxTFBGQVQtejA1Rk80SnlFcVBLakJFU3ZsYU4wZkx5Y3c4UnBHTGlkRGRNdXhROHhuWmNmZnFYV3RrT1Yyb1h3Qlk0cGRYSEdSNnRMaDFhRnFJejBqOVlpWnZsRjlhaUxlcjV6d3VYemJial9LRW9PNEE?oc=5",
       "kind": "watch",
       "regions": [
         "경주"
@@ -127,16 +127,6 @@
       "source": "이로운넷"
     },
     {
-      "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
-      "kind": "watch",
-      "regions": [
-        "정읍"
-      ],
-      "source": "더펜뉴스"
-    },
-    {
       "title": "함안군, 토마토갈색주름과실바이러스 확산 차단 총력 - 노컷뉴스",
       "date": "2026-12-14",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yTHlzY2tjNHZDQ0NobGU4bXRGM0cxb2FqaXQ1aGpDdHB5bkRsQ3hLYTZDV3ZIRklUQkdvaWdLejM3OURFbmtvb2NVOE8zQl8wNHc?oc=5",
@@ -145,6 +135,16 @@
         "함안"
       ],
       "source": "노컷뉴스"
+    },
+    {
+      "title": "\"토마토갈색주름과실바이러스 확산 차단 총력\"…정읍시, 현장 예찰 및 예방지도 강화 - 더펜뉴스",
+      "date": "2026-12-14",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ic0FRa1VJczFNY1U0aUFFR2MzSUJlRTQtTlVmbTgzMGRydzBqbkNqa01GdDhIaWRIODQzNlVBRk9uRWxadXljbkFsdmhiaUtWa1VoWC1HV1BqZDF5N25MUDE2WQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "정읍"
+      ],
+      "source": "더펜뉴스"
     },
     {
       "title": "함안군, 토마토갈색주름과실바이러스 차단 예방 나서 - 경남매일일보",
