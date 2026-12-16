@@ -737,11 +737,19 @@ def fetch_seed_news(query: str, max_items: int = 3):
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         root = ET.fromstring(resp.text)
-        for item in root.findall(".//item")[:max_items]:
+        for item in root.findall(".//item")[:30]:
+            if len(results) >= max_items:
+                break
             title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
+            # 품종 안내에 섞이는 소식은 토마토 신품종·저항성 기사만 남긴다.
+            # 일반 종자·육종 기사까지 넣으면 47종 목록이 엉뚱한 뉴스로 부풀어 보인다.
             if not title or "방울토마토" in title or "대추방울" in title:
+                continue
+            if "토마토" not in title:
+                continue
+            if not any(k in title for k in ("신품종", "ToBRFV", "저항성 품종", "품종 개발", "품종개발")):
                 continue
             cat = "ToBRFV 저항성" if ("ToBRFV" in title or "저항성" in title or "바이러스" in title) else "서양계"
             if "찰토마토" in title or "도태랑" in title or "동양" in title:
@@ -750,7 +758,7 @@ def fetch_seed_news(query: str, max_items: int = 3):
                 "name": f"[최신 소식] {title}",
                 "category": cat,
                 "meta": f"자동 수집 종자·신품종 동향 ({pub_date[:16]})",
-                "desc": "구글 뉴스 RSS에서 매일 오전 자동으로 수집된 토마토 신품종·저항성 종자 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
+                "desc": "구글 뉴스 RSS에서 자동 수집된 토마토 신품종·저항성 품종 관련 최신 소식입니다. 제목을 누르면 원문 기사로 이동합니다.",
                 "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
                 "link": link,
                 "photo": SEED_CATEGORY_PHOTOS.get(cat)
