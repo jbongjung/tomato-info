@@ -3302,6 +3302,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">품종 안내 대폭 확대 <span class="changelog-date">2026년 12월 16일</span></div>
+      <ul class="changelog-list">
+        <li><strong>품종을 55종으로 늘렸어요</strong> — 찰토마토 12종, 완숙 12종, 송이형 8종, 방울토마토 14종, 컬러·특수 8종과 바이러스 저항성 안내를 모았고, 위쪽 버튼으로 종류별로 골라 보거나 이름·회사·특징으로 검색할 수 있어요.</li>
+        <li><strong>품종마다 스케치와 출처 링크</strong> — 공식 사진 구도는 베끼지 않고 색·크기·형태·송이 모양 같은 과실 특징으로 그렸어요. 국내 ToBRFV 저항성 품종은 아직 공식 검증이 부족하다는 점도 적어뒀어요.</li>
+      </ul>
       <div class="changelog-ver">품종 스케치 현실감 보강 <span class="changelog-date">2026년 12월 16일</span></div>
       <ul class="changelog-list">
         <li><strong>품종 그림을 더 현실적으로 다시 그렸어요</strong> — 종묘사 사진 구도는 베끼지 않고, 품종별 색·크기·형태·송이 모양·광택·꼭지를 설명 기준으로 반영했어요. 메를리스는 큰 송이, 카프리는 더 작은 과실의 납작하고 고른 송이로 구분해요.</li>
@@ -4168,7 +4173,7 @@
         토마토 품종 안내
       </h2>
       <p class="desc-text" id="seed-meta" style="margin-bottom: 12px;">
-        찰토마토·완숙토마토·바이러스 저항성 품종을 모았습니다.
+        찰토마토·완숙·송이형·방울·컬러·바이러스 저항성 품종을 최대한 모았습니다.
       </p>
 
       <div class="disease-controls">
@@ -4176,13 +4181,16 @@
           <button type="button" class="cat-tab active" onclick="setSeedCat('전체', this)">전체</button>
           <button type="button" class="cat-tab" onclick="setSeedCat('동양계', this)">찰토마토</button>
           <button type="button" class="cat-tab" onclick="setSeedCat('서양계', this)">완숙토마토</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('송이형', this)">송이형</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('방울토마토', this)">방울토마토</button>
+          <button type="button" class="cat-tab" onclick="setSeedCat('컬러·특수', this)">컬러·특수</button>
           <button type="button" class="cat-tab" onclick="setSeedCat('ToBRFV 저항성', this)">바이러스 저항성</button>
         </div>
         <input
           type="text"
           id="seed-search"
           class="disease-search"
-          placeholder="품종·특징 검색 (예: 데프니스, 찰토마토)"
+          placeholder="품종·회사·특징 검색 (예: 데프니스, 송이, 노랑)"
           oninput="renderSeeds()"
         />
       </div>
@@ -9312,94 +9320,839 @@
 
     /* ===== 9. 토마토 주요 종자 · 품종별 특징 가이드 (6번 카드) ===== */
     const SEED_VARIETIES = [
-      {
-            "name": "도태랑 다이아",
-            "category": "동양계",
-            "meta": "분홍 찰토마토 · 과중 230~240g · 코레곤",
-            "fruit": "과실 모습: 분홍빛, 둥글고 살짝 납작한 대과. 껍질은 은은한 광택이 돌고 꼭지 둘레 골은 얕아요.",
-            "desc": "당도와 식미가 우수한 완숙형 찰토마토예요. 잎곰팡이병에 강한 내병계로 알려져 있고, 착과성과 과비대력이 좋아요.",
-            "note": "유의사항: 극단적인 저온에서는 기형과가 생길 수 있어요. 야간온도는 최저 12°C 이상을 지켜 주세요.",
-            "official_url": "https://www.hortitimes.com/news/articleViewAmp.html?idxno=30729",
-            "official_label": "도태랑 다이아 재배 기사 보기",
-            "badgeClass": "cat-fungus"
-      },
-      {
-            "name": "다볼 (Tabol)",
-            "category": "서양계",
-            "meta": "적색 완숙 · 과중 200~250g · 동오시드",
-            "fruit": "과실 모습: 선명한 적색, 둥글고 단단한 대과. 경도가 좋아 저장성이 뛰어나요.",
-            "desc": "장기재배에 맞는 무한생장형으로 복합내병성을 갖췄고, 황화잎말림바이러스(TYLCV) 저항성이 검증된 품종이에요.",
-            "note": "유의사항: 핑크계 찰토마토가 아니라 적색계예요. 출하처 선호 색상을 먼저 확인하세요.",
-            "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=128020",
-            "official_label": "동오시드 다볼 소개 보기",
-            "badgeClass": "cat-pest"
-      },
-      {
-            "name": "TY트러스트",
-            "category": "서양계",
-            "meta": "적색 완숙 · 내바이러스성 유럽계",
-            "fruit": "과실 모습: 적색, 과형이 고르고 과육이 단단해 슬라이스용으로 좋아요.",
-            "desc": "햄버거·샌드위치용으로 선호되는 단단한 유럽계 품종이에요. 자체 당도는 낮은 편이라 생식용 찰토마토와는 용도가 달라요.",
-            "note": "유의사항: 예전에 적혀 있던 TY올스타는 방울토마토 품종이라 뺐어요. TY 표기가 황화잎말림 저항성인지 카탈로그에서 확인하세요.",
-            "official_url": "https://kind.krx.co.kr/external/2026/08/14/003523/20260814012414/11012.htm",
-            "official_label": "TY트러스트 재배 사례 보기",
-            "badgeClass": "cat-pest"
-      },
-      {
-            "name": "데프니스 (Dafnis)",
-            "category": "서양계",
-            "meta": "적색 완숙 · 과중 220~250g · 신젠타",
-            "fruit": "과실 모습: 진한 적색, 둥글고 살짝 납작해요. 착색이 균일하고 광택이 있으며 꼭지 둘레 골패임이 적어요.",
-            "desc": "국내 수경재배에서 널리 쓰이는 유럽계 완숙토마토예요. 황화잎말림바이러스에 중도저항성을 보이고 경도와 저장성이 좋아요.",
-            "note": "수경 관리 팁: 화방별 적과와 양액 밸런스를 맞추면 상품과율이 높아요.",
-            "official_url": "https://agronom.cc/en/sorta/solanum-lycopersicum/dafnis",
-            "official_label": "데프니스 품종 정보 보기",
-            "badgeClass": "cat-pest"
-      },
-      {
-            "name": "메를리스 (Merlice)",
-            "category": "서양계",
-            "meta": "적색 송이형 · 과중 150~160g · 바이엘 드루이터",
-            "fruit": "과실 모습: 150~160g의 둥글거나 약간 높은 과실이 큰 송이로 고르게 달리고 광택이 강해요. 낱개·송이 수확 모두 가능해요.",
-            "desc": "대형 송이형 중 생산성이 높은 품종으로, 흰가루병 저항성과 열과 내성이 강점이에요.",
-            "note": "유의사항: 데프니스보다 과실이 작아요(150~160g). 대과 출하가 목표면 과중을 먼저 비교하세요.",
-            "official_url": "https://www.vegetables.bayer.com/gb/en-uk/products/tomato/details.html/tomato_merlice_united_kingdom_deruiter_all_high-tech_glasshouse_all.html",
-            "official_label": "바이엘 공식 메를리스 사진·정보 보기",
-            "badgeClass": "cat-pest"
-      },
-      {
-            "name": "카프리 (Cappricia RZ)",
-            "category": "서양계",
-            "meta": "적색 송이형 · 과중 110~120g · 리크즈완",
-            "fruit": "과실 모습: 110~120g의 진한 적색 둥근 중소과가 윤기 있게 빛나며 납작하고 고른 송이로 달려요.",
-            "desc": "송이 모양이 고르고 당도(Brix 4.7 안팎)가 좋은 품종이에요. 열과에 강하고 저장성이 좋아요.",
-            "note": "유의사항: 대과종이 아니에요. 과실이 135g을 넘게 굵어지면 열과 위험이 커져요.",
-            "official_url": "https://www.hortidaily.com/article/6004479/endurance-of-cappricia-rz-makes-the-difference/",
-            "official_label": "카프리 재배 기사 보기",
-            "badgeClass": "cat-pest"
-      },
-      {
-            "name": "ToBRFV 저항성 신품종 (HR / IR 표기)",
-            "category": "ToBRFV 저항성",
-            "meta": "엔자 HREZ 등 글로벌 종묘사 신규 라인업",
-            "fruit": "과실 모습: 품종마다 달라요. 도입 전 공식 카탈로그 사진으로 과형·과중을 꼭 확인하세요.",
-            "desc": "토마토갈색주름과실바이러스(ToBRFV)에 고도저항성(HR) 또는 중도저항성(IR)을 갖춘 품종이 공급되고 있어요. 엔자자덴은 HREZ 표기로 구분해요.",
-            "note": "도입 시 체크: 육묘장 주문 전 공식 카탈로그의 ToBRFV(HR/IR) 표기와 무병 종자 검정 여부를 확인하고, 저항성 품종이라도 도구 소독은 병행하세요.",
-            "official_url": "https://webkiosk.enzazaden.com/vegetable-seed-catalogue/56495022/65",
-            "official_label": "엔자자덴 공식 카탈로그 보기",
-            "badgeClass": "cat-virus"
-      }
+  {
+    "name": "도태랑 다이아",
+    "category": "동양계",
+    "meta": "분홍 찰토마토 · 과중 230~240g · 코레곤",
+    "fruit": "과실 모습: 분홍빛, 둥글고 살짝 납작한 대과. 은은한 광택, 꼭지 골 얕음",
+    "desc": "당도와 식미가 우수한 완숙형 찰토마토. 잎곰팡이병에 강한 내병계로 착과성과 과비대력이 좋아요.",
+    "note": "유의사항: 극단적인 저온에서는 기형과가 생길 수 있어 야간 12°C 이상 지켜주세요.",
+    "official_url": "https://www.hortitimes.com/news/articleViewAmp.html?idxno=30729",
+    "official_label": "도태랑 다이아 재배 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-dotaerang.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "도태랑 다이아 스케치"
+    }
+  },
+  {
+    "name": "슈퍼도태랑",
+    "category": "동양계",
+    "meta": "분홍 찰토마토 · 과중 220~240g · 코레곤",
+    "fruit": "과실 모습: 분홍빛 대과, 과번무가 적고 지퍼과·기형과 적음",
+    "desc": "오래 재배돼 온 도태랑 계열 대표 품종. 조생 대과종으로 재배가 쉬운 편이에요.",
+    "note": "유의사항: TYLCV에는 감수성으로 보고돼 있어 매개충 방제가 중요해요.",
+    "official_url": "https://www.online-rpd.org/journal/view.php?number=1746&viewtype=pubreader",
+    "official_label": "슈퍼도태랑 연구 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink2.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "슈퍼도태랑 스케치"
+    }
+  },
+  {
+    "name": "도태랑솔라",
+    "category": "동양계",
+    "meta": "도색계(분홍) 찰토마토 · 코레곤",
+    "fruit": "과실 모습: 분홍빛 둥근 대과",
+    "desc": "경기 광주 등 시설재배지에서 재배 사례가 보고된 도태랑 계열 품종이에요.",
+    "note": "유의사항: TYLCV 감염이 높게 나타난 시험 사례가 있어 바이러스 방제를 병행하세요.",
+    "official_url": "https://www.online-rpd.org/journal/view.php?number=1746&viewtype=pubreader",
+    "official_label": "도태랑솔라 재배 사례 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink3.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "도태랑솔라 스케치"
+    }
+  },
+  {
+    "name": "도태랑마스터",
+    "category": "동양계",
+    "meta": "분홍 찰토마토 · 다끼이종묘",
+    "fruit": "과실 모습: 분홍빛 대과",
+    "desc": "시들음병 race 1 저항성 품종으로 연구에 사용된 도태랑 계열이에요.",
+    "note": "유의사항: 저항성 범위는 카탈로그에서 다시 확인하세요.",
+    "official_url": "https://koreascience.or.kr/article/JAKO201228448584441.pdf",
+    "official_label": "도태랑마스터 연구 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink4.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "도태랑마스터 스케치"
+    }
+  },
+  {
+    "name": "도태랑시즌",
+    "category": "동양계",
+    "meta": "분홍 찰토마토 · 도태랑 계열",
+    "fruit": "과실 모습: 분홍빛 둥근 대과",
+    "desc": "시판 품종 검정에서 뿌리혹선충 저항성이 확인된 품종 중 하나예요.",
+    "note": "유의사항: 현재 공급 여부는 육묘장에 확인하세요.",
+    "official_url": "https://koreascience.or.kr/article/JAKO201311637860145.pdf",
+    "official_label": "시판 품종 검정 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink5.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "도태랑시즌 스케치"
+    }
+  },
+  {
+    "name": "큐피랑",
+    "category": "동양계",
+    "meta": "분홍 찰토마토 · 농우 계열",
+    "fruit": "과실 모습: 분홍빛 대과",
+    "desc": "시판 품종 검정에서 뿌리혹선충 저항성이 확인됐어요.",
+    "note": "유의사항: 현재 공급 여부는 육묘장에 확인하세요.",
+    "official_url": "https://koreascience.or.kr/article/JAKO201311637860145.pdf",
+    "official_label": "시판 품종 검정 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink6.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "큐피랑 스케치"
+    }
+  },
+  {
+    "name": "마미리오 (Mamirio)",
+    "category": "동양계",
+    "meta": "분홍 대과 · 과중 200~220g · 신젠타",
+    "fruit": "과실 모습: 분홍 대과, 기형과율 낮음",
+    "desc": "TYLCV 내병계 분홍 대과. 열과에 강하고 저장성과 생산량이 좋아요.",
+    "note": "유의사항: 분홍계라 적색 완숙 출하처와 색상 선호를 먼저 맞추세요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=89165",
+    "official_label": "마미리오 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink7.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "마미리오 (Mamirio) 스케치"
+    }
+  },
+  {
+    "name": "러브리240",
+    "category": "동양계",
+    "meta": "찰토마토 계열 대과",
+    "fruit": "과실 모습: 둥근 대과",
+    "desc": "시판 품종 검정에서 뿌리혹선충 저항성이 확인된 품종이에요.",
+    "note": "유의사항: 현재 공급 여부는 육묘장에 확인하세요.",
+    "official_url": "https://koreascience.or.kr/article/JAKO201311637860145.pdf",
+    "official_label": "시판 품종 검정 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink8.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "러브리240 스케치"
+    }
+  },
+  {
+    "name": "호용",
+    "category": "동양계",
+    "meta": "찰토마토 계열",
+    "fruit": "과실 모습: 둥근 대과",
+    "desc": "저장성 비교 연구와 선충 검정에 사용된 시판 품종이에요.",
+    "note": "유의사항: 현재 공급 여부는 육묘장에 확인하세요.",
+    "official_url": "https://koreascience.or.kr/article/JAKO201311637860145.pdf",
+    "official_label": "시판 품종 검정 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink9.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "호용 스케치"
+    }
+  },
+  {
+    "name": "핑크스타",
+    "category": "동양계",
+    "meta": "도색계(분홍) 토마토",
+    "fruit": "과실 모습: 분홍빛 대과",
+    "desc": "충남도농업기술원이 도색계 재배 품종으로 안내한 품종이에요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink1f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "핑크스타 스케치"
+    }
+  },
+  {
+    "name": "메가톤",
+    "category": "동양계",
+    "meta": "도색계(분홍) 토마토",
+    "fruit": "과실 모습: 분홍빛 대과",
+    "desc": "충남도농업기술원이 도색계 재배 품종으로 안내한 품종이에요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink2f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "메가톤 스케치"
+    }
+  },
+  {
+    "name": "슈퍼스타",
+    "category": "동양계",
+    "meta": "도색계(분홍) 토마토",
+    "fruit": "과실 모습: 분홍빛 대과",
+    "desc": "충남도농업기술원이 도색계 재배 품종으로 안내한 품종이에요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-pink3f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "슈퍼스타 스케치"
+    }
+  },
+  {
+    "name": "다볼 (Tabol)",
+    "category": "서양계",
+    "meta": "적색 완숙 · 과중 200~250g · 동오시드",
+    "fruit": "과실 모습: 선명한 적색, 둥글고 단단한 대과",
+    "desc": "장기재배 무한생장형, 복합내병성과 TYLCV 저항성이 검증됐어요.",
+    "note": "유의사항: 핑크계 찰토마토가 아니라 적색계예요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=128020",
+    "official_label": "동오시드 다볼 소개 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-dabol.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "다볼 (Tabol) 스케치"
+    }
+  },
+  {
+    "name": "TY트러스트",
+    "category": "서양계",
+    "meta": "적색 완숙 · 내바이러스성 유럽계",
+    "fruit": "과실 모습: 적색, 과형 고르고 과육 단단해 슬라이스용",
+    "desc": "햄버거·샌드위치용으로 선호되는 단단한 유럽계 품종이에요.",
+    "note": "유의사항: 생식용 찰토마토와 용도가 달라요.",
+    "official_url": "https://kind.krx.co.kr/external/2026/08/14/003523/20260814012414/11012.htm",
+    "official_label": "TY트러스트 재배 사례 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-tytrust.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TY트러스트 스케치"
+    }
+  },
+  {
+    "name": "데프니스 (Dafnis)",
+    "category": "서양계",
+    "meta": "적색 완숙 · 과중 220~250g · 신젠타",
+    "fruit": "과실 모습: 진한 적색, 둥글고 살짝 납작, 착색 균일",
+    "desc": "국내 수경재배에서 널리 쓰이는 유럽계 완숙. TYLCV 중도저항성, 경도와 저장성이 좋아요.",
+    "note": "유의사항: 화방별 적과와 양액 밸런스를 맞추면 상품과율이 높아요.",
+    "official_url": "https://agronom.cc/en/sorta/solanum-lycopersicum/dafnis",
+    "official_label": "데프니스 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-dafnis.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "데프니스 (Dafnis) 스케치"
+    }
+  },
+  {
+    "name": "메디슨 (Madison)",
+    "category": "서양계",
+    "meta": "레드계 대과 · 과중 210~240g · 신젠타",
+    "fruit": "과실 모습: 적색 대과, 과 균일도 우수",
+    "desc": "저장성이 우수해 유통 시 신선도 유지에 유리하고 상품과율이 높아요.",
+    "note": "유의사항: 저장성 비교에서 경도 유지가 가장 좋게 보고됐어요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=89165",
+    "official_label": "메디슨 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red2.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "메디슨 (Madison) 스케치"
+    }
+  },
+  {
+    "name": "데이로스",
+    "category": "서양계",
+    "meta": "유럽형 레드계 · 신젠타",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "신젠타가 유럽형 레드계로 준비한 TYLCV 대응 품종이에요.",
+    "note": "유의사항: 현재 공급 여부는 확인하세요.",
+    "official_url": "https://www.aflnews.co.kr/news/articleViewAmp.html?idxno=77359",
+    "official_label": "데이로스 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red4.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "데이로스 스케치"
+    }
+  },
+  {
+    "name": "TY알토랑",
+    "category": "서양계",
+    "meta": "완숙토마토 · 농우바이오",
+    "fruit": "과실 모습: 적색 완숙 대과",
+    "desc": "국산 기술로 개발한 TYLCV 내병성 완숙 품종. 초세가 강하고 이상줄기가 적어요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=89165",
+    "official_label": "TY알토랑 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red5.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TY알토랑 스케치"
+    }
+  },
+  {
+    "name": "TY자이언츠",
+    "category": "서양계",
+    "meta": "TYLCV 저항성 완숙 · 미푸코",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "Ty-1·Ty-3a 유전자를 보유해 TYLCV 검정에서 증상이 나타나지 않았어요.",
+    "note": "유의사항: ToBRFV 저항성과는 별개예요.",
+    "official_url": "https://www.online-rpd.org/journal/view.php?number=1746&viewtype=pubreader",
+    "official_label": "TY자이언츠 연구 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red6.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TY자이언츠 스케치"
+    }
+  },
+  {
+    "name": "레드칸",
+    "category": "서양계",
+    "meta": "레드토마토 · 국내 재배 품종",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "충남도농업기술원이 레드토마토 재배 품종으로 안내했어요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red7.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "레드칸 스케치"
+    }
+  },
+  {
+    "name": "아마존",
+    "category": "서양계",
+    "meta": "레드토마토 · 국내 재배 품종",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "충남도농업기술원이 레드토마토 재배 품종으로 안내했어요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red8.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "아마존 스케치"
+    }
+  },
+  {
+    "name": "TS안데스",
+    "category": "서양계",
+    "meta": "레드토마토 · 국내 재배 품종",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "충남도농업기술원이 레드토마토 재배 품종으로 안내했어요.",
+    "note": "유의사항: TS 표기가 어떤 저항성인지 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red9.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TS안데스 스케치"
+    }
+  },
+  {
+    "name": "토스트",
+    "category": "서양계",
+    "meta": "레드토마토 · 국내 재배 품종",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "충남도농업기술원이 레드토마토 재배 품종으로 안내했어요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red1f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "토스트 스케치"
+    }
+  },
+  {
+    "name": "찰스톤",
+    "category": "서양계",
+    "meta": "레드토마토 · 국내 재배 품종",
+    "fruit": "과실 모습: 적색 대과",
+    "desc": "충남도농업기술원이 레드토마토 재배 품종으로 안내했어요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "http://cnnongup.chungnam.go.kr/board/B0003.cs?act=read&articleId=232421",
+    "official_label": "충남도 품종 안내 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red2f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "찰스톤 스케치"
+    }
+  },
+  {
+    "name": "메를리스 (Merlice)",
+    "category": "송이형",
+    "meta": "적색 송이형 · 과중 150~160g · 바이엘 드루이터",
+    "fruit": "과실 모습: 둥근 과실이 큰 송이로 고르게 달리고 광택 강함",
+    "desc": "대형 송이형 중 생산성이 높고 흰가루병 저항성과 열과 내성이 강점이에요.",
+    "note": "유의사항: 데프니스보다 과실이 작아요.",
+    "official_url": "https://www.vegetables.bayer.com/gb/en-uk/products/tomato/details.html/tomato_merlice_united_kingdom_deruiter_all_high-tech_glasshouse_all.html",
+    "official_label": "바이엘 공식 메를리스 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-merlice.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "메를리스 (Merlice) 스케치"
+    }
+  },
+  {
+    "name": "카프리 (Cappricia RZ)",
+    "category": "송이형",
+    "meta": "적색 송이형 · 과중 110~120g · 리크즈완",
+    "fruit": "과실 모습: 진한 적색 둥근 중소과, 납작하고 고른 송이",
+    "desc": "송이 모양이 고르고 당도 Brix 4.7 안팎, 열과에 강하고 저장성이 좋아요.",
+    "note": "유의사항: 대과종이 아니에요. 135g 넘게 굵어지면 열과 위험이 커져요.",
+    "official_url": "https://www.hortidaily.com/article/6004479/endurance-of-cappricia-rz-makes-the-difference/",
+    "official_label": "카프리 재배 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cappricia.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "카프리 (Cappricia RZ) 스케치"
+    }
+  },
+  {
+    "name": "마리니스 (Marinice)",
+    "category": "송이형",
+    "meta": "대형 송이형 · 과중 165~170g · 바이엘 드루이터",
+    "fruit": "과실 모습: 적색 둥근 과실, 송이 수확",
+    "desc": "메를리스 대안으로 소개되는 대형 송이형. 연중·보광 재배에 적합해요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.vegetables.bayer.com/us/en-us/products/tomato/details.html/tomato_marinice_usa_deruiter_fresh_market_high-tech_glasshouse_all.html",
+    "official_label": "바이엘 공식 마리니스 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster3.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "마리니스 (Marinice) 스케치"
+    }
+  },
+  {
+    "name": "바운티스 (Bountice)",
+    "category": "송이형",
+    "meta": "대형 송이형 · 바이엘 드루이터",
+    "fruit": "과실 모습: 안팎이 진한 적색(FULLRED) 송이",
+    "desc": "메를리스와 같은 작형에 맞는 대형 송이형으로 당도가 좋아요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.vegetables.bayer.com/ca/en-ca/products/tomato/details.html/tomato_bountice_canada_deruiter_fresh_market_high-tech_glasshouse_all.html",
+    "official_label": "바이엘 공식 바운티스 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster4.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "바운티스 (Bountice) 스케치"
+    }
+  },
+  {
+    "name": "바베이도스 (Barbados RZ)",
+    "category": "송이형",
+    "meta": "송이형 · 과중 140~160g · 리크즈완",
+    "fruit": "과실 모습: 납작하고 둥근 과실, 균일한 색",
+    "desc": "품질이 좋고 길고 규칙적인 송이를 만드는 품종으로 카탈로그에 소개돼요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.scribd.com/document/523262690/Organic-Retail-Catalogue-Lr-0",
+    "official_label": "리크즈완 카탈로그 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster5.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "바베이도스 (Barbados RZ) 스케치"
+    }
+  },
+  {
+    "name": "글로리에트 (Gloriette RZ)",
+    "category": "송이형",
+    "meta": "송이형 · 과중 130~150g · 리크즈완",
+    "fruit": "과실 모습: 적색 송이형 중소과",
+    "desc": "리크즈완 카탈로그의 송이형 품종이에요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.scribd.com/document/523262690/Organic-Retail-Catalogue-Lr-0",
+    "official_label": "리크즈완 카탈로그 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster6.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "글로리에트 (Gloriette RZ) 스케치"
+    }
+  },
+  {
+    "name": "알비스 (Albis RZ)",
+    "category": "송이형",
+    "meta": "송이형 · 과중 110~130g · 리크즈완",
+    "fruit": "과실 모습: 송이당 8~10과 달리는 중소과 송이",
+    "desc": "리크즈완 카탈로그의 송이형 품종이에요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.scribd.com/document/523262690/Organic-Retail-Catalogue-Lr-0",
+    "official_label": "리크즈완 카탈로그 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster8.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "알비스 (Albis RZ) 스케치"
+    }
+  },
+  {
+    "name": "가헤리스 (Gaheris RZ)",
+    "category": "송이형",
+    "meta": "송이형 · 과중 120~140g · 리크즈완",
+    "fruit": "과실 모습: 적색 송이형 중소과",
+    "desc": "리크즈완 카탈로그의 송이형 품종이에요.",
+    "note": "유의사항: 국내 공급 여부는 확인하세요.",
+    "official_url": "https://www.scribd.com/document/523262690/Organic-Retail-Catalogue-Lr-0",
+    "official_label": "리크즈완 카탈로그 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster9.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "가헤리스 (Gaheris RZ) 스케치"
+    }
+  },
+  {
+    "name": "미니찰",
+    "category": "방울토마토",
+    "meta": "대추형 방울 · 과중 20~25g · 농우바이오",
+    "fruit": "과실 모습: 대추 모양, 껍질 얇고 부드러움",
+    "desc": "대추형 방울 시장을 연 국산 품종. 당도 9~10 Brix, 열과가 적어요.",
+    "note": "유의사항: 고온기 관리와 적과로 과중을 맞추세요.",
+    "official_url": "https://www.nongmin.com/article/20140101045826",
+    "official_label": "미니찰 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry1.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "미니찰 스케치"
+    }
+  },
+  {
+    "name": "티티찰",
+    "category": "방울토마토",
+    "meta": "대추형 방울 · 과중 23~25g · 농우바이오",
+    "fruit": "과실 모습: 적색 대추형, 당도 9~10 Brix",
+    "desc": "TYLCV·TSWV·잎곰팡이병 내병성을 갖춘 대추형 방울이에요.",
+    "note": "유의사항: 저항성 표기는 카탈로그에서 확인하세요.",
+    "official_url": "http://pdf.medrang.co.kr/KJBS2/2013/045/KJBS.2013.45.2.153.pdf",
+    "official_label": "티티찰 연구 자료 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry8.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "티티찰 스케치"
+    }
+  },
+  {
+    "name": "베타티니",
+    "category": "방울토마토",
+    "meta": "대추형 방울 · 과중 23~25g · 피피에스",
+    "fruit": "과실 모습: 대추형, 당도 평균 9~10 Brix",
+    "desc": "대추형 원조급으로 식미가 우수한 품종이에요.",
+    "note": "유의사항: TYLCV 저항성 품종으로 취급하면 안 돼요.",
+    "official_url": "https://www.hortitimes.com/news/articleView.html?idxno=8344",
+    "official_label": "베타티니 소개 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry1f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "베타티니 스케치"
+    }
+  },
+  {
+    "name": "더하드",
+    "category": "방울토마토",
+    "meta": "대추방울 · 과중 23~27g · NH농우바이오",
+    "fruit": "과실 모습: 장동형 대추방울, 경도 강함",
+    "desc": "열과와 꼭지빠짐이 적고 ToMV·TYLCV(IR) 등 내병충성이 있어요.",
+    "note": "유의사항: 당도는 상대적으로 낮은 편으로 알려져 있어요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=206207",
+    "official_label": "더하드 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry8f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "더하드 스케치"
+    }
+  },
+  {
+    "name": "TY노나리",
+    "category": "방울토마토",
+    "meta": "대추방울 · 내바이러스성",
+    "fruit": "과실 모습: 대추형 방울, 과육 단단",
+    "desc": "내바이러스성이 뛰어나 주력 품종으로 재배 사례가 보고됐어요.",
+    "note": "유의사항: 과중·저항성은 카탈로그에서 확인하세요.",
+    "official_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260324000162&dcmNo=11171254&eleId=9&offset=84603&length=65212&dtd=dart4.xsd&displayImage=show",
+    "official_label": "재배 사례 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry2.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TY노나리 스케치"
+    }
+  },
+  {
+    "name": "홀리데이",
+    "category": "방울토마토",
+    "meta": "대추방울 · 국내 대표 종자",
+    "fruit": "과실 모습: 대추형 방울",
+    "desc": "국내 대추방울 대표 종자 중 하나로 꼽혀요.",
+    "note": "유의사항: 과중·저항성은 카탈로그에서 확인하세요.",
+    "official_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260324000162&dcmNo=11171254&eleId=9&offset=84603&length=65212&dtd=dart4.xsd&displayImage=show",
+    "official_label": "대표 종자 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry2f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "홀리데이 스케치"
+    }
+  },
+  {
+    "name": "나이스허니",
+    "category": "방울토마토",
+    "meta": "대추형 · 과중 15.6g · 충남농업기술원",
+    "fruit": "과실 모습: 대추형 고당도, 반촉성 조생",
+    "desc": "TSWV 고도저항성, TYLCV 중도저항성 신품종이에요.",
+    "note": "유의사항: 보급 단계와 종자 공급을 확인하세요.",
+    "official_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=119&dataNo=100000807495&mode=updateCnt",
+    "official_label": "농촌진흥청 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry7.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "나이스허니 스케치"
+    }
+  },
+  {
+    "name": "나이스맥스",
+    "category": "방울토마토",
+    "meta": "대추형 · 과중 16.1g · 충남농업기술원",
+    "fruit": "과실 모습: 대추형 다수확, 반촉성 조생",
+    "desc": "TYLCV·TSWV 모두 중도저항성이에요.",
+    "note": "유의사항: 매개충 방제를 병행하세요.",
+    "official_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=119&dataNo=100000807495&mode=updateCnt",
+    "official_label": "농촌진흥청 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry7f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "나이스맥스 스케치"
+    }
+  },
+  {
+    "name": "티와이마이티",
+    "category": "방울토마토",
+    "meta": "대추형 · 평균 15g · 충남농업기술원",
+    "fruit": "과실 모습: 적색 대추형, 당도 평균 8.3 Brix",
+    "desc": "열과에 강하고 TYLCV 강한 저항성, TSWV 중도저항성이에요.",
+    "note": "유의사항: 종자 공급을 확인하세요.",
+    "official_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=83&dataNo=100000803349&mode=updateCnt",
+    "official_label": "농촌진흥청 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster7.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "티와이마이티 스케치"
+    }
+  },
+  {
+    "name": "티와이마시토",
+    "category": "방울토마토",
+    "meta": "대추방울 · 평균 16g · 충남농업기술원",
+    "fruit": "과실 모습: 중과형 대추방울",
+    "desc": "수량성과 당도가 우수하고 복합내병성이에요.",
+    "note": "유의사항: 종자 공급을 확인하세요.",
+    "official_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&prgId=day_farmlcltinfoEntry&currPage=83&dataNo=100000803349&mode=updateCnt",
+    "official_label": "농촌진흥청 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster7f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "티와이마시토 스케치"
+    }
+  },
+  {
+    "name": "티와이프리마",
+    "category": "방울토마토",
+    "meta": "원형 방울 · 과중 15~18g · 충남농업기술원",
+    "fruit": "과실 모습: 원형 방울, 과육 단단",
+    "desc": "TYLCV·TSWV 강한 복합내병성, 다수확 품종이에요.",
+    "note": "유의사항: 종자 공급을 확인하세요.",
+    "official_url": "https://www.rda.go.kr/board/board.do?boardId=farmlcltinfo&dataNo=100000807047&mode=updateCnt&prgId=day_farmlcltinfoEntry",
+    "official_label": "농촌진흥청 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry9.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "티와이프리마 스케치"
+    }
+  },
+  {
+    "name": "TS판타지",
+    "category": "방울토마토",
+    "meta": "대추형 · 과중 23~27g · NH농우바이오",
+    "fruit": "과실 모습: 고온기·여름작기용 대추형",
+    "desc": "고온 신장성이 우수하고 복합내병성을 갖췄어요.",
+    "note": "유의사항: 신고·출원 단계 보도라 공급을 확인하세요.",
+    "official_url": "https://nongmin.com/article/20251030500312",
+    "official_label": "TS판타지 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry9f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TS판타지 스케치"
+    }
+  },
+  {
+    "name": "TY토마시아",
+    "category": "방울토마토",
+    "meta": "대추방울 · 아시아종묘",
+    "fruit": "과실 모습: 착과·과실비대 균일한 대추방울",
+    "desc": "TYLCV 내병성, 수량성·경도·당도 균형이 좋아요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "http://www.hortitimes.com/news/articleView.html?idxno=33438",
+    "official_label": "TY토마시아 소개 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster1.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TY토마시아 스케치"
+    }
+  },
+  {
+    "name": "TYTS아리아",
+    "category": "방울토마토",
+    "meta": "대추방울 신품종 · 농우바이오",
+    "fruit": "과실 모습: 과실 균일도·경도·저장성 우수",
+    "desc": "TYLCV·TSWV·점무늬병·역병 내병성, 하추재배 적합 중생종이에요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "http://www.aflnews.co.kr/news/articleView.html?idxno=270055",
+    "official_label": "TYTS아리아 소개 기사 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cluster2.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "TYTS아리아 스케치"
+    }
+  },
+  {
+    "name": "애플노랑 (Apple Yellow)",
+    "category": "컬러·특수",
+    "meta": "노랑 방울 · 약 20g · 가나종묘",
+    "fruit": "과실 모습: 노랑 애플·파프리카형 방울",
+    "desc": "2020 AAS 수상, 단맛과 육질이 우수한 컬러 방울이에요.",
+    "note": "유의사항: 저항성 표기는 카탈로그에서 확인하세요.",
+    "official_url": "https://all-americaselections.org/product/tomato-apple-yellow/",
+    "official_label": "AAS 공식 품종 정보 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry3.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "애플노랑 (Apple Yellow) 스케치"
+    }
+  },
+  {
+    "name": "신슈가옐로우",
+    "category": "컬러·특수",
+    "meta": "노란 대추방울 · 아시아종묘",
+    "fruit": "과실 모습: 노란 대추형 방울",
+    "desc": "높은 당도와 산뜻한 단맛의 컬러 품종이에요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "http://www.hortitimes.com/news/articleView.html?idxno=33438",
+    "official_label": "신슈가옐로우 소개 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry4.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "신슈가옐로우 스케치"
+    }
+  },
+  {
+    "name": "신슈가블랙",
+    "category": "컬러·특수",
+    "meta": "흑색 대추방울 · 아시아종묘",
+    "fruit": "과실 모습: 흑색 대추형 방울",
+    "desc": "진한 색감과 깊은 단맛의 컬러 품종이에요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "http://www.hortitimes.com/news/articleView.html?idxno=33438",
+    "official_label": "신슈가블랙 소개 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry6.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "신슈가블랙 스케치"
+    }
+  },
+  {
+    "name": "신흑수",
+    "category": "컬러·특수",
+    "meta": "검은 토마토 · 아시아종묘",
+    "fruit": "과실 모습: 검붉은 대과",
+    "desc": "라이코펜 함량이 높은 기능성 검은 토마토로 소개돼요.",
+    "note": "유의사항: 색이 진해 익음 판단이 어려우니 수확 기준을 맞추세요.",
+    "official_url": "https://kind.krx.co.kr/external/2024/08/14/003599/20240814011375/11013.htm",
+    "official_label": "아시아종묘 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry5.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "신흑수 스케치"
+    }
+  },
+  {
+    "name": "미니흑수",
+    "category": "컬러·특수",
+    "meta": "흑색 방울 · 아시아종묘",
+    "fruit": "과실 모습: 작은 흑색 방울",
+    "desc": "기능성 토마토 계열의 미니 흑색 품종이에요.",
+    "note": "유의사항: 과중은 카탈로그에서 확인하세요.",
+    "official_url": "https://kind.krx.co.kr/external/2024/08/14/003599/20240814011375/11013.htm",
+    "official_label": "아시아종묘 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry6f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "미니흑수 스케치"
+    }
+  },
+  {
+    "name": "골드미니찰",
+    "category": "컬러·특수",
+    "meta": "노란 대추방울 · 농우 계열",
+    "fruit": "과실 모습: 노란 대추형 방울",
+    "desc": "시판 품종 목록에 오른 컬러 방울 품종이에요.",
+    "note": "유의사항: 현재 공급 여부는 확인하세요.",
+    "official_url": "https://patentimages.storage.googleapis.com/70/75/e7/92ff392d24fdc5/KR20160105119A.pdf",
+    "official_label": "시판 품종 목록 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-cherry3f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "골드미니찰 스케치"
+    }
+  },
+  {
+    "name": "러브리256",
+    "category": "컬러·특수",
+    "meta": "완숙토마토 · 아시아종묘",
+    "fruit": "과실 모습: 적색 완숙 대과",
+    "desc": "아시아종묘 완숙토마토 라인업 품종이에요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "https://kind.krx.co.kr/external/2024/08/14/003599/20240814011375/11013.htm",
+    "official_label": "아시아종묘 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red3.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "러브리256 스케치"
+    }
+  },
+  {
+    "name": "슈퍼러브",
+    "category": "컬러·특수",
+    "meta": "완숙토마토 · 아시아종묘",
+    "fruit": "과실 모습: 적색 완숙 대과",
+    "desc": "아시아종묘 완숙토마토 라인업 품종이에요.",
+    "note": "유의사항: 과중·내병성은 카탈로그에서 확인하세요.",
+    "official_url": "https://kind.krx.co.kr/external/2024/08/14/003599/20240814011375/11013.htm",
+    "official_label": "아시아종묘 공시 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-red3f.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "슈퍼러브 스케치"
+    }
+  },
+  {
+    "name": "ToBRFV 저항성 신품종 (HR / IR 표기)",
+    "category": "ToBRFV 저항성",
+    "meta": "엔자 HREZ 등 글로벌 종묘사 신규 라인업",
+    "fruit": "과실 모습: 품종마다 달라요. 공식 카탈로그 사진으로 과형·과중 확인",
+    "desc": "ToBRFV 고도저항성(HR)·중도저항성(IR) 품종이 공급되고 있어요. 국내 상용 품종은 아직 공식 검증이 부족하다는 보도가 있어요.",
+    "note": "유의사항: 국내 판매·검정 자료를 회사에 직접 요구하고, 저항성 품종이라도 도구 소독을 병행하세요.",
+    "official_url": "https://www.enzazaden.com/za/tobrfv-hrez",
+    "official_label": "엔자자덴 공식 HREZ 보기",
+    "photo": {
+      "src": "./assets/seeds/sketch-tobrfv.jpg",
+      "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+      "title": "ToBRFV 저항성 신품종 (HR / IR 표기) 스케치"
+    }
+  }
 ];
-
-    const SEED_BASE_PHOTOS = [{"src": "./assets/seeds/sketch-dotaerang.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "분홍빛 납작 대과 스케치"}, {"src": "./assets/seeds/sketch-dabol.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "선명한 적색 둥근 대과 스케치"}, {"src": "./assets/seeds/sketch-tytrust.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "단단한 과육·슬라이스 스케치"}, {"src": "./assets/seeds/sketch-dafnis.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "진한 적색 납작 대과 스케치"}, {"src": "./assets/seeds/sketch-merlice.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "고른 송이형 스케치"}, {"src": "./assets/seeds/sketch-cappricia.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "윤기 있는 중소과 송이 스케치"}, {"src": "./assets/seeds/sketch-tobrfv.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "다양한 과형·저항성 스케치"}];
-    const SEED_PHOTO_FALLBACK = {"동양계": {"src": "./assets/seeds/sketch-dotaerang.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "분홍빛 납작 대과 스케치"}, "서양계": {"src": "./assets/seeds/sketch-dabol.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "선명한 적색 둥근 대과 스케치"}, "ToBRFV 저항성": {"src": "./assets/seeds/sketch-tobrfv.jpg", "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치", "title": "다양한 과형·저항성 스케치"}};
-    SEED_VARIETIES.forEach((s,i)=>{ if(SEED_BASE_PHOTOS[i]) s.photo=SEED_BASE_PHOTOS[i]; });
+    const SEED_PHOTO_FALLBACK = {"동양계":{"src":"./assets/seeds/sketch-dotaerang.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"분홍 찰토마토 스케치"},"서양계":{"src":"./assets/seeds/sketch-dabol.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"적색 완숙 스케치"},"송이형":{"src":"./assets/seeds/sketch-merlice.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"송이형 스케치"},"방울토마토":{"src":"./assets/seeds/sketch-cherry1.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"대추방울 스케치"},"컬러·특수":{"src":"./assets/seeds/sketch-cherry9.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"컬러 방울 스케치"},"ToBRFV 저항성":{"src":"./assets/seeds/sketch-tobrfv.jpg","credit":"과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치","title":"저항성 품종 스케치"}};
     let seedItems = [...SEED_VARIETIES];
     let currentSeedCat = '전체';
 
     function getSeedBadgeClass(cat) {
       if (cat === 'ToBRFV 저항성') return 'cat-virus';
-      if (cat === '서양계') return 'cat-pest';
+      if (cat === '서양계' || cat === '송이형') return 'cat-pest';
       return 'cat-fungus';
     }
 
@@ -9421,6 +10174,9 @@
     function seedCatLabel(cat) {
       if (cat === '동양계') return '찰토마토';
       if (cat === '서양계') return '완숙토마토';
+      if (cat === '송이형') return '송이형';
+      if (cat === '방울토마토') return '방울토마토';
+      if (cat === '컬러·특수') return '컬러·특수';
       if (cat === 'ToBRFV 저항성') return '바이러스 저항성';
       return cat;
     }
@@ -9435,7 +10191,9 @@
           (s.name || '').toLowerCase().includes(q) ||
           (s.meta || '').toLowerCase().includes(q) ||
           (s.desc || '').toLowerCase().includes(q) ||
-          (s.note || '').toLowerCase().includes(q);
+          (s.note || '').toLowerCase().includes(q) ||
+          (s.fruit || '').toLowerCase().includes(q) ||
+          (s.category || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
