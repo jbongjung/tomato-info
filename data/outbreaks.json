@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 16:26 KST",
+  "updated_at": "2026-12-17 17:52 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -256,6 +256,16 @@
   ],
   "news": [
     {
+      "title": "[이슈] 농촌진흥청, 토마토갈색주름과실바이러스 공적 방제 농가 손실보상 지침 확정 - 농경과원예",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9odVRFUEswSGk2QTFnb1dCQXlMcmc0ZDRGWWxuNEJteTYtTFp0N2dZR2N6OWhRUEFQT081WGR6LS1FRmtINVBWcVE3bnlzZzlzaW4tVDRYR1p3azRCMW9mRDFOSTBpLWY1S2Z3NXJn?oc=5",
+      "date": "2026-12-17",
+      "source": "농경과원예",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 농가 지원 및 판로 확보 촉구 - 금강일보",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtdE0xcmJYUm9WTjlWRS1tajYxYi1BZGNxQXdvUDlkcUlCdG5LSEZQdHN0UVVuYUVZTHRWRWswQzVZVTBMcnBJaF9CUGZmMjFHTTFkSUwzckV5T2p5aWlRQnVXYjNJZTdVSkE?oc=5",
       "date": "2026-12-17",
@@ -341,16 +351,6 @@
       "is_alert": false
     },
     {
-      "title": "이용우 부여군수, 농작물 재해보험 미수금 해소·토마토 방제 지원 건의 - 굿모닝충청",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VUE41X0ZQRmZPTTBMai14cEwxdjBibF9RVUk5ZEhvLUZUQjd5RlExdFgydFJvMlVJcEI5N3RENi14MWVOUWtNM25jT0JqWmtWdGF3RU9KVl81TVl0Slh6OTNwLXhWTFlFVkJWcnJSanRYdw?oc=5",
-      "date": "2026-12-16",
-      "source": "굿모닝충청",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "김명우 특별시의원, ‘토마토바이러스 확산 방지 및 피해 농가 지원 촉구 건의안 발의’ - 담양군민신문",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YmJIcEY1VzViRmpqYWM2c0RyVnl0bnd4UWRVOU9fSVNNaFZwN1U0ek9XUDFYbUphTTVUdnB6LWJadG05ZTBwbTdnU1czUVlibmpkczVYODc1NUp2VEo2T21Ucm4tWnZUQXc?oc=5",
       "date": "2026-12-16",
@@ -359,6 +359,16 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "이용우 부여군수, 농작물 재해보험 미수금 해소·토마토 방제 지원 건의 - 굿모닝충청",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VUE41X0ZQRmZPTTBMai14cEwxdjBibF9RVUk5ZEhvLUZUQjd5RlExdFgydFJvMlVJcEI5N3RENi14MWVOUWtNM25jT0JqWmtWdGF3RU9KVl81TVl0Slh6OTNwLXhWTFlFVkJWcnJSanRYdw?oc=5",
+      "date": "2026-12-16",
+      "source": "굿모닝충청",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
     },
     {
       "title": "화성특례시, ‘토마토갈색주름과실바이러스’ 유입 차단 총력 - 경기평화신문",
@@ -671,16 +681,6 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nOGhZbmM1dXJTRWVHVV9SaWdXN1FwRWNhN05HU3o4cENaRERaSUNCMjdPQ21VZjZYVl9LN3VIUWQ4WHl1a0hSc2VkeHRfbHdVUjgtTlNBcFRuZ3PSAWBBVV95cUxOS21kOFdWVFRvQTBRVEhjTERKUlJHQl9mQlRUTmRFbGxpdjcwdXhqY0FhQi1ZeFpYRk1KMXllTEdJX3NZZGpkVHdTZ0pQTERjVC1aRlFCS05TVGJ4LUhobms?oc=5",
       "date": "2026-12-03",
       "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "토마토갈색주름과실바이러스 신속한 공적방제로 토마토 산업을 지켜내겠습니다. - 대한민국 정책브리핑",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE56NGMyd3lWVTdMRDEzWnVseGJWWkdTb1pxa0hJM3JPNW9tNTBmSE9qcE9EdjlsUVZmdUphZWxnZUl3UmliYkRGNnp0eDJwY0FpWE9TTkRTZ0pwODBFYWVEaU9NQUxBdEc4NU1GellXUQ?oc=5",
-      "date": "2026-11-27",
-      "source": "대한민국 정책브리핑",
       "regions": [],
       "provinces": [],
       "kind": "none",
