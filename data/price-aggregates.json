@@ -934,13 +934,13 @@
   "start": "2021-03-09"
  },
  "last_run": {
-  "api_calls": 696,
-  "processed_this_run": 114,
+  "api_calls": 15,
+  "processed_this_run": 0,
   "range": "2021-01-01..2026-06-12",
   "remaining_unprocessed": 1061,
-  "skipped_transient": 0,
-  "stop_reason": "max_calls=700 reached",
-  "trading_days_this_run": 97
+  "skipped_transient": 5,
+  "stop_reason": "API error at 2023-07-22: request failed after 3 attempts: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B552845/katSale/trades?serviceKey=***&returnType=json&pageNo=1&numOfRows=1000&cond%5Btrd_clcln_ymd%3A%3AEQ%5D=2023-07-22&cond%5Bwhsl_mrkt_cd%3A%3AEQ%5D=110001&cond%5Bgds_lclsf_cd%3A%3AEQ%5D=08&cond%5Bgds_mclsf_cd%3A%3AEQ%5D=03 (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7af4e8a0e950>, 'Connection to apis.data.go.kr timed out. (connect timeout=30)'))",
+  "trading_days_this_run": 0
  },
  "markets": {
   "110001": {
@@ -46207,5 +46207,5 @@
   }
  },
  "source": "data.go.kr katSale trades, monthly aggregates of daily 5kg averages",
- "updated_at": "2026-12-17 04:32 KST"
+ "updated_at": "2026-12-17 09:46 KST"
 }
