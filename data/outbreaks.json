@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 01:39 KST",
+  "updated_at": "2026-12-18 04:39 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -573,16 +573,6 @@
       "is_alert": true
     },
     {
-      "title": "강원도농기원, 토마토갈색주름과실바이러스 확산 차단 총력 - 농민신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zSmlWM0k5dXlIejlHUnZONWlpNEoxd1ByWDlCbm91dGtTNEh1V1huYndQRlBkWFI3M3o4QjFRWGUxMHVDVWpKWFpCYmFfd213b1dHTDhJbV9FUQ?oc=5",
-      "date": "2026-12-11",
-      "source": "농민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
       "date": "2026-12-11",
@@ -591,6 +581,16 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "강원도농기원, 토마토갈색주름과실바이러스 확산 차단 총력 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zSmlWM0k5dXlIejlHUnZONWlpNEoxd1ByWDlCbm91dGtTNEh1V1huYndQRlBkWFI3M3o4QjFRWGUxMHVDVWpKWFpCYmFfd213b1dHTDhJbV9FUQ?oc=5",
+      "date": "2026-12-11",
+      "source": "농민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
     },
     {
       "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",
