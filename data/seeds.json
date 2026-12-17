@@ -1,7 +1,20 @@
 {
-  "updated_at": "2026-12-17 11:16 KST",
+  "updated_at": "2026-12-17 12:34 KST",
   "count": 53,
   "items": [
+    {
+      "name": "[최신 소식] [영상] 겨울 밭에서 익어가는 오색 토마토...中 산둥 위청, 신품종으로 시장 선점",
+      "category": "서양계",
+      "meta": "서울뉴스통신 · 2026년 12월 17일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mMzRKRUpEeHllOEx0TXl1X2paWHZCWTF1Z0hZYjhTd3lmSGRNRlRzd2NZLWdsRk9Ua29COUpvZndycTVucVhfdHBwaU1DLUszM2JqTnFDbmtSTHh2NGhGNXRYQjNOQ2xRaWlR?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "적색 완숙 스케치"
+      }
+    },
     {
       "name": "[최신 소식] 열매 맺기 전 DNA로 토마토 선발…신품종 출원·우수계통 25개 확보",
       "category": "서양계",
@@ -65,19 +78,6 @@
         "src": "./assets/seeds/sketch-dotaerang.jpg",
         "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
         "title": "분홍 찰토마토 스케치"
-      }
-    },
-    {
-      "name": "[최신 소식] [추천제품] 팜한농 ‘라피탄’·‘레드큐토마토’·‘광분해 한번에아리커’",
-      "category": "서양계",
-      "meta": "팜한농 · 농수축산신문 · 2026년 02월 27일",
-      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RSVZpMm9lODk2SVowN3ZuMm9JemNJQ3RhZEI5bE5NVkN5aDRSbWR2aE9VaUZocm12Y0lPUHAzbEdZWWgtVDBIY25fZWh2ZnYyQ3VJc0pONkZVdS1nVmxlZHZnNGJNTi1ibld0Sg?oc=5",
-      "photo": {
-        "src": "./assets/seeds/sketch-dabol.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
-        "title": "적색 완숙 스케치"
       }
     },
     {
