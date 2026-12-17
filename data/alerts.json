@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 23:43 KST",
+  "updated_at": "2026-12-18 01:39 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -169,12 +169,12 @@
     }
   ],
   "price": {
-    "trade_date": "2026-12-16",
+    "trade_date": "2026-12-17",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 11331,
-    "prev_date": "2026-12-15",
-    "prev_avg": 8867,
-    "pct": 27.8
+    "avg": 11640,
+    "prev_date": "2026-12-16",
+    "prev_avg": 11331,
+    "pct": 2.7
   }
 }
