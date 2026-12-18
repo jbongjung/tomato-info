@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 22:06 KST",
+  "updated_at": "2026-12-18 23:27 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -410,16 +410,6 @@
       "is_alert": false
     },
     {
-      "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0MlhXcHNMQWh1aG1CdXd5cFJZQXFvaXpEYUxjOHdtVEJWdEhTYnZ5cTBNZnR2c2dPd3dmWC1PV3dfanI1cklWNzBlT0tyUmJnam9YaTRwMW45VEJIc3lXVmNEamFFNG1TT0V6M2lYbUcxZw?oc=5",
-      "date": "2026-12-18",
-      "source": "투데이충남",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "이한솔 천안시의원 “토마토 바이러스 확산 비상”… 농가 피해 막을 육묘관리체계 촉구 - 아산데일리",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1kLUMwUzJOdFE0Mk9WTWpuSnRTUGtnSThVaVpVUFpuWkpyV1FDOVFRT0pYUG1nMUVnb2tLN2lXYzlZV3lHVXFfTk1xWms0WlBKdktr?oc=5",
       "date": "2026-12-18",
@@ -427,6 +417,16 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0MlhXcHNMQWh1aG1CdXd5cFJZQXFvaXpEYUxjOHdtVEJWdEhTYnZ5cTBNZnR2c2dPd3dmWC1PV3dfanI1cklWNzBlT0tyUmJnam9YaTRwMW45VEJIc3lXVmNEamFFNG1TT0V6M2lYbUcxZw?oc=5",
+      "date": "2026-12-18",
+      "source": "투데이충남",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
       "is_alert": false
     },
     {
@@ -534,14 +534,14 @@
       "is_alert": true
     },
     {
-      "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 지원 촉구 - 충남일보",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ySFNCVy1GSmhmUXhvRXVLZ0ozOVhwSkNObjcyUC0zMGZvZTFOckJPTUlkOFV4Z1VBZkZ2Sk5ON3Z4di0zRERta2IzcHJmNmZuR0RiOEJ1TmdadERvUFlaR3NTVjJOa29aMTRpQWZnWS1hSE0?oc=5",
+      "title": "김명우 특별시의원, ‘토마토바이러스 확산 방지 및 피해 농가 지원 촉구 건의안 발의’ - 담양군민신문",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YmJIcEY1VzViRmpqYWM2c0RyVnl0bnd4UWRVOU9fSVNNaFZwN1U0ek9XUDFYbUphTTVUdnB6LWJadG05ZTBwbTdnU1czUVlibmpkczVYODc1NUp2VEo2T21Ucm4tWnZUQXc?oc=5",
       "date": "2026-12-16",
-      "source": "충남일보",
+      "source": "담양군민신문",
       "regions": [],
       "provinces": [],
-      "kind": "none",
-      "is_alert": false
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
