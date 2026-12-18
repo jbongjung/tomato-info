@@ -27,6 +27,28 @@ WESTERN_KEYWORDS = ["완숙", "유럽", "서양"]
 BACKFILL_DAYS = int(os.environ.get("PRICE_BACKFILL_DAYS", "180"))
 # 등급×크기 교차(grade_size)가 없는 과거 날짜는 GRADE_REFETCH_PER_RUN만큼
 # 회당 다시 수집해 채운다. 수집 코드 변경 시 워크플로우가 바로 실행된다.
+#
+# 공공데이터 API가 느린 날에는 호출 1건이 수십 초씩 매달린다. 전체 시간
+# 예산을 두고, 최신 스냅샷을 먼저 저장한 뒤 예산이 남을 때만 과거
+# 백필·등급 재수집 같은 부가 작업을 한다. 예산을 넘기면 부가 작업을
+# 건너뛰고 정상 종료해, 워크플로우 시간초과로 커밋 자체가 날아가지
+# 않게 한다.
+TIME_BUDGET_SEC = int(os.environ.get("PRICE_TIME_BUDGET_SEC", "480"))
+STARTED_AT = time.monotonic()
+API_STATS = {"calls": 0, "timeouts": 0, "failures": 0, "slow": 0}
+
+
+def elapsed_sec():
+    return time.monotonic() - STARTED_AT
+
+
+def budget_exceeded():
+    return elapsed_sec() >= TIME_BUDGET_SEC
+
+
+def api_is_slow():
+    return API_STATS["timeouts"] > 0 or API_STATS["slow"] >= 3
+
 
 SESSION = requests.Session()
 
@@ -205,12 +227,23 @@ def fetch_market_trades(date_str: str, market_code: str):
         "cond[gds_lclsf_cd::EQ]": "08",
         "cond[gds_mclsf_cd::EQ]": "03",
     }
+    # 실패하면 None, 거래가 없으면 빈 리스트를 돌려준다. 둘을 구분해야
+    # 비거래일을 기록해 매번 다시 조회하지 않고, 실패한 시장 데이터가
+    # 빈 값으로 덮이지 않는다.
+    # API가 이미 느리다고 판정되면 재시도와 대기 시간을 줄여 전체
+    # 예산을 부가 작업이 아니라 최신 스냅샷에 쓴다.
+    max_attempts = 2 if api_is_slow() else 3
+    req_timeout = 10 if api_is_slow() else 15
     last_error = None
-    for attempt in range(3):
+    for attempt in range(max_attempts):
+        started = time.monotonic()
         try:
-            resp = SESSION.get(API_URL, params=params, timeout=20)
+            API_STATS["calls"] += 1
+            resp = SESSION.get(API_URL, params=params, timeout=req_timeout)
             resp.raise_for_status()
             payload = resp.json()
+            if time.monotonic() - started > 8:
+                API_STATS["slow"] += 1
             items = (
                 payload.get("response", {})
                 .get("body", {})
@@ -221,18 +254,20 @@ def fetch_market_trades(date_str: str, market_code: str):
                 return [items]
             return items if isinstance(items, list) else []
         except (requests.Timeout, requests.ConnectionError) as e:
+            API_STATS["timeouts"] += 1
             last_error = e
-            if attempt < 2:
+            if attempt < max_attempts - 1:
                 time.sleep(2 * (attempt + 1))
                 continue
         except Exception as e:
+            API_STATS["failures"] += 1
             last_error = e
             break
     print(
         f"[WARN] {market_code} ({date_str}) fetch failed: "
         f"{mask_secrets(last_error)}"
     )
-    return []
+    return None
 
 
 def summarize_records(records):
@@ -321,15 +356,26 @@ def summarize_records(records):
     }
 
 
-def build_markets_snapshot(date_str: str, cached_garak=None):
+def build_markets_snapshot(date_str: str, cached_garak=None, prev_markets=None):
     markets_data = {}
     has_any_item = False
+    failed_markets = 0
 
     for code, name in MARKETS.items():
         if code == "110001" and cached_garak is not None:
             items = cached_garak
         else:
             items = fetch_market_trades(date_str, code)
+
+        if items is None:
+            failed_markets += 1
+            # 같은 거래일의 기존 시장 데이터가 있으면 빈 값으로 덮지 않는다.
+            prev = (prev_markets or {}).get(code)
+            if prev and prev.get("total_items"):
+                print(f"[{date_str}] {name}({code}): fetch failed, keeping previous data")
+                markets_data[code] = prev
+                continue
+            items = []
 
         if items:
             has_any_item = True
@@ -352,28 +398,38 @@ def build_markets_snapshot(date_str: str, cached_garak=None):
             "corps": corps_summary,
         }
 
-    return markets_data, has_any_item
+    return markets_data, has_any_item, failed_markets
 
 
-def load_existing_history(out_path: str):
+def load_existing(out_path: str):
+    """기존 prices.json에서 history·비거래일·최신 스냅샷을 읽는다."""
+    empty = {"history": [], "no_trade_dates": set(),
+             "trade_date": None, "markets": {}}
     if not os.path.exists(out_path):
-        return []
+        return empty
     try:
         with open(out_path, "r", encoding="utf-8") as f:
-            old_data = json.load(f)
-        if isinstance(old_data.get("history"), list):
-            return [
-                h for h in old_data["history"]
-                if isinstance(h, dict) and h.get("trade_date") and h.get("markets")
-            ]
-        if old_data.get("trade_date") and old_data.get("trade_date") != "데이터 없음" and old_data.get("markets"):
-            return [{
-                "trade_date": old_data["trade_date"],
-                "markets": old_data["markets"],
-            }]
+            old = json.load(f)
     except Exception as e:
-        print(f"[WARN] Failed to load existing history: {mask_secrets(e)}")
-    return []
+        print(f"[WARN] Failed to load existing data: {mask_secrets(e)}")
+        return empty
+    history = []
+    if isinstance(old.get("history"), list):
+        history = [
+            h for h in old["history"]
+            if isinstance(h, dict) and h.get("trade_date") and h.get("markets")
+        ]
+    trade_date = old.get("trade_date")
+    if trade_date == "데이터 없음":
+        trade_date = None
+    if not history and trade_date and old.get("markets"):
+        history = [{"trade_date": trade_date, "markets": old["markets"]}]
+    return {
+        "history": history,
+        "no_trade_dates": set(old.get("no_trade_dates") or []),
+        "trade_date": trade_date,
+        "markets": old.get("markets") or {},
+    }
 
 
 def upsert_history(history: list, trade_date: str, markets_data: dict):
@@ -388,35 +444,96 @@ def upsert_history(history: list, trade_date: str, markets_data: dict):
     return filtered[-365:]
 
 
+def write_result(out_path, trade_date, markets_data, history, no_trade_dates):
+    result = {
+        "updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "trade_date": trade_date or "데이터 없음",
+        "default_market": "210009",
+        "default_corp_keyword": "중앙청과",
+        "markets": markets_data,
+        "history": history,
+        # 비거래일로 확인된 날짜. 매 실행마다 다시 조회하지 않기 위해
+        # 기록한다(최근 날짜는 정산이 늦게 올라올 수 있어 기록하지 않음).
+        "no_trade_dates": sorted(no_trade_dates)[-400:],
+    }
+    tmp_path = out_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, out_path)
+    print(
+        f"Saved data/prices.json (trade_date={result['trade_date']}, "
+        f"markets={len(markets_data)}, history_days={len(history)}, "
+        f"elapsed={elapsed_sec():.0f}s, api={API_STATS})"
+    )
+    return result
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
 
     os.makedirs("data", exist_ok=True)
     out_path = "data/prices.json"
-    history = load_existing_history(out_path)
+    existing = load_existing(out_path)
+    history = existing["history"]
+    no_trade_dates = existing["no_trade_dates"]
     existing_dates = {h.get("trade_date") for h in history}
 
     now_kst = datetime.now(KST)
     target_date = None
     target_garak_sample = None
+    search_failures = 0
 
-    # 최근 7일 중 최신 거래일 탐색 (가락시장 기준)
+    # 최근 7일 중 최신 거래일 탐색 (가락시장 기준).
+    # API가 매달리면 날짜를 바꿔가며 계속 기다리지 않고 일찍 접는다.
     for delta in range(0, 7):
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
         sample = fetch_market_trades(d, "110001")
+        if sample is None:
+            search_failures += 1
+            if search_failures >= 2:
+                print("[WARN] API 응답이 느려 최신 거래일 탐색을 중단합니다.")
+                break
+            continue
         if sample:
             target_date = d
             target_garak_sample = sample
             break
 
-    markets_data = {}
-    if target_date:
-        markets_data, _ = build_markets_snapshot(target_date, cached_garak=target_garak_sample)
-        history = upsert_history(history, target_date, markets_data)
-        existing_dates.add(target_date)
+    if not target_date:
+        if search_failures:
+            # 확인 자체가 실패한 것이므로 updated_at을 올리지 않는다.
+            # 오래된 데이터가 신선한 것처럼 보이면 안 된다.
+            raise SystemExit(
+                "최신 거래일을 확인하지 못했습니다(API 응답 지연). "
+                "기존 데이터는 그대로 둡니다."
+            )
+        # API는 응답했지만 최근 7일 거래가 없는 경우: 확인 시각만 갱신.
+        write_result(out_path, existing["trade_date"], existing["markets"],
+                     history, no_trade_dates)
+        return
 
-    # 등급 정보가 없는 과거 history는 회당 제한을 두고 다시 수집해 등급별 가격을 채운다
+    # 1단계: 최신 스냅샷을 먼저 저장한다. 뒤의 부가 작업이 시간초과로
+    # 죽어도 워크플로우가 이 스냅샷부터 커밋할 수 있게 하기 위해서다.
+    prev_markets = existing["markets"] if existing["trade_date"] == target_date else None
+    markets_data, _, failed = build_markets_snapshot(
+        target_date, cached_garak=target_garak_sample, prev_markets=prev_markets
+    )
+    history = upsert_history(history, target_date, markets_data)
+    existing_dates.add(target_date)
+    write_result(out_path, target_date, markets_data, history, no_trade_dates)
+
+    # 2단계(부가 작업): 과거 누락일 백필·등급 재수집.
+    # API가 느리거나 예산 절반을 이미 썼으면 이번 회차는 건너뛴다.
+    # 다음 예약 실행이 이어서 채우므로 데이터가 사라지지 않는다.
+    if api_is_slow() or failed or elapsed_sec() > TIME_BUDGET_SEC / 2:
+        print(
+            f"[SKIP] API 지연 감지(elapsed={elapsed_sec():.0f}s, "
+            f"failed_markets={failed}, api={API_STATS}). "
+            "과거 백필·등급 재수집은 다음 실행으로 미룹니다."
+        )
+        return
+
     def entry_has_grades(entry):
         for market in (entry.get("markets") or {}).values():
             for corp in (market.get("corps") or {}).values():
@@ -426,44 +543,63 @@ def main():
                         return True
         return False
 
-    grade_refetch_left = int(os.environ.get("GRADE_REFETCH_PER_RUN", "30"))
+    grade_refetch_left = int(os.environ.get("GRADE_REFETCH_PER_RUN", "10"))
     dates_without_grades = {
         h["trade_date"] for h in history if not entry_has_grades(h)
     }
 
-    # 최근 180일(약 6개월) 중 아직 history에 없는 거래일 백필
+    optional_failures = 0
     for delta in range(1, BACKFILL_DAYS + 1):
+        if budget_exceeded():
+            print(f"[SKIP] 시간 예산 {TIME_BUDGET_SEC}s 도달, 부가 작업을 마칩니다.")
+            break
         d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
+        if d in no_trade_dates:
+            continue
         if d in existing_dates:
             if d in dates_without_grades and grade_refetch_left > 0:
                 grade_refetch_left -= 1
             else:
                 continue
         garak_sample = fetch_market_trades(d, "110001")
-        if not garak_sample:
+        if garak_sample is None:
+            optional_failures += 1
+            if optional_failures >= 2:
+                print("[SKIP] 부가 작업 중 API 지연이 반복돼 중단합니다.")
+                break
             continue
-        snap_markets, has_items = build_markets_snapshot(d, cached_garak=garak_sample)
+        if not garak_sample:
+            # 정산이 늦게 올라올 수 있는 최근 10일은 비거래일로 확정하지 않는다.
+            # 그보다 오래된 날짜는 부산 반여까지 비었을 때만 비거래일로
+            # 기록해, 가락만 쉬는 날의 다른 시장 거래를 놓치지 않는다.
+            if delta > 10:
+                busan_sample = fetch_market_trades(d, "210009")
+                if busan_sample is None:
+                    optional_failures += 1
+                    if optional_failures >= 2:
+                        print("[SKIP] 부가 작업 중 API 지연이 반복돼 중단합니다.")
+                        break
+                    continue
+                if not busan_sample:
+                    no_trade_dates.add(d)
+                    continue
+                garak_sample = []
+            else:
+                continue
+        snap_markets, has_items, snap_failed = build_markets_snapshot(
+            d, cached_garak=garak_sample
+        )
         if has_items:
             history = upsert_history(history, d, snap_markets)
             existing_dates.add(d)
             time.sleep(0.05)
+        if snap_failed:
+            optional_failures += 1
+            if optional_failures >= 2:
+                print("[SKIP] 부가 작업 중 시장 수집 실패가 반복돼 중단합니다.")
+                break
 
-    result = {
-        "updated_at": now_kst.strftime("%Y-%m-%d %H:%M KST"),
-        "trade_date": target_date or "데이터 없음",
-        "default_market": "210009",
-        "default_corp_keyword": "중앙청과",
-        "markets": markets_data,
-        "history": history,
-    }
-
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-
-    print(
-        f"Saved data/prices.json (trade_date={result['trade_date']}, "
-        f"markets={len(markets_data)}, history_days={len(history)})"
-    )
+    write_result(out_path, target_date, markets_data, history, no_trade_dates)
 
 
 if __name__ == "__main__":

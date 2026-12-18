@@ -14,10 +14,10 @@ name: Backfill Tomato Prices
 on:
   schedule:
     # Every 6 hours (UTC 00:47/06:47/12:47/18:47 = KST 09:47/15:47/21:47/03:47).
-    # Offset from the regular update cron ('17 */4 * * *'); the shared
-    # concurrency group below also serializes the two workflows.
+    # Offset from the regular update cron. Concurrency groups are split
+    # so a long backfill never queues ahead of price collection.
     - cron: '47 */6 * * *'
-    # 예약 누락 대비 보조 슬롯 (동시 실행은 concurrency가 막는다)
+    # 예약 누락 대비 보조 슬롯 (백필끼리 동시 실행은 concurrency가 막는다)
     - cron: '17 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
@@ -41,7 +41,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: tomato-data
+  # 수집(update-prices)과 그룹을 분리한다. 같은 그룹이면 백필이 도는
+  # 동안 수집이 대기하다 다음 예약에 밀려 취소됐다. 쓰는 파일이 서로
+  # 달라 병행해도 푸시 재시도가 충돌을 흡수한다.
+  group: tomato-backfill
   cancel-in-progress: false
 
 jobs:
