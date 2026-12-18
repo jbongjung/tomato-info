@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 03:41 KST",
+  "updated_at": "2026-12-19 04:20 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -237,7 +237,7 @@
           "region": "경주",
           "news_title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화",
           "news_date": "2026-12-16",
-          "news_link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4yY0JEck53ZW9LY3lDNFY2Mk4taDJGUmcxLUFkZEp0M3Z4NXAzam9aN2dVU1NrWW5CVzBoNF9MZUFtZ0NneEM3aFEzS0NGdFJzaHNrUEt3TS03cDRPbjlTZWJPUHdwWGNQb3h5Zy1mcXhzNXPSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5"
+          "news_link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9nNmtCa3FOdjZ6RUs5Vl9aQWRkQVdxYUlHMmQtY19ta0QySUNyUWFjcURFWVNsMHpiR0R4enV1STNXYWVZVXpodEdtTEdyMW0zWnZ4d2ZwZ0J0S3hoRXIteFRFbUpHWVZPdjN6QXpJYXlXQdIBdkFVX3lxTFBGQVQtejA1Rk80SnlFcVBLakJFU3ZsYU4wZkx5Y3c4UnBHTGlkRGRNdXhROHhuWmNmZnFYV3RrT1Yyb1h3Qlk0cGRYSEdSNnRMaDFhRnFJejBqOVlpWnZsRjlhaUxlcjV6d3VYemJial9LRW9PNEE?oc=5"
         },
         {
           "name": "전북 정읍 (예방·차단 보도)",
@@ -368,6 +368,16 @@
       "is_alert": false
     },
     {
+      "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
+      "date": "2026-12-18",
+      "source": "핀포인트뉴스",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서:중수청일보 - 중수청일보",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94eGJuQVhsSWhNM3l2TGlXYjBnV1ZYRGRYUWZhOUs3R0J4SGVGSE1abXJVRGlxY2xFbVB1RkgzSWE5ZUJUTk04N1BoNEdTYlJtTzRMT0FFUjhWWVR1aDVyczhKQkPSAWRBVV95cUxPeHhibkFYbEloTTN5dkxpV2IwZ1dWWERkWFFmYTlLN0dCeEhlRkhNWm1yVURpcWNsRW1QdUZIM0lhOWVCVE5NODdQaDRHU2JSbU80TE9BRVI4VllUdWg1cnM4SkJD?oc=5",
       "date": "2026-12-18",
@@ -377,16 +387,6 @@
       ],
       "provinces": [],
       "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
-      "date": "2026-12-18",
-      "source": "핀포인트뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
       "is_alert": false
     },
     {
@@ -428,18 +428,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "청양군, 토마토갈색주름과실바이러스 예방 위해 농가 교육 및 방역물품 지원 - 웹이코노미",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1jVmlVUlNzXzBjZm1TNHEtRXFIOG5QRUZtVXdxdmNJeTZWT2lQaFN4dlNINGJsY29jRTZkNGFKMGlIT0RfS25qTzJqZi0xMVc1LWhJMXI4dmMtM3h2b3VTeGFxOFRkc2gwQUpSZXRyemwwZw?oc=5",
-      "date": "2026-12-18",
-      "source": "웹이코노미",
-      "regions": [
-        "청양"
-      ],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
     },
     {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
@@ -512,18 +500,8 @@
       "is_alert": false
     },
     {
-      "title": "디엔디전자, 토마토 바이러스 확산에 농업시설 위생관리 솔루션 제안 - 머니투데이",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBQQ29ZU3JpSVJMV2pDb09VTm8wcGNnYW8wZjU5VFpLeDNFY19qY1luTlVINGVKRDZvWlhqZW5CWm1zQTBXWVM0OV95WTlVUUdJdXh3Y1QyakpqekhMa1pwejRDNWFqbm8xSkxSSdIBckFVX3lxTFBoWC03OF8wX2pOUzdPREN0dGoybWtsQllJcld5NWlQbUY3RjFHUFVuOVk1NkN1bUxmcjk0U1FNZU9OcHFNYVVFRXFNaTU5MENReWdGWldmbmg1NnFMYnhoN294OTBKb0JvLTdpbGVwQURkZw?oc=5",
-      "date": "2026-12-16",
-      "source": "머니투데이",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화 - LG헬로비전",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4yY0JEck53ZW9LY3lDNFY2Mk4taDJGUmcxLUFkZEp0M3Z4NXAzam9aN2dVU1NrWW5CVzBoNF9MZUFtZ0NneEM3aFEzS0NGdFJzaHNrUEt3TS03cDRPbjlTZWJPUHdwWGNQb3h5Zy1mcXhzNXPSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9nNmtCa3FOdjZ6RUs5Vl9aQWRkQVdxYUlHMmQtY19ta0QySUNyUWFjcURFWVNsMHpiR0R4enV1STNXYWVZVXpodEdtTEdyMW0zWnZ4d2ZwZ0J0S3hoRXIteFRFbUpHWVZPdjN6QXpJYXlXQdIBdkFVX3lxTFBGQVQtejA1Rk80SnlFcVBLakJFU3ZsYU4wZkx5Y3c4UnBHTGlkRGRNdXhROHhuWmNmZnFYV3RrT1Yyb1h3Qlk0cGRYSEdSNnRMaDFhRnFJejBqOVlpWnZsRjlhaUxlcjV6d3VYemJial9LRW9PNEE?oc=5",
       "date": "2026-12-16",
       "source": "LG헬로비전",
       "regions": [
@@ -531,6 +509,16 @@
       ],
       "provinces": [],
       "kind": "watch",
+      "is_alert": false
+    },
+    {
+      "title": "디엔디전자, 토마토 바이러스 확산에 농업시설 위생관리 솔루션 제안 - 머니투데이",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBQQ29ZU3JpSVJMV2pDb09VTm8wcGNnYW8wZjU5VFpLeDNFY19qY1luTlVINGVKRDZvWlhqZW5CWm1zQTBXWVM0OV95WTlVUUdJdXh3Y1QyakpqekhMa1pwejRDNWFqbm8xSkxSSdIBckFVX3lxTFBoWC03OF8wX2pOUzdPREN0dGoybWtsQllJcld5NWlQbUY3RjFHUFVuOVk1NkN1bUxmcjk0U1FNZU9OcHFNYVVFRXFNaTU5MENReWdGWldmbmg1NnFMYnhoN294OTBKb0JvLTdpbGVwQURkZw?oc=5",
+      "date": "2026-12-16",
+      "source": "머니투데이",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
       "is_alert": false
     },
     {
@@ -562,6 +550,16 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
+      "date": "2026-12-15",
+      "source": "뉴스탭",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
