@@ -2,7 +2,9 @@
 import json
 import os
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from statistics import mean
 import requests
@@ -50,7 +52,14 @@ def api_is_slow():
     return API_STATS["timeouts"] > 0 or API_STATS["slow"] >= 3
 
 
-SESSION = requests.Session()
+_thread_local = threading.local()
+
+
+def session():
+    # 시장별 병렬 조회용 스레드별 세션
+    if not hasattr(_thread_local, "session"):
+        _thread_local.session = requests.Session()
+    return _thread_local.session()
 
 
 def mask_secrets(text):
@@ -245,7 +254,7 @@ def fetch_market_trades(date_str: str, market_code: str, essential=False):
         started = time.monotonic()
         try:
             API_STATS["calls"] += 1
-            resp = SESSION.get(API_URL, params=params, timeout=req_timeout)
+            resp = session().get(API_URL, params=params, timeout=req_timeout)
             resp.raise_for_status()
             payload = resp.json()
             if time.monotonic() - started > 8:
@@ -367,11 +376,27 @@ def build_markets_snapshot(date_str: str, cached_garak=None, prev_markets=None, 
     has_any_item = False
     failed_markets = 0
 
+    # 시장 7곳을 병렬로 받는다. API가 호출마다 수십 초씩 느려도
+    # 순차로 받으면 스냅샷 하나에 수 분이 걸리지만, 병렬이면 가장
+    # 느린 시장 시간만큼만 걸린다.
+    to_fetch = [
+        code for code in MARKETS
+        if not (code == "110001" and cached_garak is not None)
+    ]
+    fetched = {}
+    if to_fetch:
+        with ThreadPoolExecutor(max_workers=len(to_fetch)) as pool:
+            results = pool.map(
+                lambda code: fetch_market_trades(date_str, code, essential=essential),
+                to_fetch,
+            )
+            fetched = dict(zip(to_fetch, results))
+
     for code, name in MARKETS.items():
         if code == "110001" and cached_garak is not None:
             items = cached_garak
         else:
-            items = fetch_market_trades(date_str, code, essential=essential)
+            items = fetched.get(code)
 
         if items is None:
             failed_markets += 1
