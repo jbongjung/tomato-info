@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 07:14 KST",
+  "updated_at": "2026-12-19 07:48 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -85,20 +85,20 @@
       "source": "아주경제"
     },
     {
-      "title": "토마토갈색주름과실바이러스 피해농가 보상기준 확정 - SK브로드밴드 회사소개",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNUlKUVlXYnltRHNGSVN1ckdBbW9WdUY2WUQ0WnlVYzBDbWRwMFFJQlhrRTdLZjFEUzAwQXRmSUdKWWdkNGtwblVVVXBCUzRuNHJRR0ZoVHRTWlh1UXRFNTh0cVhHbEJUM3MxakJYSXk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "SK브로드밴드 회사소개"
-    },
-    {
       "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
       "kind": "none",
       "regions": [],
       "source": "핀포인트뉴스"
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해농가 보상기준 확정 - SK브로드밴드 회사소개",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNUlKUVlXYnltRHNGSVN1ckdBbW9WdUY2WUQ0WnlVYzBDbWRwMFFJQlhrRTdLZjFEUzAwQXRmSUdKWWdkNGtwblVVVXBCUzRuNHJRR0ZoVHRTWlh1UXRFNTh0cVhHbEJUM3MxakJYSXk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "SK브로드밴드 회사소개"
     },
     {
       "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서:중수청일보 - 중수청일보",
