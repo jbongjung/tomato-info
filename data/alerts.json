@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 07:48 KST",
+  "updated_at": "2026-12-19 08:10 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -57,6 +57,14 @@
       "kind": "none",
       "regions": [],
       "source": "월간친환경"
+    },
+    {
+      "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBITms5czZqTWtDUWRzYy14NnpkcWJqQlVyNnNiZnZZVERRRXJUWEw2Q1BpYTZIaW5KanVEYXZlYnhVSmdqaTNVWVlQT1FNcjNna1pJQW5FOXROd1pOT3JlUFVmQdIBbEFVX3lxTE5LaEdSTkV3SFVXVk9ndll5dUVsRFdOTzZ4dy1ua2NqQVcyTFQtSUZWUEFKMUJTaVByalFuX3R6VHI0aV9LM3RWLXRQcWVoMU90dVpYM0dFb0FnQ0Y4WVkwUHViQ2ZoVEpZeElwTA?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "소셜밸류"
     },
     {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
@@ -127,20 +135,20 @@
       "source": "국제뉴스"
     },
     {
-      "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0MlhXcHNMQWh1aG1CdXd5cFJZQXFvaXpEYUxjOHdtVEJWdEhTYnZ5cTBNZnR2c2dPd3dmWC1PV3dfanI1cklWNzBlT0tyUmJnam9YaTRwMW45VEJIc3lXVmNEamFFNG1TT0V6M2lYbUcxZw?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "투데이충남"
-    },
-    {
       "title": "완주군의회, 겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 - 웹이코노미",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QVUhXTkxGbngwTmIzX21XaW0yNUdhSmJkZE5SMGpGV1dkN3VhRzdsMjBRUTc5WXpDWlJZWE1DbHdoSjdPamZOa2VuMjZvRzExWmxVczNxTDFsdXB3d0MwcU40bjJXUjNTRjIyclgySDZOUQ?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "웹이코노미"
+    },
+    {
+      "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0MlhXcHNMQWh1aG1CdXd5cFJZQXFvaXpEYUxjOHdtVEJWdEhTYnZ5cTBNZnR2c2dPd3dmWC1PV3dfanI1cklWNzBlT0tyUmJnam9YaTRwMW45VEJIc3lXVmNEamFFNG1TT0V6M2lYbUcxZw?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "투데이충남"
     },
     {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
@@ -157,14 +165,6 @@
       "kind": "none",
       "regions": [],
       "source": "농경과원예"
-    },
-    {
-      "title": "농진청, '토마토바이러스' 손실보상금 연내 신속 보상··· 지급 기준 확정 - 전라일보",
-      "date": "2026-12-17",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvRHdJeDBSM1JXdTcyakZNTFVIaFQwcVpsU0NXTVV1TnYxUkRhNWRiYlpNNnZDaTl0eFBnTDM2akFNSXZvel9IZEdVQjR4SFlPelMyQXBwY0UxQzdLT1E4NnFtQUdsMHZmRDF3UdIBcEFVX3lxTE1XMnlVamtPTHJmSU9ncWpoT2tEUkY1WVFSX0JCY3plSWt6c04wYW1scTZWUXZjLUszeThna0owT1NnR0p0S1Y2S3B6ZWpGbmJMUXlDcDZ0Zng5RjlRTlJfQy1uSHBrSS1vUjlDWWFWWFk?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전라일보"
     }
   ],
   "price": {
