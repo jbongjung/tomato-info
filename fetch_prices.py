@@ -216,7 +216,7 @@ def extract_size(r: dict, weight_kg=None):
     return normalize_size_name(code, weight_kg)
 
 
-def fetch_market_trades(date_str: str, market_code: str):
+def fetch_market_trades(date_str: str, market_code: str, essential=False):
     params = {
         "serviceKey": API_KEY,
         "returnType": "json",
@@ -232,8 +232,14 @@ def fetch_market_trades(date_str: str, market_code: str):
     # 빈 값으로 덮이지 않는다.
     # API가 이미 느리다고 판정되면 재시도와 대기 시간을 줄여 전체
     # 예산을 부가 작업이 아니라 최신 스냅샷에 쓴다.
-    max_attempts = 2 if api_is_slow() else 3
-    req_timeout = 10 if api_is_slow() else 15
+    if essential:
+        # 최신 스냅샷은 핵심이라, 느리게라도 응답하는 API를 기다린다.
+        # 대신 재시도는 1번만 해서 전체 예산을 넘기지 않는다.
+        max_attempts = 2
+        req_timeout = 30
+    else:
+        max_attempts = 2 if api_is_slow() else 3
+        req_timeout = 10 if api_is_slow() else 15
     last_error = None
     for attempt in range(max_attempts):
         started = time.monotonic()
@@ -356,7 +362,7 @@ def summarize_records(records):
     }
 
 
-def build_markets_snapshot(date_str: str, cached_garak=None, prev_markets=None):
+def build_markets_snapshot(date_str: str, cached_garak=None, prev_markets=None, essential=False):
     markets_data = {}
     has_any_item = False
     failed_markets = 0
@@ -365,7 +371,7 @@ def build_markets_snapshot(date_str: str, cached_garak=None, prev_markets=None):
         if code == "110001" and cached_garak is not None:
             items = cached_garak
         else:
-            items = fetch_market_trades(date_str, code)
+            items = fetch_market_trades(date_str, code, essential=essential)
 
         if items is None:
             failed_markets += 1
@@ -491,14 +497,18 @@ def main():
         sample = fetch_market_trades(d, "110001")
         if sample is None:
             search_failures += 1
-            if search_failures >= 2:
-                print("[WARN] API 응답이 느려 최신 거래일 탐색을 중단합니다.")
-                break
-            continue
+            print("[WARN] API 응답이 느려 최신 거래일 탐색을 중단합니다.")
+            break
         if sample:
             target_date = d
             target_garak_sample = sample
             break
+
+    if not target_date and search_failures and existing["trade_date"]:
+        # 탐색이 막혀도 아는 최신 거래일의 스냅샷은 다시 받아본다.
+        # 일부 시장만 성공해도 나머지는 기존 값을 유지한 채 갱신된다.
+        target_date = existing["trade_date"]
+        print(f"[WARN] 기존 거래일 {target_date} 스냅샷으로 재시도합니다.")
 
     if not target_date:
         if search_failures:
@@ -516,9 +526,16 @@ def main():
     # 1단계: 최신 스냅샷을 먼저 저장한다. 뒤의 부가 작업이 시간초과로
     # 죽어도 워크플로우가 이 스냅샷부터 커밋할 수 있게 하기 위해서다.
     prev_markets = existing["markets"] if existing["trade_date"] == target_date else None
-    markets_data, _, failed = build_markets_snapshot(
-        target_date, cached_garak=target_garak_sample, prev_markets=prev_markets
+    markets_data, fetched_any, failed = build_markets_snapshot(
+        target_date, cached_garak=target_garak_sample,
+        prev_markets=prev_markets, essential=True,
     )
+    if not fetched_any and failed:
+        # 한 시장도 못 받았으면 updated_at을 올리지 않는다.
+        raise SystemExit(
+            "시세 스냅샷을 한 시장도 받지 못했습니다(API 응답 지연). "
+            "기존 데이터는 그대로 둡니다."
+        )
     history = upsert_history(history, target_date, markets_data)
     existing_dates.add(target_date)
     write_result(out_path, target_date, markets_data, history, no_trade_dates)
