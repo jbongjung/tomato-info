@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 10:40 KST",
+  "updated_at": "2026-12-18 12:40 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,14 +19,22 @@
       "source": "농축유통신문"
     },
     {
-      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 충청메시지",
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 충남일보",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWRkF1MWZMdGJmUlZMTUVSQnpoXzdsTEs0eEN1aG1jZWNZX0J6ZlpSVDVZT2lQN3k5cG9RY3R0cnNXMVpGVDlMMFlkSXNzYTFYWUFhRGNocGtNRlZqWVkzNXFHb19VOWFQZkNV?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1NSkg3SGphdWRSR1QwTzBSeklXeDc5cXBhdHp5eDVrUVAzN1U2NzRTWERURDV1LTR4R2VSMkhrb1phX01HVXNuVzA5bG5fNDhhRUppVmlaM0wxWkpVRUl0WTJqSHlUSVV3cThkbTJYMk9hcUk?oc=5",
       "kind": "watch",
       "regions": [
         "청양"
       ],
-      "source": "충청메시지"
+      "source": "충남일보"
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해농가 보상기준 확정 - SK브로드밴드 회사소개",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNUlKUVlXYnltRHNGSVN1ckdBbW9WdUY2WUQ0WnlVYzBDbWRwMFFJQlhrRTdLZjFEUzAwQXRmSUdKWWdkNGtwblVVVXBCUzRuNHJRR0ZoVHRTWlh1UXRFNTh0cVhHbEJUM3MxakJYSXk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "SK브로드밴드 회사소개"
     },
     {
       "title": "청양군, 토마토갈색주름과실바이러스 예방 위해 농가 교육 및 방역물품 지원 - 웹이코노미",
@@ -162,14 +170,6 @@
       "kind": "watch",
       "regions": [],
       "source": "경기평화신문"
-    },
-    {
-      "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농어민신문"
     }
   ],
   "price": {

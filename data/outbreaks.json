@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 10:40 KST",
+  "updated_at": "2026-12-18 12:40 KST",
   "new_detected_count": 0,
   "new_watch_count": 4,
   "stages": [
@@ -225,7 +225,7 @@
           "region": "청양",
           "news_title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서",
           "news_date": "2026-12-18",
-          "news_link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWRkF1MWZMdGJmUlZMTUVSQnpoXzdsTEs0eEN1aG1jZWNZX0J6ZlpSVDVZT2lQN3k5cG9RY3R0cnNXMVpGVDlMMFlkSXNzYTFYWUFhRGNocGtNRlZqWVkzNXFHb19VOWFQZkNV?oc=5"
+          "news_link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1NSkg3SGphdWRSR1QwTzBSeklXeDc5cXBhdHp5eDVrUVAzN1U2NzRTWERURDV1LTR4R2VSMkhrb1phX01HVXNuVzA5bG5fNDhhRUppVmlaM0wxWkpVRUl0WTJqSHlUSVV3cThkbTJYMk9hcUk?oc=5"
         },
         {
           "name": "경북 경주 (예방·차단 보도)",
@@ -288,16 +288,26 @@
       "is_alert": false
     },
     {
-      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 충청메시지",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWRkF1MWZMdGJmUlZMTUVSQnpoXzdsTEs0eEN1aG1jZWNZX0J6ZlpSVDVZT2lQN3k5cG9RY3R0cnNXMVpGVDlMMFlkSXNzYTFYWUFhRGNocGtNRlZqWVkzNXFHb19VOWFQZkNV?oc=5",
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 충남일보",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1NSkg3SGphdWRSR1QwTzBSeklXeDc5cXBhdHp5eDVrUVAzN1U2NzRTWERURDV1LTR4R2VSMkhrb1phX01HVXNuVzA5bG5fNDhhRUppVmlaM0wxWkpVRUl0WTJqSHlUSVV3cThkbTJYMk9hcUk?oc=5",
       "date": "2026-12-18",
-      "source": "충청메시지",
+      "source": "충남일보",
       "regions": [
         "청양"
       ],
       "provinces": [],
       "kind": "watch",
       "is_alert": false
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해농가 보상기준 확정 - SK브로드밴드 회사소개",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNUlKUVlXYnltRHNGSVN1ckdBbW9WdUY2WUQ0WnlVYzBDbWRwMFFJQlhrRTdLZjFEUzAwQXRmSUdKWWdkNGtwblVVVXBCUzRuNHJRR0ZoVHRTWlh1UXRFNTh0cVhHbEJUM3MxakJYSXk?oc=5",
+      "date": "2026-12-18",
+      "source": "SK브로드밴드 회사소개",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "청양군, 토마토갈색주름과실바이러스 예방 위해 농가 교육 및 방역물품 지원 - 웹이코노미",
@@ -507,6 +517,16 @@
       "is_alert": true
     },
     {
+      "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XcGZDeHpVMjFHRWJQeV9nbFBtZjNsdi1TM0RJcGttSkNuWmllcExKektWS29zMWFzM3BJYW03azlhdGgyRDZxU3MwWFd2Q3R3T0h3RVB0UHc5OXRwd0RDck1zakU0NmxS?oc=5",
+      "date": "2026-12-14",
+      "source": "농축유통신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력…현장 예찰 강화 - 전라매일",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NSHJCdnRCdDZHSFJsekRqMVJ3a3ZGbG1LY29MZzUtcl9JUi1MNzNPMEVmbEhBNkg2cTlCLWwwenNoSjdlQ1A2Ny1SdjdRQ09kdnc?oc=5",
       "date": "2026-12-14",
@@ -516,16 +536,6 @@
       ],
       "provinces": [],
       "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XcGZDeHpVMjFHRWJQeV9nbFBtZjNsdi1TM0RJcGttSkNuWmllcExKektWS29zMWFzM3BJYW03azlhdGgyRDZxU3MwWFd2Q3R3T0h3RVB0UHc5OXRwd0RDck1zakU0NmxS?oc=5",
-      "date": "2026-12-14",
-      "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
       "is_alert": false
     },
     {
@@ -649,20 +659,6 @@
       "provinces": [],
       "kind": "watch",
       "is_alert": false
-    },
-    {
-      "title": "경기도서 '토마토 바이러스' 첫 발생…화성 농가 긴급 방제 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Nm8wM2VkbC1Qa2ctaDNtU2JPR0xpNDZjNlFVVFJzd1BwSUVtS3YtczQ3VmN4dWs0T2RnZXZYRUNkOU04UlFQTDRpWmVKY2FuVVA4TncwYU4yNDjSAWBBVV95cUxQTzYzVk4tb0tsR0tPZ2VFV203MWtEM1h0V2E1cjFNYmhLU29RN2xHS0ZHTWFQd3IzZ0tsRkR2V1gzNnFGVmNvd1JUYlpEc0VTd0FFazR4OWJZTGxrS0tLdVM?oc=5",
-      "date": "2026-12-07",
-      "source": "연합뉴스",
-      "regions": [
-        "화성"
-      ],
-      "provinces": [
-        "경기"
-      ],
-      "kind": "detected",
-      "is_alert": true
     },
     {
       "title": "’토마토 바이러스’ 확산 전국 비상...감염 경로 미궁 - 연합뉴스TV",
