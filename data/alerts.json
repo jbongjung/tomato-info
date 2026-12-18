@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-19 00:39 KST",
+  "updated_at": "2026-12-19 03:14 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "농민신문"
+    },
     {
       "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
       "date": "2026-12-18",
@@ -19,12 +27,12 @@
       "source": "연합뉴스"
     },
     {
-      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
+      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
-      "kind": "detected",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
+      "kind": "none",
       "regions": [],
-      "source": "농민신문"
+      "source": "농수축산신문"
     },
     {
       "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
@@ -49,14 +57,6 @@
       "kind": "none",
       "regions": [],
       "source": "월간친환경"
-    },
-    {
-      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "농수축산신문"
     },
     {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
@@ -85,12 +85,12 @@
       "source": "SK브로드밴드 회사소개"
     },
     {
-      "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
+      "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYXlPTmVfTnFyTTlGOFNyeVA2MnhJaVlmWmxhQ3pCNDN5bFI2cE1RVEE2MVdsT3VIaVRGVndETko3SE9CSkZOcVNYdWtobGVLYU13Y2thYmo0QdIBWEFVX3lxTE9yUGY1dzVSSTUtWGZVUWc1TmtkTzlMUndfUTVneFFia21sYkFuUy1fZ1JteVp2TkZ2UDItRm0yVUt1ZHh5T1hhVWVkNXBsNHlEYVRlZWZGRGs?oc=5",
       "kind": "none",
       "regions": [],
-      "source": "핀포인트뉴스"
+      "source": "아주경제"
     },
     {
       "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서:중수청일보 - 중수청일보",
@@ -103,20 +103,12 @@
       "source": "중수청일보"
     },
     {
-      "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
+      "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYXlPTmVfTnFyTTlGOFNyeVA2MnhJaVlmWmxhQ3pCNDN5bFI2cE1RVEE2MVdsT3VIaVRGVndETko3SE9CSkZOcVNYdWtobGVLYU13Y2thYmo0QdIBWEFVX3lxTE9yUGY1dzVSSTUtWGZVUWc1TmtkTzlMUndfUTVneFFia21sYkFuUy1fZ1JteVp2TkZ2UDItRm0yVUt1ZHh5T1hhVWVkNXBsNHlEYVRlZWZGRGs?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
       "kind": "none",
       "regions": [],
-      "source": "아주경제"
-    },
-    {
-      "title": "완주군의회, 겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 - 웹이코노미",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QVUhXTkxGbngwTmIzX21XaW0yNUdhSmJkZE5SMGpGV1dkN3VhRzdsMjBRUTc5WXpDWlJZWE1DbHdoSjdPamZOa2VuMjZvRzExWmxVczNxTDFsdXB3d0MwcU40bjJXUjNTRjIyclgySDZOUQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "웹이코노미"
+      "source": "핀포인트뉴스"
     },
     {
       "title": "치료제 없는 '토마토 바이러스' 전국 확산 이한솔 천안시의원 \"상시 예방체계 시급\" - 국제뉴스",
@@ -141,6 +133,14 @@
       "kind": "watch",
       "regions": [],
       "source": "투데이충남"
+    },
+    {
+      "title": "완주군의회, 겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 - 웹이코노미",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QVUhXTkxGbngwTmIzX21XaW0yNUdhSmJkZE5SMGpGV1dkN3VhRzdsMjBRUTc5WXpDWlJZWE1DbHdoSjdPamZOa2VuMjZvRzExWmxVczNxTDFsdXB3d0MwcU40bjJXUjNTRjIyclgySDZOUQ?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "웹이코노미"
     },
     {
       "title": "청양군, 토마토갈색주름과실바이러스 예방 위해 농가 교육 및 방역물품 지원 - 웹이코노미",
