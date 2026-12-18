@@ -1868,12 +1868,12 @@
   "start": "2021-03-09"
  },
  "last_run": {
-  "api_calls": 15,
+  "api_calls": 2,
   "processed_this_run": 0,
   "range": "2021-01-01..2026-06-12",
   "remaining_unprocessed": 127,
-  "skipped_transient": 5,
-  "stop_reason": "API error at 2026-02-10: request failed after 3 attempts: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Read timed out. (read timeout=30)",
+  "skipped_transient": 0,
+  "stop_reason": "API error at 2026-02-06: HTTP 500",
   "trading_days_this_run": 0
  },
  "markets": {
@@ -96073,5 +96073,5 @@
   }
  },
  "source": "data.go.kr katSale trades, monthly aggregates of daily 5kg averages",
- "updated_at": "2026-12-19 04:54 KST"
+ "updated_at": "2026-12-19 07:29 KST"
 }
