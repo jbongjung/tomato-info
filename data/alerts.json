@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 09:05 KST",
+  "updated_at": "2026-12-18 10:40 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,14 +19,32 @@
       "source": "농축유통신문"
     },
     {
-      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 메가충청뉴스",
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 충청메시지",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zTWFBM0JwRjhoN01SSVJFWmJYWkRWODFWRlladE85N0lxSkoybG4xbVFOUGJNMEQzMWFVU2FjaUZyVUJRSVVucGRod0Q2eHlFYlZ5clRaNFJaVkdLaVhOZmx1QnU5R3NxWEtGTQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWRkF1MWZMdGJmUlZMTUVSQnpoXzdsTEs0eEN1aG1jZWNZX0J6ZlpSVDVZT2lQN3k5cG9RY3R0cnNXMVpGVDlMMFlkSXNzYTFYWUFhRGNocGtNRlZqWVkzNXFHb19VOWFQZkNV?oc=5",
       "kind": "watch",
       "regions": [
         "청양"
       ],
-      "source": "메가충청뉴스"
+      "source": "충청메시지"
+    },
+    {
+      "title": "청양군, 토마토갈색주름과실바이러스 예방 위해 농가 교육 및 방역물품 지원 - 웹이코노미",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1jVmlVUlNzXzBjZm1TNHEtRXFIOG5QRUZtVXdxdmNJeTZWT2lQaFN4dlNINGJsY29jRTZkNGFKMGlIT0RfS25qTzJqZi0xMVc1LWhJMXI4dmMtM3h2b3VTeGFxOFRkc2gwQUpSZXRyemwwZw?oc=5",
+      "kind": "watch",
+      "regions": [
+        "청양"
+      ],
+      "source": "웹이코노미"
+    },
+    {
+      "title": "농진청, 토마토바이러스 농가 손실보상 지침 확정 - 재경일보",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ET05KdFl6OEV3U19JN1ZWMEVWTlQxZnRhZGxuamlHbzA4Rm8xdHNGaHk4eU9hc0U3RzZaUlhTRnVlQXZPa2lHdU9Vaw?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "재경일보"
     },
     {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
@@ -149,22 +167,6 @@
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "date": "2026-12-15",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농어민신문"
-    },
-    {
-      "title": "토마토 바이러스 확산…‘자가 육묘’에 관심 집중 - 영농자재신문",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KY0QyZFZ1bkhfUi04d3gwRnpXaWRXZnJyS3l3OHlMRUxqa3U3WmVCck9uWTZsZk9BMUt5endxYkVrdXpoTzd1Rl9NVjZJUGRhSDYwSVdfZWllSlpj?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "영농자재신문"
-    },
-    {
-      "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
-      "date": "2026-12-15",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
       "kind": "none",
       "regions": [],
       "source": "한국농어민신문"
