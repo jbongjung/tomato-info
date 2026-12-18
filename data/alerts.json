@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:39 KST",
+  "updated_at": "2026-12-18 22:06 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -51,14 +51,6 @@
       "source": "농수축산신문"
     },
     {
-      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "뉴스핌"
-    },
-    {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XYVBjdWpsVVVRMVZWRThHQWR4OU0yUHk5c2dnZVJINFdGRFBnMGhCS25KZHBkd2t1RFdldG9qU0o0NmZzaXVXUHI0dnRDNmxycnljVm01LWZSeEFOb3BoaWRIbkh5S1d4UHAxZ2N3?oc=5",
@@ -67,6 +59,14 @@
         "장수"
       ],
       "source": "장수신문"
+    },
+    {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "뉴스핌"
     },
     {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
@@ -135,16 +135,6 @@
       "source": "투데이충남"
     },
     {
-      "title": "청양군, 토마토 바이러스 선제적 방역 '총력'... 53호 농가 교육·물품 지원 - 피디언뉴스",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zN01WNFZzNnV3U3g1TTNjZWRjZUc1WkZfRTc3R2FTVUhhd3hQb1MxU2cwT0NPamFJTmszNU15aGhFdzRKSEplYWZRaWNub2I0R1BxeEJ5c2RCaExx?oc=5",
-      "kind": "watch",
-      "regions": [
-        "청양"
-      ],
-      "source": "피디언뉴스"
-    },
-    {
       "title": "이한솔 천안시의원 “토마토 바이러스 확산 비상”… 농가 피해 막을 육묘관리체계 촉구 - 아산데일리",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1kLUMwUzJOdFE0Mk9WTWpuSnRTUGtnSThVaVpVUFpuWkpyV1FDOVFRT0pYUG1nMUVnb2tLN2lXYzlZV3lHVXFfTk1xWms0WlBKdktr?oc=5",
@@ -169,6 +159,14 @@
       "kind": "none",
       "regions": [],
       "source": "뉴스토마토"
+    },
+    {
+      "title": "[이슈] 농촌진흥청, 토마토갈색주름과실바이러스 공적 방제 농가 손실보상 지침 확정 - 농경과원예",
+      "date": "2026-12-17",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9odVRFUEswSGk2QTFnb1dCQXlMcmc0ZDRGWWxuNEJteTYtTFp0N2dZR2N6OWhRUEFQT081WGR6LS1FRmtINVBWcVE3bnlzZzlzaW4tVDRYR1p3azRCMW9mRDFOSTBpLWY1S2Z3NXJn?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "농경과원예"
     }
   ],
   "price": {

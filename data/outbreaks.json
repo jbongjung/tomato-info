@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:39 KST",
+  "updated_at": "2026-12-18 22:06 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -316,16 +316,6 @@
       "is_alert": false
     },
     {
-      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
-      "date": "2026-12-18",
-      "source": "뉴스핌",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XYVBjdWpsVVVRMVZWRThHQWR4OU0yUHk5c2dnZVJINFdGRFBnMGhCS25KZHBkd2t1RFdldG9qU0o0NmZzaXVXUHI0dnRDNmxycnljVm01LWZSeEFOb3BoaWRIbkh5S1d4UHAxZ2N3?oc=5",
       "date": "2026-12-18",
@@ -336,6 +326,16 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "date": "2026-12-18",
+      "source": "뉴스핌",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
@@ -415,18 +415,6 @@
       "date": "2026-12-18",
       "source": "투데이충남",
       "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "청양군, 토마토 바이러스 선제적 방역 '총력'... 53호 농가 교육·물품 지원 - 피디언뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zN01WNFZzNnV3U3g1TTNjZWRjZUc1WkZfRTc3R2FTVUhhd3hQb1MxU2cwT0NPamFJTmszNU15aGhFdzRKSEplYWZRaWNub2I0R1BxeEJ5c2RCaExx?oc=5",
-      "date": "2026-12-18",
-      "source": "피디언뉴스",
-      "regions": [
-        "청양"
-      ],
       "provinces": [],
       "kind": "watch",
       "is_alert": false
@@ -544,6 +532,16 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 지원 촉구 - 충남일보",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ySFNCVy1GSmhmUXhvRXVLZ0ozOVhwSkNObjcyUC0zMGZvZTFOckJPTUlkOFV4Z1VBZkZ2Sk5ON3Z4di0zRERta2IzcHJmNmZuR0RiOEJ1TmdadERvUFlaR3NTVjJOa29aMTRpQWZnWS1hSE0?oc=5",
+      "date": "2026-12-16",
+      "source": "충남일보",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
     },
     {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
