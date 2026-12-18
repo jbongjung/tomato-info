@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 23:27 KST",
+  "updated_at": "2026-12-19 00:39 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -35,6 +35,14 @@
       "source": "농축유통신문"
     },
     {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "뉴스핌"
+    },
+    {
       "title": "[농진청] 토마토갈색주름과실바이러스(ToBRFV) ‘손실보상금 지급 절차 지침’ 확정 - 월간친환경",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZVFnSzZ3UjZCbjJ0Mi1VNV92bmh4NElCa0UzaUpvSWFPS2ctNXNCeGNvTFVtSXBVS19tMHNkdFFvV3MyRTJFVnh3Ty0yZW1KemRyTGF1ZEF0Vjl3X1poQ08wOThXRlVfVXRuVlloa0Q3QQ?oc=5",
@@ -59,14 +67,6 @@
         "장수"
       ],
       "source": "장수신문"
-    },
-    {
-      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "뉴스핌"
     },
     {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
