@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 14:39 KST",
+  "updated_at": "2026-12-18 14:41 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -45,12 +45,20 @@
       "source": "전국매일신문"
     },
     {
-      "title": "완주군의회, ‘겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - 한국시사경제",
+      "title": "완주군의회, ‘겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - 전북제일신문",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXS3FGMnFpNkVjMV9Oa2pjc3lreVF6Yjk4U0lmZE9fdTg3ejFlT1RqYXY3LXNCR1VkV1QxYWlXazRwYUNBNUYxeEZ1emx4c01IU0FFRVd5Zm1lZnJQZ21jbV8xZGFQZ1JTTHc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oTEJCMjVHdUZjUURWaVQxVkhQS2Q5RHBjemtpaFhwT0xaWDlPVDZwYjZUM1JQbDBLUFNrNHJiUU0xQkJGSWlxR09IenVZUUhobjQ3NGdlREpSS2FYQnd4ZEtybzJZSF92X3c?oc=5",
       "kind": "detected",
       "regions": [],
-      "source": "한국시사경제"
+      "source": "전북제일신문"
+    },
+    {
+      "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYXlPTmVfTnFyTTlGOFNyeVA2MnhJaVlmWmxhQ3pCNDN5bFI2cE1RVEE2MVdsT3VIaVRGVndETko3SE9CSkZOcVNYdWtobGVLYU13Y2thYmo0QdIBWEFVX3lxTE9yUGY1dzVSSTUtWGZVUWc1TmtkTzlMUndfUTVneFFia21sYkFuUy1fZ1JteVp2TkZ2UDItRm0yVUt1ZHh5T1hhVWVkNXBsNHlEYVRlZWZGRGs?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "아주경제"
     },
     {
       "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
@@ -162,14 +170,6 @@
       "kind": "none",
       "regions": [],
       "source": "충남일보"
-    },
-    {
-      "title": "박세나 의원, “방울토마토 바이러스 피해 농가 지원·판로 확보” 촉구 - 백제뉴스",
-      "date": "2026-12-16",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BcWN3M1hIRkRjNEhlWEcxMnMyTEY1VnVfdDdMT1ZycHNJNDNvOEdDQzBlLS1OcFdGN3I3QXoweTJoOVU5TlNPYUdDYXlzQVJGLVdPdnhiODVkbzJPcUllbzBYaGtEZGQ3aVhfQQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "백제뉴스"
     }
   ],
   "price": {
