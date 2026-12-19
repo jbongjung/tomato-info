@@ -83,5 +83,5 @@ jobs:
         run: |
           body=$(printf '자동 점검에서 문제가 발견됐습니다.\n\n## 데이터\n%s\n\n## 깨진 링크\n%s\n' "$DATA_PROBLEMS" "$BROKEN_LINKS")
           gh issue create --title "자동 점검: 데이터·링크 문제 발견" --body "$body" || true
-          echo "::error::자동 점검 문제 발견. 이슈를 확인하세요."
-          exit 1
+          # 이슈로 이미 알렸으니 run fail 메일까지 보내지 않는다.
+          echo "::warning::자동 점검 문제 발견. 이슈를 확인하세요."

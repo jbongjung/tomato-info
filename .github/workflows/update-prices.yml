@@ -79,7 +79,7 @@ jobs:
 
       - name: Fetch wholesale prices
         id: wholesale
-        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 경고로 남긴다.
         continue-on-error: true
         timeout-minutes: 12
         if: steps.freshness.outputs.should_run == 'true'
@@ -134,7 +134,7 @@ jobs:
 
       - name: Fetch outbreak news & map data
         id: outbreak
-        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 경고로 남긴다.
         continue-on-error: true
         timeout-minutes: 6
         if: steps.freshness.outputs.should_run == 'true'
@@ -143,7 +143,7 @@ jobs:
 
       - name: Make push alert summary
         id: alerts
-        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 드러낸다.
+        # 한 수집이 실패해도 다른 수집 결과는 커밋한다. 실패는 마지막 검증에서 경고로 남긴다.
         continue-on-error: true
         timeout-minutes: 3
         if: steps.freshness.outputs.should_run == 'true'
@@ -193,9 +193,11 @@ jobs:
             echo "Data conflict; regenerating on latest main."
             git rebase --abort
             git reset --hard origin/main
-            python3 fetch_prices.py
-            python3 fetch_outbreaks.py
-            python3 make_alerts.py
+            # API 장애 중이면 재생성이 실패해도 기존 데이터로 커밋을
+            # 마무리한다. 여기서 죽으면 run fail 메일이 다시 반복된다.
+            python3 fetch_prices.py || true
+            python3 fetch_outbreaks.py || true
+            python3 make_alerts.py || true
             python3 fetch_seeds.py || true
             git add data/prices.json data/outbreaks.json data/seeds.json data/alerts.json data/seed-catalog-state.json
             if git diff --cached --quiet; then
@@ -215,8 +217,13 @@ jobs:
         run: |
           echo "수집 결과: 시세=$PRICES_OUTCOME 바이러스=$OUTBREAKS_OUTCOME 알림=$ALERTS_OUTCOME"
           if [ "$PRICES_OUTCOME" != "success" ]; then
-            echo "::error::시세 수집이 실패했습니다. 다른 수집 결과는 커밋됐을 수 있습니다."
-            exit 1
+            # 공공데이터 API 장애는 코드 실패가 아니다. run fail 메일이
+            # 30분마다 반복되지 않게 경고로만 남기고, 오래된 시세는
+            # 앱 경고 배너와 외부 감시(멈춤 구간당 1회 보고)가 알린다.
+            # API가 살아나면 다음 예약 실행이 자동으로 회복한다.
+            echo "::warning::시세 수집이 실패했습니다(API 장애 추정). 기존 데이터 유지, 다음 예약에서 재시도합니다."
+            echo "시세 수집 실패(API 장애 추정) — 기존 데이터 유지, 다음 예약 재시도" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           python3 - <<'PYEOF'
           import json, os, sys
@@ -226,9 +233,12 @@ jobs:
           updated = datetime.strptime(raw, '%Y-%m-%d %H:%M KST').replace(tzinfo=kst)
           age_min = (datetime.now(kst) - updated).total_seconds() / 60
           print(f"갱신 확인: updated_at={raw} ({age_min:.0f}분 전)")
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              f.write(f"재가동 후 확인: 데이터 {raw}로 갱신됨\n")
+          if age_min <= 180:
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  f.write(f"재가동 후 확인: 데이터 {raw}로 갱신됨\n")
           if age_min > 180:
-              print('::error::수집 후에도 데이터가 오래됐습니다. 수집이 실제로 반영되지 않았습니다.')
-              sys.exit(1)
+              # 위와 같은 이유로 실패로 끝내지 않는다(run fail 메일 반복 방지).
+              print('::warning::수집 후에도 데이터가 오래됐습니다. API 회복 시 다음 예약에서 갱신됩니다.')
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  f.write('데이터 오래됨 — API 장애 추정, 다음 예약 재시도\n')
           PYEOF
