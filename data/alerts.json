@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 03:53 KST",
+  "updated_at": "2026-12-20 03:58 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -17,6 +17,14 @@
       "kind": "none",
       "regions": [],
       "source": "전민일보"
+    },
+    {
+      "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "연합뉴스"
     },
     {
       "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
@@ -73,14 +81,6 @@
       "kind": "detected",
       "regions": [],
       "source": "소셜밸류"
-    },
-    {
-      "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "연합뉴스"
     },
     {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
