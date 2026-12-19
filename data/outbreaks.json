@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 08:10 KST",
+  "updated_at": "2026-12-19 10:27 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -296,6 +296,28 @@
       "is_alert": false
     },
     {
+      "title": "[농진청] 토마토갈색주름과실바이러스(ToBRFV) ‘손실보상금 지급 절차 지침’ 확정 - 월간친환경",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZVFnSzZ3UjZCbjJ0Mi1VNV92bmh4NElCa0UzaUpvSWFPS2ctNXNCeGNvTFVtSXBVS19tMHNkdFFvV3MyRTJFVnh3Ty0yZW1KemRyTGF1ZEF0Vjl3X1poQ08wOThXRlVfVXRuVlloa0Q3QQ?oc=5",
+      "date": "2026-12-18",
+      "source": "월간친환경",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XYVBjdWpsVVVRMVZWRThHQWR4OU0yUHk5c2dnZVJINFdGRFBnMGhCS25KZHBkd2t1RFdldG9qU0o0NmZzaXVXUHI0dnRDNmxycnljVm01LWZSeEFOb3BoaWRIbkh5S1d4UHAxZ2N3?oc=5",
+      "date": "2026-12-18",
+      "source": "장수신문",
+      "regions": [
+        "장수"
+      ],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
       "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
       "date": "2026-12-18",
@@ -316,16 +338,6 @@
       "is_alert": false
     },
     {
-      "title": "[농진청] 토마토갈색주름과실바이러스(ToBRFV) ‘손실보상금 지급 절차 지침’ 확정 - 월간친환경",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZVFnSzZ3UjZCbjJ0Mi1VNV92bmh4NElCa0UzaUpvSWFPS2ctNXNCeGNvTFVtSXBVS19tMHNkdFFvV3MyRTJFVnh3Ty0yZW1KemRyTGF1ZEF0Vjl3X1poQ08wOThXRlVfVXRuVlloa0Q3QQ?oc=5",
-      "date": "2026-12-18",
-      "source": "월간친환경",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBITms5czZqTWtDUWRzYy14NnpkcWJqQlVyNnNiZnZZVERRRXJUWEw2Q1BpYTZIaW5KanVEYXZlYnhVSmdqaTNVWVlQT1FNcjNna1pJQW5FOXROd1pOT3JlUFVmQdIBbEFVX3lxTE5LaEdSTkV3SFVXVk9ndll5dUVsRFdOTzZ4dy1ua2NqQVcyTFQtSUZWUEFKMUJTaVByalFuX3R6VHI0aV9LM3RWLXRQcWVoMU90dVpYM0dFb0FnQ0Y4WVkwUHViQ2ZoVEpZeElwTA?oc=5",
       "date": "2026-12-18",
@@ -334,18 +346,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XYVBjdWpsVVVRMVZWRThHQWR4OU0yUHk5c2dnZVJINFdGRFBnMGhCS25KZHBkd2t1RFdldG9qU0o0NmZzaXVXUHI0dnRDNmxycnljVm01LWZSeEFOb3BoaWRIbkh5S1d4UHAxZ2N3?oc=5",
-      "date": "2026-12-18",
-      "source": "장수신문",
-      "regions": [
-        "장수"
-      ],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
     },
     {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
@@ -428,16 +428,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "천안시의회, 토마토 바이러스 예방책 제시 - 투데이충남",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0MlhXcHNMQWh1aG1CdXd5cFJZQXFvaXpEYUxjOHdtVEJWdEhTYnZ5cTBNZnR2c2dPd3dmWC1PV3dfanI1cklWNzBlT0tyUmJnam9YaTRwMW45VEJIc3lXVmNEamFFNG1TT0V6M2lYbUcxZw?oc=5",
-      "date": "2026-12-18",
-      "source": "투데이충남",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
     },
     {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
@@ -532,6 +522,16 @@
       "is_alert": false
     },
     {
+      "title": "토마토 바이러스 확산…‘자가 육묘’에 관심 집중 - 영농자재신문",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KY0QyZFZ1bkhfUi04d3gwRnpXaWRXZnJyS3l3OHlMRUxqa3U3WmVCck9uWTZsZk9BMUt5endxYkVrdXpoTzd1Rl9NVjZJUGRhSDYwSVdfZWllSlpj?oc=5",
+      "date": "2026-12-15",
+      "source": "영농자재신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
       "date": "2026-12-15",
@@ -542,14 +542,14 @@
       "is_alert": false
     },
     {
-      "title": "토마토 바이러스 확산…‘자가 육묘’에 관심 집중 - 영농자재신문",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1KY0QyZFZ1bkhfUi04d3gwRnpXaWRXZnJyS3l3OHlMRUxqa3U3WmVCck9uWTZsZk9BMUt5endxYkVrdXpoTzd1Rl9NVjZJUGRhSDYwSVdfZWllSlpj?oc=5",
+      "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
       "date": "2026-12-15",
-      "source": "영농자재신문",
+      "source": "뉴스탭",
       "regions": [],
       "provinces": [],
-      "kind": "none",
-      "is_alert": false
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
