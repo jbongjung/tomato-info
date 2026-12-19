@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 10:27 KST",
+  "updated_at": "2026-12-19 10:53 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -69,14 +69,6 @@
       "source": "농축유통신문"
     },
     {
-      "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBITms5czZqTWtDUWRzYy14NnpkcWJqQlVyNnNiZnZZVERRRXJUWEw2Q1BpYTZIaW5KanVEYXZlYnhVSmdqaTNVWVlQT1FNcjNna1pJQW5FOXROd1pOT3JlUFVmQdIBbEFVX3lxTE5LaEdSTkV3SFVXVk9ndll5dUVsRFdOTzZ4dy1ua2NqQVcyTFQtSUZWUEFKMUJTaVByalFuX3R6VHI0aV9LM3RWLXRQcWVoMU90dVpYM0dFb0FnQ0Y4WVkwUHViQ2ZoVEpZeElwTA?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "소셜밸류"
-    },
-    {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ORENmTlJPMHhwWnJyZFpZWEdXY1AzRzNsSmRrSkhvZE11RE1mZGRmZ2s1TG1KaWs5SWcxLWZGbEJFSk1CbG5JMFNEZkozMzVhdUlscHloaGw5UXNQcUNR?oc=5",
@@ -109,6 +101,14 @@
       "source": "SK브로드밴드 회사소개"
     },
     {
+      "title": "이한솔 천안시의원 “토마토 바이러스 확산 비상”… 농가 피해 막을 육묘관리체계 촉구 - 아산데일리",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1kLUMwUzJOdFE0Mk9WTWpuSnRTUGtnSThVaVpVUFpuWkpyV1FDOVFRT0pYUG1nMUVnb2tLN2lXYzlZV3lHVXFfTk1xWms0WlBKdktr?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "아산데일리"
+    },
+    {
       "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서:중수청일보 - 중수청일보",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94eGJuQVhsSWhNM3l2TGlXYjBnV1ZYRGRYUWZhOUs3R0J4SGVGSE1abXJVRGlxY2xFbVB1RkgzSWE5ZUJUTk04N1BoNEdTYlJtTzRMT0FFUjhWWVR1aDVyczhKQkPSAWRBVV95cUxPeHhibkFYbEloTTN5dkxpV2IwZ1dWWERkWFFmYTlLN0dCeEhlRkhNWm1yVURpcWNsRW1QdUZIM0lhOWVCVE5NODdQaDRHU2JSbU80TE9BRVI4VllUdWg1cnM4SkJD?oc=5",
@@ -117,14 +117,6 @@
         "청양"
       ],
       "source": "중수청일보"
-    },
-    {
-      "title": "이한솔 천안시의원 “토마토 바이러스 확산 비상”… 농가 피해 막을 육묘관리체계 촉구 - 아산데일리",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1kLUMwUzJOdFE0Mk9WTWpuSnRTUGtnSThVaVpVUFpuWkpyV1FDOVFRT0pYUG1nMUVnb2tLN2lXYzlZV3lHVXFfTk1xWms0WlBKdktr?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "아산데일리"
     },
     {
       "title": "치료제 없는 '토마토 바이러스' 전국 확산 이한솔 천안시의원 \"상시 예방체계 시급\" - 국제뉴스",
@@ -165,6 +157,14 @@
       "kind": "none",
       "regions": [],
       "source": "전라일보"
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 보상 기준 마련…4개 유형 표준보상 적용 - 데일리안",
+      "date": "2026-12-17",
+      "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNUC1YeEhiYkl6dnNrQ1ZQSk5JMHo0ZFNnTkpaMkZRdDRaZ3kxUVlKYXVWOVhYLUdtclFPaUZabHlSU2p5cVk0bXJlZHJNMmlSU3Q2OXV3bEppeVdFcHl5dUxmUGtUOVloQmJTdzhfNDFNa3g2VzYtVGQtX1RxQ1JUNUhpbm8ycFJib1hUMkctRjB1V1owakZzRTlFTEliNG9TaGVIdWhsbDZoUHV3MXFwclRuRjhYV2JfMHRRTjJaVGF1eHVENVJRaHB6ZEMxblRDTEJLVjNVV0dnajI4YUJxQXc1NjhxWXhyak44dDIzRVJqbS1aR21KakVQanoyVG5zam5zY2NyTVFVdHRCZmNGazJGcEZ6dWNlMWhEc0x3Wmk5NGM3UVlVcVJCdDI?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "데일리안"
     }
   ],
   "price": {
