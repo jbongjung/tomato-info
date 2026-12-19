@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 17:41 KST",
+  "updated_at": "2026-12-19 19:44 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -266,16 +266,6 @@
       "is_alert": false
     },
     {
-      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
-      "date": "2026-12-18",
-      "source": "농민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwXzdleWp1amxwQmNYeXljNUp2dUtDVzlRNWRQdml6MkJsYnBhWGR0WEFoOXR6QS04VVY2WlFwWDQyTUg5SnZoUENOMVRWQWpnc0RRZVlMekFfQXRpbVRnU0hubEw2YzNu?oc=5",
       "date": "2026-12-18",
@@ -284,6 +274,16 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
+      "date": "2026-12-18",
+      "source": "농민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
@@ -306,6 +306,16 @@
       "is_alert": false
     },
     {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "date": "2026-12-18",
+      "source": "뉴스핌",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "장수서도 토마토갈색주름과실바이러스 출현 - 장수신문",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XYVBjdWpsVVVRMVZWRThHQWR4OU0yUHk5c2dnZVJINFdGRFBnMGhCS25KZHBkd2t1RFdldG9qU0o0NmZzaXVXUHI0dnRDNmxycnljVm01LWZSeEFOb3BoaWRIbkh5S1d4UHAxZ2N3?oc=5",
       "date": "2026-12-18",
@@ -318,16 +328,6 @@
       "is_alert": false
     },
     {
-      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
-      "date": "2026-12-18",
-      "source": "뉴스핌",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "[농진청] 토마토갈색주름과실바이러스(ToBRFV) ‘손실보상금 지급 절차 지침’ 확정 - 월간친환경",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZVFnSzZ3UjZCbjJ0Mi1VNV92bmh4NElCa0UzaUpvSWFPS2ctNXNCeGNvTFVtSXBVS19tMHNkdFFvV3MyRTJFVnh3Ty0yZW1KemRyTGF1ZEF0Vjl3X1poQ08wOThXRlVfVXRuVlloa0Q3QQ?oc=5",
       "date": "2026-12-18",
@@ -336,16 +336,6 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
-    },
-    {
-      "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBITms5czZqTWtDUWRzYy14NnpkcWJqQlVyNnNiZnZZVERRRXJUWEw2Q1BpYTZIaW5KanVEYXZlYnhVSmdqaTNVWVlQT1FNcjNna1pJQW5FOXROd1pOT3JlUFVmQdIBbEFVX3lxTE5LaEdSTkV3SFVXVk9ndll5dUVsRFdOTzZ4dy1ua2NqQVcyTFQtSUZWUEFKMUJTaVByalFuX3R6VHI0aV9LM3RWLXRQcWVoMU90dVpYM0dFb0FnQ0Y4WVkwUHViQ2ZoVEpZeElwTA?oc=5",
-      "date": "2026-12-18",
-      "source": "소셜밸류",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
     },
     {
       "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
@@ -542,6 +532,16 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "토마토 바이러스 전국 450개 농가서 발생… 가화텍, 스마트 자가 육묘장 보급 확대 - 뉴스탭",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WenhWVXo3VkgxdjF0eUI0UU1GNkZsTnBVNHBBVHlPYzBUWGQwVWRyNDQ0aXRBYXoxclZ1MnFFQ3ZFay1tMzVJY0ptay1lVDlWcEtPSUlPM3JsSE1yT2Z3OUVDLXpXeEp0d3pTOA?oc=5",
+      "date": "2026-12-15",
+      "source": "뉴스탭",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
