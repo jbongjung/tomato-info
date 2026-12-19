@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 20:18 KST",
+  "updated_at": "2026-12-19 20:42 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -514,6 +514,16 @@
       "is_alert": false
     },
     {
+      "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 지원 촉구 - 충남일보",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ySFNCVy1GSmhmUXhvRXVLZ0ozOVhwSkNObjcyUC0zMGZvZTFOckJPTUlkOFV4Z1VBZkZ2Sk5ON3Z4di0zRERta2IzcHJmNmZuR0RiOEJ1TmdadERvUFlaR3NTVjJOa29aMTRpQWZnWS1hSE0?oc=5",
+      "date": "2026-12-16",
+      "source": "충남일보",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -587,16 +597,6 @@
       ],
       "provinces": [],
       "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "토마토바이러스, 현장과 더 소통해야 한다 - 한국농정신문",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kbEt1dkI5Z2ptVFpsNDBmMVE0QWhQbV9vV3R2UGFTR2FLckFETFJsVENueDJwOVZ4Q2RZZVppVnVmd1V5clh5UkVycE43ME9kR19FYjBFTUFSdGNrQXhaOHltdUNFbXPSAWtBVV95cUxQbGRRZTk5cVc3cjBJLUhwNTU0bTJ0WHJaSEVnaXlZeEZZaTJxSlc4NGlTWWJTaklBNE1Fck9BNlN4cUw4UFFRU2JZdWpmcEJOVi1sUE9tck5rTnhZdTVJLXRySkJmby1uRVh6VQ?oc=5",
-      "date": "2026-12-13",
-      "source": "한국농정신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
       "is_alert": false
     },
     {
