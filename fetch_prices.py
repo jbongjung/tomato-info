@@ -59,7 +59,7 @@ def session():
     # 시장별 병렬 조회용 스레드별 세션
     if not hasattr(_thread_local, "session"):
         _thread_local.session = requests.Session()
-    return _thread_local.session()
+    return _thread_local.session
 
 
 def mask_secrets(text):
