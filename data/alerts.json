@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 16:41 KST",
+  "updated_at": "2026-12-19 17:14 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -27,20 +27,20 @@
       "source": "연합뉴스"
     },
     {
-      "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FY1F1U1pzMkFoMXMyNmtodDRsWE4wUzdscU0yNDlsbWh0T0VUSzFIU0xiU2k1M1d3X3BUNkRoR0FQcHEzTExuTXo1ck03blRWdlppQkdXR0xLdnA2OTBRMGNXdmtmd2JhR1Rvcw?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전업농신문"
-    },
-    {
       "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwXzdleWp1amxwQmNYeXljNUp2dUtDVzlRNWRQdml6MkJsYnBhWGR0WEFoOXR6QS04VVY2WlFwWDQyTUg5SnZoUENOMVRWQWpnc0RRZVlMekFfQXRpbVRnU0hubEw2YzNu?oc=5",
       "kind": "none",
       "regions": [],
       "source": "농축유통신문"
+    },
+    {
+      "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FY1F1U1pzMkFoMXMyNmtodDRsWE4wUzdscU0yNDlsbWh0T0VUSzFIU0xiU2k1M1d3X3BUNkRoR0FQcHEzTExuTXo1ck03blRWdlppQkdXR0xLdnA2OTBRMGNXdmtmd2JhR1Rvcw?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "전업농신문"
     },
     {
       "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
@@ -105,14 +105,6 @@
       "source": "타임뉴스"
     },
     {
-      "title": "완주군의회, ‘토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - NSP통신",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnOUZRTkdERXF4Y0htZGw0LTh4dEFmU0ZKTVBscjRZOVpzRDM1X2Y4eDBJQzJJZEVJZzZiRUpkZ1FqR2hNU05ReTRXZ0MzMVRha0ZKOVQtV00tQWJqX01tZQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "NSP통신"
-    },
-    {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ORENmTlJPMHhwWnJyZFpZWEdXY1AzRzNsSmRrSkhvZE11RE1mZGRmZ2s1TG1KaWs5SWcxLWZGbEJFSk1CbG5JMFNEZkozMzVhdUlscHloaGw5UXNQcUNR?oc=5",
@@ -127,6 +119,14 @@
       "kind": "detected",
       "regions": [],
       "source": "SK브로드밴드 회사소개"
+    },
+    {
+      "title": "완주군의회, ‘토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - NSP통신",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnOUZRTkdERXF4Y0htZGw0LTh4dEFmU0ZKTVBscjRZOVpzRDM1X2Y4eDBJQzJJZEVJZzZiRUpkZ1FqR2hNU05ReTRXZ0MzMVRha0ZKOVQtV00tQWJqX01tZQ?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "NSP통신"
     },
     {
       "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
