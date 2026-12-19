@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 11:44 KST",
+  "updated_at": "2026-12-19 11:51 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -69,20 +69,32 @@
       "source": "뉴스핌"
     },
     {
-      "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBITms5czZqTWtDUWRzYy14NnpkcWJqQlVyNnNiZnZZVERRRXJUWEw2Q1BpYTZIaW5KanVEYXZlYnhVSmdqaTNVWVlQT1FNcjNna1pJQW5FOXROd1pOT3JlUFVmQdIBbEFVX3lxTE5LaEdSTkV3SFVXVk9ndll5dUVsRFdOTzZ4dy1ua2NqQVcyTFQtSUZWUEFKMUJTaVByalFuX3R6VHI0aV9LM3RWLXRQcWVoMU90dVpYM0dFb0FnQ0Y4WVkwUHViQ2ZoVEpZeElwTA?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "소셜밸류"
-    },
-    {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ORENmTlJPMHhwWnJyZFpZWEdXY1AzRzNsSmRrSkhvZE11RE1mZGRmZ2s1TG1KaWs5SWcxLWZGbEJFSk1CbG5JMFNEZkozMzVhdUlscHloaGw5UXNQcUNR?oc=5",
       "kind": "none",
       "regions": [],
       "source": "완주신문"
+    },
+    {
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 뉴스체인지",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kQXN2MnBrdGZiQjNmbnZ1MWotUkNMdDJlYy1PRnAxUlY4NGJWRnYxUzBfQm9lRzJXNWJ2eHRrd1hDSHNMTHRDVW9Jd2ZEb2NKMjB3aFhWQQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "청양"
+      ],
+      "source": "뉴스체인지"
+    },
+    {
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 타임뉴스",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9YMWFVcTVRMk1ZMnRjdVlTUEZKemFGVG1KU1RyY2lTQ2JWVU1xb21qWW9fNGJlYzN6eTlNV2dzeG9CaXRiUW5odlI3bE00cXkwZDRTNQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "청양"
+      ],
+      "source": "타임뉴스"
     },
     {
       "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
@@ -115,16 +127,6 @@
       "kind": "none",
       "regions": [],
       "source": "아산데일리"
-    },
-    {
-      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서:중수청일보 - 중수청일보",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94eGJuQVhsSWhNM3l2TGlXYjBnV1ZYRGRYUWZhOUs3R0J4SGVGSE1abXJVRGlxY2xFbVB1RkgzSWE5ZUJUTk04N1BoNEdTYlJtTzRMT0FFUjhWWVR1aDVyczhKQkPSAWRBVV95cUxPeHhibkFYbEloTTN5dkxpV2IwZ1dWWERkWFFmYTlLN0dCeEhlRkhNWm1yVURpcWNsRW1QdUZIM0lhOWVCVE5NODdQaDRHU2JSbU80TE9BRVI4VllUdWg1cnM4SkJD?oc=5",
-      "kind": "watch",
-      "regions": [
-        "청양"
-      ],
-      "source": "중수청일보"
     },
     {
       "title": "치료제 없는 '토마토 바이러스' 전국 확산 이한솔 천안시의원 \"상시 예방체계 시급\" - 국제뉴스",
