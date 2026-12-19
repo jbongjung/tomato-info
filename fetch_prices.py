@@ -225,6 +225,81 @@ def extract_size(r: dict, weight_kg=None):
     return normalize_size_name(code, weight_kg)
 
 
+class ApiResponseError(Exception):
+    """공공데이터 API가 HTTP 200으로 돌려주는 오류 응답.
+
+    resultCode가 정상(00)도 데이터 없음(03)도 아니면 거래가 없는 게
+    아니라 수집이 실패한 것이다. 빈 리스트로 돌려주면 비거래일로
+    기록되거나 빈 스냅샷이 기존 시세를 덮어쓸 수 있어, 반드시
+    실패(None)로 구분한다.
+    """
+
+    # 일시 오류라 재시도하면 풀릴 수 있는 코드:
+    # 01 애플리케이션 오류, 02 DB 오류, 04 HTTP 오류,
+    # 05 서비스 시간초과, 22 요청 제한 초과, 99 알 수 없는 오류.
+    RETRYABLE_CODES = {"01", "02", "04", "05", "22", "99"}
+
+    def __init__(self, code, message=""):
+        self.code = str(code or "").strip()
+        super().__init__(
+            f"API resultCode={self.code or '?'} {str(message or '').strip()}".strip()
+        )
+
+    @property
+    def retryable(self):
+        return self.code in self.RETRYABLE_CODES
+
+
+def extract_items(payload):
+    """API 응답에서 거래 목록만 꺼낸다. 오류 응답이면 예외를 던진다."""
+    if not isinstance(payload, dict):
+        raise ApiResponseError("", f"예상과 다른 응답 형식: {type(payload).__name__}")
+
+    # 키 미등록·만료 등은 OpenAPI_ServiceResponse 껍데기로 온다.
+    service_error = payload.get("OpenAPI_ServiceResponse")
+    if isinstance(service_error, dict):
+        header = service_error.get("cmmMsgHeader") or {}
+        raise ApiResponseError(
+            header.get("returnReasonCode"),
+            header.get("returnAuthMsg") or header.get("errMsg") or "서비스 오류",
+        )
+
+    response = payload.get("response")
+    if not isinstance(response, dict):
+        raise ApiResponseError("", "response 항목이 없는 응답")
+    header = response.get("header") or {}
+    code = str(header.get("resultCode") or "").strip()
+    if code == "03":  # 데이터 없음: 진짜 비거래일
+        return []
+    if code and code not in ("00", "0"):
+        raise ApiResponseError(code, header.get("resultMsg"))
+
+    body = response.get("body")
+    if not isinstance(body, dict):
+        raise ApiResponseError(code, "body 항목이 없는 응답")
+    try:
+        total_count = int(body.get("totalCount"))
+    except (TypeError, ValueError):
+        total_count = None
+    items = body.get("items")
+    if items in (None, "", {}):
+        if total_count == 0:
+            return []
+        raise ApiResponseError(code, "items가 비어 있는데 totalCount가 0이 아님")
+    if not isinstance(items, dict):
+        raise ApiResponseError(code, "items 형식이 예상과 다름")
+    item = items.get("item")
+    if item is None:
+        if total_count == 0:
+            return []
+        raise ApiResponseError(code, "item이 없는데 totalCount가 0이 아님")
+    if isinstance(item, dict):
+        return [item]
+    if isinstance(item, list):
+        return item
+    raise ApiResponseError(code, "item 형식이 예상과 다름")
+
+
 def fetch_market_trades(date_str: str, market_code: str, essential=False):
     params = {
         "serviceKey": API_KEY,
@@ -259,22 +334,33 @@ def fetch_market_trades(date_str: str, market_code: str, essential=False):
             payload = resp.json()
             if time.monotonic() - started > 8:
                 API_STATS["slow"] += 1
-            items = (
-                payload.get("response", {})
-                .get("body", {})
-                .get("items", {})
-                .get("item", [])
-            )
-            if isinstance(items, dict):
-                return [items]
-            return items if isinstance(items, list) else []
+            # resultCode가 오류면 거래 없음이 아니라 실패로 던진다.
+            return extract_items(payload)
         except (requests.Timeout, requests.ConnectionError) as e:
             API_STATS["timeouts"] += 1
             last_error = e
             if attempt < max_attempts - 1:
                 time.sleep(2 * (attempt + 1))
                 continue
+        except requests.HTTPError as e:
+            # 500·429 같은 일시 오류는 시간초과처럼 재시도한다.
+            API_STATS["failures"] += 1
+            last_error = e
+            status = e.response.status_code if e.response is not None else None
+            if status == 429 or (status is not None and status >= 500):
+                if attempt < max_attempts - 1:
+                    time.sleep(2 * (attempt + 1))
+                    continue
+            break
+        except ApiResponseError as e:
+            API_STATS["failures"] += 1
+            last_error = e
+            if e.retryable and attempt < max_attempts - 1:
+                time.sleep(2 * (attempt + 1))
+                continue
+            break
         except Exception as e:
+            # JSON이 아닌 응답(오류 페이지 등)도 거래 없음이 아니다.
             API_STATS["failures"] += 1
             last_error = e
             break
@@ -499,6 +585,60 @@ def write_result(out_path, trade_date, markets_data, history, no_trade_dates):
     return result
 
 
+def find_latest_trade_date(now_kst):
+    """최근 7일 중 최신 거래일을 찾는다.
+
+    예전에는 오늘부터 하루씩 순차로 보다가 첫 실패에서 탐색을 접어,
+    오늘 조회만 시간초과여도 어제 거래를 찾지 못하고 기존 날짜에
+    머물렀다. 이제는 오늘·어제를 병렬로 먼저 보고, 없으면 나머지
+    날짜도 병렬로 본다. 한 날짜가 실패해도 다른 날짜가 성공하면
+    그 날짜까지는 전진한다(다음 실행이 더 새 날짜를 다시 노린다).
+    가락이 비어 있으면 부산 반여도 확인해, 가락만 쉬는 날의
+    거래를 놓치지 않는다.
+
+    돌려주는 값: (거래일, 가락 샘플, 실패 횟수).
+    가락 샘플이 None이면 스냅샷 단계에서 가락을 다시 받아야 한다.
+    """
+    dates = [
+        (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
+        for delta in range(0, 7)
+    ]
+    failures = 0
+
+    def probe(market_code, probe_dates):
+        nonlocal failures
+        with ThreadPoolExecutor(max_workers=len(probe_dates)) as pool:
+            results = list(pool.map(
+                lambda d: fetch_market_trades(d, market_code, essential=True),
+                probe_dates,
+            ))
+        failures += sum(1 for r in results if r is None)
+        return dict(zip(probe_dates, results))
+
+    garak = {}
+    for chunk in (dates[:2], dates[2:]):
+        garak.update(probe("110001", chunk))
+        for d in dates:
+            if garak.get(d):
+                return d, garak[d], failures
+
+    # 가락 조회가 전부 실패했으면 API 자체가 막힌 것이므로
+    # 부산까지 두드리지 않고 기존 날짜 재시도로 넘긴다.
+    if all(garak.get(d) is None for d in dates):
+        return None, None, failures
+
+    busan = {}
+    for chunk in (dates[:2], dates[2:]):
+        busan.update(probe("210009", chunk))
+        for d in dates:
+            if busan.get(d):
+                # 가락이 그날 비었다고 확인됐으면 빈 샘플을 재사용하고,
+                # 가락 조회가 실패했던 날이면 스냅샷에서 다시 받는다.
+                cached_garak = [] if garak.get(d) == [] else None
+                return d, cached_garak, failures
+    return None, None, failures
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
@@ -511,23 +651,24 @@ def main():
     existing_dates = {h.get("trade_date") for h in history}
 
     now_kst = datetime.now(KST)
-    target_date = None
-    target_garak_sample = None
-    search_failures = 0
+    target_date, target_garak_sample, search_failures = \
+        find_latest_trade_date(now_kst)
+    if search_failures:
+        print(
+            f"[WARN] 최신 거래일 탐색 중 {search_failures}건 실패"
+            f"(target={target_date})."
+        )
 
-    # 최근 7일 중 최신 거래일 탐색 (가락시장 기준).
-    # API가 매달리면 날짜를 바꿔가며 계속 기다리지 않고 일찍 접는다.
-    for delta in range(0, 7):
-        d = (now_kst - timedelta(days=delta)).strftime("%Y-%m-%d")
-        sample = fetch_market_trades(d, "110001")
-        if sample is None:
-            search_failures += 1
-            print("[WARN] API 응답이 느려 최신 거래일 탐색을 중단합니다.")
-            break
-        if sample:
-            target_date = d
-            target_garak_sample = sample
-            break
+    if (target_date and existing["trade_date"]
+            and target_date < existing["trade_date"]):
+        # 더 새 거래일을 이미 갖고 있는데 오늘 조회만 실패해 옛 날짜가
+        # 잡힌 경우다. 거래일을 거꾸로 돌리지 않고 기존 날짜를 다시 받는다.
+        print(
+            f"[WARN] 탐색 결과 {target_date}가 기존 거래일 "
+            f"{existing['trade_date']}보다 옛 날짜라 기존 날짜를 유지합니다."
+        )
+        target_date = existing["trade_date"]
+        target_garak_sample = None
 
     if not target_date and search_failures and existing["trade_date"]:
         # 탐색이 막혀도 아는 최신 거래일의 스냅샷은 다시 받아본다.
@@ -555,8 +696,9 @@ def main():
         target_date, cached_garak=target_garak_sample,
         prev_markets=prev_markets, essential=True,
     )
-    if not fetched_any and failed:
-        # 한 시장도 못 받았으면 updated_at을 올리지 않는다.
+    if not fetched_any:
+        # 한 시장도 못 받았으면(전부 실패했거나 전부 비어 있으면)
+        # updated_at을 올리지 않고, 빈 스냅샷으로 기존 시세를 덮지 않는다.
         raise SystemExit(
             "시세 스냅샷을 한 시장도 받지 못했습니다(API 응답 지연). "
             "기존 데이터는 그대로 둡니다."

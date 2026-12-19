@@ -2887,6 +2887,15 @@
     .price-subtabs button.active{background:#fff;color:var(--primary-dark);
       box-shadow:0 1px 4px rgba(90,50,25,.16),0 0 0 .5px rgba(122,84,58,.10);}
     .price-panel[hidden]{display:none !important;}
+    /* 오래된 시세 경고: 부모님이 옛 가격을 오늘 가격으로 읽지 않게 크게 띄운다. */
+    .price-stale-banner{background:#7f1d1d;color:#fff7ed;border:3px solid #f59e0b;
+      border-radius:16px;padding:16px 18px;margin:0 0 16px;font-size:20px;
+      font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;}
+    .price-stale-banner strong{display:block;font-size:23px;line-height:1.35;margin-bottom:4px;}
+    .price-stale-banner[hidden]{display:none !important;}
+    .briefing-card .price-stale-banner{margin:14px 0 4px;}
+    html.big-contrast .price-stale-banner{background:#000;color:#fff;border-color:#000;font-size:22px;}
+    html.big-contrast .price-stale-banner strong{font-size:25px;}
     .price-panel.price-in{animation:tabInRight .32s cubic-bezier(.22,1,.36,1);}
     .cmp-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;
       margin-bottom:14px;background:var(--track);border-radius:16px;width:100%;box-sizing:border-box;}
@@ -3208,6 +3217,7 @@
         <div class="briefing-title">오늘 한눈에 보기</div>
         <span class="briefing-date" id="briefing-date">오늘 기준</span>
       </div>
+      <div class="price-stale-banner" id="price-stale-banner-home" role="alert" hidden></div>
       <ul class="briefing-list">
         <li class="briefing-item">
           <span class="briefing-tag b-tag-bio">바이러스 위험</span>
@@ -3218,7 +3228,7 @@
           <span id="briefing-weather">무릉도원면 날씨를 불러오는 중입니다.</span>
         </li>
         <li class="briefing-item">
-          <span class="briefing-tag b-tag-price">오늘 시세</span>
+          <span class="briefing-tag b-tag-price" id="briefing-price-tag">오늘 시세</span>
           <span id="briefing-price">부산 반여도매시장 시세를 불러오는 중입니다.</span>
         </li>
         <li class="briefing-item">
@@ -3305,6 +3315,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">오래된 시세 경고 <span class="changelog-date">2026년 12월 19일</span></div>
+      <ul class="changelog-list">
+        <li><strong>시세 갱신이 멈추면 큰 글씨로 알려요</strong> — 마지막 확인이 6시간 넘게 지나면 오늘 화면과 시세 화면 맨 위에 “시세 갱신이 멈췄어요. ○월 ○일 가격이에요”라고 뜨고, “오늘 시세” 표시도 “지난 시세”로 바뀌어요. 수집이 회복되면 앱을 켜 둔 상태에서도 10분 안에 저절로 사라져요.</li>
+      </ul>
       <div class="changelog-ver">카탈로그 감지 정확도 개선 <span class="changelog-date">2026년 12월 16일</span></div>
       <ul class="changelog-list">
         <li><strong>메뉴 링크를 품종으로 세지 않게 고쳤어요</strong> — 회사별 공식 품종 페이지에서 품종 상세 링크만 읽어요. 더기반은 공식 목록을 직접 감지하고, 자동 접근이 막히거나 국내 품종 목록이 없는 회사는 종묘사 홍보 소식 검색으로 보완해요. 카탈로그에만 조용히 추가된 품종은 놓칠 수 있어요.</li>
@@ -3625,6 +3639,8 @@
         <span class="section-num">₩</span>
         토마토 도매가격
       </h2>
+
+      <div class="price-stale-banner" id="price-stale-banner-tab" role="alert" hidden></div>
 
       <div class="price-subtabs" role="group" aria-label="시세 화면 선택">
         <button type="button" class="active" data-price-tab="market" aria-pressed="true" onclick="setPriceSubTab('market')">시장별 시세</button>
@@ -4746,6 +4762,59 @@
     const favBtn = document.getElementById('fav-btn');
 
     const fmt = (n) => (n ? n.toLocaleString('ko-KR') + '원' : '거래 없음');
+
+    /* 오래된 시세 판정: 수집은 30분마다 돌고 내부 게이트가 150분이라,
+       마지막 확인이 6시간 넘게 지났으면 수집이 멈춘 것으로 본다.
+       거래일은 일요일 휴장 등으로 이틀 전일 수 있어, 나흘 이상 지난
+       경우에만 날짜 자체로도 경고한다. 시각은 기기 시간대와 무관하게
+       한국 시간으로 읽는다. */
+    function priceStaleness(data) {
+      const tradeDate = String(data?.trade_date || '');
+      const updatedAt = String(data?.updated_at || '');
+      const updMatch = updatedAt.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      const updatedMs = updMatch
+        ? Date.parse(`${updMatch[1]}-${updMatch[2]}-${updMatch[3]}T${updMatch[4]}:${updMatch[5]}:00+09:00`)
+        : NaN;
+      const ageHours = Number.isFinite(updatedMs)
+        ? (Date.now() - updatedMs) / 3600000 : Infinity;
+      const tradeMatch = tradeDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+      let tradeAgeDays = Infinity;
+      if (tradeMatch) {
+        const kstToday = new Date(Date.now() + 9 * 3600000);
+        const todayUtc = Date.UTC(kstToday.getUTCFullYear(),
+          kstToday.getUTCMonth(), kstToday.getUTCDate());
+        const tradeUtc = Date.UTC(Number(tradeMatch[1]),
+          Number(tradeMatch[2]) - 1, Number(tradeMatch[3]));
+        tradeAgeDays = Math.round((todayUtc - tradeUtc) / 86400000);
+      }
+      const tradeLabel = tradeMatch
+        ? `${Number(tradeMatch[2])}월 ${Number(tradeMatch[3])}일` : '지난 거래일';
+      const updatedLabel = updMatch
+        ? `${Number(updMatch[2])}월 ${Number(updMatch[3])}일 ${updMatch[4]}:${updMatch[5]}`
+        : updatedAt;
+      return {
+        stale: ageHours >= 6 || tradeAgeDays >= 4,
+        ageHours, tradeAgeDays, tradeLabel, updatedLabel,
+      };
+    }
+
+    function renderPriceStaleBanners() {
+      const info = priceStaleness(priceData);
+      const html = info.stale
+        ? `<strong>⚠️ 시세 갱신이 멈췄어요</strong>`
+          + `아래 가격은 오늘 가격이 아니라 <b>${info.tradeLabel} 가격</b>이에요. `
+          + `오늘 가격으로 보지 마세요. 마지막 확인은 ${info.updatedLabel}이고, 자동으로 다시 받고 있어요.`
+        : '';
+      ['price-stale-banner-home', 'price-stale-banner-tab'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = html;
+        el.hidden = !info.stale;
+      });
+      const tag = document.getElementById('briefing-price-tag');
+      if (tag) tag.textContent = info.stale ? '지난 시세' : '오늘 시세';
+      return info;
+    }
 
     /* 크기 표기 통일: 시장마다 특대/대/중/소, 상자당 개수, 코드 등으로
        섞여 들어오는 크기를 분류표 기준 특대·1·2·3·4·5·6·기타로 맵핑한다.
@@ -5984,8 +6053,10 @@
       if (!market || !market.corps[cName]) return;
 
       const selected = market.corps[cName];
-      document.getElementById('price-meta').textContent =
-        `오늘 기준 · 가격 기준일 ${priceData.trade_date} (가장 최근 정산일) · 마지막 확인 ${priceData.updated_at}`;
+      const staleInfo = renderPriceStaleBanners();
+      document.getElementById('price-meta').textContent = staleInfo.stale
+        ? `⚠️ 오래된 시세예요 · 가격 기준일 ${priceData.trade_date} (${staleInfo.tradeLabel} 가격) · 마지막 확인 ${priceData.updated_at}`
+        : `오늘 기준 · 가격 기준일 ${priceData.trade_date} (가장 최근 정산일) · 마지막 확인 ${priceData.updated_at}`;
 
       const renderBox = (obj) => {
         const sizeLine = (w) => {
@@ -6053,7 +6124,7 @@
               + `<div class="briefing-gs-wrap"><table class="briefing-gs-table">`
               + `<thead><tr><th>등급＼크기</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
           }).join('');
-        bPrice.innerHTML = `${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gsTables ? `<div class="briefing-grades">${gsTables}</div>` : ''}`;
+        bPrice.innerHTML = `${staleInfo.stale ? `⚠️ <strong>${staleInfo.tradeLabel} 가격이에요. 오늘 가격이 아니에요.</strong><br />` : ''}${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gsTables ? `<div class="briefing-grades">${gsTables}</div>` : ''}`;
         const countEl = bPrice.querySelector('[data-count]');
         if (countEl && typeof animateCount === 'function') animateCount(countEl, Number(countEl.dataset.count));
       }
@@ -6116,6 +6187,33 @@
         document.getElementById('eastern-price').textContent = '아직 불러오지 못했어요';
         document.getElementById('western-price').textContent = '아직 불러오지 못했어요';
       });
+
+    /* 앱을 켜 둔 상태에서도 10분마다 시세를 다시 확인한다. 수집이
+       회복되면 경고 배너가 저절로 사라지고, 반대로 멈추면 배너가
+       새로 뜬다. 고른 시장·청과는 그대로 유지한다. */
+    setInterval(() => {
+      if (!priceData || document.hidden) return;
+      fetch('./data/prices.json?t=' + Date.now())
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data?.markets || !Object.keys(data.markets).length) {
+            renderPriceStaleBanners();
+            return;
+          }
+          const changed = data.updated_at !== priceData.updated_at
+            || data.trade_date !== priceData.trade_date;
+          priceData = data;
+          if (changed) recordPriceHistory(data);
+          if (!data.markets[marketSelect.value]) {
+            marketSelect.value = data.default_market;
+            populateCorps(marketSelect.value, null);
+          } else if (!data.markets[marketSelect.value].corps[corpSelect.value]) {
+            populateCorps(marketSelect.value, corpSelect.value);
+          }
+          renderPrices();
+        })
+        .catch(() => renderPriceStaleBanners());
+    }, 10 * 60 * 1000);
 
     /* ===== 3. 바이러스 확산 지도 및 타임라인 (자동으로 확인) ===== */
     let outbreakStages = [
@@ -10406,7 +10504,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v139';
+      const PAGE_VERSION = 'v142';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
