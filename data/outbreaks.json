@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 02:43 KST",
+  "updated_at": "2026-12-20 03:53 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -524,6 +524,16 @@
       "is_alert": false
     },
     {
+      "title": "박세나 의원, “방울토마토 바이러스 피해 농가 지원·판로 확보” 촉구 - 백제뉴스",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BcWN3M1hIRkRjNEhlWEcxMnMyTEY1VnVfdDdMT1ZycHNJNDNvOEdDQzBlLS1OcFdGN3I3QXoweTJoOVU5TlNPYUdDYXlzQVJGLVdPdnhiODVkbzJPcUllbzBYaGtEZGQ3aVhfQQ?oc=5",
+      "date": "2026-12-16",
+      "source": "백제뉴스",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -618,16 +628,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "전남광주, 조류인플루엔자·토마토 바이러스 확산에 방역 비상 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Yzl6VC1PTmJ1aVN5TWVhUDN0ZVhKZkVQTXB3M2NpempFRlh0blB4X3MwUmxiWFpyS3NMRmd5clJLbXNTX1dlbzdVZER6dXlsell3SjNKa2NuSFnSAWBBVV95cUxOdzRwUXFTUjRTZ19FQjNCdXQ1eFo5WkJKcG5LYmpzaWhRb0xEUUZIczZhaGdUb2s2WTB6R3JvRnkyeUlVQTRzNFZaVzFjZGtqQ3kyeU9uc1U0TDk1OGZQT28?oc=5",
-      "date": "2026-12-08",
-      "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
     },
     {
       "title": "‘토마토 바이러스’ 경기도 첫 발생…화성 농가 긴급 방역 - 한겨레",
