@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 03:02 KST",
+  "updated_at": "2026-12-21 03:42 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -302,6 +302,16 @@
       "is_alert": false
     },
     {
+      "title": "토마토에 '갈색 주름'...치료제 없는 바이러스 확산 - 브런치",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XcjlRMVFLZHFlcUNtVHVJdmxXR25sYmVwWGJqR1B0WnkxaDhObjJZVTVCOVhDMEF4dmpmOUxGVi1OOG4tUk05b1N2TQ?oc=5",
+      "date": "2026-12-20",
+      "source": "브런치",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
       "date": "2026-12-19",
@@ -550,16 +560,6 @@
       "is_alert": false
     },
     {
-      "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 지원 촉구 - 충남일보",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ySFNCVy1GSmhmUXhvRXVLZ0ozOVhwSkNObjcyUC0zMGZvZTFOckJPTUlkOFV4Z1VBZkZ2Sk5ON3Z4di0zRERta2IzcHJmNmZuR0RiOEJ1TmdadERvUFlaR3NTVjJOa29aMTRpQWZnWS1hSE0?oc=5",
-      "date": "2026-12-16",
-      "source": "충남일보",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -599,16 +599,6 @@
       ],
       "provinces": [],
       "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "“토마토 바이러스 인체 무해”…농가, 루머로 소비 위축 우려 - 농축유통신문",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XcGZDeHpVMjFHRWJQeV9nbFBtZjNsdi1TM0RJcGttSkNuWmllcExKektWS29zMWFzM3BJYW03azlhdGgyRDZxU3MwWFd2Q3R3T0h3RVB0UHc5OXRwd0RDck1zakU0NmxS?oc=5",
-      "date": "2026-12-14",
-      "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
       "is_alert": false
     },
     {
@@ -688,6 +678,16 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "“치료제가 없다”…국내 처음 발생한 ‘토마토바이러스’에 정부 총력 대응 - 문화일보",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zbDVVZTlwVHlNUGVUWnVELTRLTzFvQk1wekdtN1BJM2hDc09hZnQwbXRaR3RBcmg3TWZnT3hvcU5zOW44d3B1ZGlSVG40ZHM1?oc=5",
+      "date": "2026-12-04",
+      "source": "문화일보",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "치료제 없는 '토마토 바이러스' 덮쳤다…정부, 방역·보상 총력 - 연합뉴스",
