@@ -263,6 +263,23 @@ def main():
     parser.add_argument("--sleep", type=float, default=0.05)
     args = parser.parse_args()
 
+    # 최신 시세 수집이 하루 넘게 멈춰 있으면 백필은 양보한다.
+    # API가 매달린 동안 백필까지 같은 키로 두드리면 쿼터·부하만 늘고,
+    # 시세가 회복되면 다음 예약 실행부터 자동으로 이어서 채운다.
+    try:
+        with open(PRICES_PATH, encoding="utf-8") as f:
+            updated_at = json.load(f).get("updated_at", "")
+        stamp = datetime.strptime(updated_at, "%Y-%m-%d %H:%M KST")
+        stamp = stamp.replace(tzinfo=KST)
+        if datetime.now(KST) - stamp > timedelta(hours=24):
+            print(
+                f"[SKIP] 최신 시세가 {updated_at}에 멈춰 있어 백필을 쉽니다. "
+                "시세 수집이 회복되면 자동으로 재개됩니다."
+            )
+            return
+    except Exception as e:
+        print(f"[WARN] 시세 신선도 확인 실패, 백필을 계속합니다: {mask_secrets(e)}")
+
     start = date.fromisoformat(args.start)
     end = date.fromisoformat(args.end) if args.end else default_end_date()
     if end < start:

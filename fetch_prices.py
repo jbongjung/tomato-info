@@ -317,10 +317,12 @@ def fetch_market_trades(date_str: str, market_code: str, essential=False):
     # API가 이미 느리다고 판정되면 재시도와 대기 시간을 줄여 전체
     # 예산을 부가 작업이 아니라 최신 스냅샷에 쓴다.
     if essential:
-        # 최신 스냅샷은 핵심이라, 느리게라도 응답하는 API를 기다린다.
-        # 대신 재시도는 1번만 해서 전체 예산을 넘기지 않는다.
-        max_attempts = 2
-        req_timeout = 30
+        # 최신 스냅샷은 핵심이라, 느리게라도 응답하는 API를 오래 기다린다.
+        # 2026-12-18 오후부터 모든 호출이 30초를 넘겨 매달리는 상태라,
+        # 짧게 여러 번 재시도하는 대신 한 번을 90초까지 기다려
+        # "느린 것"과 "죽은 것"을 구분하고 호출량도 줄인다.
+        max_attempts = 1
+        req_timeout = int(os.environ.get("PRICE_ESSENTIAL_TIMEOUT_SEC", "90"))
     else:
         max_attempts = 2 if api_is_slow() else 3
         req_timeout = 10 if api_is_slow() else 15
@@ -616,11 +618,15 @@ def find_latest_trade_date(now_kst):
         return dict(zip(probe_dates, results))
 
     garak = {}
-    for chunk in (dates[:2], dates[2:]):
+    for idx, chunk in enumerate((dates[:2], dates[2:])):
         garak.update(probe("110001", chunk))
         for d in dates:
             if garak.get(d):
                 return d, garak[d], failures
+        # 오늘·어제 조회가 둘 다 시간초과면 API 자체가 매달린 것이다.
+        # 나머지 날짜를 더 두드려도 같은 결과라 호출만 늘어나므로 접는다.
+        if idx == 0 and all(garak.get(d) is None for d in chunk):
+            return None, None, failures
 
     # 가락 조회가 전부 실패했으면 API 자체가 막힌 것이므로
     # 부산까지 두드리지 않고 기존 날짜 재시도로 넘긴다.
@@ -670,11 +676,9 @@ def main():
         target_date = existing["trade_date"]
         target_garak_sample = None
 
-    if not target_date and search_failures and existing["trade_date"]:
-        # 탐색이 막혀도 아는 최신 거래일의 스냅샷은 다시 받아본다.
-        # 일부 시장만 성공해도 나머지는 기존 값을 유지한 채 갱신된다.
-        target_date = existing["trade_date"]
-        print(f"[WARN] 기존 거래일 {target_date} 스냅샷으로 재시도합니다.")
+    # 탐색이 전부 시간초과면 스냅샷으로 다시 두드리지 않는다.
+    # 같은 API가 매달린 상태라 시장 7곳을 또 조회해도 호출만 늘고,
+    # 아래에서 기존 데이터를 그대로 둔 채 경고로 종료한다.
 
     if not target_date:
         if search_failures:
