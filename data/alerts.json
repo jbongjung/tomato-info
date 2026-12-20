@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-20 11:42 KST",
+  "updated_at": "2026-12-20 12:43 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
+      "kind": "detected",
+      "regions": [
+        "전주"
+      ],
+      "source": "안동MBC"
+    },
     {
       "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
       "date": "2026-12-19",
@@ -157,14 +167,6 @@
       "kind": "none",
       "regions": [],
       "source": "데일리안"
-    },
-    {
-      "title": "부여군의회 박세나 의원 5분 발언, 방울토마토 바이러스 피해 농가 지원 및 판로 확보 촉구 - 환경신문",
-      "date": "2026-12-17",
-      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE90U2dXLVVFQ3UtNmlOVGVYNmF5a0V1SEtpczZvTk1aUDU3bzdHMThIcEVueVl0R282Q0RTbVNndFJlXzg?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "환경신문"
     }
   ],
   "price": {
