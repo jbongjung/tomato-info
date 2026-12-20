@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 07:01 KST",
+  "updated_at": "2026-12-21 07:42 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -550,16 +550,6 @@
       "is_alert": false
     },
     {
-      "title": "김명우 특별시의원, ‘토마토바이러스 확산 방지 및 피해 농가 지원 촉구 건의안 발의’ - 담양군민신문",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YmJIcEY1VzViRmpqYWM2c0RyVnl0bnd4UWRVOU9fSVNNaFZwN1U0ek9XUDFYbUphTTVUdnB6LWJadG05ZTBwbTdnU1czUVlibmpkczVYODc1NUp2VEo2T21Ucm4tWnZUQXc?oc=5",
-      "date": "2026-12-16",
-      "source": "담양군민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -612,6 +602,16 @@
       "is_alert": true
     },
     {
+      "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
+      "date": "2026-12-11",
+      "source": "강원일보",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "토마토 바이러스 피해 농가들 \"손실보상 기준 마련하라\" - 연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54bTU1TExJVU9WNE1FUjJXSDBwYWQxWlpYRlhrYzQ3LUViREpJSWdMMVR0cFJ4X1ItSlFic2FUNHNLNlRaY0JCUnB4QzJ3M0JjWm45aGRiaFdtc2vSAWBBVV95cUxOUHZmSWFEMEZlYURwcmMwckh6cVAtMmtUWkJGTzAza0dVVVlJZE1hRk9vTDJFUG9KeHRHOXVTX2NXZF9nb3BodnQxVjc1Qy1qSF85TnJUSTRMSWFGWC1yeHQ?oc=5",
       "date": "2026-12-09",
@@ -620,16 +620,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "전남광주, 조류인플루엔자·토마토 바이러스 확산에 방역 비상 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41Yzl6VC1PTmJ1aVN5TWVhUDN0ZVhKZkVQTXB3M2NpempFRlh0blB4X3MwUmxiWFpyS3NMRmd5clJLbXNTX1dlbzdVZER6dXlsell3SjNKa2NuSFnSAWBBVV95cUxOdzRwUXFTUjRTZ19FQjNCdXQ1eFo5WkJKcG5LYmpzaWhRb0xEUUZIczZhaGdUb2s2WTB6R3JvRnkyeUlVQTRzNFZaVzFjZGtqQ3kyeU9uc1U0TDk1OGZQT28?oc=5",
-      "date": "2026-12-08",
-      "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
     },
     {
       "title": "예천군, 토마토갈색주름과실바이러스 유입 차단 총력 - 데일리대구경북뉴스",
@@ -684,6 +674,16 @@
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EcGFnbnNBcG4wYWt2SVFiZXBJbHN0LW41RDRiS19mQXBTNUhWa0NkTDZBVmRfV2JEMGxHbGNwb2lOSmFIRUdqM05Ya0VmdjdhRmx2TFZMZzc1UUxKbTVOV2VQUUVISzFwWUtaNm52RQ?oc=5",
       "date": "2026-12-04",
       "source": "대한민국 정책브리핑",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "“치료제가 없다”…국내 처음 발생한 ‘토마토바이러스’에 정부 총력 대응 - 문화일보",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zbDVVZTlwVHlNUGVUWnVELTRLTzFvQk1wekdtN1BJM2hDc09hZnQwbXRaR3RBcmg3TWZnT3hvcU5zOW44d3B1ZGlSVG40ZHM1?oc=5",
+      "date": "2026-12-04",
+      "source": "문화일보",
       "regions": [],
       "provinces": [],
       "kind": "detected",
