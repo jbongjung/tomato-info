@@ -797,8 +797,25 @@ GENERIC_TERMS = (
 
 
 def _clean_news_text(value):
-    text = unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    # 엔티티를 먼저 풀고 태그를 지운다. 반대 순서면 &lt;img onerror=...&gt; 같은
+    # 이중 인코딩이 태그 문자열로 되살아나 JSON에 그대로 저장되고,
+    # 화면에서 innerHTML로 넣을 때 실행될 수 있다.
+    text = re.sub(r"<[^>]+>", " ", unescape(value or ""))
+    text = text.replace("<", " ").replace(">", " ")
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _safe_http_url(value):
+    """외부 링크는 http/https만 저장한다. javascript:/data: 등은 빈 문자열."""
+    url = unescape(str(value or "")).strip()
+    url = re.sub(r"[\x00-\x20\x7f]", "", url)
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except Exception:
+        return ""
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return ""
+    return url
 
 
 def _seed_company(text):
@@ -872,7 +889,7 @@ def fetch_seed_news(max_items: int = 6):
             if source and title.endswith(f" - {source}"):
                 title = title[: -len(source) - 3].strip()
             description = _clean_news_text(item.findtext("description"))
-            link = (item.findtext("link") or "").strip()
+            link = _safe_http_url(item.findtext("link"))
             if not link or not _is_seed_promo(title, description):
                 continue
             try:
@@ -938,7 +955,7 @@ def fetch_seed_news(max_items: int = 6):
             source = ""
         candidates[key] = {
             "title": title,
-            "link": item.get("link", ""),
+            "link": _safe_http_url(item.get("link", "")),
             "source": source,
             "company": company,
             "published": published,
@@ -1079,7 +1096,7 @@ def _catalog_items(page):
             if (
                 not (2 <= len(label) <= 60)
                 or label.lower() in CATALOG_NAV_LABELS
-                or full_url.startswith("javascript:")
+                or not _safe_http_url(full_url)
             ):
                 continue
             items.setdefault(full_url, {"name": label, "url": full_url})
@@ -1185,7 +1202,7 @@ def monitor_seed_catalogs(now_kst):
                     "meta": f"{company} 공식 카탈로그 · {detected.strftime('%Y년 %m월 %d일')} 감지",
                     "desc": "종묘사 공식 품종 페이지에서 품종 목록이 바뀐 것을 자동으로 감지했어요. 제목을 누르면 카탈로그로 이동합니다.",
                     "note": "새 품종은 재배 작형·내병성(HR/IR)·종자 공급 여부를 공식 카탈로그에서 최종 확인하세요.",
-                    "link": change.get("url") or page["urls"][0],
+                    "link": _safe_http_url(change.get("url")) or page["urls"][0],
                     "photo": SEED_CATEGORY_PHOTOS.get(cat),
                 })
 

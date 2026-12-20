@@ -1,0 +1,17 @@
+# 서명 키·비밀번호는 절대 저장소에 넣지 않는다 (백업은 Google Drive)
+*.keystore
+*.jks
+keystore.pass
+*.pass
+
+# 환경변수·자격증명
+.env
+.env.*
+!.env.example
+credentials*.json
+*secret*.json
+
+# 빌드 산출물 (배포용 tomato-app.apk는 의도적으로 추적한다)
+*.idsig
+__pycache__/
+*.pyc

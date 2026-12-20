@@ -4,7 +4,8 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote
+from html import unescape
+from urllib.parse import quote, urlparse
 import requests
 
 
@@ -261,7 +262,21 @@ CONFIRMED_NAMES = {"김제", "부여", "논산", "담양", "화순", "함안", "
 
 
 def strip_html(text: str) -> str:
-    return re.sub(r"<[^>]+>", "", text or "").strip()
+    # 엔티티를 먼저 풀고 태그를 지운다(&lt;img&gt; 이중 인코딩이 태그로 되살아나지 않게).
+    cleaned = re.sub(r"<[^>]+>", "", unescape(text or ""))
+    return cleaned.replace("<", "").replace(">", "").strip()
+
+
+def safe_http_url(value) -> str:
+    """뉴스 링크는 http/https만 저장한다. javascript:/data: 등은 빈 문자열."""
+    url = re.sub(r"[\x00-\x20\x7f]", "", unescape(str(value or "")).strip())
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return ""
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return ""
+    return url
 
 
 
@@ -321,7 +336,7 @@ def fetch_rss_news():
     articles = []
     for item in root.findall("./channel/item")[:40]:
         title = strip_html(item.findtext("title", ""))
-        link = (item.findtext("link", "") or "").strip()
+        link = safe_http_url(item.findtext("link", ""))
         pub_raw = (item.findtext("pubDate", "") or "").strip()
         source = strip_html(item.findtext("source", ""))
 

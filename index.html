@@ -821,6 +821,35 @@
       margin-bottom: 10px;
     }
 
+    /* 가족 암호 입력 카드 (장부·일지 탭에만 표시) */
+    .sheet-auth-card {
+      border: 2px solid #2f6b35; border-radius: 16px; background: #f2f8ec;
+      padding: 18px; margin: 0 0 16px;
+    }
+    .sheet-auth-card[hidden] { display: none !important; }
+    .sheet-auth-card h3 { margin: 0 0 8px; font-size: 22px; color: #1e4622; }
+    .sheet-auth-card p { margin: 0 0 12px; font-size: 17.5px; line-height: 1.6; color: #2e1c12; }
+    .sheet-auth-card label { display: block; font-size: 17px; font-weight: 800; color: #1e4622; }
+    .sheet-auth-card input {
+      display: block; width: 100%; box-sizing: border-box; min-height: 58px;
+      margin-top: 6px; padding: 12px 14px; font-size: 20px;
+      border: 2px solid #2f6b35; border-radius: 12px; background: #ffffff; color: #1c120b;
+    }
+    .sheet-auth-card button[data-sheet-auth-submit] {
+      display: block; width: 100%; min-height: 60px; margin-top: 12px;
+      border: 0; border-radius: 14px; background: #2f6b35; color: #ffffff;
+      font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .sheet-auth-card button[data-sheet-auth-submit]:disabled { opacity: .55; }
+    .sheet-auth-card .sheet-auth-msg { margin: 12px 0 0; font-size: 17.5px; font-weight: 700; color: #b91c1c; }
+    .sheet-auth-card .sheet-auth-msg:empty { display: none; }
+    .sheet-auth-change {
+      min-height: 48px; padding: 8px 14px; margin: 0 0 14px;
+      border: 1px solid #c9a68d; border-radius: 12px; background: #ffffff;
+      color: #5b4030; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .sheet-auth-change[hidden] { display: none !important; }
+
     .ledger-list-tools {
       display: flex; flex-direction: column; gap: 10px;
       margin: 4px 0 12px; padding: 14px;
@@ -3315,6 +3344,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.25 · 가족 암호 <span class="changelog-date">2026년 12월 20일</span></div>
+      <ul class="changelog-list">
+        <li><strong>장부와 일지는 가족 암호를 한 번 입력해야 열려요</strong> — 폰마다 처음 한 번만 입력하면 이 폰에 저장돼 다음부터는 바로 열려요. 날씨·시세·방역·도감은 암호 없이도 그대로 볼 수 있어요. 암호를 틀려도 적어 둔 기록은 지워지지 않으니 다시 입력하면 돼요.</li>
+        <li><strong>뉴스·품종 링크는 인터넷 앱으로 열려요</strong> — 앱 밖 사이트는 앱 안에 머물지 않고 크롬·삼성 인터넷 같은 인터넷 앱으로 분리해서 열어요.</li>
+      </ul>
       <div class="changelog-ver">오래된 시세 경고 <span class="changelog-date">2026년 12월 19일</span></div>
       <ul class="changelog-list">
         <li><strong>시세 갱신이 멈추면 큰 글씨로 알려요</strong> — 마지막 확인이 6시간 넘게 지나면 오늘 화면과 시세 화면 맨 위에 “시세 갱신이 멈췄어요. ○월 ○일 가격이에요”라고 뜨고, “오늘 시세” 표시도 “지난 시세”로 바뀌어요. 수집이 회복되면 앱을 켜 둔 상태에서도 10분 안에 저절로 사라져요.</li>
@@ -4247,6 +4281,17 @@
         출하·수익 장부
       </h2>
 
+      <div class="sheet-auth-card" data-sheet-auth-card hidden>
+        <h3>🔒 가족 암호를 입력해 주세요</h3>
+        <p>장부와 일지는 가족만 볼 수 있게, 이 폰에서 <strong>한 번만</strong> 암호를 입력하면 돼요. 암호는 이 폰에만 저장돼요. 날씨·시세·방역·도감은 암호 없이도 볼 수 있어요.</p>
+        <label>가족 암호
+          <input type="password" data-sheet-auth-input autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="가족 암호 입력" />
+        </label>
+        <button type="button" data-sheet-auth-submit>확인하고 열기</button>
+        <p class="sheet-auth-msg" data-sheet-auth-msg role="alert" aria-live="polite"></p>
+      </div>
+      <button type="button" class="sheet-auth-change" data-sheet-auth-change hidden>가족 암호 다시 입력</button>
+
       <div class="ledger-subtabs" role="group" aria-label="장부 화면 선택">
         <button type="button" class="active" data-ledger-tab="summary" aria-pressed="true" onclick="setLedgerSubTab('summary')">요약</button>
         <button type="button" data-ledger-tab="input" aria-pressed="false" onclick="setLedgerSubTab('input')">출하 입력</button>
@@ -4507,6 +4552,16 @@
       <button type="button" data-diary-tab="record" aria-pressed="false" onclick="setDiarySubTab('record')">일지 기록</button>
       <button type="button" data-diary-tab="search" aria-pressed="false" onclick="setDiarySubTab('search')">일지 조회</button>
     </div>
+      <div class="sheet-auth-card" data-sheet-auth-card hidden>
+        <h3>🔒 가족 암호를 입력해 주세요</h3>
+        <p>장부와 일지는 가족만 볼 수 있게, 이 폰에서 <strong>한 번만</strong> 암호를 입력하면 돼요. 암호는 이 폰에만 저장돼요. 날씨·시세·방역·도감은 암호 없이도 볼 수 있어요.</p>
+        <label>가족 암호
+          <input type="password" data-sheet-auth-input autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="가족 암호 입력" />
+        </label>
+        <button type="button" data-sheet-auth-submit>확인하고 열기</button>
+        <p class="sheet-auth-msg" data-sheet-auth-msg role="alert" aria-live="polite"></p>
+      </div>
+      <button type="button" class="sheet-auth-change" data-sheet-auth-change hidden>가족 암호 다시 입력</button>
     <section class="section diary-panel" id="diary-alarm-section" data-diary-panel="alarm">
       <h2 class="section-title"><span class="section-num">⏰</span>
         작업 알람
@@ -6421,7 +6476,7 @@
       if (entry) {
         const date = entry.news && entry.news.date ? shortDate(entry.news.date) : '';
         const link = entry.news && entry.news.link
-          ? `<a class="map-news-link" href="${escapeHtml(entry.news.link)}" target="_blank" rel="noopener">기사 원문 보기</a>` : '';
+          ? `<a class="map-news-link" href="${escapeHtml(safeUrl(entry.news.link))}" target="_blank" rel="noopener">기사 원문 보기</a>` : '';
         card.innerHTML = `<span class="map-bubble-badge">${escapeHtml(badgeText)}</span>`
           + `<div class="map-news-head">${entryEmoji(entry)} ${escapeHtml(entryRegion(entry))}`
           + (date ? `<span class="bubble-date">${escapeHtml(date)}</span>` : '') + `</div>`
@@ -6611,11 +6666,11 @@
       const sim = similar && similar.length ? `
         <details class="news-similar">
           <summary>비슷한 보도 ${similar.length}건 보기</summary>
-          <ul>${similar.map((m) => `<li><a href="${escapeHtml(m.link || '#')}" target="_blank" rel="noopener">${escapeHtml(m.title || '')}</a>
+          <ul>${similar.map((m) => `<li><a href="${escapeHtml(safeUrl(m.link))}" target="_blank" rel="noopener">${escapeHtml(m.title || '')}</a>
             <span class="news-meta">${escapeHtml(m.date || '')}${m.source ? ' · ' + escapeHtml(m.source) : ''}</span></li>`).join('')}</ul>
         </details>` : '';
       return `<li class="news-item">
-        <a href="${escapeHtml(n.link || '#')}" target="_blank" rel="noopener">${escapeHtml(n.title || '')}</a>
+        <a href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener">${escapeHtml(n.title || '')}</a>
         <span class="news-meta">${kind}${regions}<span>${escapeHtml(n.date || '')}${n.source ? ' · ' + escapeHtml(n.source) : ''}</span></span>
         ${sim}
       </li>`;
@@ -6948,6 +7003,135 @@
       return SHEET_API_URL && SHEET_API_URL.startsWith('https://script.google.com/');
     }
 
+    /* ===== 가족 암호 (구글 시트 인증) =====
+       장부·일지·공유 알람·일정·가족 사진은 같은 Apps Script를 쓴다.
+       암호는 폰마다 한 번 입력해 이 폰 localStorage에만 저장하고,
+       모든 시트 요청(GET은 auth 파라미터, POST는 본문 auth)에 붙인다.
+       암호가 없으면 시트를 아예 부르지 않는다. 날씨·시세·방역·도감은
+       암호와 무관하게 그대로 표시된다.
+       암호가 틀리면(서버가 unauthorized 응답) 기록을 지우지 않고
+       입력 카드만 다시 보여준다. 이 폰에 저장된 일지·알람·일정은
+       그대로 남고, 맞는 암호를 넣으면 그때 시트와 합쳐진다. */
+    const SHEET_AUTH_KEY = 'tomato_sheet_auth_v1';
+    let sheetAuthOk = false;
+    let sheetAuthEditing = false; // '암호 다시 입력' 중에는 자동 새로고침이 카드를 닫지 않게
+    function sheetAuthToken() {
+      try { return localStorage.getItem(SHEET_AUTH_KEY) || ''; } catch (e) { return ''; }
+    }
+    function sheetAuthError() {
+      const err = new Error('sheet-auth');
+      err.sheetAuth = true;
+      return err;
+    }
+    function isSheetAuthFailure(json) {
+      return !!json && json.ok === false &&
+        (json.error === 'unauthorized' || json.error === 'auth_not_configured' || json.error === 'auth_required');
+    }
+    function showSheetAuthCards(message) {
+      document.querySelectorAll('[data-sheet-auth-card]').forEach((card) => {
+        card.hidden = false;
+        const msg = card.querySelector('[data-sheet-auth-msg]');
+        if (msg && message) msg.textContent = message;
+      });
+      document.querySelectorAll('[data-sheet-auth-change]').forEach((b) => { b.hidden = true; });
+    }
+    function hideSheetAuthCards() {
+      sheetAuthEditing = false;
+      document.querySelectorAll('[data-sheet-auth-card]').forEach((card) => {
+        card.hidden = true;
+        const msg = card.querySelector('[data-sheet-auth-msg]');
+        if (msg) msg.textContent = '';
+        const input = card.querySelector('[data-sheet-auth-input]');
+        if (input) input.value = '';
+      });
+      document.querySelectorAll('[data-sheet-auth-change]').forEach((b) => { b.hidden = false; });
+    }
+    async function sheetGetJson(params, tokenOverride) {
+      const token = tokenOverride != null ? tokenOverride : sheetAuthToken();
+      const qs = new URLSearchParams(params || {});
+      qs.set('t', String(Date.now()));
+      if (token) qs.set('auth', token);
+      const res = await fetch(SHEET_API_URL + '?' + qs.toString());
+      const json = await res.json().catch(() => null);
+      return { res, json };
+    }
+    async function sheetPost(payload) {
+      const token = sheetAuthToken();
+      if (!token) {
+        showSheetAuthCards('먼저 가족 암호를 입력해 주세요. 적어 둔 내용은 그대로 있어요.');
+        throw sheetAuthError();
+      }
+      const res = await fetch(SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, auth: token })
+      });
+      const text = await res.text().catch(() => '');
+      let json = null;
+      try { json = text ? JSON.parse(text) : null; } catch (e) { /* 옛 서버의 비JSON 응답은 성공으로 본다 */ }
+      if (isSheetAuthFailure(json)) {
+        sheetAuthOk = false;
+        showSheetAuthCards('암호가 맞지 않아요. 기록은 그대로 있으니, 가족 암호를 다시 입력해 주세요.');
+        throw sheetAuthError();
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (json && json.ok === false) throw new Error(json.error || 'sheet-error');
+      return json;
+    }
+    function initSheetAuth() {
+      document.querySelectorAll('[data-sheet-auth-card]').forEach((card) => {
+        const input = card.querySelector('[data-sheet-auth-input]');
+        const btn = card.querySelector('[data-sheet-auth-submit]');
+        const msg = card.querySelector('[data-sheet-auth-msg]');
+        if (!input || !btn) return;
+        const submit = async () => {
+          const candidate = (input.value || '').trim();
+          if (!candidate) {
+            if (msg) msg.textContent = '가족 암호를 입력해 주세요.';
+            input.focus();
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = '확인 중...';
+          if (msg) msg.textContent = '';
+          try {
+            const { json } = await sheetGetJson({}, candidate);
+            if (isSheetAuthFailure(json)) {
+              if (msg) msg.textContent = '암호가 맞지 않아요. 기록은 그대로 있으니, 천천히 다시 입력해 주세요.';
+              input.select();
+              return;
+            }
+            if (!json || !Array.isArray(json.rows)) throw new Error('bad-response');
+            try { localStorage.setItem(SHEET_AUTH_KEY, candidate); } catch (e) {}
+            sheetAuthOk = true;
+            hideSheetAuthCards();
+            await loadLedger();
+            loadDrivePhotos();
+          } catch (err) {
+            if (msg) msg.textContent = '지금은 확인하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 기록은 그대로 있어요.';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '확인하고 열기';
+          }
+        };
+        btn.addEventListener('click', submit);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); submit(); }
+        });
+      });
+      document.querySelectorAll('[data-sheet-auth-change]').forEach((b) => {
+        b.addEventListener('click', () => {
+          sheetAuthEditing = true;
+          showSheetAuthCards('새 가족 암호를 입력해 주세요. 확인이 끝나기 전까지 지금 암호는 그대로 유지돼요.');
+          const input = b.parentElement && b.parentElement.querySelector('[data-sheet-auth-input]');
+          if (input) input.focus();
+        });
+      });
+      if (!sheetAuthToken()) showSheetAuthCards('');
+      else document.querySelectorAll('[data-sheet-auth-change]').forEach((b) => { b.hidden = false; });
+    }
+    initSheetAuth();
+
 
     /* ===== 등급별 한 번에 입력 =====
        시트 구조는 그대로: 등급마다 기존 형식의 행(action:'add')을 만들어 보낸다.
@@ -7165,12 +7349,7 @@
             expense: r.amount,
             memo: r.memo
           };
-          const res = await fetch(SHEET_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          await sheetPost(payload);
           saved.push({ r, id: payload.id });
         }
         rows.forEach((r) => {
@@ -7188,19 +7367,16 @@
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (window.showUndoToast) showUndoToast(savedMsg, async () => {
           for (const s of saved) {
-            const delRes = await fetch(SHEET_API_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'delete', id: s.id })
-            });
-            if (!delRes.ok) throw new Error('HTTP ' + delRes.status);
+            await sheetPost({ action: 'delete', id: s.id });
           }
           await loadLedger();
           const b2 = document.getElementById('ledger-saved-banner');
           if (b2) { b2.textContent = '방금 저장한 경비를 취소했어요.'; b2.hidden = false; }
         });
       } catch (err) {
-        if (saved.length) {
+        if (err && err.sheetAuth) {
+          alert('가족 암호가 맞지 않아 저장하지 못했어요. 입력한 내용은 화면에 그대로 있으니, 장부·일지 화면 위쪽에서 암호를 다시 입력한 뒤 저장 버튼을 눌러 주세요.');
+        } else if (saved.length) {
           saved.forEach((s) => s.r.el.remove());
           if (!document.querySelector('#expense-rows .expense-row')) addExpenseRow('기타');
           updateExpenseEntrySummary();
@@ -7425,6 +7601,22 @@
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    /* 외부에서 온 링크(뉴스·품종·사진)는 http/https와 같은 사이트 상대경로만 허용한다.
+       javascript:/data:/vbscript: 같은 스킴은 막아 클릭해도 실행되지 않게 한다.
+       탭·줄바꿈을 끼워 넣은 'java\tscript:' 우회도 제어문자를 지운 뒤 검사한다. */
+    function safeUrl(url, fallback) {
+      const fb = fallback == null ? '#' : fallback;
+      const raw = String(url == null ? '' : url).replace(/[\u0000-\u0020\u007f]/g, '');
+      if (!raw) return fb;
+      try {
+        const u = new URL(raw, location.href);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') return fb;
+        return u.href;
+      } catch (e) {
+        return fb;
+      }
     }
 
     function ledgerPeriodRows() {
@@ -7844,7 +8036,9 @@
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:#63483d; padding:16px;">' +
-          (sorted.length ? '조건에 맞는 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.' : '저장된 기록이 없습니다.') + '</td></tr>';
+          (sorted.length ? '조건에 맞는 기록이 없습니다. 기간이나 검색어를 바꿔 보세요.'
+            : sheetAuthToken() ? '저장된 기록이 없습니다.'
+            : '가족 암호를 입력하면 기록이 보여요.') + '</td></tr>';
       } else {
         tbody.innerHTML = visible.map((r) => {
           const boxes = Number(r.boxes) || 0;
@@ -7868,10 +8062,15 @@
               <td data-label="경비" style="color:#b91c1c;">${expense.toLocaleString()}원</td>
               <td data-label="순수익" style="color:${profit < 0 ? '#b91c1c' : '#2f6b35'}; font-weight:700;">${profit.toLocaleString()}원</td>
               <td data-label="비고">${escapeHtml(r.memo || '')}</td>
-              <td data-label="삭제"><button class="del-btn" onclick="deleteLedgerRow('${r.id}', ${isExp})">삭제</button></td>
+              <td data-label="삭제"><button type="button" class="del-btn" data-del-id="${escapeHtml(r.id || '')}" data-del-expense="${isExp ? '1' : '0'}">삭제</button></td>
             </tr>
           `;
         }).join('');
+        // 삭제 버튼은 행 id를 인라인 코드에 넣지 않고 데이터 속성으로만 넘긴다.
+        tbody.querySelectorAll('.del-btn').forEach((btn) => {
+          btn.addEventListener('click', () =>
+            deleteLedgerRow(btn.dataset.delId, btn.dataset.delExpense === '1'));
+        });
       }
 
       // 통계는 목록 표시 건수·필터와 상관없이 전체 기록 기준으로 계산
@@ -7886,11 +8085,32 @@
         return;
       }
 
+      if (!sheetAuthToken()) {
+        // 암호 입력 전에는 시트를 부르지 않는다. 핵심 화면(날씨·시세 등)은 그대로 보인다.
+        sheetAuthOk = false;
+        showSheetAuthCards('');
+        statusEl.textContent = '가족 암호를 입력하면 장부가 열려요. 날씨·시세는 암호 없이 볼 수 있어요.';
+        renderLedger();
+        // 일지 스크립트 리스너가 등록된 뒤에 알리도록 한 박자 늦춘다.
+        setTimeout(() => window.dispatchEvent(
+          new CustomEvent('tomato-sheet-loaded', { detail: { ok: false, reason: 'auth-needed' } })), 0);
+        return;
+      }
       if (!silent) statusEl.textContent = '장부를 불러오는 중입니다...';
       try {
-        const res = await fetch(SHEET_API_URL + '?t=' + Date.now());
-        const json = await res.json();
-        ledgerRows = Array.isArray(json.rows) ? json.rows : [];
+        const { json } = await sheetGetJson({});
+        if (isSheetAuthFailure(json)) {
+          // 틀린 암호: 기존 기록(ledgerRows·폰 로컬 일지)은 건드리지 않고 재입력만 안내한다.
+          sheetAuthOk = false;
+          showSheetAuthCards('암호가 맞지 않아요. 기록은 그대로 있으니, 가족 암호를 다시 입력해 주세요.');
+          statusEl.textContent = '가족 암호가 맞지 않아 장부를 열지 못했어요. 기록은 지워지지 않았어요.';
+          window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: false, reason: 'unauthorized' } }));
+          return;
+        }
+        if (!json || !Array.isArray(json.rows)) throw new Error('bad-response');
+        ledgerRows = json.rows;
+        sheetAuthOk = true;
+        if (!sheetAuthEditing) hideSheetAuthCards();
         statusEl.textContent = `장부 연결 완료 (출하 ${shipRows().length}건 · 경비 ${expenseRowsAll().length}건)`;
         renderLedger();
         window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: true } }));
@@ -7903,6 +8123,8 @@
     window.TomatoSheetDiary = {
       url: SHEET_API_URL,
       configured: isSheetConfigured,
+      post: sheetPost,
+      hasAuth: () => !!sheetAuthToken(),
       diaryRows: diaryRowsAll,
       alarmRows: alarmRowsAll,
       scheduleRows: scheduleRowsAll,
@@ -7973,12 +8195,7 @@
             expense: i === 0 ? totals.expense : 0,
             memo
           };
-          const res = await fetch(SHEET_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          await sheetPost(payload);
           saved.push({ r, id: payload.id });
         }
 
@@ -7998,20 +8215,16 @@
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (window.showUndoToast) showUndoToast(savedMsg, async () => {
           for (const s of saved) {
-            const delRes = await fetch(SHEET_API_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'delete', id: s.id })
-            });
-            if (!delRes.ok) throw new Error('HTTP ' + delRes.status);
+            await sheetPost({ action: 'delete', id: s.id });
           }
           await loadLedger();
           const b2 = document.getElementById('ledger-saved-banner');
           if (b2) { b2.textContent = '방금 저장한 출하 기록을 취소했어요.'; b2.hidden = false; }
         });
       } catch (err) {
-        // 일부만 저장된 경우: 저장된 행은 폼에서 빼서 다시 저장해도 중복되지 않게 함
-        if (saved.length) {
+        if (err && err.sheetAuth) {
+          alert('가족 암호가 맞지 않아 저장하지 못했어요. 입력한 내용은 화면에 그대로 있으니, 장부·일지 화면 위쪽에서 암호를 다시 입력한 뒤 저장 버튼을 눌러 주세요.');
+        } else if (saved.length) { // 일부만 저장된 경우: 저장된 행은 폼에서 빼서 중복 방지
           saved.forEach((s) => s.r.el.remove());
           if (!document.querySelector('#grade-rows .grade-row')) addGradeRow('특');
           // 경비는 이미 첫 저장 행에 들어갔으므로 남은 행 재저장 때 다시 넣지 않음
@@ -8033,14 +8246,12 @@
     async function deleteLedgerRow(id, isExpense) {
       if (!confirm(isExpense ? '이 경비 기록을 삭제할까요?' : '이 출하 기록을 삭제할까요?')) return;
       try {
-        await fetch(SHEET_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', id })
-        });
+        await sheetPost({ action: 'delete', id });
         await loadLedger();
       } catch (err) {
-        alert('삭제 중 오류가 발생했습니다.');
+        alert(err && err.sheetAuth
+          ? '가족 암호가 맞지 않아 삭제하지 못했어요. 기록은 그대로 있어요. 암호를 다시 입력해 주세요.'
+          : '삭제 중 오류가 발생했습니다. 기록은 그대로 있어요.');
       }
     }
 
@@ -8365,8 +8576,8 @@
           ? `<span class="photo-face-badge">😊 ${item.faces}명</span>` : '';
         return `
         <button type="button" class="photo-card" style="--delay:${(index * 0.09).toFixed(2)}s"
-          data-full="${escapeHtml(photo.full)}" aria-label="${escapeHtml(caption.title)} 크게 보기">
-          <span class="photo-frame">${badge}<img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(caption.title)}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" /></span>
+          data-full="${escapeHtml(safeUrl(photo.full, ''))}" aria-label="${escapeHtml(caption.title)} 크게 보기">
+          <span class="photo-frame">${badge}<img src="${escapeHtml(safeUrl(photo.thumb, ''))}" alt="${escapeHtml(caption.title)}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" /></span>
           <span class="photo-caption"><strong>${escapeHtml(caption.title)}</strong><span>${escapeHtml(caption.sub)}</span></span>
         </button>`;
       }).join('');
@@ -8430,7 +8641,7 @@
     }
 
     async function loadDrivePhotos() {
-      if (!isSheetConfigured()) return;
+      if (!isSheetConfigured() || !sheetAuthToken()) return; // 암호 전에는 기본 사진 유지
       try {
         try {
           const capRes = await fetch('./data/photo-captions.json?t=' + Date.now());
@@ -8440,8 +8651,8 @@
             photoExcludeNames = new Set(capJson.exclude || []);
           }
         } catch (err) { /* 캡션 파일이 없으면 날짜 캡션으로 대체 */ }
-        const res = await fetch(SHEET_API_URL + '?action=photos&t=' + Date.now());
-        const json = await res.json();
+        const { json } = await sheetGetJson({ action: 'photos' });
+        if (!json || isSheetAuthFailure(json)) return; // 기본 사진 유지
         if (Array.isArray(json.photos) && json.photos.length >= 2) {
           drivePhotoPool = json.photos.filter((photo) => photo && photo.thumb && photo.full && !photoExcludeNames.has(photo.name));
           drivePhotoQueue = shufflePhotos(drivePhotoPool);
@@ -9106,7 +9317,7 @@
       const photos=diseasePhotos(item); const ph=photos[disPhotoIdx]||photos[0];
       const secs=[['🔍 증상',item.symptoms],['🧭 비슷한 병과 구별법',item.distinguish],['🌦️ 잘 생기는 조건',item.conditions],['🌱 방제 방법',item.control],['⚠️ 주의',item.caution,'caution']]
         .filter((x)=>x[1]).map((x)=>`<div class="dis-sec ${x[2]||''}"><h3>${x[0]}</h3><p>${escDis(x[1])}</p></div>`).join('');
-      const credits=photos.map((p,i)=>`${i+1}. ${p.title?escDis(p.title)+' — ':''}${escDis(p.credit||'출처 미상')}${p.source_url?` · <a href="${escDis(p.source_url)}" target="_blank" rel="noopener">원본 보기</a>`:''}`).join('<br>');
+      const credits=photos.map((p,i)=>`${i+1}. ${p.title?escDis(p.title)+' — ':''}${escDis(p.credit||'출처 미상')}${p.source_url?` · <a href="${escDis(safeUrl(p.source_url))}" target="_blank" rel="noopener">원본 보기</a>`:''}`).join('<br>');
       document.getElementById('dis-detail-body').innerHTML=`
         <div class="dis-detail-head"><div>
           <span class="disease-badge ${getDiseaseBadgeClass(cat)}">${escDis(cat)}</span>
@@ -9324,7 +9535,7 @@
               <summary>자세히 보기</summary>
               ${(it.detail || []).map(([k, v]) => `<p class="dis-line"><b>${k}:</b> ${v}</p>`).join('')}
               <p>${it.desc}</p>
-              ${(it.links || []).length ? `<p class="dis-line">${it.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:800;">${label} ↗</a>`).join(' · ')}</p>` : ''}
+              ${(it.links || []).length ? `<p class="dis-line">${it.links.map(([label, url]) => `<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:800;">${escapeHtml(label)} ↗</a>`).join(' · ')}</p>` : ''}
             </details>
           </div>
         </div>
@@ -10215,19 +10426,21 @@
         moreBtn.hidden = remain <= 0;
         moreBtn.textContent = remain > 0 ? `품종 더 보기 (${visibleSeeds.length}/${filtered.length}종)` : '품종 더 보기';
       }
+      // 품종 이름·설명·링크는 외부 수집값이라 전부 이스케이프하고,
+      // 링크는 http/https만 허용한다(javascript: 등 차단).
       grid.innerHTML = visibleSeeds.map((s) => { const ph = s.photo || SEED_PHOTO_FALLBACK[s.category] || SEED_PHOTO_FALLBACK['서양계']; return `
         <div class="seed-card">
-          ${ph ? `<img class="seed-photo" src="${ph.src}" alt="${s.name} 과실 연필 스케치" loading="lazy" onerror="this.style.display='none'">` : ''}
-          ${ph ? `<div class="seed-photo-credit">${ph.credit} (실제 품종 사진 아님 · 공식 사진은 아래 링크)${ph.source_url ? ` · <a href="${ph.source_url}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
+          ${ph ? `<img class="seed-photo" src="${escapeHtml(safeUrl(ph.src, ''))}" alt="${escapeHtml(s.name || '')} 과실 연필 스케치" loading="lazy" onerror="this.style.display='none'">` : ''}
+          ${ph ? `<div class="seed-photo-credit">${escapeHtml(ph.credit || '')} (실제 품종 사진 아님 · 공식 사진은 아래 링크)${ph.source_url ? ` · <a href="${escapeHtml(safeUrl(ph.source_url))}" target="_blank" rel="noopener">원본 보기</a>` : ''}</div>` : ''}
           <div class="seed-card-head">
-            <div class="seed-name">${s.link ? `<a href="${s.link}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${s.name}</a>` : s.name}</div>
-            <span class="disease-badge ${s.badgeClass || getSeedBadgeClass(s.category)}">${seedCatLabel(s.category)}</span>
+            <div class="seed-name">${s.link ? `<a href="${escapeHtml(safeUrl(s.link))}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">${escapeHtml(s.name || '')}</a>` : escapeHtml(s.name || '')}</div>
+            <span class="disease-badge ${escapeHtml(s.badgeClass || getSeedBadgeClass(s.category))}">${escapeHtml(seedCatLabel(s.category))}</span>
           </div>
-          <div class="seed-meta">${formatSeedMeta(s.meta)}</div>
-          ${s.fruit ? `<div class="seed-desc"><strong>${s.fruit}</strong></div>` : ''}
-          <div class="seed-desc">${formatSeedMeta(s.desc)}</div>
-          ${s.official_url ? `<div class="seed-note"><a href="${s.official_url}" target="_blank" rel="noopener" style="color:#2f6b35;font-weight:800;">${s.official_label || '공식 품종 사진·정보 보기'} ↗</a></div>` : ''}
-          <div class="seed-note">${s.note || ''}</div>
+          <div class="seed-meta">${escapeHtml(formatSeedMeta(s.meta))}</div>
+          ${s.fruit ? `<div class="seed-desc"><strong>${escapeHtml(s.fruit)}</strong></div>` : ''}
+          <div class="seed-desc">${escapeHtml(formatSeedMeta(s.desc))}</div>
+          ${s.official_url ? `<div class="seed-note"><a href="${escapeHtml(safeUrl(s.official_url))}" target="_blank" rel="noopener" style="color:#2f6b35;font-weight:800;">${escapeHtml(s.official_label || '공식 품종 사진·정보 보기')} ↗</a></div>` : ''}
+          <div class="seed-note">${escapeHtml(s.note || '')}</div>
         </div>
       `; }).join('');
     }
@@ -10504,7 +10717,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v142';
+      const PAGE_VERSION = 'v143';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -11087,12 +11300,10 @@
         };
       }
       async function postSheet(payload) {
-        const res = await fetch(sheetDiary.url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        // 가족 암호는 장부 쪽 다리(sheetPost)가 붙인다. 암호가 없거나 틀리면
+        // 여기서 던져서 일지·알람·일정이 이 폰에 그대로 남고 나중에 다시 올라간다.
+        if (!sheetDiary.post) throw new Error('sheet-bridge-missing');
+        await sheetDiary.post(payload);
       }
       /* 시트에서 불러온 일지와 이 폰 기록을 합친다.
          - 시트에 있는 기록이 기준(다른 폰에서 지운 건 여기서도 사라짐)
@@ -11162,7 +11373,9 @@
       }
       window.addEventListener('tomato-sheet-loaded', (ev) => {
         if (ev.detail && ev.detail.ok) { mergeSheetDiary(); syncDiary(); processSheetAlarms(); processSheetSchedules(); }
-        else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여줘요.');
+        else if (ev.detail && (ev.detail.reason === 'auth-needed' || ev.detail.reason === 'unauthorized')) {
+          setSyncStatus('가족 암호를 입력하면 다른 폰 일지와 합쳐져요. 지금은 이 폰에 저장된 일지를 보여줘요.');
+        } else setSyncStatus('시트 일지를 불러오지 못했어요. 이 폰에 저장된 일지를 보여줘요.');
       });
       window.addEventListener('online', () => { if (sheetDiary) sheetDiary.reload(); });
       const refreshBtn = $('diary-refresh-btn');
