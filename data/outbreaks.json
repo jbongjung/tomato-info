@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 11:05 KST",
+  "updated_at": "2026-12-20 11:42 KST",
   "new_detected_count": 0,
   "new_watch_count": 3,
   "stages": [
@@ -410,16 +410,6 @@
       "is_alert": true
     },
     {
-      "title": "완주군의회, 12.2ha 토마토 바이러스·겨울장마 농가 지원 건의안 채택 - 핀포인트뉴스",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBFUXFqM1dIMjAtSGJhbjNTdWVBbGpmaGhMNnJNZnZxMmN3LUJSeWhtYWZyVkdTRDExS090SVJ5TmFGLVFCSnBXZmhadWhHQ0xwS0h4VWw3RkFKT3pfLXd1dlhHLXQ5b3lscWMySVd3aC1ZTDTSAXdBVV95cUxOS3ZtalJwdDE1NmpidF9kaGpmd0RiVTE0eWNJVjJyNm5MWXF6R2E0WWJzUEF6QjQ1UG5IeUttWGQ4Z0gzZU1RZy01RmxMeU1HYkFOc2w4MlNnaEd0Ml9naURnSldDNUUwWGJ6T2dPSVVfOHo2NmM5Yw?oc=5",
-      "date": "2026-12-18",
-      "source": "핀포인트뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yb09TcENPaHU0SkhCS0xCLXp4dV9MdjlzM1RubHQza1FzNk5SblQzT1FyajNMLWdQSm5SdjBYRmZoa010S21sMVJmRDA2TGk4OFhfNUNCa1BPT2JxM3Bvaw?oc=5",
       "date": "2026-12-17",
@@ -526,6 +516,16 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YmJIcEY1VzViRmpqYWM2c0RyVnl0bnd4UWRVOU9fSVNNaFZwN1U0ek9XUDFYbUphTTVUdnB6LWJadG05ZTBwbTdnU1czUVlibmpkczVYODc1NUp2VEo2T21Ucm4tWnZUQXc?oc=5",
       "date": "2026-12-16",
       "source": "담양군민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "박세나 의원, “방울토마토 바이러스 피해 농가 지원·판로 확보” 촉구 - 백제뉴스",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BcWN3M1hIRkRjNEhlWEcxMnMyTEY1VnVfdDdMT1ZycHNJNDNvOEdDQzBlLS1OcFdGN3I3QXoweTJoOVU5TlNPYUdDYXlzQVJGLVdPdnhiODVkbzJPcUllbzBYaGtEZGQ3aVhfQQ?oc=5",
+      "date": "2026-12-16",
+      "source": "백제뉴스",
       "regions": [],
       "provinces": [],
       "kind": "detected",
