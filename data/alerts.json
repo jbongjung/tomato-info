@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 16:13 KST",
+  "updated_at": "2026-12-20 16:43 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -23,20 +23,20 @@
       "source": "안동MBC"
     },
     {
-      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
-      "date": "2026-12-19",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQU11RnRsTFY3V09oSlo2UTRfeVFsUVVnSGxHb1VzT1ZJWXE5eUVqNWVZTnkxdVJjRmI4cVB6MGV6eTg2OHRiT1dfSThKbjdHdDJZUGlsMmE5UHpfREJWaGlQdExfYjBWaTNrMnU3SVhTcmNhaVVDZVRMTGpWUkJDN1hob1EyXzBfN3cw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "대한민국 정책브리핑"
-    },
-    {
       "title": "“농가 피해 신속 보전”…‘토마토 바이러스’ 손실보상 표준금액 확정 - 전민일보",
       "date": "2026-12-19",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NcjJiTXRfcXNfR09GRVJpQTFoN1hvaUstRTd5WUlWWHVQRWxYcDh0ZnRfQXc2a3lZUFNqUFRPa0FhcXdaSEVZczhlT0FGelpleGtnV1RVbERvTGZncDEwN05JSGx1QQ?oc=5",
       "kind": "none",
       "regions": [],
       "source": "전민일보"
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQU11RnRsTFY3V09oSlo2UTRfeVFsUVVnSGxHb1VzT1ZJWXE5eUVqNWVZTnkxdVJjRmI4cVB6MGV6eTg2OHRiT1dfSThKbjdHdDJZUGlsMmE5UHpfREJWaGlQdExfYjBWaTNrMnU3SVhTcmNhaVVDZVRMTGpWUkJDN1hob1EyXzBfN3cw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "대한민국 정책브리핑"
     },
     {
       "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
