@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20 14:42 KST",
-  "new_detected_count": 0,
+  "updated_at": "2026-12-20 15:44 KST",
+  "new_detected_count": 1,
   "new_watch_count": 3,
   "stages": [
     {
@@ -157,7 +157,7 @@
     },
     {
       "date": "2026.12.20 (최신)",
-      "summary": "예방·차단 보도가 나온 지역(청양, 경주, 정읍)은 노란 원으로 표시했습니다 (확진 아님).",
+      "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(청양, 경주, 정읍)은 노란 원으로 표시했습니다 (확진 아님).",
       "points": [
         {
           "name": "전북 김제",
@@ -216,6 +216,18 @@
           "desc": "충북 확진 보고 (강원 인접)"
         },
         {
+          "name": "전북 전주 (뉴스 감지)",
+          "lat": 35.8242,
+          "lng": 127.148,
+          "radius": 13000,
+          "type": "detected",
+          "desc": "[2026-12-19] [전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각... (뉴스 기반, 공식 확인 필요)",
+          "region": "전주",
+          "news_title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각",
+          "news_date": "2026-12-19",
+          "news_link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5"
+        },
+        {
           "name": "충남 청양 (예방·차단 보도)",
           "lat": 36.4592,
           "lng": 126.8023,
@@ -266,6 +278,18 @@
       "provinces": [],
       "kind": "watch",
       "is_alert": false
+    },
+    {
+      "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
+      "date": "2026-12-19",
+      "source": "안동MBC",
+      "regions": [
+        "전주"
+      ],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
@@ -568,18 +592,6 @@
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kVGVHY3pJY2wyY2ZFSXN1TXF1ek5ZeG1FRFBSZy1JWkFSN0F5ZEZjOWpoWlNSLThiZk1kYVhZOGs3TTFDWlFCc3pVX0Z5QWtnTTlIM1ZYX2ZJS0NrTVlZX2FKM2lHbVRaX21jZQ?oc=5",
       "date": "2026-12-14",
       "source": "전민일보",
-      "regions": [
-        "정읍"
-      ],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "정읍시, 토마토갈색주름과실바이러스 확산 차단 총력…현장 예찰 강화 - 전라매일",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NSHJCdnRCdDZHSFJsekRqMVJ3a3ZGbG1LY29MZzUtcl9JUi1MNzNPMEVmbEhBNkg2cTlCLWwwenNoSjdlQ1A2Ny1SdjdRQ09kdnc?oc=5",
-      "date": "2026-12-14",
-      "source": "전라매일",
       "regions": [
         "정읍"
       ],

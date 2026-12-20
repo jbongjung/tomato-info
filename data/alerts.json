@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 14:42 KST",
+  "updated_at": "2026-12-20 15:44 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -11,6 +11,16 @@
         "청양"
       ],
       "source": "대전일보"
+    },
+    {
+      "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
+      "kind": "detected",
+      "regions": [
+        "전주"
+      ],
+      "source": "안동MBC"
     },
     {
       "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
@@ -159,14 +169,6 @@
       "kind": "none",
       "regions": [],
       "source": "농경과원예"
-    },
-    {
-      "title": "농진청, '토마토바이러스' 손실보상금 연내 신속 보상··· 지급 기준 확정 - 전라일보",
-      "date": "2026-12-17",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvRHdJeDBSM1JXdTcyakZNTFVIaFQwcVpsU0NXTVV1TnYxUkRhNWRiYlpNNnZDaTl0eFBnTDM2akFNSXZvel9IZEdVQjR4SFlPelMyQXBwY0UxQzdLT1E4NnFtQUdsMHZmRDF3UdIBcEFVX3lxTE1XMnlVamtPTHJmSU9ncWpoT2tEUkY1WVFSX0JCY3plSWt6c04wYW1scTZWUXZjLUszeThna0owT1NnR0p0S1Y2S3B6ZWpGbmJMUXlDcDZ0Zng5RjlRTlJfQy1uSHBrSS1vUjlDWWFWWFk?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전라일보"
     }
   ],
   "price": {
