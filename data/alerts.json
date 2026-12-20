@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21 08:43 KST",
+  "updated_at": "2026-12-21 08:47 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
-      "title": "청양군, '토마토갈색주름과실바이러스' 선제적 예방 나서 - 대전일보",
+      "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
       "date": "2026-12-20",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94ZEVUX0sycm1CU0RWdGxqeWNPeXdVeUtSUEhWUGNXdWd3UWRLUEgxU09wcmVTaFpwM2xpUzhOeldHVTNQNlBoUXhCVC1JZHBfSTNCOHhrV0p3MWlFUXN4aVctcGd0dXNZemFfZUVlONIBc0FVX3lxTE1xRFNPQTJMbjV0QkdrVmxqaG5YUkVPVmQzc29nMjQ1UEItM3laSnlGdVY4a1ZTdE5aUHBuLWRmWXMzM0xjZjBGUDdpdFI5a0U4TEFqNmJSX3JSRkhVYUZXVWVmNlpyekpEbWJTT3U3RmJUREk?oc=5",
-      "kind": "watch",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcEQweF9rVzYtVGoyX3l4UTRwaHpmSFhSN29rUERXQlJpN1hDMTZfcmpDdGdwR3pkX1pYQm1kUldXeTd3dlFoY0lXTEdZb0x0YnpTU0JlcTRIdno1dy00alFKNjFYd2FFajlvalA2eUVPR2RBUk0zQXB0WHpjMldER0FBZlc3NTlUcmtxZDRTZjZBQnVMR1Q1cjBRaEhiSlNhbEpROW81Q01MQzg?oc=5",
+      "kind": "detected",
       "regions": [
-        "청양"
+        "전주"
       ],
-      "source": "대전일보"
+      "source": "안동MBC"
     },
     {
       "title": "‘토마토바이러스’ 손실보상금 지급절차 확정 - 전북중앙",
@@ -21,14 +21,14 @@
       "source": "전북중앙"
     },
     {
-      "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
-      "date": "2026-12-19",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
-      "kind": "detected",
+      "title": "청양군, '토마토갈색주름과실바이러스' 선제적 예방 나서 - 대전일보",
+      "date": "2026-12-20",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94ZEVUX0sycm1CU0RWdGxqeWNPeXdVeUtSUEhWUGNXdWd3UWRLUEgxU09wcmVTaFpwM2xpUzhOeldHVTNQNlBoUXhCVC1JZHBfSTNCOHhrV0p3MWlFUXN4aVctcGd0dXNZemFfZUVlONIBc0FVX3lxTE1xRFNPQTJMbjV0QkdrVmxqaG5YUkVPVmQzc29nMjQ1UEItM3laSnlGdVY4a1ZTdE5aUHBuLWRmWXMzM0xjZjBGUDdpdFI5a0U4TEFqNmJSX3JSRkhVYUZXVWVmNlpyekpEbWJTT3U3RmJUREk?oc=5",
+      "kind": "watch",
       "regions": [
-        "전주"
+        "청양"
       ],
-      "source": "안동MBC"
+      "source": "대전일보"
     },
     {
       "title": "“농가 피해 신속 보전”…‘토마토 바이러스’ 손실보상 표준금액 확정 - 전민일보",
