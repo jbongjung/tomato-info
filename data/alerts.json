@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 23:42 KST",
+  "updated_at": "2026-12-21 00:24 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,14 +19,6 @@
       "kind": "none",
       "regions": [],
       "source": "전북중앙"
-    },
-    {
-      "title": "토마토에 '갈색 주름'...치료제 없는 바이러스 확산 - 브런치",
-      "date": "2026-12-20",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XcjlRMVFLZHFlcUNtVHVJdmxXR25sYmVwWGJqR1B0WnkxaDhObjJZVTVCOVhDMEF4dmpmOUxGVi1OOG4tUk05b1N2TQ?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "브런치"
     },
     {
       "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
@@ -169,6 +161,14 @@
       "kind": "none",
       "regions": [],
       "source": "농경과원예"
+    },
+    {
+      "title": "농진청, '토마토바이러스' 손실보상금 연내 신속 보상··· 지급 기준 확정 - 전라일보",
+      "date": "2026-12-17",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvRHdJeDBSM1JXdTcyakZNTFVIaFQwcVpsU0NXTVV1TnYxUkRhNWRiYlpNNnZDaTl0eFBnTDM2akFNSXZvel9IZEdVQjR4SFlPelMyQXBwY0UxQzdLT1E4NnFtQUdsMHZmRDF3UdIBcEFVX3lxTE1XMnlVamtPTHJmSU9ncWpoT2tEUkY1WVFSX0JCY3plSWt6c04wYW1scTZWUXZjLUszeThna0owT1NnR0p0S1Y2S3B6ZWpGbmJMUXlDcDZ0Zng5RjlRTlJfQy1uSHBrSS1vUjlDWWFWWFk?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "전라일보"
     }
   ],
   "price": {
