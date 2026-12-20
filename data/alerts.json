@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-20 12:43 KST",
+  "updated_at": "2026-12-20 13:43 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "청양군, '토마토갈색주름과실바이러스' 선제적 예방 나서 - 대전일보",
+      "date": "2026-12-20",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94ZEVUX0sycm1CU0RWdGxqeWNPeXdVeUtSUEhWUGNXdWd3UWRLUEgxU09wcmVTaFpwM2xpUzhOeldHVTNQNlBoUXhCVC1JZHBfSTNCOHhrV0p3MWlFUXN4aVctcGd0dXNZemFfZUVlONIBc0FVX3lxTE1xRFNPQTJMbjV0QkdrVmxqaG5YUkVPVmQzc29nMjQ1UEItM3laSnlGdVY4a1ZTdE5aUHBuLWRmWXMzM0xjZjBGUDdpdFI5a0U4TEFqNmJSX3JSRkhVYUZXVWVmNlpyekpEbWJTT3U3RmJUREk?oc=5",
+      "kind": "watch",
+      "regions": [
+        "청양"
+      ],
+      "source": "대전일보"
+    },
     {
       "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
       "date": "2026-12-19",
@@ -37,20 +47,20 @@
       "source": "연합뉴스"
     },
     {
-      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "농민신문"
-    },
-    {
       "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwXzdleWp1amxwQmNYeXljNUp2dUtDVzlRNWRQdml6MkJsYnBhWGR0WEFoOXR6QS04VVY2WlFwWDQyTUg5SnZoUENOMVRWQWpnc0RRZVlMekFfQXRpbVRnU0hubEw2YzNu?oc=5",
       "kind": "none",
       "regions": [],
       "source": "농축유통신문"
+    },
+    {
+      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "농민신문"
     },
     {
       "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
@@ -77,14 +87,12 @@
       "source": "뉴스핌"
     },
     {
-      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 시사일보",
+      "title": "[농진청] 토마토갈색주름과실바이러스(ToBRFV) ‘손실보상금 지급 절차 지침’ 확정 - 월간친환경",
       "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE02MnA0UnhmcnI4OVZDYTJ4aFVDbnhZSjVoOXlSWUI0eGZEbkJGUlU4VkRmdGwzeVVYWjRPcFEtWjBtYVVIR2hEbF9yX2w?oc=5",
-      "kind": "watch",
-      "regions": [
-        "청양"
-      ],
-      "source": "시사일보"
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1oZVFnSzZ3UjZCbjJ0Mi1VNV92bmh4NElCa0UzaUpvSWFPS2ctNXNCeGNvTFVtSXBVS19tMHNkdFFvV3MyRTJFVnh3Ty0yZW1KemRyTGF1ZEF0Vjl3X1poQ08wOThXRlVfVXRuVlloa0Q3QQ?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "월간친환경"
     },
     {
       "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
@@ -105,6 +113,16 @@
       "source": "장수신문"
     },
     {
+      "title": "청양군, ‘토마토갈색주름과실바이러스’ 선제적 예방 나서 - 뉴스체인지",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kQXN2MnBrdGZiQjNmbnZ1MWotUkNMdDJlYy1PRnAxUlY4NGJWRnYxUzBfQm9lRzJXNWJ2eHRrd1hDSHNMTHRDVW9Jd2ZEb2NKMjB3aFhWQQ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "청양"
+      ],
+      "source": "뉴스체인지"
+    },
+    {
       "title": "토마토 바이러스 20농가 피해… 완주군의회, 지원 촉구 - 완주신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ORENmTlJPMHhwWnJyZFpZWEdXY1AzRzNsSmRrSkhvZE11RE1mZGRmZ2s1TG1KaWs5SWcxLWZGbEJFSk1CbG5JMFNEZkozMzVhdUlscHloaGw5UXNQcUNR?oc=5",
@@ -121,20 +139,20 @@
       "source": "SK브로드밴드 회사소개"
     },
     {
+      "title": "완주군의회, ‘토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - NSP통신",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnOUZRTkdERXF4Y0htZGw0LTh4dEFmU0ZKTVBscjRZOVpzRDM1X2Y4eDBJQzJJZEVJZzZiRUpkZ1FqR2hNU05ReTRXZ0MzMVRha0ZKOVQtV00tQWJqX01tZQ?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "NSP통신"
+    },
+    {
       "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYXlPTmVfTnFyTTlGOFNyeVA2MnhJaVlmWmxhQ3pCNDN5bFI2cE1RVEE2MVdsT3VIaVRGVndETko3SE9CSkZOcVNYdWtobGVLYU13Y2thYmo0QdIBWEFVX3lxTE9yUGY1dzVSSTUtWGZVUWc1TmtkTzlMUndfUTVneFFia21sYkFuUy1fZ1JteVp2TkZ2UDItRm0yVUt1ZHh5T1hhVWVkNXBsNHlEYVRlZWZGRGs?oc=5",
       "kind": "none",
       "regions": [],
       "source": "아주경제"
-    },
-    {
-      "title": "완주군의회, ‘겨울장마 농업재해 인정 및 토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - 전북엔비전",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1KZHNkbGJ1QmRHbWxUOUgyUUY0UFB5SjNKb1dWdGxpR09aamNRenhKdHdjTGY2czdzVGVZMnd0NlFPdkhTcXpvYksydlRHUGtQUzJSMjNXUGZDMHFNZnBRMXZIbFNvQQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "전북엔비전"
     },
     {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
@@ -151,22 +169,6 @@
       "kind": "none",
       "regions": [],
       "source": "농경과원예"
-    },
-    {
-      "title": "농진청, '토마토바이러스' 손실보상금 연내 신속 보상··· 지급 기준 확정 - 전라일보",
-      "date": "2026-12-17",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvRHdJeDBSM1JXdTcyakZNTFVIaFQwcVpsU0NXTVV1TnYxUkRhNWRiYlpNNnZDaTl0eFBnTDM2akFNSXZvel9IZEdVQjR4SFlPelMyQXBwY0UxQzdLT1E4NnFtQUdsMHZmRDF3UdIBcEFVX3lxTE1XMnlVamtPTHJmSU9ncWpoT2tEUkY1WVFSX0JCY3plSWt6c04wYW1scTZWUXZjLUszeThna0owT1NnR0p0S1Y2S3B6ZWpGbmJMUXlDcDZ0Zng5RjlRTlJfQy1uSHBrSS1vUjlDWWFWWFk?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전라일보"
-    },
-    {
-      "title": "토마토갈색주름과실바이러스 보상 기준 마련…4개 유형 표준보상 적용 - 데일리안",
-      "date": "2026-12-17",
-      "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNUC1YeEhiYkl6dnNrQ1ZQSk5JMHo0ZFNnTkpaMkZRdDRaZ3kxUVlKYXVWOVhYLUdtclFPaUZabHlSU2p5cVk0bXJlZHJNMmlSU3Q2OXV3bEppeVdFcHl5dUxmUGtUOVloQmJTdzhfNDFNa3g2VzYtVGQtX1RxQ1JUNUhpbm8ycFJib1hUMkctRjB1V1owakZzRTlFTEliNG9TaGVIdWhsbDZoUHV3MXFwclRuRjhYV2JfMHRRTjJaVGF1eHVENVJRaHB6ZEMxblRDTEJLVjNVV0dnajI4YUJxQXc1NjhxWXhyak44dDIzRVJqbS1aR21KakVQanoyVG5zam5zY2NyTVFVdHRCZmNGazJGcEZ6dWNlMWhEc0x3Wmk5NGM3UVlVcVJCdDI?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "데일리안"
     }
   ],
   "price": {
