@@ -12,6 +12,9 @@ import requests
 KST = timezone(timedelta(hours=9))
 API_KEY = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
 API_URL = "https://apis.data.go.kr/B552845/katSale/trades"
+# 대체 경로 감시: 최근일자 도·소매가격정보. 경락(katSale)이 죽어 있을
+# 때만 실행당 1건 찔러 살아났는지 data/api-status.json에 남긴다.
+RECENT_API_URL = "https://apis.data.go.kr/B552845/recent/price"
 
 # 주요 공영도매시장 목록 (부산 반여도매시장 최우선)
 MARKETS = {
@@ -645,6 +648,51 @@ def find_latest_trade_date(now_kst):
     return None, None, failures
 
 
+def probe_recent_api():
+    """최근일자 도·소매 API가 살아났는지 1건만 확인해 상태 파일에 남긴다.
+
+    경락 API가 죽어 있을 때만 호출하므로 평소 호출량은 늘지 않는다.
+    살아 있으면 토마토(품목코드 225) 응답 일부를 함께 저장해, 외부
+    감시가 임시 카드(KAMIS 중도매인 가격, 출처 표시)를 붙일 수 있게 한다.
+    """
+    status = {
+        "checked_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "kat_sale": "down",
+        "recent": {"alive": False},
+    }
+    params = {
+        "serviceKey": API_KEY,
+        "returnType": "json",
+        "pageNo": 1,
+        "numOfRows": 10,
+        "cond[item_cd::EQ]": "225",
+    }
+    started = time.monotonic()
+    try:
+        resp = session().get(RECENT_API_URL, params=params, timeout=90)
+        resp.raise_for_status()
+        items = extract_items(resp.json())
+        status["recent"] = {
+            "alive": True,
+            "elapsed_sec": round(time.monotonic() - started, 1),
+            "items": items[:10],
+        }
+        print(f"[PROBE] 최근일자 도·소매 API 응답 OK ({len(items)}건)")
+    except Exception as e:
+        status["recent"] = {
+            "alive": False,
+            "elapsed_sec": round(time.monotonic() - started, 1),
+            "error": mask_secrets(e)[:200],
+        }
+        print(f"[PROBE] 최근일자 도·소매 API도 응답 없음: {mask_secrets(e)}")
+    try:
+        with open("data/api-status.json", "w", encoding="utf-8") as f:
+            json.dump(status, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[WARN] api-status.json 저장 실패: {mask_secrets(e)}")
+    return status
+
+
 def main():
     if not API_KEY:
         raise RuntimeError("DATA_GO_KR_API_KEY 환경변수가 설정되지 않았습니다.")
@@ -682,6 +730,8 @@ def main():
 
     if not target_date:
         if search_failures:
+            # 경락이 죽어 있으면 대체 경로(최근일자)도 1건만 확인한다.
+            probe_recent_api()
             # 확인 자체가 실패한 것이므로 updated_at을 올리지 않는다.
             # 오래된 데이터가 신선한 것처럼 보이면 안 된다.
             raise SystemExit(
