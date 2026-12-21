@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 10:42 KST",
+  "updated_at": "2026-12-21 11:42 KST",
   "parser_version": 2,
   "catalogs": {
     "더기반": {
@@ -10,7 +10,7 @@
         "https://www.thekiban.com/Tomato?page=3"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "hash": "8eee42381318fbebc842a2e07a10256f72878bed1fcd4753129b8f03430a55d7",
       "items": [
         {
@@ -139,7 +139,7 @@
         "https://www.enzazaden.com/products-and-services/our-globalproducts/tomato"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 페이지에 국내 품종 목록이 없어 소식 검색으로 보완",
@@ -152,7 +152,7 @@
         "https://nongwoobio.nonghyup.com/"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
@@ -165,7 +165,7 @@
         "http://www.asiaseed.net/"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
@@ -178,7 +178,7 @@
         "https://www.farmhannong.com/kor/product/product_ct03/list.do?productCt2=PRODUCT_CT0305"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
@@ -191,7 +191,7 @@
         "https://www.koregon.co.kr/"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 홈페이지에 품종 목록이 없어 소식 검색으로 보완",
@@ -204,7 +204,7 @@
         "https://www.syngenta.co.kr/"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
@@ -217,7 +217,7 @@
         "https://www.vegetables.bayer.com/language-masters/en-us/products/tomato.html"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
@@ -230,7 +230,7 @@
         "https://www.rijkzwaan.asia/"
       ],
       "parser_version": 2,
-      "checked_at": "2026-12-21 10:42 KST",
+      "checked_at": "2026-12-21 11:42 KST",
       "mode": "news_only",
       "status": "직접 감지 불가 · 소식 검색으로 보완",
       "reason": "공식 품종 페이지를 자동으로 읽지 못해 소식 검색으로 보완",
