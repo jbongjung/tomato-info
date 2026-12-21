@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 09:41 KST",
+  "updated_at": "2026-12-21 10:38 KST",
   "new_detected_count": 1,
   "new_watch_count": 2,
   "stages": [
@@ -514,16 +514,6 @@
       "is_alert": false
     },
     {
-      "title": "부여군의회 박세나 의원, 방울토마토 바이러스 피해 지원 촉구 - 충남일보",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ySFNCVy1GSmhmUXhvRXVLZ0ozOVhwSkNObjcyUC0zMGZvZTFOckJPTUlkOFV4Z1VBZkZ2Sk5ON3Z4di0zRERta2IzcHJmNmZuR0RiOEJ1TmdadERvUFlaR3NTVjJOa29aMTRpQWZnWS1hSE0?oc=5",
-      "date": "2026-12-16",
-      "source": "충남일보",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "토마토 바이러스, 공적 방제 포기해선 안 된다 - 한국농어민신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XQ3Vxc2FXSUIyQlVYRy1YZnJkYXI1bFoyek5YcllORXpCTXVTV25PM1JTZkRCa2ZkeFA3anNvMnE4TUd1UUNhNk45dlYxM3lRVzZxOEJqaEhPajcyZ2lSQmhZWURlYkUwSjM0Rg?oc=5",
       "date": "2026-12-15",
@@ -625,6 +615,20 @@
       "date": "2026-12-07",
       "source": "경기도뉴스포털",
       "regions": [],
+      "provinces": [
+        "경기"
+      ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "경기도서 '토마토 바이러스' 첫 발생…화성 농가 긴급 방제 - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Nm8wM2VkbC1Qa2ctaDNtU2JPR0xpNDZjNlFVVFJzd1BwSUVtS3YtczQ3VmN4dWs0T2RnZXZYRUNkOU04UlFQTDRpWmVKY2FuVVA4TncwYU4yNDjSAWBBVV95cUxQTzYzVk4tb0tsR0tPZ2VFV203MWtEM1h0V2E1cjFNYmhLU29RN2xHS0ZHTWFQd3IzZ0tsRkR2V1gzNnFGVmNvd1JUYlpEc0VTd0FFazR4OWJZTGxrS0tLdVM?oc=5",
+      "date": "2026-12-07",
+      "source": "연합뉴스",
+      "regions": [
+        "화성"
+      ],
       "provinces": [
         "경기"
       ],

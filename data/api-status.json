@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-21 09:40 KST",
+  "checked_at": "2026-12-21 10:37 KST",
   "kat_sale": "down",
   "recent": {
     "alive": false,
-    "elapsed_sec": 48.2,
-    "error": "API resultCode=04 HTTP 에러"
+    "elapsed_sec": 60.8,
+    "error": "504 Server Error: Gateway Timeout for url: https://apis.data.go.kr/B552845/recent/price?serviceKey=***&returnType=json&pageNo=1&numOfRows=10&cond%5Bitem_cd%3A%3AEQ%5D=225"
   }
 }
