@@ -1,7 +1,34 @@
 {
-  "updated_at": "2026-12-21 20:39 KST",
-  "gangwon_detected": [],
+  "updated_at": "2026-12-22 00:39 KST",
+  "gangwon_detected": [
+    {
+      "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
+      "date": "2026-12-21",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9zY19zWWVmVlZtZGc2TkdnclZyc244QlAya181Ung0RHB4Z0psQmhTTmE4S2lpcUZzeFR1YUtaeTJFR0xjdUd6anlDd2xfZy1iX3FFalp3T0l1VHpHYnNNcGFUQ1BNRnRVS0pELUVjeHV5Rzh3V0xNd2tB?oc=5",
+      "regions": [
+        "춘천"
+      ]
+    }
+  ],
   "virus_news": [
+    {
+      "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
+      "date": "2026-12-21",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9zY19zWWVmVlZtZGc2TkdnclZyc244QlAya181Ung0RHB4Z0psQmhTTmE4S2lpcUZzeFR1YUtaeTJFR0xjdUd6anlDd2xfZy1iX3FFalp3T0l1VHpHYnNNcGFUQ1BNRnRVS0pELUVjeHV5Rzh3V0xNd2tB?oc=5",
+      "kind": "detected",
+      "regions": [
+        "춘천"
+      ],
+      "source": "G1방송"
+    },
+    {
+      "title": "장성에도 퍼진 신종 토마토 바이러스 - 주간장성신문",
+      "date": "2026-12-21",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55NEo4WUFqZXlJM2lJMVpvbWFjRXlGR1Z1OFNNSG03Um54bDN5YnF3TUNoT20xTDU3c1JST2FxMTdCamN2RUZlYTgxcXZiXzBuR1hjekFac3VVVXktUld5S3g5cXBRZ0dBUW04?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "주간장성신문"
+    },
     {
       "title": "토마토바이러스 방제 완료 고작 20%…“먼저 신고한 농가만 손해” - 한국농어민신문",
       "date": "2026-12-21",
@@ -155,31 +182,15 @@
       "kind": "detected",
       "regions": [],
       "source": "SK브로드밴드 회사소개"
-    },
-    {
-      "title": "완주군의회, ‘토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - NSP통신",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnOUZRTkdERXF4Y0htZGw0LTh4dEFmU0ZKTVBscjRZOVpzRDM1X2Y4eDBJQzJJZEVJZzZiRUpkZ1FqR2hNU05ReTRXZ0MzMVRha0ZKOVQtV00tQWJqX01tZQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "NSP통신"
-    },
-    {
-      "title": "완주군의회, 겨울장마 농업재해 인정·토마토 바이러스 피해 지원 촉구 - 아주경제",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYXlPTmVfTnFyTTlGOFNyeVA2MnhJaVlmWmxhQ3pCNDN5bFI2cE1RVEE2MVdsT3VIaVRGVndETko3SE9CSkZOcVNYdWtobGVLYU13Y2thYmo0QdIBWEFVX3lxTE9yUGY1dzVSSTUtWGZVUWc1TmtkTzlMUndfUTVneFFia21sYkFuUy1fZ1JteVp2TkZ2UDItRm0yVUt1ZHh5T1hhVWVkNXBsNHlEYVRlZWZGRGs?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "아주경제"
     }
   ],
   "price": {
-    "trade_date": "2026-12-17",
+    "trade_date": "2026-12-21",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 11640,
-    "prev_date": "2026-12-16",
-    "prev_avg": 11331,
-    "pct": 2.7
+    "avg": 8961,
+    "prev_date": "2026-12-17",
+    "prev_avg": 11640,
+    "pct": -23.0
   }
 }
