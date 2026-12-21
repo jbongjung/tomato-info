@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21 11:42 KST",
+  "updated_at": "2026-12-21 14:41 KST",
   "new_detected_count": 1,
-  "new_watch_count": 2,
+  "new_watch_count": 3,
   "stages": [
     {
       "date": "2026.10 중순",
@@ -157,7 +157,7 @@
     },
     {
       "date": "2026.12.21 (최신)",
-      "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(청양, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
+      "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(청양, 경주, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
       "points": [
         {
           "name": "전북 김제",
@@ -233,11 +233,23 @@
           "lng": 126.8023,
           "radius": 12000,
           "type": "watch",
-          "desc": "[2026-12-20] 예방·차단 보도 (확진 아님): 청양군, '토마토갈색주름과실바이러스' 선제적 예방 나서...",
+          "desc": "[2026-12-21] 예방·차단 보도 (확진 아님): 청양군, 토마토 바이러스 유입 차단 총력…지역 산채 가공상품 경쟁력 높인다...",
           "region": "청양",
-          "news_title": "청양군, '토마토갈색주름과실바이러스' 선제적 예방 나서",
-          "news_date": "2026-12-20",
-          "news_link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94ZEVUX0sycm1CU0RWdGxqeWNPeXdVeUtSUEhWUGNXdWd3UWRLUEgxU09wcmVTaFpwM2xpUzhOeldHVTNQNlBoUXhCVC1JZHBfSTNCOHhrV0p3MWlFUXN4aVctcGd0dXNZemFfZUVlONIBc0FVX3lxTE1xRFNPQTJMbjV0QkdrVmxqaG5YUkVPVmQzc29nMjQ1UEItM3laSnlGdVY4a1ZTdE5aUHBuLWRmWXMzM0xjZjBGUDdpdFI5a0U4TEFqNmJSX3JSRkhVYUZXVWVmNlpyekpEbWJTT3U3RmJUREk?oc=5"
+          "news_title": "청양군, 토마토 바이러스 유입 차단 총력…지역 산채 가공상품 경쟁력 높인다",
+          "news_date": "2026-12-21",
+          "news_link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5TSTJYamY3R1h2b2h3MjhaVXdEQU5yRUVacnNrbnk3WEdPOW1QbzFIQ092ZzNTRzlPM1RMRFk1aVJWRHFXYUZrWGJSYkZXQUZTaTZ5NFBsdmM2WHQ4WkZqc2FyVm00WklPZ2tfWA?oc=5"
+        },
+        {
+          "name": "경북 경주 (예방·차단 보도)",
+          "lat": 35.8562,
+          "lng": 129.2247,
+          "radius": 12000,
+          "type": "watch",
+          "desc": "[2026-12-16] 예방·차단 보도 (확진 아님): 경주시 산지유통센터, 토마토 바이러스 예방 방역 강화...",
+          "region": "경주",
+          "news_title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화",
+          "news_date": "2026-12-16",
+          "news_link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGQVQtejA1Rk80SnlFcVBLakJFU3ZsYU4wZkx5Y3c4UnBHTGlkRGRNdXhROHhuWmNmZnFYV3RrT1Yyb1h3Qlk0cGRYSEdSNnRMaDFhRnFJejBqOVlpWnZsRjlhaUxlcjV6d3VYemJial9LRW9PNEHSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5"
         },
         {
           "name": "경북 예천 (예방·차단 보도)",
@@ -256,13 +268,15 @@
   ],
   "news": [
     {
-      "title": "‘토마토바이러스’ 손실보상금 지급절차 확정 - 전북중앙",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6SEEybmlBNUhmTXNYcGFXWGMtczBWYXloRC1wWk42RHk2VG5RcnViRk9IakVFR0g4Zk5aUGt5aU9saFJVOFpScjhaMUQ0OEtjRlR0ZnZnY1NpOUZJS1lZUVphQUFVeWhj0gFrQVVfeXFMTnhoYjZCZFhUNllvVGtjMmtYWFd6TDJJaXFHdGRIMEhyeXQ5NHJ2NnVyeTcydy01NlQ0d1dyOW5VdXQ2eHQ5QzBQSEgtamR6SE5zbGdCZTZHb0FqYUlEOVczYmtheFZ1XzVQUW8?oc=5",
-      "date": "2026-12-20",
-      "source": "전북중앙",
-      "regions": [],
+      "title": "청양군, 토마토 바이러스 유입 차단 총력…지역 산채 가공상품 경쟁력 높인다 - 농수축산신문",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5TSTJYamY3R1h2b2h3MjhaVXdEQU5yRUVacnNrbnk3WEdPOW1QbzFIQ092ZzNTRzlPM1RMRFk1aVJWRHFXYUZrWGJSYkZXQUZTaTZ5NFBsdmM2WHQ4WkZqc2FyVm00WklPZ2tfWA?oc=5",
+      "date": "2026-12-21",
+      "source": "농수축산신문",
+      "regions": [
+        "청양"
+      ],
       "provinces": [],
-      "kind": "none",
+      "kind": "watch",
       "is_alert": false
     },
     {
@@ -278,6 +292,16 @@
       "is_alert": false
     },
     {
+      "title": "‘토마토바이러스’ 손실보상금 지급절차 확정 - 전북중앙",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6SEEybmlBNUhmTXNYcGFXWGMtczBWYXloRC1wWk42RHk2VG5RcnViRk9IakVFR0g4Zk5aUGt5aU9saFJVOFpScjhaMUQ0OEtjRlR0ZnZnY1NpOUZJS1lZUVphQUFVeWhj0gFrQVVfeXFMTnhoYjZCZFhUNllvVGtjMmtYWFd6TDJJaXFHdGRIMEhyeXQ5NHJ2NnVyeTcydy01NlQ0d1dyOW5VdXQ2eHQ5QzBQSEgtamR6SE5zbGdCZTZHb0FqYUlEOVczYmtheFZ1XzVQUW8?oc=5",
+      "date": "2026-12-20",
+      "source": "전북중앙",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "[전주/R]손만 스쳐도 옮는 '토마토 바이러스'.. 확진 농가 전량 소각 - 안동MBC",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1GTkp4dmJIMjJnV3ZOUnZpRk1KVVZobDRLUElrZ1hRM2dPdmFxMU5yVGVyQnpmSnBGUVV4YkRCMDQ1OFVXQ0F1Wk84OEE3TzNSYWRLZXhhakJ6aUZoQWpzODgwcG1KRXU5d2UzYlRNV3NWU3B5aXc?oc=5",
       "date": "2026-12-19",
@@ -285,6 +309,16 @@
       "regions": [
         "전주"
       ],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQU11RnRsTFY3V09oSlo2UTRfeVFsUVVnSGxHb1VzT1ZJWXE5eUVqNWVZTnkxdVJjRmI4cVB6MGV6eTg2OHRiT1dfSThKbjdHdDJZUGlsMmE5UHpfREJWaGlQdExfYjBWaTNrMnU3SVhTcmNhaVVDZVRMTGpWUkJDN1hob1EyXzBfN3cw?oc=5",
+      "date": "2026-12-19",
+      "source": "대한민국 정책브리핑",
+      "regions": [],
       "provinces": [],
       "kind": "detected",
       "is_alert": true
@@ -340,16 +374,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
-      "date": "2026-12-18",
-      "source": "농수축산신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
       "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
       "date": "2026-12-18",
@@ -358,6 +382,16 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
+      "date": "2026-12-18",
+      "source": "농수축산신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
     },
     {
       "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
@@ -484,16 +518,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNc1R0Z3loXy1XUHBxb2wyUjVoY010TDE0VnZxWFgzMVpDdGpfVjFxZUJDaWs4R05kOVVKZk00Wmc5VjZuWkRqcmFRV0xlQURKSXZYajZRZGtTY1VFY1RtVW5FX0Fja1FZbHFIbTlmeUJxTzBTSzNDTjM3U0xwSllsUWtNUTNORktiVXpV?oc=5",
-      "date": "2026-12-16",
-      "source": "대한민국 정책브리핑",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "“폐기모종 파종비 전액 보전”…‘토마토바이러스’ 육묘 손실보상금 기준안 마련 - 농민신문",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1mS2lGZksxc3NLanZjdlRDU1JnMFhwV3QyUGdKU0NDVkhReGx6ZEltaDI0c3ZIM0VHMF84N2d2ZnJ0Tjl0amUtQ013R3ZQS2dON0ZBWndOdVpoQQ?oc=5",
       "date": "2026-12-16",
@@ -501,6 +525,18 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "경주시 산지유통센터, 토마토 바이러스 예방 방역 강화 - LG헬로비전",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGQVQtejA1Rk80SnlFcVBLakJFU3ZsYU4wZkx5Y3c4UnBHTGlkRGRNdXhROHhuWmNmZnFYV3RrT1Yyb1h3Qlk0cGRYSEdSNnRMaDFhRnFJejBqOVlpWnZsRjlhaUxlcjV6d3VYemJial9LRW9PNEHSAXZBVV95cUxQRkFULXowNUZPNEp5RXFQS2pCRVN2bGFOMGZMeWN3OFJwR0xpZERkTXV4UTh4blpjZmZxWFd0a09WMm9Yd0JZNHBkWEhHUjZ0TGgxYUZxSXowajlZaVp2bEY5YWlMZXI1end1WHpiYmpfS0VvTzRB?oc=5",
+      "date": "2026-12-16",
+      "source": "LG헬로비전",
+      "regions": [
+        "경주"
+      ],
+      "provinces": [],
+      "kind": "watch",
       "is_alert": false
     },
     {
@@ -622,20 +658,6 @@
       "is_alert": true
     },
     {
-      "title": "경기도서 '토마토 바이러스' 첫 발생…화성 농가 긴급 방제 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Nm8wM2VkbC1Qa2ctaDNtU2JPR0xpNDZjNlFVVFJzd1BwSUVtS3YtczQ3VmN4dWs0T2RnZXZYRUNkOU04UlFQTDRpWmVKY2FuVVA4TncwYU4yNDjSAWBBVV95cUxQTzYzVk4tb0tsR0tPZ2VFV203MWtEM1h0V2E1cjFNYmhLU29RN2xHS0ZHTWFQd3IzZ0tsRkR2V1gzNnFGVmNvd1JUYlpEc0VTd0FFazR4OWJZTGxrS0tLdVM?oc=5",
-      "date": "2026-12-07",
-      "source": "연합뉴스",
-      "regions": [
-        "화성"
-      ],
-      "provinces": [
-        "경기"
-      ],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "’토마토 바이러스’ 확산 전국 비상...감염 경로 미궁 - 연합뉴스TV",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83YjZNX2tvcGYtcGVYemZNeG9kQ0pqY3d0T0p1M2ZKbE5TN3ZyMGstZ2lJbTgzWXdsaWdvQjZOeEROMU9saDFfMm1VeTVYUjk3d3VNbkNod2g0RlBaSVZGeHRyV3NhUVE?oc=5",
       "date": "2026-12-06",
@@ -650,16 +672,6 @@
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EcGFnbnNBcG4wYWt2SVFiZXBJbHN0LW41RDRiS19mQXBTNUhWa0NkTDZBVmRfV2JEMGxHbGNwb2lOSmFIRUdqM05Ya0VmdjdhRmx2TFZMZzc1UUxKbTVOV2VQUUVISzFwWUtaNm52RQ?oc=5",
       "date": "2026-12-04",
       "source": "대한민국 정책브리핑",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
-      "title": "“치료제가 없다”…국내 처음 발생한 ‘토마토바이러스’에 정부 총력 대응 - 문화일보",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zbDVVZTlwVHlNUGVUWnVELTRLTzFvQk1wekdtN1BJM2hDc09hZnQwbXRaR3RBcmg3TWZnT3hvcU5zOW44d3B1ZGlSVG40ZHM1?oc=5",
-      "date": "2026-12-04",
-      "source": "문화일보",
       "regions": [],
       "provinces": [],
       "kind": "detected",
