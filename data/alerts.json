@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 06:45 KST",
+  "updated_at": "2026-12-22 10:03 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -11,6 +11,14 @@
     }
   ],
   "virus_news": [
+    {
+      "title": "스네오르씨드, ToBRFV 피해 농가 지원…토마토 종자 5종 특별 공급 - 얼리어답터뉴스",
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1ZOTFZT2xGQ1plLTBuQktKTGlKR3UtUWJNSTZqbWhqaXh0bjl1TndiWnBiX1psYWpCLW0yWlNEanFjTGphYXU4Y3h3?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "얼리어답터뉴스"
+    },
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
       "date": "2026-12-21",
@@ -124,20 +132,20 @@
       "source": "전업농신문"
     },
     {
-      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "뉴스핌"
-    },
-    {
       "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
       "date": "2026-12-18",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
       "kind": "none",
       "regions": [],
       "source": "농수축산신문"
+    },
+    {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "뉴스핌"
     },
     {
       "title": "농진청, 토마토갈색주름과실바이러스 피해 농가 연내 보상 추진 - 소셜밸류",
@@ -174,14 +182,6 @@
       "kind": "none",
       "regions": [],
       "source": "완주신문"
-    },
-    {
-      "title": "토마토갈색주름과실바이러스 피해농가 보상기준 확정 - SK브로드밴드 회사소개",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNUlKUVlXYnltRHNGSVN1ckdBbW9WdUY2WUQ0WnlVYzBDbWRwMFFJQlhrRTdLZjFEUzAwQXRmSUdKWWdkNGtwblVVVXBCUzRuNHJRR0ZoVHRTWlh1UXRFNTh0cVhHbEJUM3MxakJYSXk?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "SK브로드밴드 회사소개"
     }
   ],
   "price": {
