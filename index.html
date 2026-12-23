@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자에서 일지 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>문자 앱에서 찾은 기록을 일지에 바로 채워요</strong> — 문자 읽기·알림 접근 권한은 설치를 막아서 쓰지 않아요. 대신 문자 앱에서 키워드로 검색해 길게 눌러 공유하거나 복사한 뒤, 일지 기록의 “복사한 문자 불러오기”를 누르면 날짜·작업 종류·메모가 채워져요. 공유로 보내면 일지/경비 중 골라서 채울 수 있어요.</li></ul>
       <div class="changelog-ver">업데이트 안내가 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>새 앱 안내를 놓치지 않게 했어요</strong> — 옛 화면이 캐시에 남아 있어도 새 버전을 다시 확인하고, 안내를 숨겼던 기록도 초기화해 앱 1.28 안내가 다시 떠요.</li></ul>
       <div class="changelog-ver">앱 1.28 · 설치 차단 해소 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4550,6 +4552,7 @@
           <div class="ledger-form-title">💬 문자·카톡 내용으로 채우기</div>
           <div class="ledger-form-help">카드 승인·전기요금·경매 정산 문자나 카톡 내용을 복사해 아래 칸에 붙여넣으면 금액·날짜·항목을 채워요. 카톡에서 공유로 이 앱을 골라도 같은 방식으로 채워요. 문자 읽기 권한은 설치를 막아서 쓰지 않아요.</div>
           <textarea class="msg-paste" id="msg-paste" placeholder="카톡·문자 내용을 여기에 붙여넣어 주세요" aria-label="붙여넣을 메시지 내용"></textarea>
+          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 문자 바로 불러오기</button></div>
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">붙여넣은 내용으로 채우기</button></div>
           <div id="msg-status" aria-live="polite"></div>
         </div>
@@ -4756,6 +4759,13 @@
         농사 일지
       </h2>
       <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
+      <div class="receipt-box">
+        <div class="ledger-form-title">💬 문자에서 한 번에 기록하기</div>
+        <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">① 아래 버튼으로 <strong>문자 앱</strong>을 열고, 위쪽 검색에서 키워드(예: 출하, 소독, 양액)를 찾아요.<br />② 그 문자를 <strong>길게 눌러 공유 → 토마와 마토</strong>를 고르거나, <strong>복사</strong>해요.<br />③ 복사했으면 이 앱으로 돌아와 아래 <strong>복사한 문자 불러오기</strong>를 눌러요. 날짜와 내용이 일지에 채워지면 “일지에 적기”만 누르면 돼요.</div>
+        <div class="msg-search-row"><button type="button" onclick="openMessagesApp()">📩 문자 앱 열어서 찾기</button></div>
+        <div class="msg-search-row"><button type="button" onclick="fillDiaryFromClipboard()">📋 복사한 문자 불러오기</button></div>
+        <div id="diary-msg-status" aria-live="polite"></div>
+      </div>
       <div class="diary-form">
         <div class="diary-field">
           <label>작업 종류</label>
@@ -11651,7 +11661,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v154';
+      const PAGE_VERSION = 'v155';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13423,6 +13433,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        30: ['💬 문자에서 일지 한 번에 기록 — 문자 앱에서 검색해 공유하거나 복사하면 일지에 채워요.', '📋 복사한 문자 바로 불러오기 버튼이 생겼어요.'],
         29: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.', '💬 문자·카톡 내용을 붙여넣거나 공유하면 경비를 채워요.'],
         26: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.'],
         23: ['🌡️ 위젯 목표 온도·습도가 날씨 탭과 같은 계산으로 매일 바뀌어요.'],
@@ -13850,11 +13861,85 @@
     if(!t){alert('붙여넣은 내용이 없어요. 카톡이나 문자 내용을 먼저 붙여넣어 주세요.');return;}
     window.fillExpenseFromMessage(t,Date.now());
   };
-  window.receiveSharedExpenseText=function(text){
-    var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
-    if(typeof setLedgerSubTab==='function')setLedgerSubTab('expense');
-    var paste=document.getElementById('msg-paste');if(paste)paste.value=String(text||'');
-    window.fillExpenseFromMessage(text,Date.now());
+  window.receiveSharedExpenseText=function(text){ window.receiveSharedText(text); };
+
+  function guessDiaryKind(text){
+    if(/소독/.test(text))return '소독';
+    if(/방제|농약|살포/.test(text))return '방제';
+    if(/출하|경매|상차/.test(text))return '출하';
+    if(/수확|따기|선별/.test(text))return '수확';
+    if(/환기|창문|측창|천창/.test(text))return '환기';
+    if(/커튼|블라인드|차광|보온덮개/.test(text))return '커튼';
+    if(/양액|물주기|관수|EC|pH/i.test(text))return '물·양액';
+    return '기타';
+  }
+  window.fillDiaryFromMessage=function(text){
+    text=String(text||'').trim(); if(!text)return false;
+    var link=document.querySelector('[data-tab="diary"]'); if(link)link.click();
+    if(typeof setDiarySubTab==='function')setDiarySubTab('record');
+    var parsed=parseExpenseMessage(text,Date.now());
+    var when=document.getElementById('diary-when');
+    if(when&&parsed.date){
+      var tm=text.match(/(?:^|\D)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?/);
+      var now=new Date();
+      var hh=tm?String(tm[1]).padStart(2,'0'):String(now.getHours()).padStart(2,'0');
+      var mi=tm?tm[2]:String(now.getMinutes()).padStart(2,'0');
+      when.value=parsed.date+'T'+hh+':'+mi;
+    }
+    var kind=guessDiaryKind(text);
+    document.querySelectorAll('#diary-kind-chips .diary-kind-chip').forEach(function(c){if(c.textContent===kind)c.click();});
+    var memo=document.getElementById('diary-memo');
+    if(memo)memo.value=text.replace(/^\[?Web발신\]?\s*/,'').slice(0,1000);
+    var st=document.getElementById('diary-msg-status');
+    if(st)st.textContent='문자 내용을 일지에 채웠어요. 날짜와 내용을 보고 아래 “일지에 적기”를 눌러 주세요.';
+    var save=document.getElementById('diary-save-btn');
+    if(save)setTimeout(function(){save.scrollIntoView({behavior:'smooth',block:'center'});},150);
+    return true;
+  };
+  async function readClipboardText(){
+    try{ if(window.TomatoNative&&window.TomatoNative.readClipboard){var t=window.TomatoNative.readClipboard(); if(t)return String(t);} }catch(e){}
+    try{ if(navigator.clipboard&&navigator.clipboard.readText)return await navigator.clipboard.readText(); }catch(e){}
+    return '';
+  }
+  window.fillDiaryFromClipboard=async function(){
+    var t=(await readClipboardText()).trim();
+    if(!t){alert('복사한 내용이 없어요. 문자 앱에서 문자를 길게 눌러 먼저 복사해 주세요.');return;}
+    window.fillDiaryFromMessage(t);
+  };
+  window.fillExpenseFromClipboard=async function(){
+    var t=(await readClipboardText()).trim();
+    if(!t){alert('복사한 내용이 없어요. 문자 앱에서 문자를 길게 눌러 먼저 복사해 주세요.');return;}
+    var paste=document.getElementById('msg-paste'); if(paste)paste.value=t;
+    window.fillExpenseFromMessage(t,Date.now());
+  };
+  window.openMessagesApp=function(){
+    try{ if(window.TomatoNative&&window.TomatoNative.openMessagesApp&&window.TomatoNative.openMessagesApp())return; }catch(e){}
+    alert('문자 앱을 직접 열어 주세요. 검색에서 키워드를 찾고, 문자를 길게 눌러 공유하거나 복사하면 돼요.');
+  };
+  window.receiveSharedText=function(text){
+    text=String(text||'').trim(); if(!text)return;
+    var old=document.getElementById('shared-choice'); if(old)old.remove();
+    var ov=document.createElement('div'); ov.id='shared-choice';
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;box-sizing:border-box;';
+    var box=document.createElement('div');
+    box.style.cssText='background:#fffdf7;color:#2b2118;border-radius:20px;padding:22px;width:100%;max-width:520px;box-sizing:border-box;';
+    var h=document.createElement('div'); h.textContent='보낸 내용을 어디에 기록할까요?';
+    h.style.cssText='font-size:23px;font-weight:800;margin-bottom:10px;';
+    var prev=document.createElement('div'); prev.textContent=text.slice(0,180);
+    prev.style.cssText='font-size:18px;line-height:1.55;background:#f4ecdd;border-radius:12px;padding:14px;margin-bottom:16px;white-space:pre-wrap;word-break:break-word;';
+    function bigBtn(label,bg,fn){var b=document.createElement('button');b.type='button';b.textContent=label;
+      b.style.cssText='width:100%;min-height:66px;font-size:21px;font-weight:800;border:none;border-radius:14px;margin-bottom:12px;cursor:pointer;background:'+bg+';color:#fff;';
+      b.onclick=function(){ov.remove();fn();};return b;}
+    box.appendChild(h); box.appendChild(prev);
+    box.appendChild(bigBtn('📔 일지에 기록하기','#2e7d32',function(){window.fillDiaryFromMessage(text);}));
+    box.appendChild(bigBtn('🧾 경비로 채우기','#bf2b20',function(){
+      var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
+      if(typeof setLedgerSubTab==='function')setLedgerSubTab('expense');
+      var paste=document.getElementById('msg-paste');if(paste)paste.value=text;
+      window.fillExpenseFromMessage(text,Date.now());
+    }));
+    var close=bigBtn('닫기','#8a7a68',function(){}); box.appendChild(close);
+    ov.appendChild(box); document.body.appendChild(ov);
   };
   window.handleReceiptPhoto=async function(input){
     var file=input.files&&input.files[0]; if(!file)return;
