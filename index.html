@@ -3493,6 +3493,17 @@
     html.big-contrast .sms-scope button.on{background:#000;color:#fff}
     html.big-contrast .receipt-btn,html.big-contrast .receipt-btn.secondary{border:2px solid #000;color:#000;background:#fff}
 
+    /* ===== v177 문자 목록 잘린 표시 고침 =====
+       보낸 사람·금액이 말줄임(…)으로 잘려 왜 체크됐는지 알 수 없었다.
+       윗줄(날짜·보낸 사람·배지)과 아랫줄(금액·본문 전체보기) 모두
+       한 줄에 안 들어가면 다음 줄로 접혀서 끝까지 보이게 한다. */
+    .sms-row-top{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:4px}
+    .sms-sender{flex:0 1 auto;min-width:0;max-width:100%;overflow:visible;text-overflow:clip;word-break:break-all;line-height:1.35}
+    .sms-match,.sms-dup-badge{flex:0 0 auto;white-space:nowrap}
+    .sms-row-foot{flex-wrap:wrap;row-gap:4px}
+    .sms-row-chip{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;line-height:1.35}
+    .sms-row-foot .sms-full-btn{margin-left:auto}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -3650,6 +3661,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 목록, 잘린 표시 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>보낸 사람과 금액이 끝까지 보여요</strong> — 문자 목록에서 보낸 사람과 금액이 “…”으로 잘려서 왜 체크됐는지 알기 어려웠어요. 이제 한 줄에 안 들어가면 다음 줄로 접혀서 다 보여요. 금액을 읽은 문자는 금액이, 못 읽은 문자는 “금액 없음”이 또렷하게 나와요.</li></ul>
       <div class="changelog-ver">사진·문자 경비, 빈 분류 행 숨김 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>자동으로 채워진 것만 보여요</strong> — 사진으로·문자에서 채울 때는 미리 깔려 있던 빈 경비 분류 행 세 개를 숨겼어요. 사진은 채워진 행만 나타나고, 문자는 문자 목록에서 고른 것만 채우기 화면에 나와요. 직접 입력으로 돌아오면 행이 그대로 다시 보여요.</li></ul>
       <div class="changelog-ver">경비 입력, 고른 방법만 펼쳐져요 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -12164,7 +12177,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v176';
+      const PAGE_VERSION = 'v177';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14671,7 +14684,7 @@
       main.appendChild(bodyEl);
       var foot=el('div','sms-row-foot');
       var chip=st.chipOf(it);
-      foot.appendChild(el('span','sms-row-chip'+(chip&&chip.indexOf('못 읽었')>=0?' muted':''),chip||''));
+      foot.appendChild(el('span','sms-row-chip'+(chip&&chip.indexOf('금액 없음')>=0?' muted':''),chip||''));
       var parts=smsFullBodyParts(it);
       foot.appendChild(parts.btn);
       main.appendChild(foot);
@@ -14910,7 +14923,7 @@
     if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
     bulkState.expense={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
       matchFilter:'all',senderFilter:'',page:1,fillPage:1,pageSize:smsPageSize(),extraNote:notes.join(' '),
-      chipOf:function(it){return it.amount>0?(it.cat+' · '+it.amount.toLocaleString()+'원'):'금액을 못 읽었어요';}};
+      chipOf:function(it){return it.amount>0?(it.cat+' · '+it.amount.toLocaleString()+'원'):'금액 없음';}};
     renderSmsList('expense');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
   };
