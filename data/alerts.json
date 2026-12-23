@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 12:39 KST",
+  "updated_at": "2026-12-23 15:40 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -22,6 +22,22 @@
       "source": "연합뉴스"
     },
     {
+      "title": "\"파종 전 종자 검사 추가합니다\"…토마토 바이러스 '재유입 차단' 강화 안간힘 - 프레시안",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mZUhoYUVrUUhxMy1nRzZGa3hTWVlYX0tKM3h3UU1HUWZyNEM5OTJqd3VjTWxHbUk5Qzh0emlRdk8zTVVkSjViNlFZN0dJbE9hdW1OLUtfcEFoVWZtNkVxZ1I1SVB1cDVhdGR3?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "프레시안"
+    },
+    {
+      "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0zT3d1NGl4M0NOZ2d6WnZUVWpXSnpSQUlsS3p2OVN5MnpObUU4dXRfdVF1OWNIa3VkaUhDcE8xNVM3YjFHMzNPanZucjhrUU1uYS1rM1hUaHh6czM4NUdpeDNKX1hEUDZTU0pIcHB4bHNzWWNQWnZ2TVh3?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "G1방송"
+    },
+    {
       "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사일보",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB5aVhKcjdDLUJNQVljMHF4Zjh0ZVRPelFUMkdDTHNObUthc21HSXdTUHB2ODZvNHREc0txOS1qcFJNWTlaRnF4Q0l3VEM?oc=5",
@@ -30,6 +46,30 @@
         "철원"
       ],
       "source": "시사일보"
+    },
+    {
+      "title": "충주농업기술센터, 토마토 바이러스·과수화상병 선제 대응 - 충청투데이",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80MHlJRXRLZlJqOGM2eDI5aWpqMVVzc2VtQWVKd0RJLVdEazBfcW03TDdhMDJqMVJMNUVQbW85bUJyb1A5M2gxcVlCV0JqOXlVZUo1OE0wZ05tWG9yeU5Sc3UwYVlXLXlvQXVUSml3?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "충청투데이"
+    },
+    {
+      "title": "[농진청] 토마토갈색주름과실바이러스 확진 육묘장, 파종 전 종자 검사 추가 - 월간친환경",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9tZjdkcGtjTjJyNVBrWElDalVCYkV6RWVIRVNpbTJRMXJvTjZEa3Z1WVBndS1IUERtVGw5LWd3dWppWXhJR1Fzdm9icHFVcUc2d0hFNndnQzdwLVFIWWR6Sml0STBXdHlFWmlxeFhjdnN1UQ?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "월간친환경"
+    },
+    {
+      "title": "농진청, 토마토 바이러스 확진 육묘장 검사 강화…시설·종자 검사 의무화 - 아주경제",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kVkFXOW5tZHltc0ZQT1Faemxxd0R5SVhwSWJRNURuT2R3cmtHX2tYdzR2N3BKaGwxMVpDTnRKYl9xWlJkbG9MTmdTUmFtTm1JbkwzM0UzdjVfZw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "아주경제"
     },
     {
       "title": "철원군, 토마토갈색주름과실바이러스 차단 위해 잔재물 처리 강조 - 웹이코노미",
@@ -42,17 +82,17 @@
       "source": "웹이코노미"
     },
     {
-      "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
+      "title": "토마토 바이러스 공적방제 피해, 연내 보상 추진 - 한국농업신문",
       "date": "2026-12-22",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBaeDE2OFFwRmhCSlhqZVp0dV95b0l0Y2xYMmNmbUtpWDg0cXJmcC1LZlhYX1E3d1FsSFpzbDFGM1h6Q3J1dFRDMXY0Y0JUc2taUWFPQVFLXy1RRHctWnh2TUtiQ2w?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4temdkV2hvbFEtLXNvQ2duc1RMamd0aHFqLTJLenlUV0xTNmVLbXZNLVFNN0p5ZldlRE03Tnd5OU1KYTE2TkpTZlRaeENPRThfQ0xQaU0zc3NXLVVrNHJKRURWWW03YkFfanFxQtIBcEFVX3lxTE9CVHhBNEdJVnlmR05Rby0xanBnREJETVJ5OUl0emp2czdHdG1sd2VuODNBMjVGZGdhQzNLaWEzcVRKMTdUQ1ByQU1OQU9EODdUbFdZdE84N1BoSjRvNWVuYzc1ekdwNzRxdnFHRTgzT2k?oc=5",
       "kind": "none",
       "regions": [],
-      "source": "G1방송"
+      "source": "한국농업신문"
     },
     {
       "title": "토마토갈색주름과실바이러스 확산 우려에 춘천시 농업인 대상 교육 연기 - 강원도민일보",
       "date": "2026-12-22",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TMjdFaDJKZmtTZGZtdkI3QXYtbGhBM29ISGdmVFdweldZbkx1Unl6cHdQNk9VY0NsSnJXWjhlZVdvUmJVY0RyNzRqUUJJUkZzYV9wTEdIek9BTnhHRk1GcW9IN3JZbWc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE93ZHhBYlMzOFlIb2FVSGdBTDlGV2EyNjJaZWNxVFVseFhocm51Smh4NGR0VnpYLTNoV2JVSmhDeDUyMEZvT1l3THY2NThEdDBpX3kwVFQ4dGZ3TzNkcFNWcEo0U0hodw?oc=5",
       "kind": "watch",
       "regions": [
         "춘천"
@@ -68,14 +108,6 @@
         "청주"
       ],
       "source": "중부매일"
-    },
-    {
-      "title": "토마토 바이러스 공적방제 피해, 연내 보상 추진 - 한국농업신문",
-      "date": "2026-12-22",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4temdkV2hvbFEtLXNvQ2duc1RMamd0aHFqLTJLenlUV0xTNmVLbXZNLVFNN0p5ZldlRE03Tnd5OU1KYTE2TkpTZlRaeENPRThfQ0xQaU0zc3NXLVVrNHJKRURWWW03YkFfanFxQtIBcEFVX3lxTE9CVHhBNEdJVnlmR05Rby0xanBnREJETVJ5OUl0emp2czdHdG1sd2VuODNBMjVGZGdhQzNLaWEzcVRKMTdUQ1ByQU1OQU9EODdUbFdZdE84N1BoSjRvNWVuYzc1ekdwNzRxdnFHRTgzT2k?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농업신문"
     },
     {
       "title": "부산 대저농협·농협자산관리 부산울산지사, 토마토바이러스 피해농가에 생필품 - 농민신문",
@@ -158,38 +190,6 @@
       "kind": "detected",
       "regions": [],
       "source": "대한민국 정책브리핑"
-    },
-    {
-      "title": "“농가 피해 신속 보전”…‘토마토 바이러스’ 손실보상 표준금액 확정 - 전민일보",
-      "date": "2026-12-19",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01TlNzNFUzaVhacVBROEVaM19qNG16OXUyYWViLWNadGxISjhYU2ZSYUxxRXVNdGd5X3VxQ0pPSl9CeUFUcDFJVTZnREJHQkhqQjZKalBGb2MzVGI2a2FtV3Y3cWVYUHU4T2hKWA?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전민일보"
-    },
-    {
-      "title": "토마토갈색주름과실바이러스 손실 보상 지침 확정 - 농축유통신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwXzdleWp1amxwQmNYeXljNUp2dUtDVzlRNWRQdml6MkJsYnBhWGR0WEFoOXR6QS04VVY2WlFwWDQyTUg5SnZoUENOMVRWQWpnc0RRZVlMekFfQXRpbVRnU0hubEw2YzNu?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "농축유통신문"
-    },
-    {
-      "title": "농진청, 토마토바이러스 피해 보상 지급 절차 지침 확정 - 전업농신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FY1F1U1pzMkFoMXMyNmtodDRsWE4wUzdscU0yNDlsbWh0T0VUSzFIU0xiU2k1M1d3X3BUNkRoR0FQcHEzTExuTXo1ck03blRWdlppQkdXR0xLdnA2OTBRMGNXdmtmd2JhR1Rvcw?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "전업농신문"
-    },
-    {
-      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
-      "date": "2026-12-18",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "농민신문"
     }
   ],
   "price": {
