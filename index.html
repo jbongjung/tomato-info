@@ -3066,7 +3066,7 @@
     .receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:60px;padding:10px 8px;border-radius:14px;background:#2e7d32;color:#fff;font-size:19px;font-weight:800;cursor:pointer;word-break:keep-all}
     .receipt-btn.secondary{background:#fff;color:#245c2a;border:2px solid #2e7d32}
-    .msg-search-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg-search-row input{flex:1 1 180px;min-height:56px;font-size:19px;padding:10px;border:2px solid #b08968;border-radius:12px;box-sizing:border-box}.msg-search-row button{flex:1 1 160px;min-height:56px;font-size:19px;font-weight:800;border:0;border-radius:12px;background:#2e7d32;color:#fff;cursor:pointer}.msg-paste{width:100%;box-sizing:border-box;min-height:92px;font-size:18px;padding:12px;border:2px solid #b08968;border-radius:12px;margin-top:10px}.msg-result{display:block;width:100%;text-align:left;min-height:56px;font-size:18px;line-height:1.45;padding:12px;margin-top:8px;border:2px solid #d6c2ae;border-radius:12px;background:#fff;cursor:pointer;word-break:break-all}
+    .msg-search-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg-search-row input{flex:1 1 180px;min-height:56px;font-size:19px;padding:10px;border:2px solid #b08968;border-radius:12px;box-sizing:border-box}.msg-search-row button{flex:1 1 160px;min-height:56px;font-size:19px;font-weight:800;border:0;border-radius:12px;background:#2e7d32;color:#fff;cursor:pointer}.bulk-kw{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bulk-kw button{min-height:48px;font-size:18px;font-weight:700;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;padding:8px 16px;cursor:pointer}.bulk-item{border:2px solid #d6c2ae;border-radius:14px;background:#fff;padding:14px;margin-top:12px}.bulk-item.dup{opacity:.75;background:#f7f1e6}.bulk-item label{display:flex;gap:10px;align-items:flex-start;font-size:19px;font-weight:800;line-height:1.5;cursor:pointer}.bulk-item input[type=checkbox]{width:30px;height:30px;flex:0 0 auto;margin-top:2px}.bulk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.bulk-grid input,.bulk-grid select{width:100%;box-sizing:border-box;min-height:54px;font-size:18px;padding:10px;border:2px solid #b08968;border-radius:12px}.bulk-grid .span2{grid-column:1/-1}.bulk-src{font-size:16px;color:#5d4a36;line-height:1.5;margin-top:8px;white-space:pre-wrap;word-break:break-all}.bulk-total{font-size:21px;font-weight:800;margin:14px 0 4px}.msg-paste{width:100%;box-sizing:border-box;min-height:92px;font-size:18px;padding:12px;border:2px solid #b08968;border-radius:12px;margin-top:10px}.msg-result{display:block;width:100%;text-align:left;min-height:56px;font-size:18px;line-height:1.45;padding:12px;margin-top:8px;border:2px solid #d6c2ae;border-radius:12px;background:#fff;cursor:pointer;word-break:break-all}
     #receipt-status{font-size:17px;line-height:1.55;margin-top:10px;color:#4a3325;word-break:keep-all}
     .receipt-clear-btn{display:block;width:100%;min-height:54px;margin-top:10px;border:2px solid #b45309;border-radius:12px;background:#fff;color:#7c2d12;font-size:18px;font-weight:800;cursor:pointer}
     .receipt-history{margin:18px 0;padding:16px;border:2px solid #e7c9a9;border-radius:16px;background:#fffaf2}
@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 대량 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>여러 날 문자를 키워드로 골라 경비로 한 번에 정리해요</strong> — 문자를 한꺼번에 붙여넣거나 텍스트 파일을 가져오고 키워드(예: 승인, 전기요금)를 적으면, 그 키워드가 든 문자만 날짜·금액·항목으로 뽑아 미리보기로 보여줘요. 이미 장부에 있는 건 빼 두고, 체크한 것만 한 번에 저장해요.</li></ul>
       <div class="changelog-ver">문자에서 경비 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>경비 입력에도 “문자에서 한 번에 기록하기”가 생겼어요</strong> — 문자 앱을 열어 카드 승인·전기요금·경매 정산 문자를 키워드로 찾고, 공유하거나 복사한 뒤 “복사한 문자 불러오기”를 누르면 금액·날짜·항목이 경비 칸에 채워져요.</li></ul>
       <div class="changelog-ver">앱 1.30 · 다 받으면 설치 화면 바로 뜨게 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4553,13 +4555,29 @@
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="receipt-box">
-          <div class="ledger-form-title">💬 문자에서 한 번에 기록하기</div>
-          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">① 아래 버튼으로 <strong>문자 앱</strong>을 열고, 위쪽 검색에서 키워드(예: 카드 승인, 전기요금, 경매 정산)를 찾아요.<br />② 그 문자를 <strong>길게 눌러 공유 → 토마와 마토</strong>를 고르거나, <strong>복사</strong>해요.<br />③ 복사했으면 이 앱으로 돌아와 아래 <strong>복사한 문자 불러오기</strong>를 눌러요. 금액·날짜·항목이 경비 칸에 채워지면 확인하고 “경비 한 번에 저장”만 누르면 돼요. 카톡 내용도 복사해 아래 칸에 붙여넣으면 같은 방식으로 채워요.</div>
+          <div class="ledger-form-title">💬 문자 대량 일괄 정리</div>
+          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 텍스트로 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 경비로 정리해요.<br />① 문자 앱에서 검색·복사하거나, 문자 백업 <strong>텍스트 파일</strong>을 골라요. ② 키워드를 적어요(쉼표로 여러 개, 예: 승인, 전기요금). ③ 미리보기에서 날짜·금액을 확인하고 체크한 것만 한 번에 저장해요. 이미 장부에 있는 건 자동으로 빼 둬요.</div>
+          <div class="form-field span-2"><label for="bulk-keyword">찾을 키워드 (쉼표로 여러 개)</label>
+          <input type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" style="min-height:58px;font-size:20px;" /></div>
+          <div class="bulk-kw" aria-label="키워드 빠른 선택">
+            <button type="button" onclick="setBulkKeyword('승인')">승인</button>
+            <button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button>
+            <button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button>
+            <button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button>
+            <button type="button" onclick="setBulkKeyword('')">키워드 없이 전부</button>
+          </div>
+          <div class="bulk-grid">
+            <div><label for="bulk-from">시작 날짜 (선택)</label><input type="date" id="bulk-from" /></div>
+            <div><label for="bulk-to">끝 날짜 (선택)</label><input type="date" id="bulk-to" /></div>
+          </div>
           <div class="msg-search-row"><button type="button" onclick="openMessagesApp()">📩 문자 앱 열어서 찾기</button></div>
-          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 문자 불러오기</button></div>
-          <textarea class="msg-paste" id="msg-paste" placeholder="카톡·문자 내용을 여기에 붙여넣어 주세요" aria-label="붙여넣을 메시지 내용"></textarea>
-          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">붙여넣은 내용으로 채우기</button></div>
+          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 텍스트 불러오기</button></div>
+          <textarea class="msg-paste" id="msg-paste" style="min-height:170px;" placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 메시지 내용"></textarea>
+          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">🔎 키워드로 골라 미리보기</button></div>
+          <div class="msg-search-row"><label class="receipt-btn secondary" for="bulk-text-file" style="flex:1 1 160px;text-align:center;">📄 텍스트 파일 가져오기</label></div>
+          <input type="file" id="bulk-text-file" accept=".txt,.csv,text/plain,text/csv" hidden onchange="handleBulkTextFile(this)" />
           <div id="msg-status" aria-live="polite"></div>
+          <div id="bulk-expense-preview"></div>
         </div>
         <div class="expense-rows-wrap">
           <div class="grade-rows-head">
@@ -7984,6 +8002,53 @@
         btn.textContent = '경비 한 번에 저장';
       }
     }
+
+    /* 문자 대량 일괄 저장 다리: 미리보기 화면(아래 스크립트)이 여기로 넘긴다.
+       날짜가 제각각인 경비를 한 번에 저장하고, 일부 실패하면 남은 것만 돌려준다. */
+    window.TomatoBulkExpenses = {
+      existing: () => expenseRowsAll().map((r) => ({
+        date: r.date || '', amount: Number(r.expense) || 0,
+        category: expenseCategory(r), memo: r.memo || ''
+      })),
+      save: async (items, onProgress) => {
+        if (!isSheetConfigured()) throw new Error('sheet-not-configured');
+        const saved = [];
+        let failed = null;
+        for (let i = 0; i < items.length; i++) {
+          const r = items[i];
+          if (onProgress) onProgress(i + 1, items.length);
+          const payload = {
+            action: 'add',
+            id: 'exp_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 7),
+            date: r.date, variety: '경비', weight: r.category, grade: '',
+            boxes: 0, price: 0, expense: r.amount, memo: r.memo
+          };
+          try {
+            await sheetPost(payload);
+            saved.push({ ...r, id: payload.id });
+          } catch (err) { failed = err; break; }
+        }
+        if (saved.length) {
+          await loadLedger();
+          const total = saved.reduce((sum, r) => sum + r.amount, 0);
+          const msg = '✅ 문자에서 경비 ' + saved.length + '건(합계 ' + total.toLocaleString() + '원) 저장 완료';
+          const banner = document.getElementById('ledger-saved-banner');
+          if (banner) { banner.textContent = msg; banner.hidden = false; }
+          if (!failed) {
+            setLedgerSubTab('records', true);
+            const section = document.getElementById('ledger-section');
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (window.showUndoToast) showUndoToast(msg, async () => {
+            for (const r of saved) await sheetPost({ action: 'delete', id: r.id });
+            await loadLedger();
+            const b2 = document.getElementById('ledger-saved-banner');
+            if (b2) { b2.textContent = '방금 일괄 저장한 경비를 취소했어요.'; b2.hidden = false; }
+          });
+        }
+        return { saved, failed, remaining: items.slice(saved.length) };
+      }
+    };
 
     function fillCurrentPrice(useQuote = false) {
       if (!priceData || !priceData.markets) {
@@ -11666,7 +11731,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v157';
+      const PAGE_VERSION = 'v158';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13862,10 +13927,186 @@
     if(status)status.textContent=parsed.amount?('금액 '+parsed.amount.toLocaleString()+'원으로 채웠어요. 저장 전에 문자와 꼭 비교해 주세요.'):'금액을 못 찾았어요. 금액만 직접 적어 주세요.';
     return parsed;
   };
+
+  /* ===== 문자 대량 일괄 정리 =====
+     문자 읽기 권한은 설치를 막아서 쓰지 않는다. 대신 여러 문자를 텍스트로
+     가져와(붙여넣기·복사·텍스트 파일) 키워드가 든 문자만 골라 경비로 뽑는다. */
+  var BULK_CATS=['난방·유류','전기','양액·비료','종묘','농약·소독제','포장·박스','운송','인건비','시설 수리','기타'];
+  window.setBulkKeyword=function(kw){
+    var el=document.getElementById('bulk-keyword'); if(el)el.value=kw;
+    var t=document.getElementById('msg-paste');
+    if(t&&t.value.trim())window.previewBulkExpenses(t.value);
+  };
+  function bulkKeywords(){
+    var el=document.getElementById('bulk-keyword');
+    return String(el?el.value:'').split(/[,，\/]/).map(function(x){return x.trim();}).filter(Boolean);
+  }
+  function splitBulkText(text){
+    text=String(text||'').replace(/\r\n?/g,'\n').trim();
+    if(!text)return [];
+    // [Web발신] 단위가 있으면 그걸로 먼저 나눈다
+    if((text.match(/\[?Web발신\]?/g)||[]).length>=2){
+      return text.replace(/\[Web발신\]/g,'Web발신').split(/(?=Web발신)/).map(function(x){return x.trim();}).filter(Boolean);
+    }
+    // 빈 줄 블록이 여럿이고 금액 든 블록이 2개 이상이면 블록 단위
+    var blocks=text.split(/\n[ \t]*\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    var withAmt=blocks.filter(function(b){return /\d[\d,]*\s*원/.test(b);});
+    if(blocks.length>=2&&withAmt.length>=2)return blocks;
+    // 한 줄씩인 목록(CSV·표)은 금액 든 줄마다 한 건
+    var lines=text.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    var amtLines=lines.filter(function(l){return /\d[\d,]*\s*원/.test(l)||/^\d{4}[-.\/]\d{1,2}[-.\/]\d{1,2}[,\t]/.test(l);});
+    if(lines.length>=3&&amtLines.length>=Math.ceil(lines.length*0.6))return lines;
+    // 이어 붙인 문자: 새 날짜·승인 줄에서 끊는다 (앞 덩어리에 금액이 있을 때만)
+    var chunks=[],cur=[];
+    function curHasAmt(){return /\d[\d,]*\s*원/.test(cur.join('\n'));}
+    lines.forEach(function(line){
+      var startsNew=/^\[?Web발신\]?/.test(line)
+        ||(/^(20\d{2})[.:\-\/년 ]+\d{1,2}[.:\-\/월 ]+\d{1,2}/.test(line)&&curHasAmt())
+        ||(/승인|결제|출금|이체/.test(line)&&curHasAmt()&&cur.length>=2&&!/금액|합계|잔액/.test(line));
+      if(startsNew&&cur.length){chunks.push(cur.join('\n'));cur=[];}
+      cur.push(line);
+    });
+    if(cur.length)chunks.push(cur.join('\n'));
+    return chunks.filter(function(x){return x.trim();});
+  }
+  window.previewBulkExpenses=function(text){
+    var status=document.getElementById('msg-status');
+    var wrap=document.getElementById('bulk-expense-preview');
+    if(!wrap)return;
+    var kws=bulkKeywords();
+    var from=(document.getElementById('bulk-from')||{}).value||'';
+    var to=(document.getElementById('bulk-to')||{}).value||'';
+    var chunks=splitBulkText(text);
+    var existing=(window.TomatoBulkExpenses&&window.TomatoBulkExpenses.existing)?window.TomatoBulkExpenses.existing():[];
+    var seen={},items=[],skippedKw=0,skippedNoAmt=0,skippedDate=0,dupInText=0;
+    chunks.forEach(function(chunk){
+      if(kws.length&&!kws.some(function(k){return chunk.indexOf(k)>=0;})){skippedKw++;return;}
+      var parsed=parseExpenseMessage(chunk,Date.now());
+      if(!parsed.amount){skippedNoAmt++;return;}
+      if(from&&parsed.date<from||to&&parsed.date>to){skippedDate++;return;}
+      var key=parsed.date+'|'+parsed.amount+'|'+parsed.cat+'|'+parsed.memo;
+      if(seen[key]){dupInText++;return;}
+      seen[key]=1;
+      var dup=existing.some(function(r){return r.date===parsed.date&&r.amount===parsed.amount&&r.category===parsed.cat;});
+      items.push({date:parsed.date,amount:parsed.amount,cat:parsed.cat,memo:parsed.memo,src:chunk.slice(0,300),dup:dup});
+    });
+    items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+    wrap.innerHTML='';
+    if(!items.length){
+      if(status)status.textContent='키워드에 맞는 경비를 못 찾았어요. 키워드를 바꾸거나, 문자에 금액(원)이 있는지 봐 주세요.'
+        +(skippedKw?' 키워드와 달라 뺀 문자 '+skippedKw+'건.':'');
+      return;
+    }
+    var head=document.createElement('div');head.className='bulk-total';
+    head.textContent='찾은 경비 '+items.length+'건'+(kws.length?' (키워드: '+kws.join(', ')+')':'')
+      +(skippedKw?' · 키워드 달라 뺀 문자 '+skippedKw+'건':'')
+      +(dupInText?' · 같은 문자 중복 '+dupInText+'건 제외':'');
+    wrap.appendChild(head);
+    var note=document.createElement('div');note.className='ledger-form-help';
+    note.textContent='날짜·금액·항목을 고칠 수 있어요. “이미 장부에 있을 수 있어요”는 체크를 빼 뒀으니, 새로 저장할 것만 체크해 주세요.';
+    wrap.appendChild(note);
+    var bar=document.createElement('div');bar.className='msg-search-row';
+    bar.innerHTML='<button type="button" id="bulk-all">전부 체크</button><button type="button" id="bulk-none">전부 해제</button>';
+    wrap.appendChild(bar);
+    items.forEach(function(it,idx){
+      var box=document.createElement('div');box.className='bulk-item'+(it.dup?' dup':'');
+      var lab=document.createElement('label');
+      var cb=document.createElement('input');cb.type='checkbox';cb.className='bulk-check';cb.checked=!it.dup;
+      var title=document.createElement('span');
+      title.textContent=it.date+' · '+it.cat+' · '+it.amount.toLocaleString()+'원'+(it.dup?' — 이미 장부에 있을 수 있어요':'');
+      lab.appendChild(cb);lab.appendChild(title);box.appendChild(lab);
+      var grid=document.createElement('div');grid.className='bulk-grid';
+      grid.innerHTML='<div><label>날짜</label><input type="date" class="bulk-date"></div>'
+        +'<div><label>금액 (원)</label><input type="number" class="bulk-amount" min="0" inputmode="numeric"></div>'
+        +'<div><label>경비 항목</label><select class="bulk-cat">'
+        +BULK_CATS.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('')
+        +'</select></div>'
+        +'<div><label>메모</label><input type="text" class="bulk-memo"></div>';
+      grid.querySelector('.bulk-date').value=it.date;
+      grid.querySelector('.bulk-amount').value=it.amount;
+      grid.querySelector('.bulk-cat').value=it.cat;
+      grid.querySelector('.bulk-memo').value=it.memo;
+      box.appendChild(grid);
+      var src=document.createElement('div');src.className='bulk-src';src.textContent=it.src;
+      box.appendChild(src);
+      wrap.appendChild(box);
+    });
+    var totalEl=document.createElement('div');totalEl.className='bulk-total';totalEl.id='bulk-total';
+    wrap.appendChild(totalEl);
+    var saveRow=document.createElement('div');saveRow.className='msg-search-row';
+    var saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.id='bulk-save-btn';
+    saveBtn.style.background='#bf2b20';saveBtn.style.minHeight='64px';saveBtn.style.fontSize='21px';
+    saveRow.appendChild(saveBtn);wrap.appendChild(saveRow);
+    function refreshTotal(){
+      var n=0,sum=0;
+      wrap.querySelectorAll('.bulk-item').forEach(function(box){
+        if(!box.querySelector('.bulk-check').checked)return;
+        n++;sum+=Number(box.querySelector('.bulk-amount').value)||0;
+      });
+      totalEl.textContent='선택 '+n+'건 · 합계 '+sum.toLocaleString()+'원';
+      saveBtn.textContent='선택한 '+n+'건 한 번에 저장';
+      saveBtn.disabled=!n;
+      return n;
+    }
+    wrap.addEventListener('input',refreshTotal);
+    wrap.addEventListener('change',refreshTotal);
+    bar.querySelector('#bulk-all').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=true;});refreshTotal();};
+    bar.querySelector('#bulk-none').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=false;});refreshTotal();};
+    saveBtn.onclick=async function(){
+      var picked=[];
+      wrap.querySelectorAll('.bulk-item').forEach(function(box){
+        if(!box.querySelector('.bulk-check').checked)return;
+        picked.push({box:box,date:box.querySelector('.bulk-date').value,
+          amount:Number(box.querySelector('.bulk-amount').value)||0,
+          category:box.querySelector('.bulk-cat').value,
+          memo:box.querySelector('.bulk-memo').value.trim()});
+      });
+      picked=picked.filter(function(r){return r.date&&r.amount>0;});
+      if(!picked.length){alert('저장할 경비가 없어요. 날짜와 금액을 봐 주세요.');return;}
+      var sum=picked.reduce(function(a,r){return a+r.amount;},0);
+      if(!confirm('경비 '+picked.length+'건(합계 '+sum.toLocaleString()+'원)을 한 번에 저장할까요?'))return;
+      if(!window.TomatoBulkExpenses){alert('장부를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.');return;}
+      saveBtn.disabled=true;
+      try{
+        var res=await window.TomatoBulkExpenses.save(picked,function(i,n){
+          saveBtn.textContent='저장 중... ('+i+'/'+n+')';
+        });
+        // 저장된 것만 미리보기에서 빼서 중복 저장을 막는다
+        picked.slice(0,res.saved.length).forEach(function(r){r.box.remove();});
+        if(res.failed){
+          if(status)status.textContent=res.saved.length
+            ?('일부만 저장됐어요. 남은 '+(picked.length-res.saved.length)+'건은 아래에 그대로 있으니 인터넷·가족 암호를 확인하고 다시 저장해 주세요.')
+            :'저장하지 못했어요. 가족 암호와 인터넷을 확인하고 다시 눌러 주세요. 미리보기는 그대로 있어요.';
+        }else{
+          if(status)status.textContent='✅ 경비 '+res.saved.length+'건 저장 완료. 기록 보기에서 확인할 수 있어요.';
+          var paste=document.getElementById('msg-paste');if(paste)paste.value='';
+        }
+      }catch(e){
+        if(status)status.textContent='저장하지 못했어요. 미리보기는 그대로 있으니 다시 눌러 주세요.';
+      }finally{refreshTotal();}
+    };
+    refreshTotal();
+    if(status)status.textContent='키워드에 맞는 경비 '+items.length+'건을 찾았어요. 아래에서 확인하고 저장해 주세요.'
+      +(skippedDate?' 기간 밖 '+skippedDate+'건은 뺐어요.':'')
+      +(skippedNoAmt?' 금액 없는 문자 '+skippedNoAmt+'건은 뺐어요.':'');
+    wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  window.handleBulkTextFile=function(input){
+    var file=input.files&&input.files[0]; if(!file)return;
+    var status=document.getElementById('msg-status');
+    if(status)status.textContent='파일을 읽는 중이에요…';
+    file.text().then(function(t){
+      var paste=document.getElementById('msg-paste');if(paste)paste.value=t;
+      window.previewBulkExpenses(t);
+    }).catch(function(){
+      if(status)status.textContent='파일을 읽지 못했어요. 텍스트(.txt) 파일인지 봐 주세요.';
+    });
+    input.value='';
+  };
   window.fillExpenseFromPaste=function(){
     var t=document.getElementById('msg-paste').value.trim();
-    if(!t){alert('붙여넣은 내용이 없어요. 카톡이나 문자 내용을 먼저 붙여넣어 주세요.');return;}
-    window.fillExpenseFromMessage(t,Date.now());
+    if(!t){alert('붙여넣은 내용이 없어요. 여러 문자를 한꺼번에 붙여넣어 주세요.');return;}
+    window.previewBulkExpenses(t);
   };
   window.receiveSharedExpenseText=function(text){ window.receiveSharedText(text); };
 
@@ -13916,7 +14157,7 @@
     var t=(await readClipboardText()).trim();
     if(!t){alert('복사한 내용이 없어요. 문자 앱에서 문자를 길게 눌러 먼저 복사해 주세요.');return;}
     var paste=document.getElementById('msg-paste'); if(paste)paste.value=t;
-    window.fillExpenseFromMessage(t,Date.now());
+    window.previewBulkExpenses(t);
   };
   window.openMessagesApp=function(){
     try{ if(window.TomatoNative&&window.TomatoNative.openMessagesApp&&window.TomatoNative.openMessagesApp())return; }catch(e){}
@@ -13942,7 +14183,7 @@
       var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
       if(typeof setLedgerSubTab==='function')setLedgerSubTab('expense');
       var paste=document.getElementById('msg-paste');if(paste)paste.value=text;
-      window.fillExpenseFromMessage(text,Date.now());
+      window.previewBulkExpenses(text);
     }));
     var close=bigBtn('닫기','#8a7a68',function(){}); box.appendChild(close);
     ov.appendChild(box); document.body.appendChild(ov);
