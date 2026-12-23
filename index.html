@@ -3292,8 +3292,8 @@
         </li>
       </ul>
       <div class="briefing-actions">
-        <button type="button" class="briefing-action-btn" id="briefing-speak-btn" onclick="toggleBriefingSpeech()">🔊 오늘 브리핑 읽어주기</button>
-        <button type="button" class="briefing-action-btn share" onclick="shareBriefing()">💬 시세 카톡으로 공유</button>
+        <button type="button" class="briefing-action-btn" id="briefing-speak-btn" onclick="toggleBriefingSpeech()">🔊 오늘 요약 읽어주기</button>
+        <button type="button" class="briefing-action-btn share" onclick="shareBriefing()">💬 오늘 요약 카톡 공유</button>
       </div>
       <div class="harvest-card none" id="harvest-card" aria-live="polite">🍅 <strong>수확 가능 여부</strong> — 방제 기록을 확인하는 중이에요…</div>
       <div class="wx-alert-card" id="wx-alert-today" hidden></div>
@@ -3370,6 +3370,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">오늘 요약 브리핑 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list">
+        <li><strong>읽어주기와 카톡 공유가 요약본으로 바뀌었어요</strong> — 화면에 적힌 글을 그대로 읽지 않고, 방역·날씨·시세에서 꼭 알아야 할 것만 골라 자연스럽게 전해요. 등급×크기 표 같은 자세한 내용은 화면에서 그대로 볼 수 있어요.</li>
+      </ul>
       <div class="changelog-ver">화면 제스처 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list">
         <li><strong>아래 메뉴를 꾹 누르면 바로 가기 메뉴가 떠요</strong> — 예를 들어 장부를 꾹 누르면 출하 입력·경비 입력으로 바로 갈 수 있어요. 누른 채 밀어 고르거나, 손을 떼고 큰 글씨 메뉴를 눌러도 돼요. 같은 메뉴를 다시 누르면 닫혀요.</li>
@@ -6175,6 +6179,8 @@
         if (e5) parts.push(`찰토마토 5kg <strong data-count="${e5}">${fmt(e5)}</strong>`);
         if (w5) parts.push(`완숙토마토 5kg <strong>${fmt(w5)}</strong>`);
         let diffText = '';
+        let diffPct = '';
+        let diffDir = '';
         try {
           const histAll = JSON.parse(localStorage.getItem(PRICE_HIST_KEY) || '{}');
           const series = histAll[`${mCode}__${cName}`] || {};
@@ -6183,6 +6189,8 @@
           if (e5 && prev) {
             const diff = e5 - prev;
             const pct = Math.abs(diff / prev * 100).toFixed(1);
+            diffPct = pct;
+            diffDir = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
             diffText = diff > 0
               ? ` · <span class="price-diff-up">▲ 전날보다 ${diff.toLocaleString('ko-KR')}원 (${pct}%) 올랐어요</span>`
               : diff < 0
@@ -6212,6 +6220,17 @@
               + `<thead><tr><th>등급＼크기</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
           }).join('');
         bPrice.innerHTML = `${staleInfo.stale ? `⚠️ <strong>${staleInfo.tradeLabel} 가격이에요. 오늘 가격이 아니에요.</strong><br />` : ''}${market.name} ${cName} (${priceData.trade_date} 기준)<br />${parts.length ? parts.join(' · ') : '이 날 5kg 거래가 없어요'}${diffText}${gsTables ? `<div class="briefing-grades">${gsTables}</div>` : ''}`;
+        /* 읽어주기·카톡 공유는 화면 글을 그대로 읽지 않고, 여기서 넘긴
+           핵심 숫자만으로 짧은 요약 문장을 만든다. */
+        bPrice.dataset.market = market.name || '';
+        bPrice.dataset.corp = cName || '';
+        bPrice.dataset.tradeDate = priceData.trade_date || '';
+        bPrice.dataset.eastern5 = e5 || '';
+        bPrice.dataset.western5 = w5 || '';
+        bPrice.dataset.diffPct = diffPct;
+        bPrice.dataset.diffDir = diffDir;
+        bPrice.dataset.stale = staleInfo.stale ? '1' : '';
+        bPrice.dataset.staleLabel = staleInfo.tradeLabel || '';
         const countEl = bPrice.querySelector('[data-count]');
         if (countEl && typeof animateCount === 'function') animateCount(countEl, Number(countEl.dataset.count));
       }
@@ -7008,6 +7027,13 @@
 
         const bBio = document.getElementById('briefing-bio');
         if (bBio) {
+          bBio.dataset.kind = gangwonDetected.length ? 'detected'
+            : gangwonWatch.length ? 'watch' : 'none';
+          bBio.dataset.names = (gangwonDetected.length ? gangwonDetected : gangwonWatch)
+            .map(([r]) => r).join('·');
+          bBio.dataset.dateText = gangwonDetected.length
+            ? gangwonDateText(gangwonDetected)
+            : gangwonWatch.length ? gangwonDateText(gangwonWatch) : '';
           const todayNewsCount = (Array.isArray(data.news) ? data.news : []).filter((n) => n.date === todayStr).length;
           const detected = Number(data.new_detected_count) || 0;
           const watch = Number(data.new_watch_count) || 0;
@@ -9271,6 +9297,12 @@
         const bWeather = document.getElementById('briefing-weather');
         if (bWeather) {
           bWeather.innerHTML = `현재 <strong>${cur.temperature_2m.toFixed(1)}°C</strong> (${curInfo.text}, 최저 ${todayMin}° / 최고 ${todayMax}° · 해 뜬 시간 ${todaySunHours}h) — ${tips[0]}`;
+          /* 요약 문장용 핵심값만 따로 넘긴다(긴 관리 팁은 화면용). */
+          bWeather.dataset.current = cur.temperature_2m.toFixed(1);
+          bWeather.dataset.condition = curInfo.text;
+          bWeather.dataset.min = todayMin;
+          bWeather.dataset.max = todayMax;
+          bWeather.dataset.tip = tips[0] || '';
         }
 
         // 4번 카드: 오늘 기상(습도·강수·기온·일조)에 맞춘 인부 예방 방역·소독제 추천·체크리스트 자동으로 확인
@@ -11151,7 +11183,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v146';
+      const PAGE_VERSION = 'v147';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13084,11 +13116,128 @@
 <script>
 (function(){
   function clean(t){return String(t||'').replace(/\s+/g,' ').trim();}
-  function briefingText(){
-    var bio=clean(document.getElementById('briefing-bio')?.textContent);
-    var wx=clean(document.getElementById('briefing-weather')?.textContent);
-    var price=clean(document.getElementById('briefing-price')?.textContent).split('등급×크기')[0].replace(/찰토마토 등급.*$/,'').trim();
-    return '토마와 마토 오늘 브리핑입니다. 바이러스 위험. '+bio+' 오늘 날씨. '+wx+' 오늘 시세. '+price+' 오늘 할 일은 보호구 갈아입기, 도구 구역별로 나누기, 이상한 포기 표시하기입니다.';
+  function dateLabel(text){
+    var m=String(text||'').match(/(20\d{2})-(\d{1,2})-(\d{1,2})/);
+    return m ? Number(m[2])+'월 '+Number(m[3])+'일' : '';
+  }
+  function wonText(n){
+    n=Number(n);
+    return n>0 ? Math.round(n).toLocaleString('ko-KR')+'원' : '';
+  }
+  function tempText(n,spoken){
+    n=Number(n);
+    if(!isFinite(n)) return '';
+    if(spoken){
+      var abs=Math.abs(n);
+      var num=Number.isInteger(abs) ? String(abs) : abs.toFixed(1);
+      return (n<0?'영하 ':'')+num+'도';
+    }
+    return (Number.isInteger(n)?String(n):n.toFixed(1))+'°';
+  }
+  function weatherAction(tip){
+    tip=String(tip||'');
+    if(/영하|난방기|보온커튼/.test(tip)) return '밤에는 보온이랑 난방이 잘 되는지 한 번 봐주세요.';
+    if(/야간 기온|보온/.test(tip)) return '밤에는 하우스가 너무 식지 않게 보온을 챙겨주세요.';
+    if(/다습|강수|잿빛곰팡이|잎곰팡이|환기 및 제습/.test(tip)) return '습기가 차지 않게 낮에 환기랑 제습을 챙겨주세요.';
+    if(/해 뜬 시간 부족|관수 횟수/.test(tip)) return '햇빛이 적은 날이라 물은 평소보다 조금 줄이는 게 좋아요.';
+    if(/햇빛 양 양호|과열|천창/.test(tip)) return '햇빛은 괜찮아요. 한낮에 하우스가 너무 더워지면 천창으로 열을 빼주세요.';
+    if(/평이한|평소대로/.test(tip)) return '오전 환기랑 양액은 평소대로 하시면 돼요.';
+    return '';
+  }
+  /* 화면에 적힌 문장을 그대로 읽지 않는다. 각 카드가 넘긴 핵심값만으로
+     방역·날씨·시세를 짧고 자연스럽게 정리한다. 등급×크기 표, 해 뜬 시간,
+     소식 건수 같은 자세한 내용은 화면에서 보는 것으로 남긴다. */
+  function briefingParts(spoken){
+    var bioEl=document.getElementById('briefing-bio');
+    var wxEl=document.getElementById('briefing-weather');
+    var priceEl=document.getElementById('briefing-price');
+    var bio='', weather='', price='';
+
+    if(bioEl&&bioEl.dataset.kind){
+      var kind=bioEl.dataset.kind;
+      var names=bioEl.dataset.names||'';
+      var when=bioEl.dataset.dateText||'';
+      if(kind==='detected'){
+        var place=names==='강원'?'강원도':names?'강원 '+names:'강원도';
+        bio=place+'에서 확진 보도가 나왔어요.';
+        if(names&&names.indexOf('영월')<0) bio+=' 영월 소식은 아직 없어요.';
+        bio+=' '+(when?when+' 소식이라 ':'')+'공식 확인이 필요해요.';
+      }else if(kind==='watch'){
+        var watchPlace=names==='강원'?'강원도':names?'강원 '+names:'강원도';
+        bio=watchPlace+'에 예방·차단 소식이 나왔어요. 확진 소식은 아니에요.';
+        if(names&&names.indexOf('영월')<0) bio+=' 영월 소식은 아직 없어요.';
+      }else{
+        bio='강원도 발생 소식은 아직 없어요. 평소대로 방역만 잘 챙기시면 돼요.';
+      }
+    }else{
+      bio='방역 소식은 아직 확인하는 중이에요.';
+    }
+
+    if(wxEl&&wxEl.dataset.current!==undefined&&wxEl.dataset.current!==''){
+      weather='지금 '+tempText(wxEl.dataset.current,spoken)+'고 '+(wxEl.dataset.condition||'날씨를 확인했어요')+'예요.';
+      /* 받침에 따라 어색해지지 않게 날씨 표현을 다듬는다. */
+      weather=weather.replace(/맑음예요/,'맑아요').replace(/구름 조금예요/,'구름이 조금 있어요')
+        .replace(/소나기예요/,'소나기가 와요').replace(/눈보라예요/,'눈보라가 쳐요')
+        .replace(/비예요/,'비가 와요').replace(/눈예요/,'눈이 와요')
+        .replace(/안개예요/,'안개가 꼈어요').replace(/뇌우예요/,'천둥·번개가 쳐요');
+      if(wxEl.dataset.min!==undefined&&wxEl.dataset.max!==undefined){
+        weather+=' 오늘은 '+tempText(wxEl.dataset.min,spoken)+'에서 '
+          +tempText(wxEl.dataset.max,spoken)+'까지 오르겠어요.';
+      }
+      var action=weatherAction(wxEl.dataset.tip);
+      if(action) weather+=' '+action;
+    }else{
+      weather='날씨는 아직 불러오는 중이에요.';
+    }
+
+    if(priceEl&&priceEl.dataset.market){
+      var market=priceEl.dataset.market;
+      var corp=String(priceEl.dataset.corp||'').replace(/㈜|\(주\)/g,'').trim();
+      var where=market+((corp&&corp!=='전체')?' '+corp:'');
+      var trade=dateLabel(priceEl.dataset.tradeDate);
+      var e5=wonText(priceEl.dataset.eastern5);
+      var w5=wonText(priceEl.dataset.western5);
+      var kg=spoken?'5킬로그램':'5kg';
+      if(priceEl.dataset.stale){
+        price='시세는 아직 오늘 가격으로 새로 들어오지 않았어요. '
+          +(priceEl.dataset.staleLabel||trade||'지난 거래일')+' 가격으로 보면 ';
+      }else if(spoken){
+        price='시세는 '+where+' '+(trade?trade+' 거래 ':'')+'기준으로 보면 ';
+      }else{
+        price=where+(trade?' · '+trade+' 거래':'')+' · ';
+      }
+      if(e5&&w5) price+='찰토마토 '+kg+'은 '+e5+', 완숙토마토는 '+w5+'이에요.';
+      else if(e5) price+='찰토마토 '+kg+'은 '+e5+'이에요. 완숙토마토는 거래가 없었어요.';
+      else if(w5) price+='완숙토마토 '+kg+'은 '+w5+'이에요. 찰토마토는 거래가 없었어요.';
+      else price+='이 날은 '+kg+' 거래가 없어서 가격을 보여드리기 어려워요.';
+      var pct=priceEl.dataset.diffPct;
+      var dir=priceEl.dataset.diffDir;
+      if(e5&&pct&&dir==='up') price+=' 찰토마토는 어제보다 '+(spoken?pct+'퍼센트':pct+'%')+' 올랐어요.';
+      else if(e5&&pct&&dir==='down') price+=' 찰토마토는 어제보다 '+(spoken?pct+'퍼센트':pct+'%')+' 내렸어요.';
+      else if(e5&&dir==='flat') price+=' 찰토마토는 어제와 비슷해요.';
+    }else{
+      price='시세는 아직 불러오는 중이에요.';
+    }
+
+    var urgent=bioEl&&(bioEl.dataset.kind==='detected'||bioEl.dataset.kind==='watch');
+    var todo=(urgent?'그래서 오늘은 ':'오늘은 ')
+      +'보호구 갈아입고, 도구 나눠 쓰고, 이상한 포기는 표시해 두시면 돼요.';
+    var today=dateLabel(clean(document.getElementById('briefing-date')?.textContent));
+    return {today:today,bio:bio,weather:weather,price:price,todo:todo};
+  }
+  function briefingSpeechText(){
+    var p=briefingParts(true);
+    return '오늘 토마토 소식 전해드릴게요. 먼저 방역부터 보면, '+p.bio
+      +' 날씨는 '+p.weather+' '+p.price+' '+p.todo;
+  }
+  function briefingShareText(){
+    var p=briefingParts(false);
+    return '🍅 오늘 토마토 소식이에요'+(p.today?' ('+p.today+')':'')+'\n'
+      +'🛡️ 방역: '+p.bio+'\n'
+      +'🌤️ 날씨: '+p.weather+'\n'
+      +'🍅 시세: '+p.price.replace(/^시세는 /,'')+'\n'
+      +'✅ 오늘 할 일: '+p.todo.replace(/^(그래서 )?오늘은 /,'')
+      +'\nhttps://jbongjung.github.io/tomato-info/';
   }
   var speaking=false;
   window.toggleBriefingSpeech=function(){
@@ -13096,22 +13245,22 @@
     if(speaking){
       if(window.TomatoNative&&TomatoNative.stopSpeaking)TomatoNative.stopSpeaking();
       if(window.speechSynthesis)speechSynthesis.cancel();
-      speaking=false; if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기'; return;
+      speaking=false; if(btn)btn.textContent='🔊 오늘 요약 읽어주기'; return;
     }
-    var text=briefingText(); speaking=true; if(btn)btn.textContent='⏹ 읽어주기 멈추기';
-    if(window.TomatoNative&&TomatoNative.speakText){TomatoNative.speakText(text); setTimeout(function(){speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';},60000); return;}
-    if(!window.speechSynthesis){alert('이 브라우저는 읽어주기를 지원하지 않아요. 안드로이드 앱에서 눌러 주세요.');speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';return;}
+    var text=briefingSpeechText(); speaking=true; if(btn)btn.textContent='⏹ 읽어주기 멈추기';
+    if(window.TomatoNative&&TomatoNative.speakText){TomatoNative.speakText(text); setTimeout(function(){speaking=false;if(btn)btn.textContent='🔊 오늘 요약 읽어주기';},60000); return;}
+    if(!window.speechSynthesis){alert('이 브라우저는 읽어주기를 지원하지 않아요. 안드로이드 앱에서 눌러 주세요.');speaking=false;if(btn)btn.textContent='🔊 오늘 요약 읽어주기';return;}
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=0.95;
     var v=speechSynthesis.getVoices().find(function(x){return x.lang&&x.lang.indexOf('ko')===0;}); if(v)u.voice=v;
-    u.onend=u.onerror=function(){speaking=false;if(btn)btn.textContent='🔊 오늘 브리핑 읽어주기';};
+    u.onend=u.onerror=function(){speaking=false;if(btn)btn.textContent='🔊 오늘 요약 읽어주기';};
     speechSynthesis.speak(u);
   };
   window.shareBriefing=async function(){
-    var text=briefingText()+'\nhttps://jbongjung.github.io/tomato-info/';
-    if(window.TomatoNative&&TomatoNative.shareText){TomatoNative.shareText('토마와 마토 오늘 시세',text);return;}
-    if(navigator.share){try{await navigator.share({title:'토마와 마토 오늘 시세',text:text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
-    try{await navigator.clipboard.writeText(text);alert('공유 문구를 복사했어요. 카톡에 붙여넣어 주세요.');}
+    var text=briefingShareText();
+    if(window.TomatoNative&&TomatoNative.shareText){TomatoNative.shareText('토마와 마토 오늘 요약',text);return;}
+    if(navigator.share){try{await navigator.share({title:'토마와 마토 오늘 요약',text:text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    try{await navigator.clipboard.writeText(text);alert('요약 문구를 복사했어요. 카톡에 붙여넣어 주세요.');}
     catch(e){prompt('아래 문구를 복사해 주세요.',text);}
   };
   function won(n){return n?Math.round(n).toLocaleString()+'원':'거래 없음';}
