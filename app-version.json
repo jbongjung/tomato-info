@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=39",
-  "notes": "키보드가 닫힌 뒤 아래에 빈 공간이 남던 문제를 고쳤어요.",
-  "versionCode": 39,
-  "versionName": "1.38",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=40",
+  "notes": "앱을 열 때 알람·소식이 한꺼번에 몰려 오던 것을 고쳤어요.",
+  "versionCode": 40,
+  "versionName": "1.39",
   "changes": [
-    "⌨️ 키보드 아래 빈 공간이 남던 문제를 고쳤어요.",
-    "⬇️ 하단 메뉴가 화면 맨 아래로 돌아와요."
+    "🔔 앱을 열 때 알람·소식이 몰려 오던 것을 고쳤어요.",
+    "🍅 지난 알람은 조용히 넘어가고, 새 소식은 묶어서 알려줘요."
   ]
 }

@@ -12177,7 +12177,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v177';
+      const PAGE_VERSION = 'v178';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13482,7 +13482,12 @@
         if (due.length) {
           timers = timers.filter((t) => t.endAt > now);
           persistTimers();
-          fireAlarm(due[0], now - due[0].endAt > 60000);
+          // 지난 알람이 여러 건이어도 가장 최근 1건만 알리고,
+          // 2시간 넘게 지난 알람은 조용히 버린다(앱 열 때 몰림 방지).
+          const latest = due[due.length - 1];
+          if (now - latest.endAt <= 2 * 3600000) {
+            fireAlarm(latest, now - latest.endAt > 60000);
+          }
         }
         renderTimers();
       }
@@ -13980,6 +13985,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        40: ['🔔 앱을 열 때 알람·소식이 한꺼번에 몰려 오던 것을 고쳤어요. 지난 알람은 조용히 넘어가고, 새 소식은 묶어서 알려줘요.'],
         35: ['💬 문자 찾기 고침 — 보낸 사람 이름으로도 찾고, 금액 표기가 달라도 읽어요.'],
         31: ['⬇️ 새 앱을 다 받으면 설치 화면이 바로 떠요.'],
         30: ['💬 문자에서 일지 한 번에 기록 — 문자 앱에서 검색해 공유하거나 복사하면 일지에 채워요.', '📋 복사한 문자 바로 불러오기 버튼이 생겼어요.'],
