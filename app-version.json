@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=32",
-  "notes": "문자 백업 파일을 토마가 직접 만들어 다운로드 폴더에 저장해요. 다른 백업 앱이 필요 없어요.",
-  "versionCode": 32,
-  "versionName": "1.31",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=33",
+  "notes": "문자 여러 개와 백업 파일을 공유로 한꺼번에 받아요. 문자 가져오기 화면도 간단해졌어요.",
+  "versionCode": 33,
+  "versionName": "1.32",
   "changes": [
-    "🗂️ 공유·복사로 받은 문자로 백업 파일(.xml)을 직접 만들어요.",
-    "📥 만든 파일은 다운로드 폴더에 저장돼요."
+    "💬 문자 여러 개·백업 파일을 공유로 한꺼번에 받아요.",
+    "✨ 문자 가져오기 버튼을 네 개로 줄였어요."
   ]
 }
