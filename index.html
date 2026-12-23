@@ -3563,6 +3563,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">영수증 사진 업로드가 멈추던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>사진을 더 작게 줄여 올려요</strong> — 큰 사진은 드라이브에 올리다 오래 걸리고 끊기기 쉬웠어요. 이제 글자가 읽히는 선에서 작게 줄이고, 이미 기다리고 있는 큰 사진도 다시 올릴 때 줄여서 보내요. 올리는 동안에는 “올리는 중”이라고 보여주고, 실패하면 이유를 적어 줘요. 응답이 너무 늦으면 한 번 더 저절로 시도해요.</li></ul>
       <div class="changelog-ver">화면 가다듬기 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>덜 복잡하게 정리했어요</strong> — 카드 안에 카드가 겹치던 부분과 점선 박스, 긴 설명을 걷어내고 여백과 가는 줄로 나눴어요. 빨간 버튼은 지금 해야 할 일에만, 초록은 고른 상태에만 써서 어디를 눌러야 할지 더 또렷해요. 글자 크기와 진한 대비는 그대로예요.</li></ul>
       <div class="changelog-ver">문자 목록을 짧게 압축 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -7474,17 +7476,31 @@
       const json = await res.json().catch(() => null);
       return { res, json };
     }
-    async function sheetPost(payload) {
+    async function sheetPost(payload, opts) {
       const token = sheetAuthToken();
       if (!token) {
         showSheetAuthCards('먼저 가족 암호를 입력해 주세요. 적어 둔 내용은 그대로 있어요.');
         throw sheetAuthError();
       }
-      const res = await fetch(SHEET_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...payload, auth: token })
-      });
+      // 응답이 영영 안 오면 화면이 멈춘 것처럼 보이므로, 부르는 쪽이
+      // 시간 제한을 줄 수 있게 한다. 제한을 넘기면 timeout 오류로 던진다.
+      const timeoutMs = opts && Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : 0;
+      const controller = timeoutMs && window.AbortController ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      let res;
+      try {
+        res = await fetch(SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, auth: token }),
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (e) {
+        if (e && e.name === 'AbortError') throw new Error('timeout');
+        throw e;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       const text = await res.text().catch(() => '');
       let json = null;
       try { json = text ? JSON.parse(text) : null; } catch (e) { /* 옛 서버의 비JSON 응답은 성공으로 본다 */ }
@@ -7555,13 +7571,14 @@
        사진은 가족 드라이브 전용 폴더에, 가족 암호를 확인한 Apps Script를
        통해서만 올리고 내려받는다. 서버가 저장했다고 확인해 줄 때만
        저장됐다고 말하고, 확인이 안 되면 이 폰 IndexedDB 대기열에 보관해
-       다음에 다시 올린다. 캔버스로 다시 그려 1600px JPEG로 줄이므로
+       다음에 다시 올린다. 캔버스로 다시 그려 작은 JPEG로 줄이므로
        위치정보(EXIF)는 떨어져 나간다. */
     let pendingReceipt = null; // {id, dataBase64, linkedIds:[]}
     let receiptHistory = []; // 서버 목록 메타데이터
     let receiptQueueItems = []; // 이 폰 대기열 (upload/delete/meta)
     let receiptServerReady = null; // null=미확인, true/false
     let receiptBusy = false;
+    let receiptLastError = ''; // 마지막 업로드 실패 이유(화면에 보여준다)
 
     function receiptNewId() {
       return 'rcpt_' + Date.now().toString(36) + '_' +
@@ -7621,9 +7638,11 @@
       try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
       catch (e) { bmp = await createImageBitmap(file); }
       try {
-        let maxSide = 1600;
-        let quality = 0.82;
-        for (let attempt = 0; attempt < 5; attempt++) {
+        // Apps Script로 보내는 사진은 클수록 오래 걸리고 중간에 끊기기 쉽다.
+        // 영수증 글자가 읽히는 선에서 작게 줄여 보통 몇 초 안에 올라가게 한다.
+        let maxSide = 1400;
+        let quality = 0.78;
+        for (let attempt = 0; attempt < 6; attempt++) {
           const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
           const canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.round(bmp.width * scale));
@@ -7634,14 +7653,43 @@
           ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
           const dataUrl = canvas.toDataURL('image/jpeg', quality);
           const base64 = dataUrl.split(',')[1] || '';
-          if (base64.length <= 2400000 || attempt === 4) return base64;
-          maxSide = Math.round(maxSide * 0.8);
-          quality = Math.max(0.55, quality - 0.1);
+          if (base64.length <= 900000 || attempt === 5) return base64;
+          maxSide = Math.round(maxSide * 0.82);
+          quality = Math.max(0.5, quality - 0.08);
         }
         return '';
       } finally {
         if (bmp && bmp.close) bmp.close();
       }
+    }
+
+    /* 이미 대기열에 들어간 큰 사진도 다시 올리기 전에 줄인다.
+       옛 버전이 크게 저장해 둔 사진이 계속 실패하는 것을 막는다. */
+    async function shrinkQueuedReceipt(item) {
+      if (!item || !item.dataBase64 || item.dataBase64.length <= 900000) return item;
+      try {
+        const blob = await (await fetch('data:image/jpeg;base64,' + item.dataBase64)).blob();
+        const smaller = await compressReceiptPhoto(blob);
+        if (smaller && smaller.length < item.dataBase64.length) {
+          item.dataBase64 = smaller;
+          await receiptQueuePut(item).catch(() => {});
+        }
+      } catch (e) { /* 줄이지 못하면 원래 사진으로 시도한다 */ }
+      return item;
+    }
+
+    function receiptErrorText(e) {
+      const code = String((e && e.message) || e || '');
+      if (code === 'timeout') return '서버 응답이 너무 늦어요';
+      if (code === 'bad_receipt' || code === 'bad_receipt_image' || code === 'bad_receipt_id') {
+        return '사진 정보가 맞지 않아 서버가 받지 않았어요 (' + code + ')';
+      }
+      if (code === 'receipt-not-confirmed' || code === 'empty-response') {
+        return '서버가 저장했다고 확인해 주지 않았어요';
+      }
+      if (/^HTTP /.test(code)) return '서버가 오류를 냈어요 (' + code + ')';
+      if (e && e.sheetAuth) return '가족 암호를 다시 확인해 주세요';
+      return '인터넷 연결이 끊겼거나 서버에 닿지 않았어요';
     }
 
     async function prepareReceiptPhoto(file) {
@@ -7694,12 +7742,22 @@
       if (!grid || !status) return;
       const uploads = receiptQueueItems.filter((item) => item.type === 'upload');
       const others = receiptQueueItems.filter((item) => item.type !== 'upload');
-      if (retryBtn) retryBtn.hidden = !receiptQueueItems.length;
+      if (retryBtn) {
+        retryBtn.hidden = !receiptQueueItems.length;
+        retryBtn.disabled = receiptBusy;
+        retryBtn.textContent = receiptBusy ? '사진 올리는 중…' : '사진 다시 올리기';
+      }
       if (!sheetAuthToken()) {
         status.textContent = '가족 암호를 입력하면 저장된 영수증 사진을 볼 수 있어요.';
         grid.innerHTML = '';
         return;
       }
+      if (receiptBusy && uploads.length) {
+        status.textContent = '영수증 사진을 드라이브에 올리는 중이에요. 보통 몇 초에서 30초쯤 걸려요.';
+      } else if (uploads.length && receiptLastError) {
+        status.textContent = '아직 올리지 못했어요. 이유: ' + receiptLastError +
+          '. 사진 ' + uploads.length + '장은 이 폰에 그대로 보관 중이에요. “사진 다시 올리기”를 눌러 주세요.';
+      } else
       if (receiptServerReady === false) {
         status.textContent = uploads.length
           ? '사진 저장 서버가 아직 준비되지 않았어요. 사진 ' + uploads.length +
@@ -7790,6 +7848,7 @@
     window.openReceiptPhoto = openReceiptPhoto;
 
     async function uploadReceiptItem(item) {
+      await shrinkQueuedReceipt(item);
       const json = await sheetPost({
         action: 'receiptUpload',
         receipt: {
@@ -7797,54 +7856,75 @@
           categories: item.categories, expenseIds: item.expenseIds,
           dataBase64: item.dataBase64
         }
-      });
-      if (!json || json.ok !== true || json.receiptPhotos !== true ||
+      }, { timeoutMs: 60000 });
+      if (!json) throw new Error('empty-response');
+      if (json.ok !== true || json.receiptPhotos !== true ||
           !json.receipt || json.receipt.id !== item.id) {
         throw new Error('receipt-not-confirmed');
       }
       receiptServerReady = true;
+      receiptLastError = '';
       return json.receipt;
     }
 
     async function processReceiptQueue(manual) {
-      if (receiptBusy || !sheetAuthToken()) return;
+      if (!sheetAuthToken()) return;
+      if (receiptBusy) {
+        // 이미 올리는 중이면 조용히 무시하지 말고 그 사실을 보여준다.
+        renderReceiptHistory();
+        return;
+      }
       receiptBusy = true;
+      renderReceiptHistory();
       try {
         await refreshReceiptQueue();
+        renderReceiptHistory();
         for (const item of [...receiptQueueItems]) {
-          try {
-            if (item.type === 'upload') {
-              await uploadReceiptItem(item);
-            } else if (item.type === 'delete') {
-              const json = await sheetPost({ action: 'receiptDelete', id: item.id });
-              if (!json || json.ok !== true || json.receiptPhotos !== true) {
-                throw new Error('receipt-delete-not-confirmed');
+          // 일시적인 끊김·늦은 응답은 한 번 더 시도한다. 같은 사진 id로
+          // 다시 올려도 서버가 연결만 합치므로 중복으로 쌓이지 않는다.
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              if (item.type === 'upload') {
+                await uploadReceiptItem(item);
+              } else if (item.type === 'delete') {
+                const json = await sheetPost({ action: 'receiptDelete', id: item.id }, { timeoutMs: 30000 });
+                if (!json || json.ok !== true || json.receiptPhotos !== true) {
+                  throw new Error('receipt-delete-not-confirmed');
+                }
+              } else if (item.type === 'meta') {
+                const json = await sheetPost({
+                  action: 'receiptUpdateMeta', id: item.id,
+                  expenseIds: item.expenseIds, date: item.date, total: item.total
+                }, { timeoutMs: 30000 });
+                if (!json || json.ok !== true || json.receiptPhotos !== true) {
+                  throw new Error('receipt-meta-not-confirmed');
+                }
+              } else {
+                break;
               }
-            } else if (item.type === 'meta') {
-              const json = await sheetPost({
-                action: 'receiptUpdateMeta', id: item.id,
-                expenseIds: item.expenseIds, date: item.date, total: item.total
-              });
-              if (!json || json.ok !== true || json.receiptPhotos !== true) {
-                throw new Error('receipt-meta-not-confirmed');
-              }
-            } else {
-              continue;
+              await receiptQueueRemove(item.key);
+              receiptLastError = '';
+              break;
+            } catch (e) {
+              receiptLastError = receiptErrorText(e);
+              if (e && e.sheetAuth) break;
+              const code = String((e && e.message) || '');
+              const retryable = code === 'timeout' || code === 'empty-response' ||
+                code === 'receipt-not-confirmed' || /^HTTP 5/.test(code) ||
+                (e && e.name === 'TypeError');
+              if (!retryable || attempt === 1) break;
+              await new Promise((resolve) => setTimeout(resolve, 3000));
             }
-            await receiptQueueRemove(item.key);
-          } catch (e) {
-            if (e && e.sheetAuth) break;
-            // 서버 미준비·인터넷 끊김이면 대기열에 남기고 다음 기회에 다시 올린다.
+          }
+          if (receiptLastError && receiptQueueItems.length) {
+            // 실패 이유를 남긴 채 다음 항목으로 넘어가지 않고 멈춘다.
+            // (같은 원인으로 줄줄이 실패하며 오래 매달리는 것을 막는다)
+            const stillQueued = await receiptQueueAll().catch(() => []);
+            if (stillQueued.some((q) => q.key === item.key)) break;
           }
         }
         await refreshReceiptQueue();
         await loadReceiptHistory();
-        if (manual && receiptQueueItems.length) {
-          const status = receiptHistoryStatusEl();
-          if (status) {
-            status.textContent = '아직 올리지 못했어요. 사진은 이 폰에 그대로 보관 중이니, 인터넷을 확인하고 다시 눌러 주세요.';
-          }
-        }
       } finally {
         receiptBusy = false;
         renderReceiptHistory();
@@ -7878,6 +7958,7 @@
         if (queued) await receiptQueueRemove(item.key);
       } catch (e) {
         saved = false;
+        receiptLastError = receiptErrorText(e);
       }
       await refreshReceiptQueue();
       if (keepPending) {
@@ -11929,7 +12010,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v172';
+      const PAGE_VERSION = 'v173';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
