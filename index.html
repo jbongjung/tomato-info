@@ -3444,6 +3444,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">긴 문자(MMS) 본문도 찾아요 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>본문에 있는데 못 찾던 문자를 고쳤어요</strong> — 통신사 안내처럼 긴 문자는 MMS로 저장돼서 전에는 본문이 통째로 빠졌어요. 이제 짧은 문자와 긴 문자 본문을 둘 다 찾고, 오래된 문자도 키워드로 바로 찾아요.</li></ul>
       <div class="changelog-ver">문자 찾기, 보낸 사람·본문 나눠 간략 목록으로 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>먼저 간략한 목록으로 정리해요</strong> — 찾을 곳을 보낸 사람 / 본문 내용 / 둘 다로 나눠 고를 수 있어요. KT로 찾으면 본문 속 SKT 같은 문자까지 섞이지 않게 보낸 사람만 골라낼 수 있어요. 결과는 날짜·보낸 사람·본문 첫 줄만 보이는 간략한 목록으로 나오고, 체크해서 정리한 뒤 “선택한 N건으로 일지/경비 채우기”를 눌러야 수정 칸이 열려요. 최근 문자부터 보여주고, 보낸 사람별·일치 종류별로도 걸러 볼 수 있어요.</li></ul>
       <div class="changelog-ver">문자 찾기 0건이던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11796,7 +11798,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v165';
+      const PAGE_VERSION = 'v166';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;

@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=36",
-  "notes": "문자 찾기를 보낸 사람/본문 내용으로 나눠 찾고, 결과는 간략한 목록으로 먼저 보여줘요. 골라서 정리한 뒤 일지·경비로 채워요.",
-  "versionCode": 36,
-  "versionName": "1.35",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=37",
+  "notes": "긴 문자(MMS) 본문까지 찾아요. 본문에 키워드가 있는데 못 찾던 문자가 이제 나와요.",
+  "versionCode": 37,
+  "versionName": "1.36",
   "changes": [
-    "💬 찾을 곳을 보낸 사람 / 본문 내용 / 둘 다로 나눠 골라요.",
-    "📋 문자 결과는 간략한 목록으로 먼저 나오고, 선택한 것만 일지·경비로 채워요."
+    "💬 긴 문자(MMS/LMS) 본문도 문자 찾기에 포함돼요.",
+    "🔍 오래된 문자도 키워드로 바로 찾아요."
   ]
 }
