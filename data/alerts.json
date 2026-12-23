@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 06:42 KST",
+  "updated_at": "2026-12-23 09:35 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -36,14 +36,6 @@
         "춘천"
       ],
       "source": "강원도민일보"
-    },
-    {
-      "title": "토마토 바이러스 공적방제 피해, 연내 보상 추진 - 한국농업신문",
-      "date": "2026-12-22",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4temdkV2hvbFEtLXNvQ2duc1RMamd0aHFqLTJLenlUV0xTNmVLbXZNLVFNN0p5ZldlRE03Tnd5OU1KYTE2TkpTZlRaeENPRThfQ0xQaU0zc3NXLVVrNHJKRURWWW03YkFfanFxQtIBcEFVX3lxTE9CVHhBNEdJVnlmR05Rby0xanBnREJETVJ5OUl0emp2czdHdG1sd2VuODNBMjVGZGdhQzNLaWEzcVRKMTdUQ1ByQU1OQU9EODdUbFdZdE84N1BoSjRvNWVuYzc1ekdwNzRxdnFHRTgzT2k?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "한국농업신문"
     },
     {
       "title": "토마토 바이러스에 모종 118만주 소각…청주 육묘장 6억 피해 - 중부매일",
@@ -184,6 +176,14 @@
       "kind": "none",
       "regions": [],
       "source": "농수축산신문"
+    },
+    {
+      "title": "완주군의회, 겨울장마·토마토 바이러스 피해 농가지원 촉구 '건의안' 채택 - 뉴스핌",
+      "date": "2026-12-18",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81UExYYVN4b2hJaURoZ1pUa082X3c3UlZFeXU5YUlHa2xlbGkxbUdTOXUwQjExTXhxMEVDTmZ0LTdieFF1NFZ6VDhmdUNhX0tfSXVqQ3FIaWdDQWpk?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "뉴스핌"
     }
   ],
   "price": {

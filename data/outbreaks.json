@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 06:42 KST",
+  "updated_at": "2026-12-23 09:35 KST",
   "new_detected_count": 3,
   "new_watch_count": 2,
   "stages": [
@@ -314,16 +314,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토 바이러스 공적방제 피해, 연내 보상 추진 - 한국농업신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4temdkV2hvbFEtLXNvQ2duc1RMamd0aHFqLTJLenlUV0xTNmVLbXZNLVFNN0p5ZldlRE03Tnd5OU1KYTE2TkpTZlRaeENPRThfQ0xQaU0zc3NXLVVrNHJKRURWWW03YkFfanFxQtIBcEFVX3lxTE9CVHhBNEdJVnlmR05Rby0xanBnREJETVJ5OUl0emp2czdHdG1sd2VuODNBMjVGZGdhQzNLaWEzcVRKMTdUQ1ByQU1OQU9EODdUbFdZdE84N1BoSjRvNWVuYzc1ekdwNzRxdnFHRTgzT2k?oc=5",
-      "date": "2026-12-22",
-      "source": "한국농업신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "토마토 바이러스에 모종 118만주 소각…청주 육묘장 6억 피해 - 중부매일",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lSW9RVF93RGE5dEFoRGJ4X1l3MWxSMDYzaUFKeGN4YllTZlN4RGFXV1VXMTAzRnlpb2hVeWdaZ1F4aDBvYWlBMjRYRGdOY0pPVFF2SF9VWnM2TkN5cWpETVBjZFJCTk1tR1HSAW5BVV95cUxQOFVqZ21BVEVCdDdRUWlZQ2dsd2tKRFA5Q3ZybkgyZTVsamNEcW5faHE0LXZzOXB6TkdRR3o0UkFPaGF3bEJUUjFuQWh4dElHX0lNaGF0dHZEVUk3U2xlbEl3M2R4RGFIZUs1emxKdw?oc=5",
       "date": "2026-12-22",
@@ -560,16 +550,6 @@
       "is_alert": true
     },
     {
-      "title": "완주군의회, ‘토마토 바이러스 피해 농가 지원 촉구 건의안’ 채택 - NSP통신",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnOUZRTkdERXF4Y0htZGw0LTh4dEFmU0ZKTVBscjRZOVpzRDM1X2Y4eDBJQzJJZEVJZzZiRUpkZ1FqR2hNU05ReTRXZ0MzMVRha0ZKOVQtV00tQWJqX01tZQ?oc=5",
-      "date": "2026-12-18",
-      "source": "NSP통신",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "토마토 바이러스 피해 '연내 보상'…'영농 정상화' 최대 과제 - 뉴스토마토",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yb09TcENPaHU0SkhCS0xCLXp4dV9MdjlzM1RubHQza1FzNk5SblQzT1FyajNMLWdQSm5SdjBYRmZoa010S21sMVJmRDA2TGk4OFhfNUNCa1BPT2JxM3Bvaw?oc=5",
       "date": "2026-12-17",
@@ -627,6 +607,16 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "강원도농기원, 토마토갈색주름과실바이러스 확산 차단 총력 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zSmlWM0k5dXlIejlHUnZONWlpNEoxd1ByWDlCbm91dGtTNEh1V1huYndQRlBkWFI3M3o4QjFRWGUxMHVDVWpKWFpCYmFfd213b1dHTDhJbV9FUQ?oc=5",
+      "date": "2026-12-11",
+      "source": "농민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
       "is_alert": false
     },
     {
@@ -692,6 +682,16 @@
       ],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "’토마토 바이러스’ 확산 전국 비상...감염 경로 미궁 - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83YjZNX2tvcGYtcGVYemZNeG9kQ0pqY3d0T0p1M2ZKbE5TN3ZyMGstZ2lJbTgzWXdsaWdvQjZOeEROMU9saDFfMm1VeTVYUjk3d3VNbkNod2g0RlBaSVZGeHRyV3NhUVE?oc=5",
+      "date": "2026-12-06",
+      "source": "연합뉴스TV",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
     },
     {
       "title": "치료제 없는 '토마토 바이러스' 덮쳤다…정부, 방역·보상 총력 - 연합뉴스",
