@@ -3066,6 +3066,7 @@
     .receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:60px;padding:10px 8px;border-radius:14px;background:#2e7d32;color:#fff;font-size:19px;font-weight:800;cursor:pointer;word-break:keep-all}
     .receipt-btn.secondary{background:#fff;color:#245c2a;border:2px solid #2e7d32}
+    .msg-search-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msg-search-row input{flex:1 1 180px;min-height:56px;font-size:19px;padding:10px;border:2px solid #b08968;border-radius:12px;box-sizing:border-box}.msg-search-row button{flex:1 1 160px;min-height:56px;font-size:19px;font-weight:800;border:0;border-radius:12px;background:#2e7d32;color:#fff;cursor:pointer}.msg-paste{width:100%;box-sizing:border-box;min-height:92px;font-size:18px;padding:12px;border:2px solid #b08968;border-radius:12px;margin-top:10px}.msg-result{display:block;width:100%;text-align:left;min-height:56px;font-size:18px;line-height:1.45;padding:12px;margin-top:8px;border:2px solid #d6c2ae;border-radius:12px;background:#fff;cursor:pointer;word-break:break-all}
     #receipt-status{font-size:17px;line-height:1.55;margin-top:10px;color:#4a3325;word-break:keep-all}
     .receipt-clear-btn{display:block;width:100%;min-height:54px;margin-top:10px;border:2px solid #b45309;border-radius:12px;background:#fff;color:#7c2d12;font-size:18px;font-weight:800;cursor:pointer}
     .receipt-history{margin:18px 0;padding:16px;border:2px solid #e7c9a9;border-radius:16px;background:#fffaf2}
@@ -3389,6 +3390,8 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.27 · 문자에서 경비 채우기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>폰 문자를 키워드로 찾아 경비를 채울 수 있어요</strong> — 경비 입력에서 찾을 말을 적으면 카드 승인·요금 문자 등을 찾아 금액·날짜·항목을 채워요. 카톡·RCS는 복사해 붙여넣거나 공유로 보내면 같은 방식으로 채워요.</li></ul>
       <div class="changelog-ver">영수증 사진 히스토리 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list">
         <li><strong>경비 영수증 사진이 기록으로 남아요</strong> — 경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장되고, 장부 기록 보기에서 눌러 크게 볼 수 있어요. 가족 암호를 아는 가족만 볼 수 있어요.</li>
@@ -4535,6 +4538,18 @@
           <div id="receipt-status" aria-live="polite"></div>
           <img id="receipt-preview" alt="영수증 사진 미리보기" hidden />
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
+        </div>
+        <div class="receipt-box">
+          <div class="ledger-form-title">💬 문자·카톡 내용으로 채우기</div>
+          <div class="ledger-form-help">카드 승인·전기요금·경매 정산 문자처럼 폰에 온 메시지를 찾을 수 있어요. 찾을 말을 적고 버튼을 누르면, 처음 한 번만 문자 읽기 허용을 물어봐요. 찾은 문자는 이 폰에서만 보고, 고른 것만 아래 칸에 채워요. 카톡·RCS는 앱이 직접 찾을 수 없어서, 내용을 복사해 붙여넣거나 카톡에서 공유로 이 앱을 골라 주세요.</div>
+          <div class="msg-search-row">
+            <input type="text" id="msg-keyword" placeholder="예: 전기요금, 승인, 경매" aria-label="문자에서 찾을 말" />
+            <button type="button" onclick="searchPhoneSms()">폰 문자에서 찾기</button>
+          </div>
+          <div id="msg-results" aria-live="polite"></div>
+          <textarea class="msg-paste" id="msg-paste" placeholder="카톡·문자 내용을 여기에 붙여넣어 주세요" aria-label="붙여넣을 메시지 내용"></textarea>
+          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">붙여넣은 내용으로 채우기</button></div>
+          <div id="msg-status" aria-live="polite"></div>
         </div>
         <div class="expense-rows-wrap">
           <div class="grade-rows-head">
@@ -11634,7 +11649,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v150';
+      const PAGE_VERSION = 'v151';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13745,6 +13760,70 @@
     }catch(e){el.textContent='작년 시세를 불러오지 못했어요.';}
   }
   lastYear();
+
+  function parseExpenseMessage(text, fallbackMs){
+    text=String(text||'');
+    var amount=0;
+    var lines=text.split(/\n+/);
+    var cand=[];
+    lines.forEach(function(line){
+      if(/잔액|누적|한도|포인트|적립/.test(line))return;
+      var ms=line.match(/\d{1,3}(?:,\d{3})+\s*원|\d{4,}\s*원/g)||[];
+      ms.forEach(function(m){var v=Number(m.replace(/[^0-9]/g,''));if(v>=100&&v<100000000)cand.push({v:v,score:/승인|결제|출금|금액|합계|총액|요금|정산|이체/.test(line)?2:1});});
+    });
+    if(cand.length){cand.sort(function(a,b){return b.score-a.score||b.v-a.v;});amount=cand[0].v;}
+    var date='';
+    var dm=text.match(/(20\d{2})[.\-/년 ]+(\d{1,2})[.\-/월 ]+(\d{1,2})/);
+    if(dm)date=dm[1]+'-'+String(dm[2]).padStart(2,'0')+'-'+String(dm[3]).padStart(2,'0');
+    else{var mm=text.match(/(?:^|\D)(\d{1,2})[\/월](\d{1,2})(?:일)?/);if(mm){var now=new Date();var y=now.getFullYear();var d=new Date(y,Number(mm[1])-1,Number(mm[2]));if(d.getTime()>now.getTime()+86400000)y--;date=y+'-'+String(mm[1]).padStart(2,'0')+'-'+String(mm[2]).padStart(2,'0');}}
+    if(!date&&fallbackMs){var fd=new Date(fallbackMs);date=fd.getFullYear()+'-'+String(fd.getMonth()+1).padStart(2,'0')+'-'+String(fd.getDate()).padStart(2,'0');}
+    var cat=/전기|한전/.test(text)?'전기':/등유|경유|난방|유류|주유/.test(text)?'난방·유류':/양액|비료/.test(text)?'양액·비료':/종묘|모종|씨앗/.test(text)?'종묘':/농약|소독/.test(text)?'농약·소독제':/박스|포장/.test(text)?'포장·박스':/운송|택배|화물/.test(text)?'운송':/인건|노임|급여/.test(text)?'인건비':/수리|시설|설치/.test(text)?'시설 수리':'기타';
+    var memoLine=lines.map(function(x){return x.trim();}).filter(function(x){return x.length>2&&!/^\[?Web발신\]?$/.test(x);})[0]||'';
+    return {amount:amount,date:date,cat:cat,memo:('문자에서 채움 · '+memoLine).slice(0,80)};
+  }
+  window.fillExpenseFromMessage=function(text,fallbackMs){
+    var parsed=parseExpenseMessage(text,fallbackMs);
+    var status=document.getElementById('msg-status');
+    if(parsed.date){var d=document.getElementById('e-date');if(d)d.value=parsed.date;}
+    var rows=document.querySelectorAll('#expense-rows .expense-row');var row=null;
+    rows.forEach(function(r){if(!row&&!r.querySelector('.e-amount').value)row=r;});
+    if(!row&&typeof addExpenseRow==='function')row=addExpenseRow(parsed.cat);
+    if(row){row.querySelector('.e-category').value=parsed.cat;if(parsed.amount)row.querySelector('.e-amount').value=parsed.amount;row.querySelector('.e-memo').value=parsed.memo;if(typeof updateExpenseEntrySummary==='function')updateExpenseEntrySummary();row.scrollIntoView({behavior:'smooth',block:'center'});}
+    if(status)status.textContent=parsed.amount?('금액 '+parsed.amount.toLocaleString()+'원으로 채웠어요. 저장 전에 문자와 꼭 비교해 주세요.'):'금액을 못 찾았어요. 금액만 직접 적어 주세요.';
+    return parsed;
+  };
+  window.fillExpenseFromPaste=function(){
+    var t=document.getElementById('msg-paste').value.trim();
+    if(!t){alert('붙여넣은 내용이 없어요. 카톡이나 문자 내용을 먼저 붙여넣어 주세요.');return;}
+    window.fillExpenseFromMessage(t,Date.now());
+  };
+  window.searchPhoneSms=function(){
+    var kw=document.getElementById('msg-keyword').value.trim();
+    var box=document.getElementById('msg-results');var status=document.getElementById('msg-status');
+    if(!kw){alert('찾을 말을 적어 주세요. 예: 전기요금, 승인, 경매');return;}
+    if(!window.TomatoNative||!TomatoNative.searchSms){status.textContent='폰 문자 찾기는 안드로이드 앱 1.27부터 돼요. 지금은 문자 내용을 복사해 아래 칸에 붙여넣어 주세요.';return;}
+    var data;try{data=JSON.parse(TomatoNative.searchSms(kw));}catch(e){data=null;}
+    box.textContent='';
+    if(!data||!data.ok){
+      status.textContent=data&&data.error==='permission'?'문자 읽기 허용 창이 떴으면 허용해 주세요. 그다음 찾기 버튼을 한 번 더 눌러 주세요.':'문자를 찾지 못했어요. 찾을 말을 바꿔 보거나 내용을 붙여넣어 주세요.';
+      return;
+    }
+    if(!data.items||!data.items.length){status.textContent='“'+kw+'”가 들어간 문자를 찾지 못했어요. 카톡·RCS로 온 내용은 복사해 붙여넣어 주세요.';return;}
+    status.textContent=data.items.length+'건을 찾았어요. 쓸 문자를 눌러 주세요.';
+    data.items.forEach(function(item){
+      var b=document.createElement('button');b.type='button';b.className='msg-result';
+      var dt=new Date(item.date);var label=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+      b.textContent=label+' · '+(item.address||'문자')+'\n'+String(item.body||'').slice(0,220);
+      b.onclick=function(){window.fillExpenseFromMessage(item.body,item.date);};
+      box.appendChild(b);
+    });
+  };
+  window.receiveSharedExpenseText=function(text){
+    var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
+    if(typeof setLedgerSubTab==='function')setLedgerSubTab('expense');
+    var paste=document.getElementById('msg-paste');if(paste)paste.value=String(text||'');
+    window.fillExpenseFromMessage(text,Date.now());
+  };
   window.handleReceiptPhoto=async function(input){
     var file=input.files&&input.files[0]; if(!file)return;
     var status=document.getElementById('receipt-status'),img=document.getElementById('receipt-preview');
