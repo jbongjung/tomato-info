@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자에서 경비 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>경비 입력에도 “문자에서 한 번에 기록하기”가 생겼어요</strong> — 문자 앱을 열어 카드 승인·전기요금·경매 정산 문자를 키워드로 찾고, 공유하거나 복사한 뒤 “복사한 문자 불러오기”를 누르면 금액·날짜·항목이 경비 칸에 채워져요.</li></ul>
       <div class="changelog-ver">앱 1.30 · 다 받으면 설치 화면 바로 뜨게 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>새 앱을 다 받으면 설치 화면이 바로 떠요</strong> — 전에는 다운로드 관리자 팝업만 뜨고 설치로 안 이어졌어요. 이제 다 받는 즉시 설치 화면을 열고, 설치 허용이 꺼져 있으면 허용 화면으로 안내한 뒤 돌아오면 바로 이어서 설치해요.</li></ul>
       <div class="changelog-ver">문자에서 일지 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4551,10 +4553,11 @@
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="receipt-box">
-          <div class="ledger-form-title">💬 문자·카톡 내용으로 채우기</div>
-          <div class="ledger-form-help">카드 승인·전기요금·경매 정산 문자나 카톡 내용을 복사해 아래 칸에 붙여넣으면 금액·날짜·항목을 채워요. 카톡에서 공유로 이 앱을 골라도 같은 방식으로 채워요. 문자 읽기 권한은 설치를 막아서 쓰지 않아요.</div>
+          <div class="ledger-form-title">💬 문자에서 한 번에 기록하기</div>
+          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">① 아래 버튼으로 <strong>문자 앱</strong>을 열고, 위쪽 검색에서 키워드(예: 카드 승인, 전기요금, 경매 정산)를 찾아요.<br />② 그 문자를 <strong>길게 눌러 공유 → 토마와 마토</strong>를 고르거나, <strong>복사</strong>해요.<br />③ 복사했으면 이 앱으로 돌아와 아래 <strong>복사한 문자 불러오기</strong>를 눌러요. 금액·날짜·항목이 경비 칸에 채워지면 확인하고 “경비 한 번에 저장”만 누르면 돼요. 카톡 내용도 복사해 아래 칸에 붙여넣으면 같은 방식으로 채워요.</div>
+          <div class="msg-search-row"><button type="button" onclick="openMessagesApp()">📩 문자 앱 열어서 찾기</button></div>
+          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 문자 불러오기</button></div>
           <textarea class="msg-paste" id="msg-paste" placeholder="카톡·문자 내용을 여기에 붙여넣어 주세요" aria-label="붙여넣을 메시지 내용"></textarea>
-          <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 문자 바로 불러오기</button></div>
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">붙여넣은 내용으로 채우기</button></div>
           <div id="msg-status" aria-live="polite"></div>
         </div>
@@ -11663,7 +11666,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v156';
+      const PAGE_VERSION = 'v157';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
