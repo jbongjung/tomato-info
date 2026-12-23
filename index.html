@@ -3186,6 +3186,29 @@
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
     }
+
+    /* ===== 제스처: 플로팅바 슬라이드·꾹 누르기 단축메뉴 (v145) ===== */
+    .bottom-nav{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+    .bottom-nav a.gesture-target{background:rgba(217,44,31,.20);color:#7a1d12;transform:scale(1.06)}
+    .bottom-nav a.menu-open{box-shadow:inset 0 0 0 3px #3e7d3a}
+    .quick-menu{position:fixed;left:12px;right:12px;bottom:calc(94px + env(safe-area-inset-bottom));
+      z-index:960;max-width:560px;margin:0 auto;background:#fffdf7;border:2px solid #e9c8ae;
+      border-radius:22px;padding:14px;box-shadow:0 18px 44px rgba(40,20,10,.35);display:none;box-sizing:border-box}
+    .quick-menu.open{display:block;animation:quick-in .22s cubic-bezier(.22,1,.36,1) both}
+    @keyframes quick-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+    .quick-menu-title{font-size:20px;font-weight:900;color:var(--primary-dark);margin:2px 4px 10px}
+    .quick-menu-hint{font-size:15px;font-weight:700;color:#6b4a38;margin:-6px 4px 10px}
+    .quick-menu-items{display:grid;gap:8px}
+    .quick-menu-item{min-height:58px;font-size:19px;font-weight:800;text-align:left;padding:12px 16px;
+      border-radius:14px;border:1.5px solid #f0ddc9;background:#fff7ec;color:#2e1c12;cursor:pointer;font-family:inherit}
+    .quick-menu-item.hover,.quick-menu-item:active{background:#bf2b20;color:#ffffff;border-color:#bf2b20}
+    html.big-contrast .quick-menu{background:#ffffff;border:3px solid #000000}
+    html.big-contrast .quick-menu-title{color:#000000;font-size:22px}
+    html.big-contrast .quick-menu-hint{color:#000000;font-size:17px}
+    html.big-contrast .quick-menu-item{background:#ffffff;color:#000000;border:2px solid #000000;font-size:21px;min-height:64px}
+    html.big-contrast .quick-menu-item.hover,html.big-contrast .quick-menu-item:active{background:#000000;color:#ffffff}
+    @media (prefers-reduced-motion: reduce){.quick-menu.open{animation:none}}
+    @media print{.quick-menu{display:none !important}}
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -3344,6 +3367,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">화면 제스처 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list">
+        <li><strong>아래 메뉴를 꾹 누르면 바로 가기 메뉴가 떠요</strong> — 예를 들어 장부를 꾹 누르면 출하 입력·경비 입력으로 바로 갈 수 있어요. 누른 채 밀어 고르거나, 손을 떼고 큰 글씨 메뉴를 눌러도 돼요. 같은 메뉴를 다시 누르면 닫혀요.</li>
+        <li><strong>화면을 좌우로 밀면 옆 화면으로 넘어가요</strong> — 아래 메뉴 위를 좌우로 밀어도 화면이 바뀌고, 팝업은 아래로 끌어 닫을 수 있어요. 지도·표·입력 칸에서는 기존대로 동작해요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.25 · 가족 암호 <span class="changelog-date">2026년 12월 20일</span></div>
       <ul class="changelog-list">
         <li><strong>장부와 일지는 가족 암호를 한 번 입력해야 열려요</strong> — 폰마다 처음 한 번만 입력하면 이 폰에 저장돼 다음부터는 바로 열려요. 날씨·시세·방역·도감은 암호 없이도 그대로 볼 수 있어요. 암호를 틀려도 적어 둔 기록은 지워지지 않으니 다시 입력하면 돼요.</li>
@@ -10738,7 +10766,13 @@
       navLinks.forEach((a) => {
         a.addEventListener('click', (event) => {
           event.preventDefault();
+          if (Date.now() < suppressNavClickUntil) return;
           const tab = a.dataset.tab;
+          if (quickMenuTab) {
+            const wasMenuTab = quickMenuTab === tab;
+            closeQuickMenu();
+            if (wasMenuTab) return;
+          }
           if (tab === currentTab) {
             lastHash = '#' + tab;
             history.replaceState(null, '', '#' + tab);
@@ -10772,6 +10806,301 @@
         scrollTicking = true;
         requestAnimationFrame(() => { tabScroll[currentTab] = window.scrollY; scrollTicking = false; });
       }, { passive: true });
+
+      /* ===== 제스처 (v145): 플로팅바 슬라이드·꾹 누르기 단축메뉴·화면 스와이프·팝업 끌어 닫기 =====
+         부모님이 쓰시는 화면이라 단축메뉴는 큰 글자·큰 버튼으로 띄우고,
+         지도·표·가로 스크롤·입력 칸·버튼 위에서는 스와이프가 끼어들지 않는다.
+         움직임 줄이기 설정에서는 따라오기 애니메이션 없이 판정만 한다. */
+      let suppressNavClickUntil = 0;
+      let quickMenuTab = null;
+      const TAB_LABELS = { today: '오늘', weather: '날씨', price: '시세', biosecurity: '방역', ledger: '장부', diary: '일지', guide: '도감' };
+      const QUICK_ITEMS = {
+        today: [
+          { label: '오늘 한눈에 보기', tab: 'today', section: 'today-briefing' },
+          { label: '가족 사진첩', tab: 'today', section: 'family-photo-section' },
+          { label: '새로워진 점', tab: 'today', action: 'changelog' }
+        ],
+        weather: [
+          { label: '날씨 · 시간대별 하우스 관리', tab: 'weather', section: 'weather-section' },
+          { label: '양액 · 수경 관리', tab: 'weather', section: 'hydro-section' }
+        ],
+        price: [
+          { label: '시장별 시세', tab: 'price', action: 'price:market' },
+          { label: '시장 비교', tab: 'price', action: 'price:compare' }
+        ],
+        biosecurity: [
+          { label: '확산 지도', tab: 'biosecurity', section: 'outbreak-section' },
+          { label: '최신 소식', tab: 'biosecurity', section: 'news-section' },
+          { label: '소독제', tab: 'biosecurity', section: 'biosecurity-section' },
+          { label: '체크리스트', tab: 'biosecurity', section: 'checklist-section' }
+        ],
+        ledger: [
+          { label: '요약', tab: 'ledger', action: 'ledger:summary' },
+          { label: '출하 입력', tab: 'ledger', action: 'ledger:input' },
+          { label: '경비 입력', tab: 'ledger', action: 'ledger:expense' },
+          { label: '기록 보기', tab: 'ledger', action: 'ledger:records' }
+        ],
+        diary: [
+          { label: '작업 알람', tab: 'diary', action: 'diary:alarm' },
+          { label: '하루 일정', tab: 'diary', action: 'diary:schedule' },
+          { label: '일지 기록', tab: 'diary', action: 'diary:record' },
+          { label: '일지 조회', tab: 'diary', action: 'diary:search' }
+        ],
+        guide: [
+          { label: '병해충 도감', tab: 'guide', section: 'disease-section' },
+          { label: '품종 안내', tab: 'guide', section: 'seed-section' }
+        ]
+      };
+      const quickMenu = document.createElement('div');
+      quickMenu.className = 'quick-menu';
+      quickMenu.setAttribute('role', 'menu');
+      quickMenu.setAttribute('aria-label', '바로 가기 메뉴');
+      document.body.appendChild(quickMenu);
+      function closeQuickMenu() {
+        quickMenuTab = null;
+        quickMenu.classList.remove('open');
+        quickMenu.innerHTML = '';
+        navLinks.forEach((a) => { a.classList.remove('menu-open'); a.removeAttribute('aria-expanded'); });
+      }
+      function runQuickItem(item) {
+        closeQuickMenu();
+        if (item.action === 'changelog') {
+          if (currentTab !== 'today') goToHash('#today', null, 'today');
+          setTimeout(() => { if (window.openChangelog) window.openChangelog(); }, 80);
+          return;
+        }
+        if (item.section) { goToHash('#' + item.section, item.section, item.tab); return; }
+        if (item.tab !== currentTab) goToHash('#' + item.tab, null, item.tab);
+        const parts = String(item.action || '').split(':');
+        try {
+          if (parts[0] === 'price' && typeof setPriceSubTab === 'function') setPriceSubTab(parts[1]);
+          if (parts[0] === 'ledger' && typeof setLedgerSubTab === 'function') setLedgerSubTab(parts[1]);
+          if (parts[0] === 'diary' && typeof setDiarySubTab === 'function') setDiarySubTab(parts[1]);
+        } catch (e) { /* 하위 화면 전환 실패해도 탭 이동은 유지 */ }
+        setTimeout(() => jumpScroll(0), 90);
+      }
+      function openQuickMenu(tab) {
+        const items = QUICK_ITEMS[tab] || [];
+        if (!items.length) return;
+        quickMenuTab = tab;
+        quickMenu.innerHTML = '';
+        const title = document.createElement('div');
+        title.className = 'quick-menu-title';
+        title.textContent = TAB_LABELS[tab] + ' 바로 가기';
+        const hint = document.createElement('div');
+        hint.className = 'quick-menu-hint';
+        hint.textContent = '누른 채 밀어 고르거나, 떼고 눌러도 돼요';
+        const box = document.createElement('div');
+        box.className = 'quick-menu-items';
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quick-menu-item';
+          btn.setAttribute('role', 'menuitem');
+          btn.textContent = item.label;
+          btn._quickItem = item;
+          btn.addEventListener('click', () => runQuickItem(item));
+          box.appendChild(btn);
+        });
+        quickMenu.append(title, hint, box);
+        quickMenu.classList.add('open');
+        navLinks.forEach((a) => {
+          const on = a.dataset.tab === tab;
+          a.classList.toggle('menu-open', on);
+          if (on) a.setAttribute('aria-expanded', 'true'); else a.removeAttribute('aria-expanded');
+        });
+      }
+      const bottomNav = document.querySelector('.bottom-nav');
+      if (bottomNav) {
+        bottomNav.addEventListener('contextmenu', (e) => e.preventDefault());
+        let press = null;
+        const clearGestureTarget = () => navLinks.forEach((a) => a.classList.remove('gesture-target'));
+        const tabAtX = (x) => {
+          let best = null, bestDist = Infinity;
+          navLinks.forEach((a) => {
+            const r = a.getBoundingClientRect();
+            const d = x < r.left ? r.left - x : (x > r.right ? x - r.right : 0);
+            if (d < bestDist) { bestDist = d; best = a.dataset.tab; }
+          });
+          return best;
+        };
+        const endPress = () => {
+          if (press && press.timer) clearTimeout(press.timer);
+          press = null;
+          clearGestureTarget();
+          window.removeEventListener('pointermove', onPressMove);
+          window.removeEventListener('pointerup', onPressUp);
+          window.removeEventListener('pointercancel', onPressCancel);
+        };
+        function onPressMove(e) {
+          if (!press || e.pointerId !== press.id) return;
+          const dx = e.clientX - press.x, dy = e.clientY - press.y;
+          if (press.mode === 'menu') {
+            const el = document.elementFromPoint(e.clientX, e.clientY);
+            const btn = el && el.closest ? el.closest('.quick-menu-item') : null;
+            quickMenu.querySelectorAll('.quick-menu-item').forEach((b) => b.classList.toggle('hover', b === btn));
+            press.hoverBtn = btn;
+            return;
+          }
+          if (press.mode === 'pending' && Math.hypot(dx, dy) > 14) {
+            if (Math.abs(dx) > Math.abs(dy)) { press.mode = 'slide'; clearTimeout(press.timer); }
+            else { press.mode = 'cancelled'; clearTimeout(press.timer); }
+          }
+          if (press.mode === 'slide') {
+            press.targetTab = tabAtX(e.clientX);
+            navLinks.forEach((a) => a.classList.toggle('gesture-target', a.dataset.tab === press.targetTab));
+          }
+        }
+        function onPressUp(e) {
+          if (!press || e.pointerId !== press.id) return;
+          const done = press;
+          endPress();
+          if (done.mode === 'menu') {
+            suppressNavClickUntil = Date.now() + 700;
+            if (done.hoverBtn && done.hoverBtn._quickItem) runQuickItem(done.hoverBtn._quickItem);
+            return;
+          }
+          if (done.mode === 'slide') {
+            suppressNavClickUntil = Date.now() + 700;
+            if (done.targetTab && done.targetTab !== currentTab) {
+              if (quickMenuTab) closeQuickMenu();
+              goToHash('#' + done.targetTab, null, done.targetTab);
+            }
+            return;
+          }
+          /* 짧은 탭은 기존 클릭 처리가 맡는다 (단축메뉴 토글 포함) */
+        }
+        function onPressCancel(e) {
+          if (!press || e.pointerId !== press.id) return;
+          endPress();
+        }
+        bottomNav.addEventListener('pointerdown', (e) => {
+          const link = e.target.closest ? e.target.closest('a[data-tab]') : null;
+          if (!link) return;
+          if (quickMenuTab === link.dataset.tab) return; /* 같은 버튼 다시 누르면 클릭에서 닫힌다 */
+          press = { id: e.pointerId, tab: link.dataset.tab, x: e.clientX, y: e.clientY, mode: 'pending', targetTab: null, hoverBtn: null, timer: null };
+          press.timer = setTimeout(() => {
+            if (!press || press.mode !== 'pending') return;
+            press.mode = 'menu';
+            suppressNavClickUntil = Date.now() + 700;
+            if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
+            openQuickMenu(press.tab);
+          }, 420);
+          window.addEventListener('pointermove', onPressMove);
+          window.addEventListener('pointerup', onPressUp);
+          window.addEventListener('pointercancel', onPressCancel);
+        });
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && quickMenuTab) closeQuickMenu(); });
+
+      /* 화면 좌우 스와이프 + 가장자리 제스처 */
+      const overlayOpenNow = () => !!document.querySelector(
+        '.changelog-overlay.open, .dis-detail-overlay.open, .lightbox.open, .alarm-overlay.show');
+      const swipeExcluded = (target) => {
+        if (!target || !target.closest) return true;
+        if (target.closest('a,button,input,select,textarea,label,summary,[contenteditable="true"],' +
+          '.bottom-nav,.quick-menu,.leaflet-container,#outbreak-map,table,canvas,video,iframe,' +
+          '.changelog-overlay,.dis-detail-overlay,.lightbox,.alarm-overlay')) return true;
+        let el = target;
+        for (let i = 0; el && i < 7; i++, el = el.parentElement) {
+          if (el.scrollWidth > el.clientWidth + 8 &&
+              /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+        }
+        return false;
+      };
+      let swipe = null;
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+        if (quickMenuTab && !(e.target.closest && e.target.closest('.quick-menu,.bottom-nav'))) {
+          closeQuickMenu();
+          return;
+        }
+        if (overlayOpenNow() || swipeExcluded(e.target)) return;
+        swipe = {
+          id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(),
+          edge: e.clientX <= 24 || e.clientX >= window.innerWidth - 24,
+          decided: false, cancelled: false, panel: tabPanels[currentTab]
+        };
+      }, { passive: true });
+      document.addEventListener('pointermove', (e) => {
+        if (!swipe || e.pointerId !== swipe.id || swipe.cancelled) return;
+        const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+        if (!swipe.decided) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
+          if (Math.abs(dy) >= Math.abs(dx)) { swipe.cancelled = true; return; }
+          swipe.decided = true;
+          if (swipe.panel) swipe.panel.classList.remove('slide-from-right', 'slide-from-left');
+        }
+        if (!prefersReducedMotion && swipe.panel) {
+          swipe.panel.style.transition = 'none';
+          swipe.panel.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx * 0.35)) + 'px)';
+        }
+      }, { passive: true });
+      const endSwipe = (e, commit) => {
+        if (!swipe || e.pointerId !== swipe.id) return;
+        const done = swipe;
+        swipe = null;
+        if (done.panel) {
+          done.panel.style.transition = prefersReducedMotion ? '' : 'transform .18s ease';
+          done.panel.style.transform = '';
+          setTimeout(() => { done.panel.style.transition = ''; }, 220);
+        }
+        if (!commit || done.cancelled || !done.decided) return;
+        const dx = e.clientX - done.x, dy = e.clientY - done.y;
+        const threshold = done.edge ? 48 : 68;
+        if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (Date.now() - done.t > 900) return;
+        const idx = TAB_ORDER.indexOf(currentTab) + (dx < 0 ? 1 : -1);
+        if (idx < 0 || idx >= TAB_ORDER.length) return;
+        goToHash('#' + TAB_ORDER[idx], null, TAB_ORDER[idx]);
+      };
+      document.addEventListener('pointerup', (e) => endSwipe(e, true), { passive: true });
+      document.addEventListener('pointercancel', (e) => endSwipe(e, false), { passive: true });
+
+      /* 팝업·시트 아래로 끌어 닫기 (맨 위쪽을 잡고 내릴 때만) */
+      [['changelog-overlay', 'closeChangelog'],
+       ['widget-bg-overlay', 'closeWidgetBgPopup'],
+       ['dis-detail-overlay', 'closeDiseaseDetail']].forEach(([overlayId, closeName]) => {
+        const overlay = document.getElementById(overlayId);
+        if (!overlay) return;
+        const card = overlay.querySelector('.changelog-card, .dis-detail-card');
+        if (!card) return;
+        let drag = null;
+        card.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+          if (e.target.closest && e.target.closest('button,input,select,textarea,a,label')) return;
+          if (card.scrollTop > 0) return;
+          const rect = card.getBoundingClientRect();
+          if (e.clientY - rect.top > 84) return;
+          drag = { id: e.pointerId, y: e.clientY, dy: 0 };
+          const move = (ev) => {
+            if (!drag || ev.pointerId !== drag.id) return;
+            drag.dy = Math.max(0, ev.clientY - drag.y);
+            if (!prefersReducedMotion) {
+              card.style.transition = 'none';
+              card.style.transform = 'translateY(' + drag.dy + 'px)';
+            }
+          };
+          const up = (ev, commit) => {
+            if (!drag || ev.pointerId !== drag.id) return;
+            const dy = drag.dy;
+            drag = null;
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', upTrue);
+            window.removeEventListener('pointercancel', upFalse);
+            card.style.transition = prefersReducedMotion ? '' : 'transform .2s ease';
+            card.style.transform = '';
+            setTimeout(() => { card.style.transition = ''; }, 240);
+            if (commit && dy > 90 && typeof window[closeName] === 'function') window[closeName]();
+          };
+          const upTrue = (ev) => up(ev, true);
+          const upFalse = (ev) => up(ev, false);
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', upTrue);
+          window.addEventListener('pointercancel', upFalse);
+        });
+      });
+
       // 첫 화면: 해시가 있으면 그 탭으로, 없으면 오늘 탭
       lastHash = location.hash;
       const initial = parseHash();
@@ -10787,7 +11116,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v144';
+      const PAGE_VERSION = 'v145';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
