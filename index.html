@@ -3066,6 +3066,23 @@
     .receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:60px;padding:10px 8px;border-radius:14px;background:#2e7d32;color:#fff;font-size:19px;font-weight:800;cursor:pointer;word-break:keep-all}
     .receipt-btn.secondary{background:#fff;color:#245c2a;border:2px solid #2e7d32}
+    #receipt-status{font-size:17px;line-height:1.55;margin-top:10px;color:#4a3325;word-break:keep-all}
+    .receipt-clear-btn{display:block;width:100%;min-height:54px;margin-top:10px;border:2px solid #b45309;border-radius:12px;background:#fff;color:#7c2d12;font-size:18px;font-weight:800;cursor:pointer}
+    .receipt-history{margin:18px 0;padding:16px;border:2px solid #e7c9a9;border-radius:16px;background:#fffaf2}
+    .receipt-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .receipt-history-title{font-size:21px;font-weight:900;color:#5b3427}
+    .receipt-history-status{font-size:16.5px;line-height:1.55;color:#5f4636;margin:8px 0 0;word-break:keep-all}
+    .receipt-retry-btn{min-height:54px;padding:10px 18px;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+    .receipt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+    .receipt-card{display:block;width:100%;min-height:96px;padding:14px;border:2px solid #d9b48c;border-radius:14px;background:#fff;color:#3f2a1e;text-align:left;cursor:pointer;word-break:keep-all}
+    .receipt-card strong{display:block;font-size:19px;line-height:1.4}
+    .receipt-card span{display:block;margin-top:5px;font-size:16px;line-height:1.45;color:#6b4a38}
+    .receipt-card .receipt-card-state{font-weight:800;color:#2e7d32}
+    .receipt-card.pending{border-style:dashed;background:#fff7e8}
+    .receipt-card.pending .receipt-card-state{color:#b45309}
+    .receipt-view-btn{display:inline-block;min-height:48px;margin-top:6px;padding:9px 14px;border:2px solid #2e7d32;border-radius:11px;background:#fff;color:#245c2a;font-size:16.5px;font-weight:800;cursor:pointer}
+    html.big-contrast .receipt-history,html.big-contrast .receipt-card{background:#fff;border-color:#000}
+    html.big-contrast .receipt-history-title,html.big-contrast .receipt-card,html.big-contrast .receipt-card span,html.big-contrast .receipt-history-status{color:#000}
 
     /* ===== 농약 수확 가능일 + 큰 글씨·고대비 모드 ===== */
     .contrast-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
@@ -3372,6 +3389,11 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">영수증 사진 히스토리 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list">
+        <li><strong>경비 영수증 사진이 기록으로 남아요</strong> — 경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장되고, 장부 기록 보기에서 눌러 크게 볼 수 있어요. 가족 암호를 아는 가족만 볼 수 있어요.</li>
+        <li><strong>올리다 끊겨도 사진은 이 폰에 잠시 보관돼요</strong> — 인터넷이 끊기면 “사진 다시 올리기” 버튼이 뜨고, 다음에 앱을 열면 저절로 다시 올려요.</li>
+      </ul>
       <div class="changelog-ver">앱 1.26 · 영수증 바로 찍기 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list">
         <li><strong>영수증을 바로 찍을 수 있어요</strong> — 경비 입력에서 “바로 찍기”를 누르면 카메라가 바로 열리고, 이미 찍어 둔 사진은 “사진 고르기”로 골라요.</li>
@@ -4503,7 +4525,7 @@
         </div>
         <div class="receipt-box">
           <div class="ledger-form-title">📷 영수증·경매전표 사진으로 채우기</div>
-          <div class="ledger-form-help">사진을 찍으면 금액과 날짜를 읽어 아래 칸에 채워요. 저장하기 전에 꼭 봐 주세요. 사진은 폰 밖으로 보내지 않아요.</div>
+          <div class="ledger-form-help">사진을 찍으면 금액과 날짜를 읽어 아래 칸에 채워요. 저장하기 전에 꼭 봐 주세요. 경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장돼요. 가족 암호를 아는 가족만 볼 수 있고, 사진 위치정보는 빼고 올려요.</div>
           <div class="receipt-actions">
             <label class="receipt-btn" for="receipt-camera">📷 바로 찍기</label>
             <label class="receipt-btn secondary" for="receipt-photo">사진 고르기</label>
@@ -4512,6 +4534,7 @@
           <input type="file" id="receipt-photo" accept="image/*" hidden onchange="handleReceiptPhoto(this)" />
           <div id="receipt-status" aria-live="polite"></div>
           <img id="receipt-preview" alt="영수증 사진 미리보기" hidden />
+          <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="expense-rows-wrap">
           <div class="grade-rows-head">
@@ -4531,6 +4554,15 @@
 
       <div class="ledger-panel" data-ledger-panel="records" hidden>
       <div class="ledger-status" id="ledger-status">장부 데이터를 불러오는 중...</div>
+
+      <section class="receipt-history" id="receipt-history" aria-label="영수증 사진 히스토리">
+        <div class="receipt-history-head">
+          <div class="receipt-history-title">📷 영수증 사진</div>
+          <button type="button" class="receipt-retry-btn" id="receipt-retry-btn" onclick="retryReceiptQueue(true)" hidden>사진 다시 올리기</button>
+        </div>
+        <p class="receipt-history-status" id="receipt-history-status">가족 암호를 입력하면 저장된 영수증 사진을 볼 수 있어요.</p>
+        <div class="receipt-grid" id="receipt-grid"></div>
+      </section>
 
       <div class="ledger-list-tools">
         <div class="ledger-range-tabs" role="group" aria-label="기록 기간 빠른 선택">
@@ -7271,6 +7303,385 @@
     }
     initSheetAuth();
 
+    /* ===== 경비 영수증 사진 히스토리 =====
+       사진은 가족 드라이브 전용 폴더에, 가족 암호를 확인한 Apps Script를
+       통해서만 올리고 내려받는다. 서버가 저장했다고 확인해 줄 때만
+       저장됐다고 말하고, 확인이 안 되면 이 폰 IndexedDB 대기열에 보관해
+       다음에 다시 올린다. 캔버스로 다시 그려 1600px JPEG로 줄이므로
+       위치정보(EXIF)는 떨어져 나간다. */
+    let pendingReceipt = null; // {id, dataBase64, linkedIds:[]}
+    let receiptHistory = []; // 서버 목록 메타데이터
+    let receiptQueueItems = []; // 이 폰 대기열 (upload/delete/meta)
+    let receiptServerReady = null; // null=미확인, true/false
+    let receiptBusy = false;
+
+    function receiptNewId() {
+      return 'rcpt_' + Date.now().toString(36) + '_' +
+        Math.random().toString(36).slice(2, 10);
+    }
+    function receiptStatusEl() { return document.getElementById('receipt-status'); }
+    function receiptHistoryStatusEl() { return document.getElementById('receipt-history-status'); }
+
+    function receiptDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error('no-indexeddb')); return; }
+        const req = indexedDB.open('tomato-receipts-v1', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('queue')) {
+            db.createObjectStore('queue', { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('indexeddb'));
+      });
+    }
+    async function receiptQueueAll() {
+      const db = await receiptDb();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction('queue', 'readonly').objectStore('queue').getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => reject(req.error || new Error('indexeddb'));
+      });
+    }
+    async function receiptQueuePut(item) {
+      const db = await receiptDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('queue', 'readwrite');
+        tx.objectStore('queue').put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('indexeddb'));
+      });
+    }
+    async function receiptQueueRemove(key) {
+      const db = await receiptDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('queue', 'readwrite');
+        tx.objectStore('queue').delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('indexeddb'));
+      });
+    }
+    async function refreshReceiptQueue() {
+      try { receiptQueueItems = await receiptQueueAll(); }
+      catch (e) { receiptQueueItems = []; }
+      return receiptQueueItems;
+    }
+
+    async function compressReceiptPhoto(file) {
+      let bmp = null;
+      try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+      catch (e) { bmp = await createImageBitmap(file); }
+      try {
+        let maxSide = 1600;
+        let quality = 0.82;
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(bmp.width * scale));
+          canvas.height = Math.max(1, Math.round(bmp.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const base64 = dataUrl.split(',')[1] || '';
+          if (base64.length <= 2400000 || attempt === 4) return base64;
+          maxSide = Math.round(maxSide * 0.8);
+          quality = Math.max(0.55, quality - 0.1);
+        }
+        return '';
+      } finally {
+        if (bmp && bmp.close) bmp.close();
+      }
+    }
+
+    async function prepareReceiptPhoto(file) {
+      const clearBtn = document.getElementById('receipt-clear-btn');
+      try {
+        const dataBase64 = await compressReceiptPhoto(file);
+        if (!dataBase64) throw new Error('compress');
+        pendingReceipt = { id: receiptNewId(), dataBase64, linkedIds: [] };
+        if (clearBtn) clearBtn.hidden = false;
+        return true;
+      } catch (e) {
+        pendingReceipt = null;
+        if (clearBtn) clearBtn.hidden = true;
+        const status = receiptStatusEl();
+        if (status) {
+          status.textContent = '이 사진은 저장용으로 줄이지 못했어요. 금액만 직접 적어 주세요. 사진은 기록으로 남지 않아요.';
+        }
+        return false;
+      }
+    }
+
+    function clearReceiptPhoto() {
+      pendingReceipt = null;
+      ['receipt-camera', 'receipt-photo'].forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) input.value = '';
+      });
+      const img = document.getElementById('receipt-preview');
+      if (img) { img.hidden = true; img.removeAttribute('src'); }
+      const clearBtn = document.getElementById('receipt-clear-btn');
+      if (clearBtn) clearBtn.hidden = true;
+      const status = receiptStatusEl();
+      if (status) status.textContent = '사진을 뺐어요. 경비만 저장돼요.';
+    }
+    window.clearReceiptPhoto = clearReceiptPhoto;
+
+    function receiptForExpense(expenseId) {
+      return receiptHistory.find((r) =>
+        Array.isArray(r.expenseIds) && r.expenseIds.includes(expenseId)) || null;
+    }
+    function queuedReceiptForExpense(expenseId) {
+      return receiptQueueItems.find((item) => item.type === 'upload' &&
+        Array.isArray(item.expenseIds) && item.expenseIds.includes(expenseId)) || null;
+    }
+
+    function renderReceiptHistory() {
+      const grid = document.getElementById('receipt-grid');
+      const status = receiptHistoryStatusEl();
+      const retryBtn = document.getElementById('receipt-retry-btn');
+      if (!grid || !status) return;
+      const uploads = receiptQueueItems.filter((item) => item.type === 'upload');
+      const others = receiptQueueItems.filter((item) => item.type !== 'upload');
+      if (retryBtn) retryBtn.hidden = !receiptQueueItems.length;
+      if (!sheetAuthToken()) {
+        status.textContent = '가족 암호를 입력하면 저장된 영수증 사진을 볼 수 있어요.';
+        grid.innerHTML = '';
+        return;
+      }
+      if (receiptServerReady === false) {
+        status.textContent = uploads.length
+          ? '사진 저장 서버가 아직 준비되지 않았어요. 사진 ' + uploads.length +
+            '장은 이 폰에 잠시 보관 중이에요. 준비되면 저절로 올라가요.'
+          : '사진 저장 서버가 아직 준비되지 않았어요. 경비를 사진과 함께 저장하면, 준비될 때까지 사진은 이 폰에 잠시 보관돼요.';
+      } else if (uploads.length || others.length) {
+        status.textContent = '드라이브에 저장된 사진 ' + receiptHistory.length + '장 · ' +
+          '이 폰에서 기다리는 사진 ' + uploads.length + '장' +
+          (others.length ? ' · 정리할 사진 ' + others.length + '건' : '') +
+          '. 기다리는 사진은 눌러서 볼 수 있어요.';
+      } else if (receiptHistory.length) {
+        status.textContent = '가족 드라이브 영수증 전용 폴더에 ' + receiptHistory.length +
+          '장이 저장돼 있어요. 카드를 누르면 사진이 크게 보여요.';
+      } else {
+        status.textContent = '아직 저장된 영수증 사진이 없어요. 경비 입력에서 사진을 찍고 저장하면 여기에 남아요.';
+      }
+      const queuedCards = uploads.map((item) =>
+        '<button type="button" class="receipt-card pending" data-receipt-queue="' +
+        escapeHtml(item.id) + '"><strong>📷 ' + escapeHtml(item.date || '') + ' 영수증</strong>' +
+        '<span>' + escapeHtml((item.categories || []).join(' · ')) + ' · ' +
+        (Number(item.total) || 0).toLocaleString() + '원</span>' +
+        '<span class="receipt-card-state">이 폰에 보관 중 · 눌러서 보기</span></button>'
+      ).join('');
+      const savedCards = receiptHistory.map((r) =>
+        '<button type="button" class="receipt-card" data-receipt-id="' +
+        escapeHtml(r.id) + '"><strong>📷 ' + escapeHtml(r.date || '') + ' 영수증</strong>' +
+        '<span>' + escapeHtml((r.categories || []).join(' · ')) + ' · ' +
+        (Number(r.total) || 0).toLocaleString() + '원</span>' +
+        '<span class="receipt-card-state">드라이브에 저장됨 · 눌러서 보기</span></button>'
+      ).join('');
+      grid.innerHTML = queuedCards + savedCards;
+      grid.querySelectorAll('[data-receipt-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openReceiptPhoto(btn.dataset.receiptId));
+      });
+      grid.querySelectorAll('[data-receipt-queue]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = receiptQueueItems.find((q) => q.type === 'upload' && q.id === btn.dataset.receiptQueue);
+          if (item && item.dataBase64) openLightbox('data:image/jpeg;base64,' + item.dataBase64);
+        });
+      });
+    }
+
+    async function loadReceiptHistory() {
+      await refreshReceiptQueue();
+      if (!sheetAuthToken() || !isSheetConfigured()) {
+        renderReceiptHistory();
+        return false;
+      }
+      try {
+        const { json } = await sheetGetJson({ action: 'receiptList' });
+        if (isSheetAuthFailure(json)) {
+          renderReceiptHistory();
+          return false;
+        }
+        if (!json || json.ok !== true || json.receiptPhotos !== true ||
+            !Array.isArray(json.receipts)) {
+          receiptServerReady = false;
+          receiptHistory = [];
+          renderReceiptHistory();
+          renderLedger();
+          return false;
+        }
+        receiptServerReady = true;
+        receiptHistory = json.receipts;
+        renderReceiptHistory();
+        renderLedger();
+        return true;
+      } catch (e) {
+        renderReceiptHistory();
+        return false;
+      }
+    }
+
+    async function openReceiptPhoto(id) {
+      const status = receiptHistoryStatusEl();
+      if (status) status.textContent = '영수증 사진을 불러오는 중이에요…';
+      try {
+        const { json } = await sheetGetJson({ action: 'receiptPhoto', id });
+        if (!json || json.ok !== true || json.receiptPhotos !== true || !json.dataBase64) {
+          throw new Error('receipt-load');
+        }
+        openLightbox('data:' + (json.mimeType || 'image/jpeg') + ';base64,' + json.dataBase64);
+        renderReceiptHistory();
+      } catch (e) {
+        if (status) status.textContent = '사진을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';
+      }
+    }
+    window.openReceiptPhoto = openReceiptPhoto;
+
+    async function uploadReceiptItem(item) {
+      const json = await sheetPost({
+        action: 'receiptUpload',
+        receipt: {
+          id: item.id, date: item.date, total: item.total,
+          categories: item.categories, expenseIds: item.expenseIds,
+          dataBase64: item.dataBase64
+        }
+      });
+      if (!json || json.ok !== true || json.receiptPhotos !== true ||
+          !json.receipt || json.receipt.id !== item.id) {
+        throw new Error('receipt-not-confirmed');
+      }
+      receiptServerReady = true;
+      return json.receipt;
+    }
+
+    async function processReceiptQueue(manual) {
+      if (receiptBusy || !sheetAuthToken()) return;
+      receiptBusy = true;
+      try {
+        await refreshReceiptQueue();
+        for (const item of [...receiptQueueItems]) {
+          try {
+            if (item.type === 'upload') {
+              await uploadReceiptItem(item);
+            } else if (item.type === 'delete') {
+              const json = await sheetPost({ action: 'receiptDelete', id: item.id });
+              if (!json || json.ok !== true || json.receiptPhotos !== true) {
+                throw new Error('receipt-delete-not-confirmed');
+              }
+            } else if (item.type === 'meta') {
+              const json = await sheetPost({
+                action: 'receiptUpdateMeta', id: item.id,
+                expenseIds: item.expenseIds, date: item.date, total: item.total
+              });
+              if (!json || json.ok !== true || json.receiptPhotos !== true) {
+                throw new Error('receipt-meta-not-confirmed');
+              }
+            } else {
+              continue;
+            }
+            await receiptQueueRemove(item.key);
+          } catch (e) {
+            if (e && e.sheetAuth) break;
+            // 서버 미준비·인터넷 끊김이면 대기열에 남기고 다음 기회에 다시 올린다.
+          }
+        }
+        await refreshReceiptQueue();
+        await loadReceiptHistory();
+        if (manual && receiptQueueItems.length) {
+          const status = receiptHistoryStatusEl();
+          if (status) {
+            status.textContent = '아직 올리지 못했어요. 사진은 이 폰에 그대로 보관 중이니, 인터넷을 확인하고 다시 눌러 주세요.';
+          }
+        }
+      } finally {
+        receiptBusy = false;
+        renderReceiptHistory();
+      }
+    }
+    window.retryReceiptQueue = (manual) => processReceiptQueue(!!manual);
+    window.addEventListener('online', () => processReceiptQueue(false));
+
+    /* 경비가 저장된 뒤에만 사진을 올린다. 먼저 대기열에 넣어 두고
+       서버 확인을 받으면 지우므로, 중간에 앱이 꺼져도 사진이 남는다. */
+    async function saveReceiptAfterExpenses(savedIds, date, total, categories, keepPending) {
+      if (!pendingReceipt || !savedIds.length) return '';
+      const linkedIds = [...new Set([...(pendingReceipt.linkedIds || []), ...savedIds])];
+      const item = {
+        key: 'upload:' + pendingReceipt.id,
+        type: 'upload',
+        id: pendingReceipt.id,
+        date, total, categories,
+        expenseIds: linkedIds,
+        dataBase64: pendingReceipt.dataBase64,
+        queuedAt: Date.now()
+      };
+      let queued = true;
+      try { await receiptQueuePut(item); }
+      catch (e) { queued = false; }
+      await refreshReceiptQueue();
+      let saved = false;
+      try {
+        await uploadReceiptItem(item);
+        saved = true;
+        if (queued) await receiptQueueRemove(item.key);
+      } catch (e) {
+        saved = false;
+      }
+      await refreshReceiptQueue();
+      if (keepPending) {
+        pendingReceipt.linkedIds = linkedIds;
+      } else {
+        clearReceiptPhoto();
+        const status = receiptStatusEl();
+        if (status) status.textContent = '';
+      }
+      await loadReceiptHistory();
+      if (saved) return ' · 영수증 사진도 드라이브에 저장됐어요';
+      return queued
+        ? ' · 영수증 사진은 이 폰에 보관 중이에요. 기록 보기에서 다시 올릴 수 있어요'
+        : ' · 영수증 사진은 저장하지 못했어요';
+    }
+
+    /* 경비를 지울 때 연결된 사진도 함께 정리한다.
+       여러 경비가 붙은 사진은 남은 경비 쪽 연결만 남긴다. */
+    async function cleanupReceiptsForDeletedExpenses(deletedIds) {
+      const deleted = new Set(deletedIds);
+      await refreshReceiptQueue();
+      for (const item of [...receiptQueueItems]) {
+        if (item.type !== 'upload') continue;
+        const remaining = (item.expenseIds || []).filter((id) => !deleted.has(id));
+        if (!remaining.length) {
+          await receiptQueueRemove(item.key).catch(() => {});
+          if (pendingReceipt && pendingReceipt.id === item.id) clearReceiptPhoto();
+        } else if (remaining.length !== item.expenseIds.length) {
+          item.expenseIds = remaining;
+          await receiptQueuePut(item).catch(() => {});
+        }
+      }
+      for (const receipt of [...receiptHistory]) {
+        const ids = Array.isArray(receipt.expenseIds) ? receipt.expenseIds : [];
+        if (!ids.some((id) => deleted.has(id))) continue;
+        const remaining = ids.filter((id) => !deleted.has(id));
+        const job = remaining.length
+          ? { key: 'meta:' + receipt.id, type: 'meta', id: receipt.id,
+              expenseIds: remaining, date: receipt.date, total: receipt.total, queuedAt: Date.now() }
+          : { key: 'delete:' + receipt.id, type: 'delete', id: receipt.id, queuedAt: Date.now() };
+        await receiptQueuePut(job).catch(() => {});
+      }
+      await refreshReceiptQueue();
+      await processReceiptQueue(false);
+    }
+
+    window.TomatoReceiptHistory = {
+      prepare: prepareReceiptPhoto,
+      hasPending: () => !!pendingReceipt
+    };
+
+
 
     /* ===== 등급별 한 번에 입력 =====
        시트 구조는 그대로: 등급마다 기존 형식의 행(action:'add')을 만들어 보낸다.
@@ -7467,7 +7878,8 @@
       const lines = rows.map((r) =>
         '· ' + r.category + ' ' + r.amount.toLocaleString() + '원' + (r.memo ? ' (' + r.memo + ')' : ''));
       if (!confirm(date + ' 경비를 저장할까요?\n\n' + lines.join('\n') +
-        '\n\n합계 ' + total.toLocaleString() + '원')) return;
+        '\n\n합계 ' + total.toLocaleString() + '원' +
+        (pendingReceipt ? '\n\n영수증 사진도 가족 드라이브에 함께 저장돼요.' : ''))) return;
 
       const btn = document.getElementById('expense-submit-btn');
       btn.disabled = true;
@@ -7496,9 +7908,13 @@
           r.el.querySelector('.e-memo').value = '';
         });
         updateExpenseEntrySummary();
+        btn.textContent = pendingReceipt ? '영수증 사진 저장 중...' : '저장 중...';
+        const receiptMsg = await saveReceiptAfterExpenses(
+          saved.map((s) => s.id), date, total,
+          [...new Set(rows.map((r) => r.category))], false);
         await loadLedger();
         const savedMsg = '✅ ' + date + ' 경비 ' + rows.length + '건(합계 ' +
-          total.toLocaleString() + '원) 저장 완료';
+          total.toLocaleString() + '원) 저장 완료' + receiptMsg;
         const banner = document.getElementById('ledger-saved-banner');
         if (banner) { banner.textContent = savedMsg; banner.hidden = false; }
         setLedgerSubTab('records', true);
@@ -7508,9 +7924,10 @@
           for (const s of saved) {
             await sheetPost({ action: 'delete', id: s.id });
           }
+          await cleanupReceiptsForDeletedExpenses(saved.map((s) => s.id));
           await loadLedger();
           const b2 = document.getElementById('ledger-saved-banner');
-          if (b2) { b2.textContent = '방금 저장한 경비를 취소했어요.'; b2.hidden = false; }
+          if (b2) { b2.textContent = '방금 저장한 경비를 취소했어요. 영수증 사진도 함께 정리했어요.'; b2.hidden = false; }
         });
       } catch (err) {
         if (err && err.sheetAuth) {
@@ -7519,6 +7936,10 @@
           saved.forEach((s) => s.r.el.remove());
           if (!document.querySelector('#expense-rows .expense-row')) addExpenseRow('기타');
           updateExpenseEntrySummary();
+          await saveReceiptAfterExpenses(
+            saved.map((s) => s.id), date,
+            saved.reduce((sum, s) => sum + s.r.amount, 0),
+            [...new Set(saved.map((s) => s.r.category))], true);
           await loadLedger();
           alert('일부만 저장됐어요.\n\n저장됨: ' + saved.map((s) => s.r.category).join(', ') +
             '\n아직 저장 안 됨: ' + rows.slice(saved.length).map((r) => r.category).join(', ') +
@@ -8200,7 +8621,7 @@
               <td data-label="매출">${isExp ? '-' : revenue.toLocaleString() + '원'}</td>
               <td data-label="경비" style="color:#b91c1c;">${expense.toLocaleString()}원</td>
               <td data-label="순수익" style="color:${profit < 0 ? '#b91c1c' : '#2f6b35'}; font-weight:700;">${profit.toLocaleString()}원</td>
-              <td data-label="비고">${escapeHtml(r.memo || '')}</td>
+              <td data-label="비고">${escapeHtml(r.memo || '')}${isExp && receiptForExpense(r.id) ? '<br /><button type="button" class="receipt-view-btn" data-receipt-view="' + escapeHtml(receiptForExpense(r.id).id) + '">📷 영수증 보기</button>' : isExp && queuedReceiptForExpense(r.id) ? '<br /><span style="font-weight:800;color:#b45309;">📷 사진 올리는 중</span>' : ''}</td>
               <td data-label="삭제"><button type="button" class="del-btn" data-del-id="${escapeHtml(r.id || '')}" data-del-expense="${isExp ? '1' : '0'}">삭제</button></td>
             </tr>
           `;
@@ -8209,6 +8630,9 @@
         tbody.querySelectorAll('.del-btn').forEach((btn) => {
           btn.addEventListener('click', () =>
             deleteLedgerRow(btn.dataset.delId, btn.dataset.delExpense === '1'));
+        });
+        tbody.querySelectorAll('[data-receipt-view]').forEach((btn) => {
+          btn.addEventListener('click', () => openReceiptPhoto(btn.dataset.receiptView));
         });
       }
 
@@ -8252,6 +8676,15 @@
         if (!sheetAuthEditing) hideSheetAuthCards();
         statusEl.textContent = `장부 연결 완료 (출하 ${shipRows().length}건 · 경비 ${expenseRowsAll().length}건)`;
         renderLedger();
+        // 영수증 사진: 처음엔 목록을 받고, 이 폰에 기다리는 사진이 있으면 다시 올린다.
+        if (receiptServerReady === null) {
+          processReceiptQueue(false);
+        } else {
+          refreshReceiptQueue().then(() => {
+            if (receiptQueueItems.length) processReceiptQueue(false);
+            else renderReceiptHistory();
+          }).catch(() => {});
+        }
         window.dispatchEvent(new CustomEvent('tomato-sheet-loaded', { detail: { ok: true } }));
       } catch (err) {
         if (!silent) statusEl.textContent = '장부를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
@@ -8383,9 +8816,16 @@
     }
 
     async function deleteLedgerRow(id, isExpense) {
-      if (!confirm(isExpense ? '이 경비 기록을 삭제할까요?' : '이 출하 기록을 삭제할까요?')) return;
+      if (isExpense && receiptServerReady === null) await loadReceiptHistory();
+      const linkedReceipt = isExpense ? receiptForExpense(id) : null;
+      const queuedReceipt = isExpense ? queuedReceiptForExpense(id) : null;
+      const photoNote = linkedReceipt || queuedReceipt
+        ? '\n\n연결된 영수증 사진도 함께 정리돼요. 사진이 다른 경비에도 붙어 있으면 그쪽 기록에서는 계속 볼 수 있어요.'
+        : '';
+      if (!confirm((isExpense ? '이 경비 기록을 삭제할까요?' : '이 출하 기록을 삭제할까요?') + photoNote)) return;
       try {
         await sheetPost({ action: 'delete', id });
+        if (isExpense) await cleanupReceiptsForDeletedExpenses([id]);
         await loadLedger();
       } catch (err) {
         alert(err && err.sheetAuth
@@ -11194,7 +11634,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v149';
+      const PAGE_VERSION = 'v150';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13310,6 +13750,7 @@
     var status=document.getElementById('receipt-status'),img=document.getElementById('receipt-preview');
     img.src=URL.createObjectURL(file); img.hidden=false;
     status.textContent='사진에서 글자를 읽는 중이에요…';
+    var receiptReady=window.TomatoReceiptHistory?await window.TomatoReceiptHistory.prepare(file):false;
     var text='';
     try{
       if('TextDetector' in window){
@@ -13333,8 +13774,9 @@
       if(typeof updateExpenseEntrySummary==='function')updateExpenseEntrySummary();
       row.scrollIntoView({behavior:'smooth',block:'center'});
     }
-    status.textContent=text?(amount?('금액 '+amount.toLocaleString()+'원으로 채웠어요. 저장 전에 사진과 꼭 비교해 주세요.'):'글자는 읽었지만 금액을 못 찾았어요. 금액만 직접 적어 주세요.')
-      :'이 폰에서는 사진 글자 읽기가 안 돼요. 사진을 보면서 금액만 직접 적어 주세요.';
+    status.textContent=(text?(amount?('금액 '+amount.toLocaleString()+'원으로 채웠어요. 저장 전에 사진과 꼭 비교해 주세요.'):'글자는 읽었지만 금액을 못 찾았어요. 금액만 직접 적어 주세요.')
+      :'이 폰에서는 사진 글자 읽기가 안 돼요. 사진을 보면서 금액만 직접 적어 주세요.')
+      +(receiptReady?' 경비를 저장하면 이 사진도 가족 드라이브에 함께 저장돼요.':'');
   };
 })();
 </script>
