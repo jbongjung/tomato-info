@@ -3412,6 +3412,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 찾기 0건이던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>금액 표기가 달라도 읽어요</strong> — “청구금액 55,110”처럼 원이 빠졌거나 ₩·만원으로 적힌 금액도 경비로 뽑아요. 보낸 사람 이름(KT 같은)으로 찾아도 되고, 대소문자는 가리지 않아요. 그래도 0건이면 금액 때문인지 기간 때문인지 이유를 알려줘요.</li></ul>
       <div class="changelog-ver">문자함에서 바로 찾기 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>키워드만 적으면 돼요</strong> — 경비·일지 카드에서 키워드를 적고 “문자함에서 찾아 미리보기”를 누르면, 문자함에서 그 말이 든 문자만 골라 한 번에 정리해요. 복사·공유·파일 고르기 버튼들은 걷어냈어요. 처음 한 번만 문자 읽기 허용이 필요해요.</li></ul>
       <div class="changelog-ver">문자 가져오기, 더 간단하게 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11758,7 +11760,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v163';
+      const PAGE_VERSION = 'v164';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13561,6 +13563,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        35: ['💬 문자 찾기 고침 — 보낸 사람 이름으로도 찾고, 금액 표기가 달라도 읽어요.'],
         31: ['⬇️ 새 앱을 다 받으면 설치 화면이 바로 떠요.'],
         30: ['💬 문자에서 일지 한 번에 기록 — 문자 앱에서 검색해 공유하거나 복사하면 일지에 채워요.', '📋 복사한 문자 바로 불러오기 버튼이 생겼어요.'],
         29: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.', '💬 문자·카톡 내용을 붙여넣거나 공유하면 경비를 채워요.'],
@@ -13960,9 +13963,26 @@
     var lines=text.split(/\n+/);
     var cand=[];
     lines.forEach(function(line){
-      if(/잔액|누적|한도|포인트|적립/.test(line))return;
-      var ms=line.match(/\d{1,3}(?:,\d{3})+\s*원|\d{4,}\s*원/g)||[];
-      ms.forEach(function(m){var v=Number(m.replace(/[^0-9]/g,''));if(v>=100&&v<100000000)cand.push({v:v,score:/승인|결제|출금|금액|합계|총액|요금|정산|이체/.test(line)?2:1});});
+      var strong=/승인|결제|출금|금액|합계|총액|요금|정산|이체|청구|납부|자동이체/.test(line);
+      /* 잔액·누적·포인트 줄은 금액 후보에서 빼되, 청구·승인 금액이 같은 줄에 있으면 살린다 */
+      if(/잔액|누적|한도|포인트|적립/.test(line)&&!strong)return;
+      var score=strong?2:1;
+      function pushAmt(v,idx){
+        /* '승인 120,000원 잔액 3,000,000원'에서 잔액 쪽 금액은 빼고 승인 금액만 */
+        if(idx!=null&&/잔액|누적|한도|포인트/.test(line.slice(Math.max(0,idx-14),idx)))return;
+        if(v>=100&&v<100000000)cand.push({v:v,score:score});
+      }
+      /* 4만5천원 · 5만원 같은 표기 */
+      Array.from(line.matchAll(/(\d+(?:\.\d+)?)\s*만\s*(\d+)\s*천\s*원/g)).forEach(function(mm){pushAmt(Number(mm[1])*10000+Number(mm[2])*1000,mm.index);});
+      Array.from(line.matchAll(/(\d+(?:\.\d+)?)\s*만\s*원/g)).forEach(function(m){pushAmt(parseFloat(m[1])*10000,m.index);});
+      /* 880원 같은 작은 금액, ₩55,110, 55,110원 모두 */
+      var ms=line.match(/₩\s*\d[\d,]*|\d[\d,]*\s*원/g)||[];
+      Array.from(line.matchAll(/₩\s*\d[\d,]*|\d[\d,]*\s*원/g)).forEach(function(m){pushAmt(Number(m[0].replace(/[^0-9]/g,'')),m.index);});
+      /* '청구금액 55,110'처럼 원이 빠져도, 금액 줄이면 쉼표 숫자를 금액으로 본다 */
+      if(strong&&!ms.length){
+        var bare=line.match(/\d{1,3}(?:,\d{3})+|[:：]\s*\d{4,}/g)||[];
+        Array.from(line.matchAll(/\d{1,3}(?:,\d{3})+|[:：]\s*\d{4,}/g)).forEach(function(m){pushAmt(Number(m[0].replace(/[^0-9]/g,'')),m.index);});
+      }
     });
     if(cand.length){cand.sort(function(a,b){return b.score-a.score||b.v-a.v;});amount=cand[0].v;}
     var date='';
@@ -14013,7 +14033,8 @@
     var text=res.items.map(function(it){
       var d=new Date(it.date);
       var head='💬 '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
-        +' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+        +' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')
+        +(it.address?' '+it.address:'');
       return head+'\n'+it.body;
     }).join('\n\n');
     if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 미리보기에서 체크한 것만 저장돼요.';
@@ -14090,7 +14111,7 @@
     var existing=(window.TomatoBulkExpenses&&window.TomatoBulkExpenses.existing)?window.TomatoBulkExpenses.existing():[];
     var seen={},items=[],skippedKw=0,skippedNoAmt=0,skippedDate=0,dupInText=0;
     chunks.forEach(function(chunk){
-      if(kws.length&&!kws.some(function(k){return chunk.indexOf(k)>=0;})){skippedKw++;return;}
+      if(kws.length&&!kws.some(function(k){return chunk.toLowerCase().indexOf(k.toLowerCase())>=0;})){skippedKw++;return;}
       var parsed=parseExpenseMessage(chunk,Date.now());
       if(!parsed.amount){skippedNoAmt++;return;}
       if(from&&parsed.date<from||to&&parsed.date>to){skippedDate++;return;}
@@ -14103,8 +14124,14 @@
     items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
     wrap.innerHTML='';
     if(!items.length){
-      if(status)status.textContent='키워드에 맞는 경비를 못 찾았어요. 키워드를 바꾸거나, 문자에 금액(원)이 있는지 봐 주세요.'
-        +(skippedKw?' 키워드와 달라 뺀 문자 '+skippedKw+'건.':'');
+      var why=[];
+      if(skippedNoAmt)why.push('금액을 못 읽은 문자 '+skippedNoAmt+'건');
+      if(skippedDate)why.push('기간 밖 문자 '+skippedDate+'건');
+      if(skippedKw)why.push('키워드와 달라 뺀 문자 '+skippedKw+'건');
+      if(status)status.textContent='문자 '+chunks.length+'건을 봤지만 경비로 만들 게 없었어요.'
+        +(why.length?' ('+why.join(' · ')+')':'')
+        +(skippedDate?' 기간을 넓히거나 비워 보세요.':'')
+        +(skippedNoAmt?' 금액이 적힌 문자인지 봐 주세요.':'');
       return;
     }
     var head=document.createElement('div');head.className='bulk-total';
@@ -14359,7 +14386,7 @@
     function norm(t){return String(t||'').replace(/\s+/g,' ').trim().slice(0,120);}
     var seen={},items=[],skippedKw=0,skippedDate=0,dupInText=0;
     chunks.forEach(function(chunk){
-      if(kws.length&&!kws.some(function(k){return chunk.indexOf(k)>=0;})){skippedKw++;return;}
+      if(kws.length&&!kws.some(function(k){return chunk.toLowerCase().indexOf(k.toLowerCase())>=0;})){skippedKw++;return;}
       var parsed=parseExpenseMessage(chunk,Date.now());
       var memo=diaryMemoOf(chunk);
       if(!memo)return;
@@ -14377,8 +14404,12 @@
     items.sort(function(a,b){return a.when<b.when?-1:a.when>b.when?1:0;});
     wrap.innerHTML='';
     if(!items.length){
-      if(status)status.textContent='키워드에 맞는 문자를 못 찾았어요. 키워드를 바꾸거나, 가져온 문자에 그 말이 있는지 봐 주세요.'
-        +(skippedKw?' 키워드와 달라 뺀 문자 '+skippedKw+'건.':'');
+      var dwhy=[];
+      if(skippedDate)dwhy.push('기간 밖 문자 '+skippedDate+'건');
+      if(skippedKw)dwhy.push('키워드와 달라 뺀 문자 '+skippedKw+'건');
+      if(status)status.textContent='문자 '+chunks.length+'건을 봤지만 일지로 만들 게 없었어요.'
+        +(dwhy.length?' ('+dwhy.join(' · ')+')':'')
+        +(skippedDate?' 기간을 넓히거나 비워 보세요.':'');
       return;
     }
     var head=document.createElement('div');head.className='bulk-total';

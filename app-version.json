@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=34",
-  "notes": "문자함을 직접 읽어 키워드로 경비·일지를 한 번에 정리해요. 처음 한 번만 문자 읽기 허용이 필요해요.",
-  "versionCode": 34,
-  "versionName": "1.33",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=35",
+  "notes": "문자 찾기가 0건이던 문제를 고쳤어요. 보낸 사람 이름으로도 찾고, 금액 표기가 달라도 읽어요.",
+  "versionCode": 35,
+  "versionName": "1.34",
   "changes": [
-    "💬 문자함에서 키워드로 바로 찾아요.",
-    "✨ 경비·일지 문자 카드가 간단해졌어요."
+    "💬 보낸 사람 이름(KT 등)으로도 문자를 찾아요.",
+    "🧾 원이 빠진 금액·₩·만원 표기도 읽어요."
   ]
 }
