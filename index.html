@@ -3063,7 +3063,9 @@
     .changelog-more[open]>summary::after{content:'▴'}
     .receipt-box{grid-column:1 / -1;width:100%;box-sizing:border-box;border:2px dashed #c98a5a;border-radius:14px;padding:14px;margin:12px 0;background:#fffaf2;word-break:keep-all}
     .receipt-box img{max-width:100%;border-radius:10px;margin-top:10px}
-    .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:56px;padding:10px 14px;border-radius:14px;background:#2e7d32;color:#fff;font-size:17px;font-weight:800;cursor:pointer;word-break:keep-all}
+    .receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .receipt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;text-align:center;min-height:60px;padding:10px 8px;border-radius:14px;background:#2e7d32;color:#fff;font-size:19px;font-weight:800;cursor:pointer;word-break:keep-all}
+    .receipt-btn.secondary{background:#fff;color:#245c2a;border:2px solid #2e7d32}
 
     /* ===== 농약 수확 가능일 + 큰 글씨·고대비 모드 ===== */
     .contrast-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;
@@ -3370,6 +3372,10 @@
         <button type="button" class="changelog-close" onclick="closeChangelog()" aria-label="새로워진 점 닫기">✕</button>
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
+      <div class="changelog-ver">앱 1.26 · 영수증 바로 찍기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list">
+        <li><strong>영수증을 바로 찍을 수 있어요</strong> — 경비 입력에서 “바로 찍기”를 누르면 카메라가 바로 열리고, 이미 찍어 둔 사진은 “사진 고르기”로 골라요.</li>
+      </ul>
       <div class="changelog-ver">오늘 요약 브리핑 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list">
         <li><strong>요약 문장을 더 자연스럽게 다듬었어요</strong> — “강원도 춘천”, “전 거래일보다”처럼 헷갈리지 않게 말하고, 같은 말을 반복하지 않아요.</li>
@@ -4498,8 +4504,12 @@
         <div class="receipt-box">
           <div class="ledger-form-title">📷 영수증·경매전표 사진으로 채우기</div>
           <div class="ledger-form-help">사진을 찍으면 금액과 날짜를 읽어 아래 칸에 채워요. 저장하기 전에 꼭 봐 주세요. 사진은 폰 밖으로 보내지 않아요.</div>
-          <label class="receipt-btn" for="receipt-photo">영수증 사진 찍기·고르기</label>
-          <input type="file" id="receipt-photo" accept="image/*" capture="environment" hidden onchange="handleReceiptPhoto(this)" />
+          <div class="receipt-actions">
+            <label class="receipt-btn" for="receipt-camera">📷 바로 찍기</label>
+            <label class="receipt-btn secondary" for="receipt-photo">사진 고르기</label>
+          </div>
+          <input type="file" id="receipt-camera" accept="image/*" capture="environment" hidden onchange="handleReceiptPhoto(this)" />
+          <input type="file" id="receipt-photo" accept="image/*" hidden onchange="handleReceiptPhoto(this)" />
           <div id="receipt-status" aria-live="polite"></div>
           <img id="receipt-preview" alt="영수증 사진 미리보기" hidden />
         </div>
@@ -11184,7 +11194,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v147';
+      const PAGE_VERSION = 'v149';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -12942,6 +12952,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        26: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.'],
         23: ['🌡️ 위젯 목표 온도·습도가 날씨 탭과 같은 계산으로 매일 바뀌어요.'],
         22: ['🖼️ 위젯 칸마다 투명도를 따로 바꿀 수 있어요 — 전체 한 번에도 돼요.'],
         21: ['🖼️ 위젯 ⚙를 누르면 배경·투명도 팝업만 잠시 떠요. 고르고 닫으면 끝나요.'],
