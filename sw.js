@@ -18,7 +18,7 @@
  * 페이지는 5분마다 reg.update()로 새 버전을 확인하므로,
  * 앱을 켜 둔 상태에서도 업데이트가 반영된다.
  */
-const CACHE_VERSION = 'v152';
+const CACHE_VERSION = 'v153';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
@@ -140,6 +140,12 @@ self.addEventListener('fetch', (event) => {
         return (await cache.match('./index.html')) || (await cache.match('./'));
       })
     );
+    return;
+  }
+
+  // 앱 버전 파일도 네트워크 우선 (옛 버전 정보가 캐시에 남으면 업데이트 안내가 안 뜬다)
+  if (sameOrigin && url.pathname.endsWith('/app-version.json')) {
+    event.respondWith(networkFirst(request, DATA_CACHE, true));
     return;
   }
 

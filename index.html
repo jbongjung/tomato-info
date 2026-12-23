@@ -3391,10 +3391,12 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">앱 1.28 · 설치 차단 해소 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>문자 읽기 권한을 빼서 설치가 다시 돼요</strong> — 폰 문자 키워드 찾기는 설치를 막아서 뺐어요. 문자·카톡 내용은 복사해 붙여넣거나, 카톡에서 공유로 이 앱을 고르면 경비 금액·날짜를 채울 수 있어요. 영수증 바로 찍기는 그대로예요. 업데이트 내려받기도 웹창을 열지 않고 백그라운드로 받아요.</li></ul>
       <div class="changelog-ver">앱 설치 안내 다시 뜨게 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>설치가 한 번 막혀도 업데이트 안내가 다시 떠요</strong> — 내려받기를 눌렀다가 설치가 차단되거나 취소돼도, 앱으로 돌아오면 잠시 뒤 안내가 다시 뜨고, 이 새로워진 점 맨 위 “앱 업데이트 다시 받기” 버튼으로도 언제든 다시 받을 수 있어요.</li></ul>
-      <div class="changelog-ver">앱 1.27 · 문자에서 경비 채우기 <span class="changelog-date">2026년 12월 23일</span></div>
-      <ul class="changelog-list"><li><strong>폰 문자를 키워드로 찾아 경비를 채울 수 있어요</strong> — 경비 입력에서 찾을 말을 적으면 카드 승인·요금 문자 등을 찾아 금액·날짜·항목을 채워요. 카톡·RCS는 복사해 붙여넣거나 공유로 보내면 같은 방식으로 채워요.</li></ul>
+      <div class="changelog-ver">문자·카톡 내용으로 경비 채우기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>문자·카톡 내용을 붙여넣어 경비를 채울 수 있어요</strong> — 카드 승인·요금 문자나 카톡 내용을 복사해 붙여넣거나 공유로 보내면 금액·날짜·항목을 채워요.</li></ul>
       <div class="changelog-ver">영수증 사진 히스토리 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list">
         <li><strong>경비 영수증 사진이 기록으로 남아요</strong> — 경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장되고, 장부 기록 보기에서 눌러 크게 볼 수 있어요. 가족 암호를 아는 가족만 볼 수 있어요.</li>
@@ -4544,12 +4546,7 @@
         </div>
         <div class="receipt-box">
           <div class="ledger-form-title">💬 문자·카톡 내용으로 채우기</div>
-          <div class="ledger-form-help">카드 승인·전기요금·경매 정산 문자처럼 폰에 온 메시지를 찾을 수 있어요. 찾을 말을 적고 버튼을 누르면, 처음 한 번만 문자 읽기 허용을 물어봐요. 찾은 문자는 이 폰에서만 보고, 고른 것만 아래 칸에 채워요. 카톡·RCS는 앱이 직접 찾을 수 없어서, 내용을 복사해 붙여넣거나 카톡에서 공유로 이 앱을 골라 주세요.</div>
-          <div class="msg-search-row">
-            <input type="text" id="msg-keyword" placeholder="예: 전기요금, 승인, 경매" aria-label="문자에서 찾을 말" />
-            <button type="button" onclick="searchPhoneSms()">폰 문자에서 찾기</button>
-          </div>
-          <div id="msg-results" aria-live="polite"></div>
+          <div class="ledger-form-help">카드 승인·전기요금·경매 정산 문자나 카톡 내용을 복사해 아래 칸에 붙여넣으면 금액·날짜·항목을 채워요. 카톡에서 공유로 이 앱을 골라도 같은 방식으로 채워요. 문자 읽기 권한은 설치를 막아서 쓰지 않아요.</div>
           <textarea class="msg-paste" id="msg-paste" placeholder="카톡·문자 내용을 여기에 붙여넣어 주세요" aria-label="붙여넣을 메시지 내용"></textarea>
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">붙여넣은 내용으로 채우기</button></div>
           <div id="msg-status" aria-live="polite"></div>
@@ -11652,7 +11649,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v152';
+      const PAGE_VERSION = 'v153';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -11776,9 +11773,14 @@
         });
         window.addEventListener('focus', checkForUpdate);
         window.addEventListener('online', checkForUpdate);
-      } else {
-        /* 서비스 워커가 없는 환경에서는 버전 파일만 주기적으로 비교한다. */
+      }
+      {
+        /* 서비스 워커가 있어도 버전 파일을 직접 비교한다.
+           안드로이드 앱 WebView에서 서비스 워커 갱신이 늦으면 옛 화면에 머물 수 있다. */
+        let lastVersionCheckAt = 0;
         function checkVersionFile() {
+          if (Date.now() - lastVersionCheckAt < 60000) return;
+          lastVersionCheckAt = Date.now();
           if (!navigator.onLine || document.hidden) return;
           fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.text() : ''))
@@ -11789,6 +11791,7 @@
             .catch(() => {});
         }
         setInterval(checkVersionFile, 5 * 60 * 1000);
+        setTimeout(checkVersionFile, 3000);
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden) checkVersionFile();
         });
@@ -13408,6 +13411,7 @@
       if (!refreshInstalled()) return;
       let popupShown = false;
       let recheckTimer = null;
+      let downloadClickedAt = 0;
       const recheckBtn = document.getElementById('app-update-recheck-btn');
       if (recheckBtn) { recheckBtn.hidden = false; recheckBtn.style.display = 'block'; }
       window.tomatoCheckAppUpdate = function () {
@@ -13417,6 +13421,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        29: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.', '💬 문자·카톡 내용을 붙여넣거나 공유하면 경비를 채워요.'],
         26: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.'],
         23: ['🌡️ 위젯 목표 온도·습도가 날씨 탭과 같은 계산으로 매일 바뀌어요.'],
         22: ['🖼️ 위젯 칸마다 투명도를 따로 바꿀 수 있어요 — 전체 한 번에도 돼요.'],
@@ -13570,6 +13575,7 @@
             /* 받으러 나갔다 돌아왔을 때 바로 또 뜨지 않게 2분만 쉰다.
                설치가 끝나면 최신이라 안 뜨고, 차단·취소돼 돌아오면
                2분 뒤 다시 떠서 다시 시도할 수 있다. */
+            downloadClickedAt = Date.now();
             try { localStorage.setItem(snoozeKey, String(Date.now() + 120000)); } catch (e) {}
             clearTimeout(recheckTimer);
             recheckTimer = setTimeout(() => runCheck(), 120500);
@@ -13581,7 +13587,8 @@
           });
           const guide = document.createElement('div');
           guide.style.cssText = 'font-size:15px;line-height:1.55;color:#6b4a35;margin-bottom:14px;';
-          guide.textContent = '버튼을 눌러도 내려받기가 시작되지 않으면, 크롬이나 삼성 인터넷에서 ' +
+          guide.textContent = '내려받기는 웹창을 열지 않고 백그라운드로 진행돼요. 다 받으면 알림을 눌러 설치해 주세요. ' +
+            '버튼을 눌러도 내려받기가 시작되지 않으면, 크롬이나 삼성 인터넷에서 ' +
             'jbongjung.github.io/tomato-info 를 열고 맨 위 “안드로이드 앱 다운로드” 버튼을 눌러 주세요. ' +
             '설치할 때 “유해할 수 있음” 경고가 뜨면, 우리 앱 페이지에서 받은 파일이 맞을 때만 ' +
             '“세부정보(자세히)”를 눌러 “그래도 설치(무시하고 설치)”를 선택해 주세요. ' +
@@ -13609,7 +13616,12 @@
          '나중에 할게요'를 누르면 하루 동안 다시 뜨지 않는다. */
       setInterval(runCheck, 30 * 60 * 1000);
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) runCheck();
+        if (document.hidden) return;
+        /* 내려받으러 나갔다가 설치 차단·취소로 돌아오면 2분 숨김을 기다리지 않고 바로 다시 띄운다. */
+        if (downloadClickedAt && Date.now() - downloadClickedAt > 3000) {
+          downloadClickedAt = 0;
+          runCheck(true);
+        } else runCheck();
       });
     })();
   </script>
@@ -13830,27 +13842,6 @@
     var t=document.getElementById('msg-paste').value.trim();
     if(!t){alert('붙여넣은 내용이 없어요. 카톡이나 문자 내용을 먼저 붙여넣어 주세요.');return;}
     window.fillExpenseFromMessage(t,Date.now());
-  };
-  window.searchPhoneSms=function(){
-    var kw=document.getElementById('msg-keyword').value.trim();
-    var box=document.getElementById('msg-results');var status=document.getElementById('msg-status');
-    if(!kw){alert('찾을 말을 적어 주세요. 예: 전기요금, 승인, 경매');return;}
-    if(!window.TomatoNative||!TomatoNative.searchSms){status.textContent='폰 문자 찾기는 안드로이드 앱 1.27부터 돼요. 지금은 문자 내용을 복사해 아래 칸에 붙여넣어 주세요.';return;}
-    var data;try{data=JSON.parse(TomatoNative.searchSms(kw));}catch(e){data=null;}
-    box.textContent='';
-    if(!data||!data.ok){
-      status.textContent=data&&data.error==='permission'?'문자 읽기 허용 창이 떴으면 허용해 주세요. 그다음 찾기 버튼을 한 번 더 눌러 주세요.':'문자를 찾지 못했어요. 찾을 말을 바꿔 보거나 내용을 붙여넣어 주세요.';
-      return;
-    }
-    if(!data.items||!data.items.length){status.textContent='“'+kw+'”가 들어간 문자를 찾지 못했어요. 카톡·RCS로 온 내용은 복사해 붙여넣어 주세요.';return;}
-    status.textContent=data.items.length+'건을 찾았어요. 쓸 문자를 눌러 주세요.';
-    data.items.forEach(function(item){
-      var b=document.createElement('button');b.type='button';b.className='msg-result';
-      var dt=new Date(item.date);var label=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
-      b.textContent=label+' · '+(item.address||'문자')+'\n'+String(item.body||'').slice(0,220);
-      b.onclick=function(){window.fillExpenseFromMessage(item.body,item.date);};
-      box.appendChild(b);
-    });
   };
   window.receiveSharedExpenseText=function(text){
     var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
