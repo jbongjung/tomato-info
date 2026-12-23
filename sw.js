@@ -18,7 +18,7 @@
  * 페이지는 5분마다 reg.update()로 새 버전을 확인하므로,
  * 앱을 켜 둔 상태에서도 업데이트가 반영된다.
  */
-const CACHE_VERSION = 'v153';
+const CACHE_VERSION = 'v154';
 const SHELL_CACHE = 'tomato-shell-' + CACHE_VERSION;
 const DATA_CACHE = 'tomato-data-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'tomato-runtime-' + CACHE_VERSION;
@@ -140,6 +140,13 @@ self.addEventListener('fetch', (event) => {
         return (await cache.match('./index.html')) || (await cache.match('./'));
       })
     );
+    return;
+  }
+
+  // 서비스 워커 파일 자체는 캐시로 답하면 안 된다. 페이지가 이 파일로
+  // 새 웹 버전을 감지하는데, 옛 복사본을 주면 옛 화면에 영원히 머문다.
+  if (sameOrigin && url.pathname.endsWith('/sw.js')) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
 

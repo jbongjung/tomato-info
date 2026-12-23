@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">업데이트 안내가 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>새 앱 안내를 놓치지 않게 했어요</strong> — 옛 화면이 캐시에 남아 있어도 새 버전을 다시 확인하고, 안내를 숨겼던 기록도 초기화해 앱 1.28 안내가 다시 떠요.</li></ul>
       <div class="changelog-ver">앱 1.28 · 설치 차단 해소 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>문자 읽기 권한을 빼서 설치가 다시 돼요</strong> — 폰 문자 키워드 찾기는 설치를 막아서 뺐어요. 문자·카톡 내용은 복사해 붙여넣거나, 카톡에서 공유로 이 앱을 고르면 경비 금액·날짜를 채울 수 있어요. 영수증 바로 찍기는 그대로예요. 업데이트 내려받기도 웹창을 열지 않고 백그라운드로 받아요.</li></ul>
       <div class="changelog-ver">앱 설치 안내 다시 뜨게 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11649,7 +11651,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v153';
+      const PAGE_VERSION = 'v154';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -11779,9 +11781,9 @@
            안드로이드 앱 WebView에서 서비스 워커 갱신이 늦으면 옛 화면에 머물 수 있다. */
         let lastVersionCheckAt = 0;
         function checkVersionFile() {
+          if (!navigator.onLine || document.hidden) return;
           if (Date.now() - lastVersionCheckAt < 60000) return;
           lastVersionCheckAt = Date.now();
-          if (!navigator.onLine || document.hidden) return;
           fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' })
             .then((r) => (r.ok ? r.text() : ''))
             .then((text) => {
@@ -13415,7 +13417,7 @@
       const recheckBtn = document.getElementById('app-update-recheck-btn');
       if (recheckBtn) { recheckBtn.hidden = false; recheckBtn.style.display = 'block'; }
       window.tomatoCheckAppUpdate = function () {
-        try { localStorage.removeItem('tomato_app_update_snooze2_' + (window.__tomatoLatestAppCode || '')); } catch (e) {}
+        try { localStorage.removeItem('tomato_app_update_snooze3_' + (window.__tomatoLatestAppCode || '')); } catch (e) {}
         runCheck(true);
       };
 
@@ -13510,9 +13512,8 @@
             } else showWhatsNew(info);
             return;
           }
-          /* 옛 키(_snooze_)는 내려받기 한 번에 하루 숨겨 설치가 막혀도
-             다시 안 떴다. 새 키로 바꿔 그 숨김을 버린다. */
-          const snoozeKey = 'tomato_app_update_snooze2_' + info.versionCode;
+          /* 옛 키들은 설치가 막힌 뒤에도 안내를 숨겼다. 새 키로 바꿔 그 숨김을 버린다. */
+          const snoozeKey = 'tomato_app_update_snooze3_' + info.versionCode;
           if (!force) {
             try {
               const until = Number(localStorage.getItem(snoozeKey) || 0);
@@ -13611,6 +13612,12 @@
         .catch(() => {});
       }
       runCheck();
+      /* 배포 직후에는 버전 파일이 잠시 옛것으로 올 수 있어, 처음 몇 분은
+         짧게 다시 확인한다. 한 번 실패했다고 안내를 놓치지 않게 한다. */
+      [10000, 30000, 60000, 120000].forEach((ms) => setTimeout(runCheck, ms));
+      window.addEventListener('focus', () => runCheck());
+      window.addEventListener('pageshow', () => runCheck());
+      window.addEventListener('online', () => runCheck(true));
       /* 앱을 껐다 켜지 않아도 새 버전을 알 수 있게, 켜져 있는 동안
          30분마다 확인하고 화면으로 돌아올 때도 확인한다.
          '나중에 할게요'를 누르면 하루 동안 다시 뜨지 않는다. */
