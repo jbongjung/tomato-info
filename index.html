@@ -3084,6 +3084,38 @@
     .sms-dates input{width:100%;min-width:0;box-sizing:border-box;min-height:54px;padding:8px 9px;border:1.5px solid #d8b894;border-radius:13px;background:#fff;font-size:16.5px;color:#2b1a10}
     .sms-paste{width:100%;box-sizing:border-box;min-height:130px;margin-top:10px;padding:13px;border:1.5px solid #d8b894;border-radius:14px;background:#fff;font-size:18px;line-height:1.5}
     .sms-preview-btn{width:100%;min-height:62px;margin-top:12px;border:0;border-radius:16px;background:#bf2b20;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+
+    .sms-scope-label{margin:14px 0 8px;font-size:17px;font-weight:900;color:#4a2d1c}
+    .sms-scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .sms-scope button{min-height:54px;border:2px solid #d8b894;border-radius:14px;background:#fff;color:#5b3a24;font:inherit;font-size:18px;font-weight:850;cursor:pointer;padding:8px 4px}
+    .sms-scope button.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+    .sms-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .sms-filter-row button{min-height:48px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:800;padding:7px 14px;cursor:pointer}
+    .sms-filter-row button.on{background:#2e7d32;color:#fff}
+    .sms-sender-row{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .sms-sender-row button{flex:0 0 auto;min-height:46px;border:1.5px solid #d8b894;border-radius:999px;background:#fffaf2;color:#5b3a24;font:inherit;font-size:16px;font-weight:800;padding:7px 13px;cursor:pointer}
+    .sms-sender-row button.on{background:#bf2b20;border-color:#bf2b20;color:#fff}
+    .sms-list{margin-top:10px;border:1.5px solid #ecd9c3;border-radius:16px;overflow:hidden;background:#fff}
+    .sms-row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid #f0e2cf;cursor:pointer;box-sizing:border-box}
+    .sms-row:first-child{border-top:0}
+    .sms-row input[type=checkbox]{width:30px;height:30px;flex:0 0 auto;margin-top:3px}
+    .sms-row.dup{opacity:.72;background:#f7f1e6}
+    .sms-row-main{flex:1;min-width:0}
+    .sms-row-top{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:16.5px;color:#6d513d}
+    .sms-row-top strong{font-size:17.5px;color:#2b1a10}
+    .sms-sender{font-weight:900;color:#7c2d12;background:#fdeeda;border-radius:999px;padding:2px 10px;word-break:break-all}
+    .sms-match{font-weight:850;color:#1b5e20;background:#e7f3e4;border-radius:999px;padding:2px 10px}
+    .sms-match.body{color:#5b3a8a;background:#efe7fb}
+    .sms-dup-badge{font-weight:850;color:#7c2d12;background:#fde8e0;border-radius:999px;padding:2px 10px}
+    .sms-row-body{margin-top:5px;font-size:17.5px;line-height:1.45;color:#2b2118;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+    .sms-row-chip{margin-top:6px;font-size:16px;font-weight:850;color:#bf2b20}
+    .sms-more-btn{width:100%;min-height:56px;margin-top:10px;border:2px solid #d8b894;border-radius:14px;background:#fff;color:#5b3a24;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
+    .sms-fill-bar{position:sticky;bottom:92px;z-index:5;margin-top:14px;padding:10px;border-radius:18px;background:rgba(255,253,247,.96);box-shadow:0 10px 28px rgba(60,30,10,.22)}
+    .sms-fill-bar button{width:100%;min-height:64px;border:0;border-radius:15px;background:#bf2b20;color:#fff;font:inherit;font-size:21px;font-weight:900;cursor:pointer}
+    .sms-fill-bar button:disabled{background:#b8a894;cursor:default}
+    .sms-back-btn{min-height:52px;border:2px solid #d8b894;border-radius:13px;background:#fff;color:#5b3a24;font:inherit;font-size:17.5px;font-weight:900;padding:8px 16px;cursor:pointer;margin-top:10px}
+    html.big-contrast .sms-scope button,html.big-contrast .sms-list,html.big-contrast .sms-sender-row button{border-color:#000;color:#000;background:#fff}
+    html.big-contrast .sms-scope button.on,html.big-contrast .sms-filter-row button.on{background:#000;color:#fff}
     .sms-note{font-size:15.5px;line-height:1.55;color:#7a5c45;margin:10px 2px 0}
     .bulk-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bulk-grid>*{min-width:0}.bulk-grid input,.bulk-grid select{min-width:0}
     @media(max-width:380px){.sms-actions{grid-template-columns:1fr 1fr}.sms-tile{font-size:17px;padding:11px 7px}.sms-dates{grid-template-columns:1fr}}
@@ -3412,6 +3444,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 찾기, 보낸 사람·본문 나눠 간략 목록으로 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>먼저 간략한 목록으로 정리해요</strong> — 찾을 곳을 보낸 사람 / 본문 내용 / 둘 다로 나눠 고를 수 있어요. KT로 찾으면 본문 속 SKT 같은 문자까지 섞이지 않게 보낸 사람만 골라낼 수 있어요. 결과는 날짜·보낸 사람·본문 첫 줄만 보이는 간략한 목록으로 나오고, 체크해서 정리한 뒤 “선택한 N건으로 일지/경비 채우기”를 눌러야 수정 칸이 열려요. 최근 문자부터 보여주고, 보낸 사람별·일치 종류별로도 걸러 볼 수 있어요.</li></ul>
       <div class="changelog-ver">문자 찾기 0건이던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>금액 표기가 달라도 읽어요</strong> — “청구금액 55,110”처럼 원이 빠졌거나 ₩·만원으로 적힌 금액도 경비로 뽑아요. 보낸 사람 이름(KT 같은)으로 찾아도 되고, 대소문자는 가리지 않아요. 그래도 0건이면 금액 때문인지 기간 때문인지 이유를 알려줘요.</li></ul>
       <div class="changelog-ver">문자함에서 바로 찾기 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4588,10 +4622,11 @@
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">키워드를 적고 버튼을 누르면, 문자함에서 그 말이 든 문자만 골라 경비로 정리해요.</p></div></div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">보낸 사람에서 찾을지 본문에서 찾을지 고르고 키워드를 적으면, 간략한 목록으로 나와요. 골라서 정리한 뒤 경비로 채워요.</p></div></div>
+          <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="expense" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('expense','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('expense','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('expense','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button></div>
-          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 미리보기</button>
+          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 목록 보기</button>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="bulk-from">시작 날짜</label><input type="date" id="bulk-from" /></div>
@@ -4805,10 +4840,11 @@
       </h2>
       <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
       <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">키워드를 적고 버튼을 누르면, 문자함에서 그 말이 든 문자만 골라 일지로 정리해요.</p></div></div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">보낸 사람에서 찾을지 본문에서 찾을지 고르고 키워드를 적으면, 간략한 목록으로 나와요. 골라서 정리한 뒤 일지로 채워요.</p></div></div>
+          <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="diary" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('diary','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('diary','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('diary','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button></div>
-          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 미리보기</button>
+          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 목록 보기</button>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="diary-bulk-from">시작 날짜</label><input type="date" id="diary-bulk-from" /></div>
@@ -11760,7 +11796,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v164';
+      const PAGE_VERSION = 'v165';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14008,6 +14044,173 @@
 
 
 
+
+  /* ===== 문자 검색 결과: 보낸 사람/본문 구분 + 간략 목록 → 채우기 =====
+     큰 수정 카드가 수백 개 뜨지 않게, 먼저 날짜·보낸 사람·본문 첫 줄만
+     보이는 목록에서 골라 정리하고, 그다음 채우기 단계에서만 수정 칸을 연다. */
+  var bulkState={expense:null,diary:null};
+  function smsScopeOf(kind){
+    var el=document.querySelector('[data-sms-scope="'+kind+'"] button.on');
+    return el?el.getAttribute('data-scope'):'all';
+  }
+  function smsScopeLabel(scope){return scope==='sender'?'보낸 사람':scope==='body'?'본문 내용':'보낸 사람·본문 둘 다';}
+  window.setSmsScope=function(kind,scope){
+    var wrap=document.querySelector('[data-sms-scope="'+kind+'"]');
+    if(wrap)wrap.querySelectorAll('button').forEach(function(b){
+      var on=b.getAttribute('data-scope')===scope;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    try{localStorage.setItem('tomato_sms_scope_'+kind,scope);}catch(e){}
+    var st=bulkState[kind];
+    if(st&&st.text){
+      if(st.fromDirect)window.searchSmsDirect(kind);
+      else if(kind==='diary')window.previewBulkDiary(st.text);
+      else window.previewBulkExpenses(st.text);
+    }
+  };
+  function parseSmsChunk(chunk){
+    var lines=String(chunk||'').split('\n');
+    var sender='',body=String(chunk||'').trim();
+    if(/^💬\s/.test(lines[0]||'')){
+      var head=lines[0].replace(/^💬\s*/,'').trim();
+      body=lines.slice(1).join('\n').trim();
+      var m=head.match(/^(?:20\d{2}[-.\/]\d{1,2}[-.\/]\d{1,2})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?\s*(.*)$/);
+      sender=m?(m[1]||'').trim():head;
+    }
+    return {sender:sender,body:body};
+  }
+  function smsMatchInfo(sender,body,kws){
+    var s=String(sender||'').toLowerCase(),b=String(body||'').toLowerCase();
+    return {
+      senderHit:kws.some(function(k){return s.indexOf(k.toLowerCase())>=0;}),
+      bodyHit:kws.some(function(k){return b.indexOf(k.toLowerCase())>=0;})
+    };
+  }
+  function smsScopeHit(scope,mi){
+    if(scope==='sender')return mi.senderHit;
+    if(scope==='body')return mi.bodyHit;
+    return mi.senderHit||mi.bodyHit;
+  }
+  function smsFilteredItems(st){
+    return st.items.filter(function(it){
+      if(st.matchFilter==='sender'&&!it.senderHit)return false;
+      if(st.matchFilter==='body'&&!it.bodyHit)return false;
+      if(st.senderFilter&&it.sender!==st.senderFilter)return false;
+      return true;
+    });
+  }
+  function smsSelectedItems(st){return st.items.filter(function(it){return it.checked;});}
+  function el(tag,cls,text){
+    var e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(text!=null)e.textContent=text;
+    return e;
+  }
+  /* 간략 목록 그리기. chipOf(it)가 경비 금액/일지 종류 같은 한 줄 요약을 준다. */
+  function renderSmsList(kind){
+    var st=bulkState[kind]; if(!st)return;
+    var wrap=document.getElementById(kind==='diary'?'bulk-diary-preview':'bulk-expense-preview');
+    var status=document.getElementById(kind==='diary'?'diary-msg-status':'msg-status');
+    if(!wrap)return;
+    wrap.innerHTML='';
+    var label=kind==='diary'?'일지':'경비';
+    var senderHits=st.items.filter(function(it){return it.senderHit;}).length;
+    var bodyHits=st.items.filter(function(it){return it.bodyHit;}).length;
+    var head=el('div','bulk-total','찾은 문자 '+st.items.length+'건'
+      +(st.kws.length?' (키워드: '+st.kws.join(', ')+' · '+smsScopeLabel(st.scope)+'에서 찾음)':''));
+    wrap.appendChild(head);
+    var note=el('div','ledger-form-help','최근 문자부터 간략하게 보여줘요. 보낸 사람과 본문을 보고 체크해서 정리한 뒤, 아래 버튼으로 '+label+'를 채워요.'
+      +(st.extraNote?' '+st.extraNote:''));
+    wrap.appendChild(note);
+    /* 일치 종류로 나누기 */
+    var frow=el('div','sms-filter-row');
+    [['all','전체 '+st.items.length],['sender','보낸 사람 일치 '+senderHits],['body','본문 일치 '+bodyHits]].forEach(function(pair){
+      var b=el('button',st.matchFilter===pair[0]?'on':'',pair[1]);b.type='button';
+      b.onclick=function(){st.matchFilter=pair[0];st.shown=30;renderSmsList(kind);};
+      frow.appendChild(b);
+    });
+    wrap.appendChild(frow);
+    /* 보낸 사람별로 나누기 (많은 순) */
+    var counts={};
+    st.items.forEach(function(it){counts[it.sender||'보낸 사람 없음']=(counts[it.sender||'보낸 사람 없음']||0)+1;});
+    var senders=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];});
+    if(senders.length>1){
+      var srow=el('div','sms-sender-row');
+      var allB=el('button',!st.senderFilter?'on':'','보낸 사람 전체');allB.type='button';
+      allB.onclick=function(){st.senderFilter='';st.shown=30;renderSmsList(kind);};
+      srow.appendChild(allB);
+      senders.slice(0,10).forEach(function(name){
+        var b=el('button',st.senderFilter===name?'on':'',name+' '+counts[name]+'건');b.type='button';
+        b.onclick=function(){st.senderFilter=st.senderFilter===name?'':name;st.shown=30;renderSmsList(kind);};
+        srow.appendChild(b);
+      });
+      wrap.appendChild(srow);
+    }
+    var bar=el('div','msg-search-row');
+    var allBtn=el('button',null,'보이는 것 전부 체크');allBtn.type='button';
+    var noneBtn=el('button',null,'전부 해제');noneBtn.type='button';
+    bar.appendChild(allBtn);bar.appendChild(noneBtn);wrap.appendChild(bar);
+    var filtered=smsFilteredItems(st);
+    if(!filtered.length){
+      wrap.appendChild(el('div','ledger-form-help','이 조건에 맞는 문자가 없어요. 위 나누기 버튼을 바꿔 보세요.'));
+    }
+    var list=el('div','sms-list');
+    filtered.slice(0,st.shown).forEach(function(it){
+      var row=el('label','sms-row'+(it.dup?' dup':''));
+      var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.checked;
+      cb.setAttribute('aria-label',(it.sender||'보낸 사람 없음')+' '+(it.date||'')+' 문자 선택');
+      cb.addEventListener('change',function(){it.checked=cb.checked;refreshFillBar();});
+      row.appendChild(cb);
+      var main=el('div','sms-row-main');
+      var top=el('div','sms-row-top');
+      top.appendChild(el('strong',null,it.date||'날짜 없음'));
+      top.appendChild(el('span','sms-sender','보낸 사람: '+(it.sender||'없음')));
+      if(it.senderHit)top.appendChild(el('span','sms-match','보낸 사람 일치'));
+      if(it.bodyHit)top.appendChild(el('span','sms-match body','본문 일치'));
+      if(it.dup)top.appendChild(el('span','sms-dup-badge','이미 있을 수 있어요'));
+      main.appendChild(top);
+      main.appendChild(el('div','sms-row-body',String(it.body||'').replace(/\s+/g,' ').trim()));
+      var chip=st.chipOf(it);
+      if(chip)main.appendChild(el('div','sms-row-chip',chip));
+      row.appendChild(main);
+      list.appendChild(row);
+    });
+    wrap.appendChild(list);
+    if(filtered.length>st.shown){
+      var more=el('button','sms-more-btn','더 보기 (남은 '+(filtered.length-st.shown)+'건)');more.type='button';
+      more.onclick=function(){st.shown+=30;renderSmsList(kind);};
+      wrap.appendChild(more);
+    }
+    var fillBar=el('div','sms-fill-bar');
+    var fillBtn=el('button',null,'');fillBtn.type='button';
+    fillBar.appendChild(fillBtn);wrap.appendChild(fillBar);
+    function refreshFillBar(){
+      var n=smsSelectedItems(st).length;
+      fillBtn.textContent='선택한 '+n+'건으로 '+label+' 채우기';
+      fillBtn.disabled=!n;
+      if(status)status.textContent='문자 '+st.items.length+'건을 찾았어요. 목록에서 골라 정리한 뒤 “'+label+' 채우기”를 눌러 주세요. 지금 '+n+'건 선택됐어요.';
+    }
+    allBtn.onclick=function(){filtered.forEach(function(it){it.checked=true;});renderSmsList(kind);};
+    noneBtn.onclick=function(){st.items.forEach(function(it){it.checked=false;});renderSmsList(kind);};
+    fillBtn.onclick=function(){
+      if(!smsSelectedItems(st).length)return;
+      if(kind==='diary')renderDiaryFill();else renderExpenseFill();
+    };
+    refreshFillBar();
+  }
+  function smsFillHead(kind,wrap,count){
+    var label=kind==='diary'?'일지':'경비';
+    wrap.innerHTML='';
+    wrap.appendChild(el('div','bulk-total',label+' 채우기 · 선택한 '+count+'건'));
+    wrap.appendChild(el('div','ledger-form-help','내용을 고칠 수 있어요. 다 되면 아래 저장 버튼을 눌러 주세요.'));
+    var back=el('button','sms-back-btn','← 목록으로 돌아가기');back.type='button';
+    back.onclick=function(){renderSmsList(kind);};
+    wrap.appendChild(back);
+  }
+  function smsSrcLine(it){
+    return el('div','bulk-src','보낸 사람: '+(it.sender||'없음')+(it.date?' · '+it.date:''));
+  }
+
   /* 문자함 직접 읽기: 앱이 키워드 든 문자만 골라 건네준다.
      찾은 문자는 폰 안에서만 쓰고, 미리보기에서 체크한 것만 저장한다. */
   window.searchSmsDirect=function(kind){
@@ -14019,9 +14222,14 @@
       if(status)status.textContent='문자함 찾기는 새 앱(1.33)에서 돼요. 앱 업데이트 안내가 뜨면 먼저 업데이트해 주세요.';
       return;
     }
-    if(status)status.textContent='문자함에서 찾는 중이에요…';
+    var scope=smsScopeOf(kind);
+    if(status)status.textContent='문자함에서 '+smsScopeLabel(scope)+' 기준으로 찾는 중이에요…';
     var res;
-    try{res=JSON.parse(TomatoNative.searchSms(kw));}catch(e){res=null;}
+    try{
+      res=JSON.parse(typeof TomatoNative.searchSmsIn==='function'
+        ?TomatoNative.searchSmsIn(kw,scope)
+        :TomatoNative.searchSms(kw));
+    }catch(e){res=null;}
     if(!res||!res.ok){
       if(status)status.textContent='문자 읽기 허용이 필요해요. 허용 창이 뜨면 허용해 주시고, 창이 안 뜨면 설정 → 앱 → 토마와 마토 → 오른쪽 위 점 세 개 → 제한된 설정 허용을 켠 뒤 권한 → 문자 → 허용해 주세요. 그다음 이 버튼을 다시 눌러 주세요.';
       return;
@@ -14037,8 +14245,8 @@
         +(it.address?' '+it.address:'');
       return head+'\n'+it.body;
     }).join('\n\n');
-    if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 미리보기에서 체크한 것만 저장돼요.';
-    if(kind==='diary')window.previewBulkDiary(text);else window.previewBulkExpenses(text);
+    if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 간략 목록에서 골라 정리해 주세요.';
+    if(kind==='diary')window.previewBulkDiary(text,{fromDirect:true});else window.previewBulkExpenses(text,{fromDirect:true});
   };
   window.toggleSmsPaste=function(id){var t=document.getElementById(id);if(!t)return;t.hidden=!t.hidden;if(!t.hidden)t.focus();};
   document.addEventListener('paste',function(e){
@@ -14053,6 +14261,18 @@
   document.addEventListener('DOMContentLoaded',function(){
     ['bulk-keyword','diary-bulk-keyword'].forEach(function(id){
       try{var v=localStorage.getItem('tomato_'+id);var el=document.getElementById(id);if(el&&v)el.value=v;}catch(err){}
+    });
+    ['expense','diary'].forEach(function(kind){
+      try{
+        var sc=localStorage.getItem('tomato_sms_scope_'+kind);
+        if(sc==='sender'||sc==='body'||sc==='all'){
+          var wrap=document.querySelector('[data-sms-scope="'+kind+'"]');
+          if(wrap)wrap.querySelectorAll('button').forEach(function(b){
+            var on=b.getAttribute('data-scope')===sc;
+            b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+          });
+        }
+      }catch(err){}
     });
   });
   /* ===== 문자 대량 일괄 정리 =====
@@ -14100,134 +14320,135 @@
     if(cur.length)chunks.push(cur.join('\n'));
     return chunks.filter(function(x){return x.trim();});
   }
-  window.previewBulkExpenses=function(text){
+  window.previewBulkExpenses=function(text,opts){
     var status=document.getElementById('msg-status');
     var wrap=document.getElementById('bulk-expense-preview');
     if(!wrap)return;
     var kws=bulkKeywords();
+    var scope=smsScopeOf('expense');
     var from=(document.getElementById('bulk-from')||{}).value||'';
     var to=(document.getElementById('bulk-to')||{}).value||'';
     var chunks=splitBulkText(text);
     var existing=(window.TomatoBulkExpenses&&window.TomatoBulkExpenses.existing)?window.TomatoBulkExpenses.existing():[];
-    var seen={},items=[],skippedKw=0,skippedNoAmt=0,skippedDate=0,dupInText=0;
+    var seen={},items=[],skippedKw=0,skippedScope=0,skippedDate=0,dupInText=0,noAmt=0;
     chunks.forEach(function(chunk){
-      if(kws.length&&!kws.some(function(k){return chunk.toLowerCase().indexOf(k.toLowerCase())>=0;})){skippedKw++;return;}
+      var parts=parseSmsChunk(chunk);
+      var mi=smsMatchInfo(parts.sender,parts.body,kws);
+      if(kws.length&&!mi.senderHit&&!mi.bodyHit){skippedKw++;return;}
+      if(kws.length&&!smsScopeHit(scope,mi)){skippedScope++;return;}
       var parsed=parseExpenseMessage(chunk,Date.now());
-      if(!parsed.amount){skippedNoAmt++;return;}
       if(from&&parsed.date<from||to&&parsed.date>to){skippedDate++;return;}
-      var key=parsed.date+'|'+parsed.amount+'|'+parsed.cat+'|'+parsed.memo;
+      var key=parsed.date+'|'+parsed.amount+'|'+parsed.cat+'|'+parts.body.replace(/\s+/g,' ').slice(0,120);
       if(seen[key]){dupInText++;return;}
       seen[key]=1;
-      var dup=existing.some(function(r){return r.date===parsed.date&&r.amount===parsed.amount&&r.category===parsed.cat;});
-      items.push({date:parsed.date,amount:parsed.amount,cat:parsed.cat,memo:parsed.memo,src:chunk.slice(0,300),dup:dup});
+      if(!parsed.amount)noAmt++;
+      var dup=parsed.amount>0&&existing.some(function(r){return r.date===parsed.date&&r.amount===parsed.amount&&r.category===parsed.cat;});
+      items.push({date:parsed.date,amount:parsed.amount,cat:parsed.cat,memo:parsed.memo,
+        sender:parts.sender,body:parts.body,senderHit:mi.senderHit,bodyHit:mi.bodyHit,
+        dup:dup,checked:!dup&&parsed.amount>0});
     });
-    items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
-    wrap.innerHTML='';
+    items.sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0;});
     if(!items.length){
+      wrap.innerHTML='';bulkState.expense=null;
       var why=[];
-      if(skippedNoAmt)why.push('금액을 못 읽은 문자 '+skippedNoAmt+'건');
+      if(skippedScope)why.push(smsScopeLabel(scope)+'에서는 안 걸린 문자 '+skippedScope+'건');
       if(skippedDate)why.push('기간 밖 문자 '+skippedDate+'건');
       if(skippedKw)why.push('키워드와 달라 뺀 문자 '+skippedKw+'건');
       if(status)status.textContent='문자 '+chunks.length+'건을 봤지만 경비로 만들 게 없었어요.'
         +(why.length?' ('+why.join(' · ')+')':'')
-        +(skippedDate?' 기간을 넓히거나 비워 보세요.':'')
-        +(skippedNoAmt?' 금액이 적힌 문자인지 봐 주세요.':'');
+        +(skippedScope?' 찾을 곳을 “둘 다”로 바꿔 보세요.':'')
+        +(skippedDate?' 기간을 넓히거나 비워 보세요.':'');
       return;
     }
-    var head=document.createElement('div');head.className='bulk-total';
-    head.textContent='찾은 경비 '+items.length+'건'+(kws.length?' (키워드: '+kws.join(', ')+')':'')
-      +(skippedKw?' · 키워드 달라 뺀 문자 '+skippedKw+'건':'')
-      +(dupInText?' · 같은 문자 중복 '+dupInText+'건 제외':'');
-    wrap.appendChild(head);
-    var note=document.createElement('div');note.className='ledger-form-help';
-    note.textContent='날짜·금액·항목을 고칠 수 있어요. “이미 장부에 있을 수 있어요”는 체크를 빼 뒀으니, 새로 저장할 것만 체크해 주세요.';
-    wrap.appendChild(note);
-    var bar=document.createElement('div');bar.className='msg-search-row';
-    bar.innerHTML='<button type="button" id="bulk-all">전부 체크</button><button type="button" id="bulk-none">전부 해제</button>';
-    wrap.appendChild(bar);
-    items.forEach(function(it,idx){
-      var box=document.createElement('div');box.className='bulk-item'+(it.dup?' dup':'');
-      var lab=document.createElement('label');
-      var cb=document.createElement('input');cb.type='checkbox';cb.className='bulk-check';cb.checked=!it.dup;
-      var title=document.createElement('span');
-      title.textContent=it.date+' · '+it.cat+' · '+it.amount.toLocaleString()+'원'+(it.dup?' — 이미 장부에 있을 수 있어요':'');
-      lab.appendChild(cb);lab.appendChild(title);box.appendChild(lab);
-      var grid=document.createElement('div');grid.className='bulk-grid';
+    var notes=[];
+    if(noAmt)notes.push('금액을 못 읽은 문자 '+noAmt+'건은 체크를 빼 뒀어요. 필요하면 체크해서 채우기 단계에서 금액을 적어 주세요.');
+    if(skippedDate)notes.push('기간 밖 '+skippedDate+'건은 뺐어요.');
+    if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
+    bulkState.expense={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
+      matchFilter:'all',senderFilter:'',shown:30,extraNote:notes.join(' '),
+      chipOf:function(it){return it.amount>0?(it.cat+' · '+it.amount.toLocaleString()+'원'):'금액을 못 읽었어요';}};
+    renderSmsList('expense');
+    wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  function renderExpenseFill(){
+    var st=bulkState.expense; if(!st)return;
+    var status=document.getElementById('msg-status');
+    var wrap=document.getElementById('bulk-expense-preview');
+    var picked=smsSelectedItems(st);
+    smsFillHead('expense',wrap,picked.length);
+    picked.forEach(function(it){
+      var box=el('div','bulk-item'+(it.dup?' dup':''));
+      var title=el('div',null,it.date+' · '+it.cat+(it.amount>0?' · '+it.amount.toLocaleString()+'원':' · 금액 없음')
+        +(it.dup?' — 이미 장부에 있을 수 있어요':''));
+      title.style.cssText='font-size:19px;font-weight:800;line-height:1.5;';
+      box.appendChild(title);
+      var grid=el('div','bulk-grid');
       grid.innerHTML='<div><label>날짜</label><input type="date" class="bulk-date"></div>'
         +'<div><label>금액 (원)</label><input type="number" class="bulk-amount" min="0" inputmode="numeric"></div>'
         +'<div><label>경비 항목</label><select class="bulk-cat">'
         +BULK_CATS.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('')
         +'</select></div>'
         +'<div><label>메모</label><input type="text" class="bulk-memo"></div>';
-      grid.querySelector('.bulk-date').value=it.date;
-      grid.querySelector('.bulk-amount').value=it.amount;
-      grid.querySelector('.bulk-cat').value=it.cat;
-      grid.querySelector('.bulk-memo').value=it.memo;
+      var dEl=grid.querySelector('.bulk-date'),aEl=grid.querySelector('.bulk-amount'),
+          cEl=grid.querySelector('.bulk-cat'),mEl=grid.querySelector('.bulk-memo');
+      dEl.value=it.date;aEl.value=it.amount||'';cEl.value=it.cat;mEl.value=it.memo;
+      dEl.addEventListener('input',function(){it.date=dEl.value;});
+      aEl.addEventListener('input',function(){it.amount=Number(aEl.value)||0;refreshTotal();});
+      cEl.addEventListener('change',function(){it.cat=cEl.value;});
+      mEl.addEventListener('input',function(){it.memo=mEl.value;});
       box.appendChild(grid);
-      var src=document.createElement('div');src.className='bulk-src';src.textContent=it.src;
-      box.appendChild(src);
+      box.appendChild(smsSrcLine(it));
+      var bodyEl=el('div','bulk-src',String(it.body||'').slice(0,300));
+      box.appendChild(bodyEl);
       wrap.appendChild(box);
+      it._box=box;
     });
-    var totalEl=document.createElement('div');totalEl.className='bulk-total';totalEl.id='bulk-total';
-    wrap.appendChild(totalEl);
-    var saveRow=document.createElement('div');saveRow.className='msg-search-row';
-    var saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.id='bulk-save-btn';
+    var totalEl=el('div','bulk-total');wrap.appendChild(totalEl);
+    var saveRow=el('div','msg-search-row');
+    var saveBtn=el('button',null,'');saveBtn.type='button';
     saveBtn.style.background='#bf2b20';saveBtn.style.minHeight='64px';saveBtn.style.fontSize='21px';
     saveRow.appendChild(saveBtn);wrap.appendChild(saveRow);
     function refreshTotal(){
-      var n=0,sum=0;
-      wrap.querySelectorAll('.bulk-item').forEach(function(box){
-        if(!box.querySelector('.bulk-check').checked)return;
-        n++;sum+=Number(box.querySelector('.bulk-amount').value)||0;
-      });
-      totalEl.textContent='선택 '+n+'건 · 합계 '+sum.toLocaleString()+'원';
-      saveBtn.textContent='선택한 '+n+'건 한 번에 저장';
-      saveBtn.disabled=!n;
-      return n;
+      var valid=picked.filter(function(it){return it.date&&it.amount>0;});
+      var sum=valid.reduce(function(a,it){return a+it.amount;},0);
+      totalEl.textContent='저장할 '+valid.length+'건 · 합계 '+sum.toLocaleString()+'원'
+        +(valid.length<picked.length?' (날짜·금액 없는 '+(picked.length-valid.length)+'건 제외)':'');
+      saveBtn.textContent='선택한 '+valid.length+'건 한 번에 저장';
+      saveBtn.disabled=!valid.length;
     }
-    wrap.addEventListener('input',refreshTotal);
-    wrap.addEventListener('change',refreshTotal);
-    bar.querySelector('#bulk-all').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=true;});refreshTotal();};
-    bar.querySelector('#bulk-none').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=false;});refreshTotal();};
     saveBtn.onclick=async function(){
-      var picked=[];
-      wrap.querySelectorAll('.bulk-item').forEach(function(box){
-        if(!box.querySelector('.bulk-check').checked)return;
-        picked.push({box:box,date:box.querySelector('.bulk-date').value,
-          amount:Number(box.querySelector('.bulk-amount').value)||0,
-          category:box.querySelector('.bulk-cat').value,
-          memo:box.querySelector('.bulk-memo').value.trim()});
-      });
-      picked=picked.filter(function(r){return r.date&&r.amount>0;});
-      if(!picked.length){alert('저장할 경비가 없어요. 날짜와 금액을 봐 주세요.');return;}
-      var sum=picked.reduce(function(a,r){return a+r.amount;},0);
-      if(!confirm('경비 '+picked.length+'건(합계 '+sum.toLocaleString()+'원)을 한 번에 저장할까요?'))return;
+      var valid=picked.filter(function(it){return it.date&&it.amount>0;});
+      if(!valid.length){alert('저장할 경비가 없어요. 날짜와 금액을 봐 주세요.');return;}
+      var rows=valid.map(function(it){return {date:it.date,amount:it.amount,category:it.cat,memo:String(it.memo||'').trim()};});
+      var sum=rows.reduce(function(a,r){return a+r.amount;},0);
+      if(!confirm('경비 '+rows.length+'건(합계 '+sum.toLocaleString()+'원)을 한 번에 저장할까요?'))return;
       if(!window.TomatoBulkExpenses){alert('장부를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.');return;}
       saveBtn.disabled=true;
       try{
-        var res=await window.TomatoBulkExpenses.save(picked,function(i,n){
+        var res=await window.TomatoBulkExpenses.save(rows,function(i,n){
           saveBtn.textContent='저장 중... ('+i+'/'+n+')';
         });
-        // 저장된 것만 미리보기에서 빼서 중복 저장을 막는다
-        picked.slice(0,res.saved.length).forEach(function(r){r.box.remove();});
+        var savedItems=valid.slice(0,res.saved.length);
+        st.items=st.items.filter(function(it){return savedItems.indexOf(it)<0;});
         if(res.failed){
           if(status)status.textContent=res.saved.length
-            ?('일부만 저장됐어요. 남은 '+(picked.length-res.saved.length)+'건은 아래에 그대로 있으니 인터넷·가족 암호를 확인하고 다시 저장해 주세요.')
-            :'저장하지 못했어요. 가족 암호와 인터넷을 확인하고 다시 눌러 주세요. 미리보기는 그대로 있어요.';
+            ?('일부만 저장됐어요. 남은 건은 목록에 그대로 있으니 인터넷·가족 암호를 확인하고 다시 저장해 주세요.')
+            :'저장하지 못했어요. 가족 암호와 인터넷을 확인하고 다시 눌러 주세요.';
+          renderSmsList('expense');
         }else{
           if(status)status.textContent='✅ 경비 '+res.saved.length+'건 저장 완료. 기록 보기에서 확인할 수 있어요.';
           var paste=document.getElementById('msg-paste');if(paste)paste.value='';
+          if(st.items.length)renderSmsList('expense');
+          else{wrap.innerHTML='';bulkState.expense=null;}
         }
       }catch(e){
-        if(status)status.textContent='저장하지 못했어요. 미리보기는 그대로 있으니 다시 눌러 주세요.';
-      }finally{refreshTotal();}
+        if(status)status.textContent='저장하지 못했어요. 채우기 화면은 그대로 있으니 다시 눌러 주세요.';
+        saveBtn.disabled=false;refreshTotal();
+      }
     };
     refreshTotal();
-    if(status)status.textContent='키워드에 맞는 경비 '+items.length+'건을 찾았어요. 아래에서 확인하고 저장해 주세요.'
-      +(skippedDate?' 기간 밖 '+skippedDate+'건은 뺐어요.':'')
-      +(skippedNoAmt?' 금액 없는 문자 '+skippedNoAmt+'건은 뺐어요.':'');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
-  };
+  }
   /* SMS Backup & Restore 백업 XML을 문자 블록 텍스트로 바꾼다.
      파일은 폰 안에서만 읽고, 원문 XML은 화면에 남기지 않는다. */
   function convertSmsBackupXml(text){
@@ -14373,125 +14594,115 @@
       .replace(/^\[?Web발신\]?\s*/,'')
       .trim().slice(0,500);
   }
-  window.previewBulkDiary=function(text){
+  window.previewBulkDiary=function(text,opts){
     var status=document.getElementById('diary-msg-status');
     var wrap=document.getElementById('bulk-diary-preview');
     if(!wrap)return;
     var kws=diaryBulkKeywords();
+    var scope=smsScopeOf('diary');
     var from=(document.getElementById('diary-bulk-from')||{}).value||'';
     var to=(document.getElementById('diary-bulk-to')||{}).value||'';
     var chunks=splitDiaryBulkText(text);
     var existing=(window.TomatoBulkDiary&&window.TomatoBulkDiary.existing)?window.TomatoBulkDiary.existing():[];
     function ymdOf(ts){var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
     function norm(t){return String(t||'').replace(/\s+/g,' ').trim().slice(0,120);}
-    var seen={},items=[],skippedKw=0,skippedDate=0,dupInText=0;
+    var seen={},items=[],skippedKw=0,skippedScope=0,skippedDate=0,dupInText=0;
     chunks.forEach(function(chunk){
-      if(kws.length&&!kws.some(function(k){return chunk.toLowerCase().indexOf(k.toLowerCase())>=0;})){skippedKw++;return;}
+      var parts=parseSmsChunk(chunk);
+      var mi=smsMatchInfo(parts.sender,parts.body,kws);
+      if(kws.length&&!mi.senderHit&&!mi.bodyHit){skippedKw++;return;}
+      if(kws.length&&!smsScopeHit(scope,mi)){skippedScope++;return;}
       var parsed=parseExpenseMessage(chunk,Date.now());
       var memo=diaryMemoOf(chunk);
       if(!memo)return;
       if(from&&parsed.date<from||to&&parsed.date>to){skippedDate++;return;}
       var tm=chunk.match(/(?:^|\D)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?/);
       var hh=tm?String(tm[1]).padStart(2,'0'):'09';
-      var mi=tm?tm[2]:'00';
-      var kind=guessDiaryKind(chunk);
-      var key=parsed.date+'|'+kind+'|'+norm(memo);
+      var mi2=tm?tm[2]:'00';
+      var workKind=guessDiaryKind(chunk);
+      var key=parsed.date+'|'+workKind+'|'+norm(memo);
       if(seen[key]){dupInText++;return;}
       seen[key]=1;
       var dup=existing.some(function(e){return ymdOf(e.ts)===parsed.date&&norm(e.memo)===norm(memo);});
-      items.push({date:parsed.date,when:parsed.date+'T'+hh+':'+mi,kind:kind,memo:memo,src:chunk.slice(0,300),dup:dup});
+      items.push({date:parsed.date,when:parsed.date+'T'+hh+':'+mi2,workKind:workKind,memo:memo,
+        sender:parts.sender,body:parts.body,senderHit:mi.senderHit,bodyHit:mi.bodyHit,
+        dup:dup,checked:!dup});
     });
-    items.sort(function(a,b){return a.when<b.when?-1:a.when>b.when?1:0;});
-    wrap.innerHTML='';
+    items.sort(function(a,b){return a.when>b.when?-1:a.when<b.when?1:0;});
     if(!items.length){
+      wrap.innerHTML='';bulkState.diary=null;
       var dwhy=[];
+      if(skippedScope)dwhy.push(smsScopeLabel(scope)+'에서는 안 걸린 문자 '+skippedScope+'건');
       if(skippedDate)dwhy.push('기간 밖 문자 '+skippedDate+'건');
       if(skippedKw)dwhy.push('키워드와 달라 뺀 문자 '+skippedKw+'건');
       if(status)status.textContent='문자 '+chunks.length+'건을 봤지만 일지로 만들 게 없었어요.'
         +(dwhy.length?' ('+dwhy.join(' · ')+')':'')
+        +(skippedScope?' 찾을 곳을 “둘 다”로 바꿔 보세요.':'')
         +(skippedDate?' 기간을 넓히거나 비워 보세요.':'');
       return;
     }
-    var head=document.createElement('div');head.className='bulk-total';
-    head.textContent='찾은 일지 '+items.length+'건'+(kws.length?' (키워드: '+kws.join(', ')+')':'')
-      +(skippedKw?' · 키워드 달라 뺀 문자 '+skippedKw+'건':'')
-      +(dupInText?' · 같은 문자 중복 '+dupInText+'건 제외':'');
-    wrap.appendChild(head);
-    var note=document.createElement('div');note.className='ledger-form-help';
-    note.textContent='날짜·시간·작업 종류·메모를 고칠 수 있어요. “이미 일지에 있을 수 있어요”는 체크를 빼 뒀으니, 새로 저장할 것만 체크해 주세요.';
-    wrap.appendChild(note);
-    var bar=document.createElement('div');bar.className='msg-search-row';
-    bar.innerHTML='<button type="button" id="diary-bulk-all">전부 체크</button><button type="button" id="diary-bulk-none">전부 해제</button>';
-    wrap.appendChild(bar);
-    items.forEach(function(it){
-      var box=document.createElement('div');box.className='bulk-item'+(it.dup?' dup':'');
-      var lab=document.createElement('label');
-      var cb=document.createElement('input');cb.type='checkbox';cb.className='bulk-check';cb.checked=!it.dup;
-      var title=document.createElement('span');
-      title.textContent=it.date+' · '+it.kind+(it.dup?' — 이미 일지에 있을 수 있어요':'');
-      lab.appendChild(cb);lab.appendChild(title);box.appendChild(lab);
-      var grid=document.createElement('div');grid.className='bulk-grid';
+    var notes=[];
+    if(skippedDate)notes.push('기간 밖 '+skippedDate+'건은 뺐어요.');
+    if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
+    bulkState.diary={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
+      matchFilter:'all',senderFilter:'',shown:30,extraNote:notes.join(' '),
+      chipOf:function(it){return '작업 종류: '+it.workKind;}};
+    renderSmsList('diary');
+    wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  function renderDiaryFill(){
+    var st=bulkState.diary; if(!st)return;
+    var status=document.getElementById('diary-msg-status');
+    var wrap=document.getElementById('bulk-diary-preview');
+    var picked=smsSelectedItems(st);
+    smsFillHead('diary',wrap,picked.length);
+    picked.forEach(function(it){
+      var box=el('div','bulk-item'+(it.dup?' dup':''));
+      var title=el('div',null,it.date+' · '+it.workKind+(it.dup?' — 이미 일지에 있을 수 있어요':''));
+      title.style.cssText='font-size:19px;font-weight:800;line-height:1.5;';
+      box.appendChild(title);
+      var grid=el('div','bulk-grid');
       grid.innerHTML='<div><label>날짜와 시간</label><input type="datetime-local" class="bulk-when"></div>'
         +'<div><label>작업 종류</label><select class="bulk-kind">'
         +BULK_DIARY_KINDS.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('')
         +'</select></div>'
         +'<div class="span2"><label>메모</label><textarea class="bulk-dmemo" rows="3" style="width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:2px solid #b08968;border-radius:12px;"></textarea></div>';
-      grid.querySelector('.bulk-when').value=it.when;
-      grid.querySelector('.bulk-kind').value=it.kind;
-      grid.querySelector('.bulk-dmemo').value=it.memo;
+      var wEl=grid.querySelector('.bulk-when'),kEl=grid.querySelector('.bulk-kind'),mEl=grid.querySelector('.bulk-dmemo');
+      wEl.value=it.when;kEl.value=it.workKind;mEl.value=it.memo;
+      wEl.addEventListener('input',function(){it.when=wEl.value;it.date=(wEl.value||'').slice(0,10);});
+      kEl.addEventListener('change',function(){it.workKind=kEl.value;});
+      mEl.addEventListener('input',function(){it.memo=mEl.value;});
       box.appendChild(grid);
-      var src=document.createElement('div');src.className='bulk-src';src.textContent=it.src;
-      box.appendChild(src);
+      box.appendChild(smsSrcLine(it));
       wrap.appendChild(box);
     });
-    var totalEl=document.createElement('div');totalEl.className='bulk-total';
-    wrap.appendChild(totalEl);
-    var saveRow=document.createElement('div');saveRow.className='msg-search-row';
-    var saveBtn=document.createElement('button');saveBtn.type='button';
+    var totalEl=el('div','bulk-total','선택 '+picked.length+'건');wrap.appendChild(totalEl);
+    var saveRow=el('div','msg-search-row');
+    var saveBtn=el('button',null,'선택한 '+picked.length+'건 한 번에 저장');saveBtn.type='button';
     saveBtn.style.background='#bf2b20';saveBtn.style.minHeight='64px';saveBtn.style.fontSize='21px';
     saveRow.appendChild(saveBtn);wrap.appendChild(saveRow);
-    function refreshTotal(){
-      var n=0;
-      wrap.querySelectorAll('.bulk-item').forEach(function(box){
-        if(box.querySelector('.bulk-check').checked)n++;
-      });
-      totalEl.textContent='선택 '+n+'건';
-      saveBtn.textContent='선택한 '+n+'건 한 번에 저장';
-      saveBtn.disabled=!n;
-      return n;
-    }
-    wrap.addEventListener('input',refreshTotal);
-    wrap.addEventListener('change',refreshTotal);
-    bar.querySelector('#diary-bulk-all').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=true;});refreshTotal();};
-    bar.querySelector('#diary-bulk-none').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=false;});refreshTotal();};
     saveBtn.onclick=async function(){
-      var picked=[];
-      wrap.querySelectorAll('.bulk-item').forEach(function(box){
-        if(!box.querySelector('.bulk-check').checked)return;
-        var when=box.querySelector('.bulk-when').value;
-        picked.push({box:box,ts:when?new Date(when).getTime():Date.now(),
-          kind:box.querySelector('.bulk-kind').value,
-          memo:box.querySelector('.bulk-dmemo').value.trim()});
-      });
-      picked=picked.filter(function(r){return r.ts&&r.memo;});
-      if(!picked.length){alert('저장할 일지가 없어요. 날짜와 메모를 봐 주세요.');return;}
-      if(!confirm('일지 '+picked.length+'건을 한 번에 저장할까요?'))return;
+      var valid=picked.filter(function(it){return it.when&&String(it.memo||'').trim();});
+      if(!valid.length){alert('저장할 일지가 없어요. 날짜와 메모를 봐 주세요.');return;}
+      if(!confirm('일지 '+valid.length+'건을 한 번에 저장할까요?'))return;
       if(!window.TomatoBulkDiary){alert('일지를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.');return;}
       saveBtn.disabled=true;
       try{
-        var res=await window.TomatoBulkDiary.save(picked);
-        picked.slice(0,res.saved.length).forEach(function(r){r.box.remove();});
+        var rows=valid.map(function(it){return {ts:new Date(it.when).getTime(),kind:it.workKind,memo:String(it.memo).trim()};});
+        var res=await window.TomatoBulkDiary.save(rows);
+        var savedItems=valid.slice(0,res.saved.length);
+        st.items=st.items.filter(function(it){return savedItems.indexOf(it)<0;});
         if(status)status.textContent='✅ 일지 '+res.saved.length+'건 저장 완료. 아래 일지와 일지 조회에서 확인할 수 있어요. 다른 폰에도 공유돼요.';
         var paste=document.getElementById('diary-bulk-paste');if(paste)paste.value='';
+        if(st.items.length)renderSmsList('diary');
+        else{wrap.innerHTML='';bulkState.diary=null;}
       }catch(e){
-        if(status)status.textContent='저장하지 못했어요. 미리보기는 그대로 있으니 다시 눌러 주세요.';
-      }finally{refreshTotal();}
+        if(status)status.textContent='저장하지 못했어요. 채우기 화면은 그대로 있으니 다시 눌러 주세요.';
+        saveBtn.disabled=false;
+      }
     };
-    refreshTotal();
-    if(status)status.textContent='키워드에 맞는 문자 '+items.length+'건을 찾았어요. 아래에서 확인하고 저장해 주세요.'
-      +(skippedDate?' 기간 밖 '+skippedDate+'건은 뺐어요.':'');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
-  };
+  }
   window.handleDiaryBulkFile=function(input){
     var file=input.files&&input.files[0]; if(!file)return;
     var status=document.getElementById('diary-msg-status');
