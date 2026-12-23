@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 백업 파일로 경비 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>문자 백업 파일(.xml)도 바로 가져와요</strong> — 문자 백업 앱으로 만든 파일이나 텍스트 파일을 고르면, 키워드가 든 문자만 골라 경비 미리보기로 정리해요. 파일은 폰 안에서만 읽고 어디에도 올리지 않아요.</li></ul>
       <div class="changelog-ver">문자 대량 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>여러 날 문자를 키워드로 골라 경비로 한 번에 정리해요</strong> — 문자를 한꺼번에 붙여넣거나 텍스트 파일을 가져오고 키워드(예: 승인, 전기요금)를 적으면, 그 키워드가 든 문자만 날짜·금액·항목으로 뽑아 미리보기로 보여줘요. 이미 장부에 있는 건 빼 두고, 체크한 것만 한 번에 저장해요.</li></ul>
       <div class="changelog-ver">문자에서 경비 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4556,7 +4558,7 @@
         </div>
         <div class="receipt-box">
           <div class="ledger-form-title">💬 문자 대량 일괄 정리</div>
-          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 텍스트로 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 경비로 정리해요.<br />① 문자 앱에서 검색·복사하거나, 문자 백업 <strong>텍스트 파일</strong>을 골라요. ② 키워드를 적어요(쉼표로 여러 개, 예: 승인, 전기요금). ③ 미리보기에서 날짜·금액을 확인하고 체크한 것만 한 번에 저장해요. 이미 장부에 있는 건 자동으로 빼 둬요.</div>
+          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 텍스트로 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 경비로 정리해요.<br />① 문자 앱에서 검색·복사하거나, 문자 백업 <strong>파일(.xml·.txt·.csv)</strong>을 골라요. ② 키워드를 적어요(쉼표로 여러 개, 예: 승인, 전기요금). ③ 미리보기에서 날짜·금액을 확인하고 체크한 것만 한 번에 저장해요. 이미 장부에 있는 건 자동으로 빼 둬요.</div>
           <div class="form-field span-2"><label for="bulk-keyword">찾을 키워드 (쉼표로 여러 개)</label>
           <input type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" style="min-height:58px;font-size:20px;" /></div>
           <div class="bulk-kw" aria-label="키워드 빠른 선택">
@@ -4574,8 +4576,8 @@
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 텍스트 불러오기</button></div>
           <textarea class="msg-paste" id="msg-paste" style="min-height:170px;" placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 메시지 내용"></textarea>
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">🔎 키워드로 골라 미리보기</button></div>
-          <div class="msg-search-row"><label class="receipt-btn secondary" for="bulk-text-file" style="flex:1 1 160px;text-align:center;">📄 텍스트 파일 가져오기</label></div>
-          <input type="file" id="bulk-text-file" accept=".txt,.csv,text/plain,text/csv" hidden onchange="handleBulkTextFile(this)" />
+          <div class="msg-search-row"><label class="receipt-btn secondary" for="bulk-text-file" style="flex:1 1 160px;text-align:center;">📄 문자 백업·텍스트 파일 가져오기</label></div>
+          <input type="file" id="bulk-text-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleBulkTextFile(this)" />
           <div id="msg-status" aria-live="polite"></div>
           <div id="bulk-expense-preview"></div>
         </div>
@@ -11731,7 +11733,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v158';
+      const PAGE_VERSION = 'v159';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13913,7 +13915,7 @@
     else{var mm=text.match(/(?:^|\D)(\d{1,2})[\/월](\d{1,2})(?:일)?/);if(mm){var now=new Date();var y=now.getFullYear();var d=new Date(y,Number(mm[1])-1,Number(mm[2]));if(d.getTime()>now.getTime()+86400000)y--;date=y+'-'+String(mm[1]).padStart(2,'0')+'-'+String(mm[2]).padStart(2,'0');}}
     if(!date&&fallbackMs){var fd=new Date(fallbackMs);date=fd.getFullYear()+'-'+String(fd.getMonth()+1).padStart(2,'0')+'-'+String(fd.getDate()).padStart(2,'0');}
     var cat=/전기|한전/.test(text)?'전기':/등유|경유|난방|유류|주유/.test(text)?'난방·유류':/양액|비료/.test(text)?'양액·비료':/종묘|모종|씨앗/.test(text)?'종묘':/농약|소독/.test(text)?'농약·소독제':/박스|포장/.test(text)?'포장·박스':/운송|택배|화물/.test(text)?'운송':/인건|노임|급여/.test(text)?'인건비':/수리|시설|설치/.test(text)?'시설 수리':'기타';
-    var memoLine=lines.map(function(x){return x.trim();}).filter(function(x){return x.length>2&&!/^\[?Web발신\]?$/.test(x);})[0]||'';
+    var memoLine=lines.map(function(x){return x.trim();}).filter(function(x){return x.length>2&&!/^\[?Web발신\]?$/.test(x)&&!/^💬 /.test(x);})[0]||'';
     return {amount:amount,date:date,cat:cat,memo:('문자에서 채움 · '+memoLine).slice(0,80)};
   }
   window.fillExpenseFromMessage=function(text,fallbackMs){
@@ -13944,6 +13946,10 @@
   function splitBulkText(text){
     text=String(text||'').replace(/\r\n?/g,'\n').trim();
     if(!text)return [];
+    // 문자 백업 변환본은 💬 머리줄 단위로 나눈다 (날짜가 자기 문자에 붙어 있게)
+    if((text.match(/^💬 /gm)||[]).length>=2){
+      return text.split(/(?=^💬 )/m).map(function(x){return x.trim();}).filter(Boolean);
+    }
     // [Web발신] 단위가 있으면 그걸로 먼저 나눈다
     if((text.match(/\[?Web발신\]?/g)||[]).length>=2){
       return text.replace(/\[Web발신\]/g,'Web발신').split(/(?=Web발신)/).map(function(x){return x.trim();}).filter(Boolean);
@@ -14091,15 +14097,57 @@
       +(skippedNoAmt?' 금액 없는 문자 '+skippedNoAmt+'건은 뺐어요.':'');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
   };
+  /* SMS Backup & Restore 백업 XML을 문자 블록 텍스트로 바꾼다.
+     파일은 폰 안에서만 읽고, 원문 XML은 화면에 남기지 않는다. */
+  function convertSmsBackupXml(text){
+    var doc=new DOMParser().parseFromString(String(text||''),'text/xml');
+    if(!doc||doc.getElementsByTagName('parsererror').length)return '';
+    function ymd(ms){
+      var n=Number(ms); if(!n)return '';
+      if(n<100000000000)n*=1000; /* MMS 날짜는 초 단위 */
+      var d=new Date(n); if(isNaN(d.getTime()))return '';
+      return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    }
+    var out=[];
+    var sms=doc.getElementsByTagName('sms');
+    for(var i=0;i<sms.length;i++){
+      var body=(sms[i].getAttribute('body')||'').trim(); if(!body)continue;
+      var who=sms[i].getAttribute('contact_name')||sms[i].getAttribute('address')||'';
+      out.push('💬 '+(ymd(sms[i].getAttribute('date'))+' '+who).trim()+'\n'+body);
+    }
+    var mms=doc.getElementsByTagName('mms');
+    for(var j=0;j<mms.length;j++){
+      var parts=mms[j].getElementsByTagName('part'),texts=[];
+      for(var k=0;k<parts.length;k++){
+        if((parts[k].getAttribute('ct')||'')==='text/plain'){
+          var t=(parts[k].getAttribute('text')||'').trim(); if(t)texts.push(t);
+        }
+      }
+      if(!texts.length)continue;
+      var mwho=mms[j].getAttribute('contact_name')||mms[j].getAttribute('address')||'';
+      out.push('💬 '+(ymd(mms[j].getAttribute('date'))+' '+mwho).trim()+'\n'+texts.join('\n'));
+    }
+    return out.join('\n\n');
+  }
   window.handleBulkTextFile=function(input){
     var file=input.files&&input.files[0]; if(!file)return;
     var status=document.getElementById('msg-status');
     if(status)status.textContent='파일을 읽는 중이에요…';
     file.text().then(function(t){
+      var isXml=/\.xml$/i.test(file.name)||/^\s*<\?xml/.test(t)||/<smses[\s>]/.test(t);
+      if(isXml){
+        var converted=convertSmsBackupXml(t);
+        if(!converted){
+          if(status)status.textContent='문자 백업 파일에서 문자를 못 읽었어요. SMS Backup & Restore로 만든 .xml 파일인지 봐 주세요.';
+          return;
+        }
+        t=converted;
+        if(status)status.textContent='문자 백업 파일에서 문자를 읽었어요. 키워드로 골라 미리보기를 만들게요.';
+      }
       var paste=document.getElementById('msg-paste');if(paste)paste.value=t;
       window.previewBulkExpenses(t);
     }).catch(function(){
-      if(status)status.textContent='파일을 읽지 못했어요. 텍스트(.txt) 파일인지 봐 주세요.';
+      if(status)status.textContent='파일을 읽지 못했어요. 문자 백업(.xml)이나 텍스트(.txt) 파일인지 봐 주세요.';
     });
     input.value='';
   };
