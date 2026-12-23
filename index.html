@@ -3114,6 +3114,15 @@
     .sms-fill-bar button{width:100%;min-height:64px;border:0;border-radius:15px;background:#bf2b20;color:#fff;font:inherit;font-size:21px;font-weight:900;cursor:pointer}
     .sms-fill-bar button:disabled{background:#b8a894;cursor:default}
     .sms-back-btn{min-height:52px;border:2px solid #d8b894;border-radius:13px;background:#fff;color:#5b3a24;font:inherit;font-size:17.5px;font-weight:900;padding:8px 16px;cursor:pointer;margin-top:10px}
+    .sms-search-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}.sms-search-actions .sms-preview-btn{margin-top:0}
+    .sms-reset-btn{min-height:62px;border:2px solid #d8b894;border-radius:16px;background:#fff;color:#5b3a24;font:inherit;font-size:18px;font-weight:900;padding:8px 16px;cursor:pointer;white-space:nowrap}
+    .sms-pager{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+    .sms-pager button{min-width:50px;min-height:52px;border:2px solid #d8b894;border-radius:13px;background:#fff;color:#5b3a24;font:inherit;font-size:17.5px;font-weight:900;padding:7px 12px;cursor:pointer}
+    .sms-pager button.on{background:#bf2b20;border-color:#bf2b20;color:#fff}.sms-pager button:disabled{opacity:.38;cursor:default}
+    .sms-page-info{width:100%;text-align:center;font-size:16.5px;font-weight:850;color:#6d513d}
+    .sms-page-size{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;font-size:16.5px;font-weight:850;color:#6d513d}
+    .sms-page-size button{min-width:52px;min-height:48px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:900;padding:6px 12px;cursor:pointer}
+    .sms-page-size button.on{background:#2e7d32;color:#fff}
     html.big-contrast .sms-scope button,html.big-contrast .sms-list,html.big-contrast .sms-sender-row button{border-color:#000;color:#000;background:#fff}
     html.big-contrast .sms-scope button.on,html.big-contrast .sms-filter-row button.on{background:#000;color:#fff}
     .sms-note{font-size:15.5px;line-height:1.55;color:#7a5c45;margin:10px 2px 0}
@@ -3444,6 +3453,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 찾기 초기화·페이지 나누기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>검색 초기화와 페이지 나누기가 생겼어요</strong> — 경비·일지 문자 찾기에서 “↺ 초기화”를 누르면 키워드·기간·찾을 곳·결과가 한 번에 비워져요. 찾은 문자는 길게 한꺼번에 나오지 않고 한 페이지에 10건씩(5·10·20건 선택) 나눠 보여줘서, 이전/다음과 쪽 번호로 넘겨 볼 수 있어요. 다른 쪽으로 넘어가도 체크한 문자는 그대로 유지되고, 채우기 화면도 같은 방식으로 나뉘어요.</li></ul>
       <div class="changelog-ver">키보드 아래 빈 공간이 남던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>아래쪽 빈 공간을 없앴어요</strong> — 글자를 입력하다 키보드가 닫히면 화면 높이가 줄어든 채로 남아 하단 메뉴 아래에 빈 공간이 생기던 문제를 고쳤어요. 이제 키보드가 닫히면 메뉴가 화면 맨 아래로 돌아와요.</li></ul>
       <div class="changelog-ver">문자 찾기 목록이 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4632,7 +4643,7 @@
           <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="expense" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('expense','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('expense','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('expense','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button></div>
-          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 목록 보기</button>
+          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 목록 보기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('expense')">↺ 초기화</button></div>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="bulk-from">시작 날짜</label><input type="date" id="bulk-from" /></div>
@@ -4850,7 +4861,7 @@
           <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="diary" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('diary','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('diary','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('diary','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button></div>
-          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 목록 보기</button>
+          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 목록 보기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('diary')">↺ 초기화</button></div>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="diary-bulk-from">시작 날짜</label><input type="date" id="diary-bulk-from" /></div>
@@ -11802,7 +11813,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v168';
+      const PAGE_VERSION = 'v169';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14112,6 +14123,83 @@
     if(text!=null)e.textContent=text;
     return e;
   }
+  var SMS_PAGE_SIZES=[5,10,20];
+  function smsPageSize(){
+    try{var n=Number(localStorage.getItem('tomato_sms_page_size'));if(SMS_PAGE_SIZES.indexOf(n)>=0)return n;}catch(e){}
+    return 10;
+  }
+  function smsPageSlice(st,items,pageKey){
+    var size=st.pageSize||smsPageSize();st.pageSize=size;
+    var pages=Math.max(1,Math.ceil(items.length/size));
+    var page=Math.min(Math.max(1,st[pageKey]||1),pages);st[pageKey]=page;
+    return {items:items.slice((page-1)*size,page*size),page:page,pages:pages,size:size,
+      from:items.length?(page-1)*size+1:0,to:Math.min(items.length,page*size)};
+  }
+  /* 페이지 나누기: 이전/다음 + 쪽 번호. 한 쪽만 그려서 목록이 길게 잘리지 않는다. */
+  function smsPager(info,onPage){
+    var nav=el('nav','sms-pager');nav.setAttribute('aria-label','문자 목록 페이지');
+    var label=info.from?('전체 '+info.total+'건 중 '+info.from+'–'+info.to+'번째 · '+info.page+'/'+info.pages+'쪽'):'0건';
+    nav.appendChild(el('div','sms-page-info',label));
+    if(info.pages<=1)return nav;
+    var prev=el('button',null,'← 이전');prev.type='button';prev.disabled=info.page<=1;
+    prev.onclick=function(){onPage(info.page-1);};nav.appendChild(prev);
+    var start=Math.max(1,Math.min(info.page-2,info.pages-4));
+    var end=Math.min(info.pages,start+4);
+    for(var pg=start;pg<=end;pg++){
+      (function(pg){
+        var b=el('button',pg===info.page?'on':'',String(pg));b.type='button';
+        b.setAttribute('aria-label',pg+'쪽');if(pg===info.page)b.setAttribute('aria-current','page');
+        b.onclick=function(){onPage(pg);};nav.appendChild(b);
+      })(pg);
+    }
+    var next=el('button',null,'다음 →');next.type='button';next.disabled=info.page>=info.pages;
+    next.onclick=function(){onPage(info.page+1);};nav.appendChild(next);
+    return nav;
+  }
+  function smsPageSizeRow(st,onChange){
+    var row=el('div','sms-page-size');
+    row.appendChild(el('span',null,'한 페이지에'));
+    SMS_PAGE_SIZES.forEach(function(n){
+      var b=el('button',(st.pageSize||smsPageSize())===n?'on':'',n+'건');b.type='button';
+      b.setAttribute('aria-pressed',(st.pageSize||smsPageSize())===n?'true':'false');
+      b.onclick=function(){
+        st.pageSize=n;st.page=1;st.fillPage=1;
+        try{localStorage.setItem('tomato_sms_page_size',String(n));}catch(e){}
+        onChange();
+      };
+      row.appendChild(b);
+    });
+    row.appendChild(el('span',null,'씩 보기'));
+    return row;
+  }
+  /* 검색 초기화: 키워드·기간·찾을 곳·결과·선택을 한 번에 비운다. */
+  window.resetSmsSearch=function(kind){
+    var isDiary=kind==='diary';
+    var kw=document.getElementById(isDiary?'diary-bulk-keyword':'bulk-keyword');
+    if(kw)kw.value='';
+    ['bulk-from','bulk-to','diary-bulk-from','diary-bulk-to'].forEach(function(id){
+      if(id.indexOf('diary')===0===isDiary){var d=document.getElementById(id);if(d)d.value='';}
+    });
+    var scopeWrap=document.querySelector('[data-sms-scope="'+kind+'"]');
+    if(scopeWrap){
+      scopeWrap.querySelectorAll('button').forEach(function(b){
+        var on=b.getAttribute('data-scope')==='all';
+        b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      var card=scopeWrap.closest('.sms-card');
+      if(card){var det=card.querySelector('details.sms-more');if(det)det.open=false;}
+    }
+    bulkState[kind]=null;
+    var wrap=document.getElementById(isDiary?'bulk-diary-preview':'bulk-expense-preview');
+    if(wrap)wrap.innerHTML='';
+    try{
+      localStorage.removeItem('tomato_'+(isDiary?'diary-bulk-keyword':'bulk-keyword'));
+      localStorage.removeItem('tomato_sms_scope_'+kind);
+    }catch(e){}
+    var status=document.getElementById(isDiary?'diary-msg-status':'msg-status');
+    if(status)status.textContent='검색을 초기화했어요. 키워드를 새로 적어 주세요.';
+    if(scopeWrap)scopeWrap.scrollIntoView({behavior:'smooth',block:'center'});
+  };
   /* 간략 목록 그리기. chipOf(it)가 경비 금액/일지 종류 같은 한 줄 요약을 준다. */
   function renderSmsList(kind){
     var st=bulkState[kind]; if(!st)return;
@@ -14132,7 +14220,7 @@
     var frow=el('div','sms-filter-row');
     [['all','전체 '+st.items.length],['sender','보낸 사람 일치 '+senderHits],['body','본문 일치 '+bodyHits]].forEach(function(pair){
       var b=el('button',st.matchFilter===pair[0]?'on':'',pair[1]);b.type='button';
-      b.onclick=function(){st.matchFilter=pair[0];st.shown=30;renderSmsList(kind);};
+      b.onclick=function(){st.matchFilter=pair[0];st.page=1;renderSmsList(kind);};
       frow.appendChild(b);
     });
     wrap.appendChild(frow);
@@ -14143,25 +14231,36 @@
     if(senders.length>1){
       var srow=el('div','sms-sender-row');
       var allB=el('button',!st.senderFilter?'on':'','보낸 사람 전체');allB.type='button';
-      allB.onclick=function(){st.senderFilter='';st.shown=30;renderSmsList(kind);};
+      allB.onclick=function(){st.senderFilter='';st.page=1;renderSmsList(kind);};
       srow.appendChild(allB);
       senders.slice(0,10).forEach(function(name){
         var b=el('button',st.senderFilter===name?'on':'',name+' '+counts[name]+'건');b.type='button';
-        b.onclick=function(){st.senderFilter=st.senderFilter===name?'':name;st.shown=30;renderSmsList(kind);};
+        b.onclick=function(){st.senderFilter=st.senderFilter===name?'':name;st.page=1;renderSmsList(kind);};
         srow.appendChild(b);
       });
       wrap.appendChild(srow);
     }
-    var bar=el('div','msg-search-row');
-    var allBtn=el('button',null,'보이는 것 전부 체크');allBtn.type='button';
-    var noneBtn=el('button',null,'전부 해제');noneBtn.type='button';
-    bar.appendChild(allBtn);bar.appendChild(noneBtn);wrap.appendChild(bar);
     var filtered=smsFilteredItems(st);
+    var pageInfo=smsPageSlice(st,filtered,'page');pageInfo.total=filtered.length;
+    wrap.appendChild(smsPageSizeRow(st,function(){renderSmsList(kind);}));
+    var bar=el('div','msg-search-row');
+    var allBtn=el('button',null,'이 쪽 전부 체크');allBtn.type='button';
+    var noneBtn=el('button',null,'전부 해제');noneBtn.type='button';
+    var resetBtn=el('button',null,'↺ 검색 초기화');resetBtn.type='button';
+    resetBtn.style.background='#fff';resetBtn.style.color='#5b3a24';resetBtn.style.border='2px solid #d8b894';
+    resetBtn.onclick=function(){window.resetSmsSearch(kind);};
+    bar.appendChild(allBtn);bar.appendChild(noneBtn);bar.appendChild(resetBtn);wrap.appendChild(bar);
+    function goPage(pg){
+      st.page=pg;renderSmsList(kind);
+      var h=wrap.querySelector('.bulk-total');
+      if(h)h.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    wrap.appendChild(smsPager(pageInfo,goPage));
     if(!filtered.length){
       wrap.appendChild(el('div','ledger-form-help','이 조건에 맞는 문자가 없어요. 위 나누기 버튼을 바꿔 보세요.'));
     }
     var list=el('div','sms-list');
-    filtered.slice(0,st.shown).forEach(function(it){
+    pageInfo.items.forEach(function(it){
       var row=el('label','sms-row'+(it.dup?' dup':''));
       var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.checked;
       cb.setAttribute('aria-label',(it.sender||'보낸 사람 없음')+' '+(it.date||'')+' 문자 선택');
@@ -14182,11 +14281,7 @@
       list.appendChild(row);
     });
     wrap.appendChild(list);
-    if(filtered.length>st.shown){
-      var more=el('button','sms-more-btn','더 보기 (남은 '+(filtered.length-st.shown)+'건)');more.type='button';
-      more.onclick=function(){st.shown+=30;renderSmsList(kind);};
-      wrap.appendChild(more);
-    }
+    wrap.appendChild(smsPager(pageInfo,goPage));
     var fillBar=el('div','sms-fill-bar');
     var fillBtn=el('button',null,'');fillBtn.type='button';
     fillBar.appendChild(fillBtn);wrap.appendChild(fillBar);
@@ -14196,7 +14291,7 @@
       fillBtn.disabled=!n;
       if(status)status.textContent='문자 '+st.items.length+'건을 찾았어요. 목록에서 골라 정리한 뒤 “'+label+' 채우기”를 눌러 주세요. 지금 '+n+'건 선택됐어요.';
     }
-    allBtn.onclick=function(){filtered.forEach(function(it){it.checked=true;});renderSmsList(kind);};
+    allBtn.onclick=function(){pageInfo.items.forEach(function(it){it.checked=true;});renderSmsList(kind);};
     noneBtn.onclick=function(){st.items.forEach(function(it){it.checked=false;});renderSmsList(kind);};
     fillBtn.onclick=function(){
       if(!smsSelectedItems(st).length)return;
@@ -14383,7 +14478,7 @@
     if(skippedDate)notes.push('기간 밖 '+skippedDate+'건은 뺐어요.');
     if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
     bulkState.expense={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
-      matchFilter:'all',senderFilter:'',shown:30,extraNote:notes.join(' '),
+      matchFilter:'all',senderFilter:'',page:1,fillPage:1,pageSize:smsPageSize(),extraNote:notes.join(' '),
       chipOf:function(it){return it.amount>0?(it.cat+' · '+it.amount.toLocaleString()+'원'):'금액을 못 읽었어요';}};
     renderSmsList('expense');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
@@ -14394,7 +14489,11 @@
     var wrap=document.getElementById('bulk-expense-preview');
     var picked=smsSelectedItems(st);
     smsFillHead('expense',wrap,picked.length);
-    picked.forEach(function(it){
+    var pageInfo=smsPageSlice(st,picked,'fillPage');pageInfo.total=picked.length;
+    function goFillPage(pg){st.fillPage=pg;renderExpenseFill();}
+    wrap.appendChild(smsPageSizeRow(st,function(){renderExpenseFill();}));
+    wrap.appendChild(smsPager(pageInfo,goFillPage));
+    pageInfo.items.forEach(function(it){
       var box=el('div','bulk-item'+(it.dup?' dup':''));
       var title=el('div',null,it.date+' · '+it.cat+(it.amount>0?' · '+it.amount.toLocaleString()+'원':' · 금액 없음')
         +(it.dup?' — 이미 장부에 있을 수 있어요':''));
@@ -14421,6 +14520,7 @@
       wrap.appendChild(box);
       it._box=box;
     });
+    wrap.appendChild(smsPager(pageInfo,goFillPage));
     var totalEl=el('div','bulk-total');wrap.appendChild(totalEl);
     var saveRow=el('div','msg-search-row');
     var saveBtn=el('button',null,'');saveBtn.type='button';
@@ -14664,7 +14764,7 @@
     if(skippedDate)notes.push('기간 밖 '+skippedDate+'건은 뺐어요.');
     if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
     bulkState.diary={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
-      matchFilter:'all',senderFilter:'',shown:30,extraNote:notes.join(' '),
+      matchFilter:'all',senderFilter:'',page:1,fillPage:1,pageSize:smsPageSize(),extraNote:notes.join(' '),
       chipOf:function(it){return '작업 종류: '+it.workKind;}};
     renderSmsList('diary');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
@@ -14675,7 +14775,11 @@
     var wrap=document.getElementById('bulk-diary-preview');
     var picked=smsSelectedItems(st);
     smsFillHead('diary',wrap,picked.length);
-    picked.forEach(function(it){
+    var pageInfo=smsPageSlice(st,picked,'fillPage');pageInfo.total=picked.length;
+    function goFillPage(pg){st.fillPage=pg;renderDiaryFill();}
+    wrap.appendChild(smsPageSizeRow(st,function(){renderDiaryFill();}));
+    wrap.appendChild(smsPager(pageInfo,goFillPage));
+    pageInfo.items.forEach(function(it){
       var box=el('div','bulk-item'+(it.dup?' dup':''));
       var title=el('div',null,it.date+' · '+it.workKind+(it.dup?' — 이미 일지에 있을 수 있어요':''));
       title.style.cssText='font-size:19px;font-weight:800;line-height:1.5;';
@@ -14695,6 +14799,7 @@
       box.appendChild(smsSrcLine(it));
       wrap.appendChild(box);
     });
+    wrap.appendChild(smsPager(pageInfo,goFillPage));
     var totalEl=el('div','bulk-total','선택 '+picked.length+'건');wrap.appendChild(totalEl);
     var saveRow=el('div','msg-search-row');
     var saveBtn=el('button',null,'선택한 '+picked.length+'건 한 번에 저장');saveBtn.type='button';
