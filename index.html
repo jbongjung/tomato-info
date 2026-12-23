@@ -3354,7 +3354,14 @@
     .briefing-action-btn.share{background:#f7e600;color:#3a1d1d;border-color:rgba(58,29,29,.14)}
     .harvest-card,.lastyear-card{margin-top:12px}
     /* 버튼 색 규칙: 빨강=주요 행동 하나, 초록=선택 상태, 나머지=중립 */
-    .btn-primary,.ledger-fill-btn,.sms-preview-btn,.sms-fill-bar button{background:var(--primary);border-radius:var(--radius-ctl);box-shadow:none}
+    .btn-primary,.ledger-fill-btn,.sms-preview-btn,.sms-fill-bar button{background:var(--primary);color:#fff;border-radius:var(--radius-ctl);box-shadow:none}
+    /* 비활성 버튼도 글자는 또렷하게: 투명도로 흐리지 않고 진한 회갈색 바탕+흰 글자 */
+    #expense-submit-btn:disabled,#ledger-submit-btn:disabled,.sms-fill-bar button:disabled{
+      opacity:1;background:#6f6259;color:#fff}
+    .sheet-auth-card button[data-sheet-auth-submit]:disabled{opacity:1;background:#5c6b5e;color:#fff}
+    .photo-refresh:disabled{opacity:1;background:#8a4a2b;color:#fff}
+    .sms-pager button:disabled{opacity:1;background:#efe6d8;color:#6d513d;border-color:#d8c9b4}
+    .undo-toast-btn:disabled{opacity:1;background:#cfc4a8;color:#3a1d1d}
     .btn-secondary,.ledger-quote-btn,.ledger-more-btn,.seed-more-btn,.sms-reset-btn,.sms-back-btn,.sms-more-btn{
       background:#fff;color:var(--text);border:1px solid var(--border);border-radius:var(--radius-ctl);box-shadow:none}
     .receipt-btn{background:var(--stem);border-radius:var(--radius-ctl)}
@@ -3563,6 +3570,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">저장 버튼 글자가 안 보이던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>빨간 버튼 글자가 하얗게 보여요</strong> — 경비·출하 저장 버튼이 빨간 바탕에 진한 빨간 글자라 글자가 안 보였어요. 하얀 글자로 고치고, 저장 중이라 눌리지 않을 때도 글자가 또렷하게 보이게 했어요.</li></ul>
       <div class="changelog-ver">영수증 사진 업로드가 멈추던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>사진을 더 작게 줄여 올려요</strong> — 큰 사진은 드라이브에 올리다 오래 걸리고 끊기기 쉬웠어요. 이제 글자가 읽히는 선에서 작게 줄이고, 이미 기다리고 있는 큰 사진도 다시 올릴 때 줄여서 보내요. 올리는 동안에는 “올리는 중”이라고 보여주고, 실패하면 이유를 적어 줘요. 응답이 너무 늦으면 한 번 더 저절로 시도해요.</li></ul>
       <div class="changelog-ver">화면 가다듬기 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -12010,7 +12019,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v173';
+      const PAGE_VERSION = 'v174';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
