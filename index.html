@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">앱 1.30 · 다 받으면 설치 화면 바로 뜨게 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>새 앱을 다 받으면 설치 화면이 바로 떠요</strong> — 전에는 다운로드 관리자 팝업만 뜨고 설치로 안 이어졌어요. 이제 다 받는 즉시 설치 화면을 열고, 설치 허용이 꺼져 있으면 허용 화면으로 안내한 뒤 돌아오면 바로 이어서 설치해요.</li></ul>
       <div class="changelog-ver">문자에서 일지 한 번에 기록 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>문자 앱에서 찾은 기록을 일지에 바로 채워요</strong> — 문자 읽기·알림 접근 권한은 설치를 막아서 쓰지 않아요. 대신 문자 앱에서 키워드로 검색해 길게 눌러 공유하거나 복사한 뒤, 일지 기록의 “복사한 문자 불러오기”를 누르면 날짜·작업 종류·메모가 채워져요. 공유로 보내면 일지/경비 중 골라서 채울 수 있어요.</li></ul>
       <div class="changelog-ver">업데이트 안내가 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11661,7 +11663,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v155';
+      const PAGE_VERSION = 'v156';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -13433,6 +13435,7 @@
 
       /* 업데이트를 마친 뒤 처음 열면, 이번 버전에 뭐가 좋아졌는지 한 번 소개한다. */
       const WHATS_NEW = {
+        31: ['⬇️ 새 앱을 다 받으면 설치 화면이 바로 떠요.'],
         30: ['💬 문자에서 일지 한 번에 기록 — 문자 앱에서 검색해 공유하거나 복사하면 일지에 채워요.', '📋 복사한 문자 바로 불러오기 버튼이 생겼어요.'],
         29: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.', '💬 문자·카톡 내용을 붙여넣거나 공유하면 경비를 채워요.'],
         26: ['📷 영수증 바로 찍기 — 경비 입력에서 카메라가 바로 열려요.'],
