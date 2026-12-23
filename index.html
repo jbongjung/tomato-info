@@ -3413,6 +3413,86 @@
     html.big-contrast body{background:#fff}
     html.big-contrast .section,html.big-contrast .briefing-card{background:#fff;border-color:#000;box-shadow:none}
 
+
+    /* ===== v175 UX: 글자 체계 통일 + 채우기 방법 선택 =====
+       제목 20 / 소제목 18 / 본문·버튼 17 / 보조·칩 16 한 체계만 쓴다.
+       빨강=주요 행동, 초록=선택 상태, 나머지=중립. */
+    :root{--fs-title:20px;--fs-head:18px;--fs-body:17px;--fs-btn:17px;--fs-sub:16px;--fs-chip:16px;--ctl-h:56px;--chip-h:44px}
+    [hidden]{display:none!important}
+    .fill-mode{grid-column:1/-1;margin:4px 0 2px}
+    .fill-mode-label{font-size:var(--fs-head);font-weight:800;color:var(--text);margin-bottom:8px}
+    .fill-mode-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--track);border-radius:14px;padding:4px}
+    .fill-mode-seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fill-mode-seg button{min-height:52px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:var(--fs-btn);font-weight:750;cursor:pointer;padding:8px 4px;word-break:keep-all}
+    .fill-mode-seg button.on{background:#fff;color:var(--text);font-weight:850;box-shadow:0 1px 4px rgba(80,48,24,.16)}
+    .fill-panel{animation:fillIn .22s ease both}
+    @keyframes fillIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.fill-panel{animation:none}}
+    /* 경비 입력·일지 문자 찾기: 같은 글자 체계 */
+    #expense-form .ledger-form-title{font-size:var(--fs-title);font-weight:800;line-height:1.3}
+    #expense-form .ledger-form-help{font-size:var(--fs-sub);line-height:1.5;color:var(--muted);margin-top:0}
+    #expense-form .form-field label,.sms-card .sms-field-label{font-size:var(--fs-sub);font-weight:750;color:var(--text)}
+    #expense-form .form-field input,#expense-form .form-field select{font-size:var(--fs-body);min-height:var(--ctl-h)}
+    #expense-form .grade-rows-head strong{font-size:var(--fs-head);font-weight:800}
+    #expense-form .grade-rows-head span{font-size:var(--fs-sub);color:var(--muted)}
+    #expense-form .grade-add-btn{min-height:52px;font-size:var(--fs-btn);font-weight:750}
+    #expense-form .expense-row .form-field input,#expense-form .expense-row .form-field select{font-size:var(--fs-body);min-height:52px}
+    #expense-form .grade-remove-btn{font-size:var(--fs-sub);font-weight:750;min-height:52px}
+    #expense-submit-btn{font-size:var(--fs-btn);font-weight:800;min-height:var(--ctl-h)}
+    .receipt-box,.sms-card{padding:16px;margin:10px 0}
+    .receipt-box .ledger-form-title,.sms-card .sms-title{font-size:var(--fs-head);font-weight:800;line-height:1.3;color:var(--text)}
+    .receipt-box .ledger-form-help,.sms-card .sms-sub{font-size:var(--fs-sub);line-height:1.5;color:var(--muted);margin:4px 0 0}
+    .receipt-actions{margin-top:12px}
+    .receipt-btn,.receipt-btn.secondary{min-height:var(--ctl-h);font-size:var(--fs-btn);font-weight:800;border-radius:var(--radius-ctl);background:#fff;color:var(--stem-dark);border:1px solid rgba(47,99,54,.5)}
+    .receipt-btn:active,.receipt-btn.secondary:active{background:var(--stem-soft)}
+    .receipt-more{margin-top:10px}
+    .receipt-more>summary{min-height:44px;display:flex;align-items:center;font-size:var(--fs-sub);font-weight:750;color:var(--muted);cursor:pointer;list-style:none}
+    .receipt-more>summary::-webkit-details-marker{display:none}
+    .receipt-more>summary::after{content:'▾';margin-left:auto}
+    .receipt-more[open]>summary::after{content:'▴'}
+    .receipt-more p{font-size:var(--fs-sub);line-height:1.55;color:var(--muted);margin:2px 0 0}
+    #receipt-preview{max-height:220px;width:auto;max-width:100%;object-fit:contain;border-radius:10px}
+    #receipt-status{font-size:var(--fs-sub);line-height:1.55}
+    .receipt-clear-btn{min-height:52px;font-size:var(--fs-btn);font-weight:750;border:1px solid var(--border);background:#fff;color:var(--primary-dark);border-radius:var(--radius-ctl)}
+    .sms-head{margin-bottom:0}
+    .sms-field-label{display:block;margin:12px 0 6px}
+    .sms-keyword{min-height:var(--ctl-h);font-size:var(--fs-body);padding:10px 14px}
+    .sms-card .bulk-kw{margin-top:8px;gap:6px}
+    .sms-card .bulk-kw button{min-height:var(--chip-h);font-size:var(--fs-chip);font-weight:700;padding:6px 14px}
+    .sms-scope-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+    .sms-scope-label{margin:0;font-size:var(--fs-sub);font-weight:750;color:var(--muted);flex:0 0 auto}
+    .sms-scope{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--track);border-radius:12px;padding:4px}
+    .sms-scope button{min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:var(--fs-chip);font-weight:750;padding:6px 2px}
+    .sms-scope button.on{background:var(--stem);color:#fff;font-weight:850}
+    .sms-search-actions{margin-top:12px}
+    .sms-preview-btn,.sms-reset-btn{min-height:var(--ctl-h);font-size:var(--fs-btn);font-weight:800;border-radius:var(--radius-ctl)}
+    .sms-more{margin-top:8px}
+    .sms-more>summary{min-height:44px;font-size:var(--fs-sub);font-weight:750;color:var(--muted)}
+    .sms-dates label{font-size:var(--fs-sub);font-weight:750}
+    .sms-dates input{min-height:52px;font-size:var(--fs-body)}
+    /* 문자 목록·채우기: 같은 체계로 */
+    .sms-row-top{font-size:var(--fs-sub)} .sms-row-top strong{font-size:var(--fs-sub)}
+    .sms-row-body{font-size:var(--fs-body);line-height:1.45}
+    .sms-row-chip{font-size:var(--fs-sub)}
+    .sms-full-btn{font-size:var(--fs-chip);font-weight:750}
+    .sms-full-body{font-size:var(--fs-body);line-height:1.6}
+    .sms-filter-row button,.sms-sender-row button,.sms-page-size button{font-size:var(--fs-chip);font-weight:750;min-height:var(--chip-h)}
+    .sms-page-info,.sms-page-size,.sms-note{font-size:var(--fs-sub)}
+    .sms-pager button{font-size:var(--fs-sub);font-weight:750;min-height:48px}
+    .sms-fill-bar button{font-size:var(--fs-btn);font-weight:800;min-height:var(--ctl-h)}
+    .sms-back-btn,.sms-more-btn{font-size:var(--fs-btn);font-weight:750;min-height:52px}
+    .bulk-item label{font-size:var(--fs-body);font-weight:750}
+    .bulk-grid input,.bulk-grid select{font-size:var(--fs-body);min-height:52px}
+    .bulk-src{font-size:var(--fs-sub)}
+    .bulk-total{font-size:var(--fs-head);font-weight:800}
+    html.big-contrast .fill-mode-seg{background:#fff;border:2px solid #000}
+    html.big-contrast .fill-mode-seg button{color:#000}
+    html.big-contrast .fill-mode-seg button.on{background:#000;color:#fff;box-shadow:none}
+    html.big-contrast .sms-scope{background:#fff;border:2px solid #000}
+    html.big-contrast .sms-scope button{color:#000}
+    html.big-contrast .sms-scope button.on{background:#000;color:#fff}
+    html.big-contrast .receipt-btn,html.big-contrast .receipt-btn.secondary{border:2px solid #000;color:#000;background:#fff}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -3570,6 +3650,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">경비 입력, 고른 방법만 펼쳐져요 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>어떻게 채울지 먼저 골라요</strong> — 경비 입력에서 직접 입력·사진으로·문자에서 중 고른 것만 펼쳐지고 나머지는 접혀서, 금액 칸까지 스크롤이 짧아졌어요. 일지도 직접 적기·문자에서로 나눴어요. 글자 크기를 한 체계로 통일하고 긴 설명은 줄였으며, 사진이 없을 때 “사진 빼기” 버튼이 보이던 것도 고쳤어요.</li></ul>
       <div class="changelog-ver">저장 버튼 글자가 안 보이던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>빨간 버튼 글자가 하얗게 보여요</strong> — 경비·출하 저장 버튼이 빨간 바탕에 진한 빨간 글자라 글자가 안 보였어요. 하얀 글자로 고치고, 저장 중이라 눌리지 않을 때도 글자가 또렷하게 보이게 했어요.</li></ul>
       <div class="changelog-ver">영수증 사진 업로드가 멈추던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4747,30 +4829,40 @@
       <div class="ledger-panel" data-ledger-panel="expense" hidden>
       <form class="ledger-form" id="expense-form" onsubmit="submitExpenses(event)">
         <div class="ledger-form-title">경비 기록하기</div>
-        <div class="ledger-form-help">난방·전기·양액·인건비처럼 출하와 상관없이 드는 농사 경비를 항목별로 적어 주세요. 행을 더하면 여러 경비를 한 번에 저장할 수 있어요. 요약 순수익에도 바로 들어가요.</div>
+        <div class="ledger-form-help">항목과 금액만 적으면 돼요. 여러 건은 행을 더해 한 번에 저장해요.</div>
         <div class="form-field span-2">
           <label for="e-date">경비 날짜</label>
           <input type="date" id="e-date" required />
         </div>
-        <div class="receipt-box">
-          <div class="ledger-form-title">📷 영수증·경매전표 사진으로 채우기</div>
-          <div class="ledger-form-help">사진을 찍으면 금액과 날짜를 읽어 아래 칸에 채워요. 저장하기 전에 꼭 봐 주세요. 경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장돼요. 가족 암호를 아는 가족만 볼 수 있고, 사진 위치정보는 빼고 올려요.</div>
+        <div class="fill-mode" role="group" aria-label="경비 채우는 방법 고르기">
+          <div class="fill-mode-label">어떻게 채울까요?</div>
+          <div class="fill-mode-seg" data-fill-seg="expense">
+            <button type="button" data-fill="direct" class="on" aria-pressed="true" onclick="setFillMode('expense','direct')">직접 입력</button>
+            <button type="button" data-fill="photo" aria-pressed="false" onclick="setFillMode('expense','photo')">사진으로</button>
+            <button type="button" data-fill="sms" aria-pressed="false" onclick="setFillMode('expense','sms')">문자에서</button>
+          </div>
+        </div>
+        <div class="receipt-box fill-panel" id="fill-panel-photo" hidden>
+          <div class="ledger-form-title">영수증 사진으로 채우기</div>
+          <div class="ledger-form-help">찍으면 날짜·금액을 아래 칸에 채워요. 저장 전에 확인해 주세요.</div>
           <div class="receipt-actions">
-            <label class="receipt-btn" for="receipt-camera">📷 바로 찍기</label>
+            <label class="receipt-btn" for="receipt-camera">바로 찍기</label>
             <label class="receipt-btn secondary" for="receipt-photo">사진 고르기</label>
           </div>
           <input type="file" id="receipt-camera" accept="image/*" capture="environment" hidden onchange="handleReceiptPhoto(this)" />
           <input type="file" id="receipt-photo" accept="image/*" hidden onchange="handleReceiptPhoto(this)" />
           <div id="receipt-status" aria-live="polite"></div>
           <img id="receipt-preview" alt="영수증 사진 미리보기" hidden />
-          <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
+          <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>사진 빼기</button>
+          <details class="receipt-more"><summary>사진은 어디에 저장돼요?</summary><p>경비를 저장하면 사진도 가족 드라이브의 영수증 전용 폴더에 함께 저장돼요. 가족 암호를 아는 가족만 볼 수 있고, 사진 위치정보는 빼고 올려요.</p></details>
         </div>
-        <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">키워드를 적으면 문자함에서 골라 목록으로 보여줘요.</p></div></div>
-          <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="expense" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('expense','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('expense','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('expense','all')">둘 다</button></div>
+        <div class="sms-card fill-panel" id="fill-panel-expense-sms" hidden>
+          <div class="sms-title">문자에서 경비 찾기</div>
+          <label class="sms-field-label" for="bulk-keyword">찾을 말</label>
           <input class="sms-keyword" type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button></div>
-          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 목록 보기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('expense')">↺ 초기화</button></div>
+          <div class="sms-scope-row"><span class="sms-scope-label">찾을 곳</span><div class="sms-scope" data-sms-scope="expense" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('expense','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('expense','body')">본문</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('expense','all')">둘 다</button></div></div>
+          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">문자에서 찾기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('expense')">초기화</button></div>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="bulk-from">시작 날짜</label><input type="date" id="bulk-from" /></div>
@@ -4983,12 +5075,20 @@
         농사 일지
       </h2>
       <p class="desc-text" style="margin-bottom:14px;">적어 두면 두 분 폰에서 같은 일지가 보여요.</p>
-      <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">키워드를 적으면 문자함에서 골라 목록으로 보여줘요.</p></div></div>
-          <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="diary" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('diary','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('diary','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('diary','all')">둘 다</button></div>
+      <div class="fill-mode" role="group" aria-label="일지 적는 방법 고르기">
+        <div class="fill-mode-label">어떻게 적을까요?</div>
+        <div class="fill-mode-seg two" data-fill-seg="diary">
+          <button type="button" data-fill="direct" class="on" aria-pressed="true" onclick="setFillMode('diary','direct')">직접 적기</button>
+          <button type="button" data-fill="sms" aria-pressed="false" onclick="setFillMode('diary','sms')">문자에서</button>
+        </div>
+      </div>
+      <div class="sms-card fill-panel" id="fill-panel-diary-sms" hidden>
+          <div class="sms-title">문자에서 일지 찾기</div>
+          <label class="sms-field-label" for="diary-bulk-keyword">찾을 말</label>
           <input class="sms-keyword" type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button></div>
-          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 목록 보기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('diary')">↺ 초기화</button></div>
+          <div class="sms-scope-row"><span class="sms-scope-label">찾을 곳</span><div class="sms-scope" data-sms-scope="diary" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('diary','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('diary','body')">본문</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('diary','all')">둘 다</button></div></div>
+          <div class="sms-search-actions"><button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">문자에서 찾기</button><button type="button" class="sms-reset-btn" onclick="resetSmsSearch('diary')">초기화</button></div>
           <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="diary-bulk-from">시작 날짜</label><input type="date" id="diary-bulk-from" /></div>
@@ -12019,7 +12119,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v174';
+      const PAGE_VERSION = 'v175';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14568,7 +14668,36 @@
 
   /* 문자함 직접 읽기: 앱이 키워드 든 문자만 골라 건네준다.
      찾은 문자는 폰 안에서만 쓰고, 미리보기에서 체크한 것만 저장한다. */
+
+  /* 채우는 방법 선택: 고른 도구만 펼치고 나머지는 접는다.
+     입력값은 접어도 그대로 남고, 마지막 선택을 기억한다. */
+  window.setFillMode=function(kind,mode){
+    var seg=document.querySelector('[data-fill-seg="'+kind+'"]');
+    if(seg)seg.querySelectorAll('button').forEach(function(b){
+      var on=b.getAttribute('data-fill')===mode;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(kind==='expense'){
+      var photo=document.getElementById('fill-panel-photo');
+      var sms=document.getElementById('fill-panel-expense-sms');
+      if(photo)photo.hidden=mode!=='photo';
+      if(sms)sms.hidden=mode!=='sms';
+    }else{
+      var dsms=document.getElementById('fill-panel-diary-sms');
+      if(dsms)dsms.hidden=mode!=='sms';
+    }
+    try{localStorage.setItem('tomato_fill_mode_'+kind,mode);}catch(e){}
+  };
+  (function(){
+    ['expense','diary'].forEach(function(kind){
+      var mode='direct';
+      try{mode=localStorage.getItem('tomato_fill_mode_'+kind)||'direct';}catch(e){}
+      if(kind==='diary'&&mode==='photo')mode='direct';
+      window.setFillMode(kind,mode);
+    });
+  })();
   window.searchSmsDirect=function(kind){
+    if(window.setFillMode)window.setFillMode(kind,'sms');
     var status=document.getElementById(kind==='diary'?'diary-msg-status':'msg-status');
     var wrap=document.getElementById(kind==='diary'?'bulk-diary-preview':'bulk-expense-preview');
     var kwEl=document.getElementById(kind==='diary'?'diary-bulk-keyword':'bulk-keyword');
@@ -14579,7 +14708,7 @@
       return;
     }
     var scope=smsScopeOf(kind);
-    var btn=document.querySelector('[data-sms-scope="'+kind+'"]')?document.querySelector('[data-sms-scope="'+kind+'"]').parentElement.querySelector('.sms-preview-btn'):null;
+    var btn=document.querySelector('[data-sms-scope="'+kind+'"]')?document.querySelector('[data-sms-scope="'+kind+'"]').closest('.sms-card').querySelector('.sms-preview-btn'):null;
     var btnText=btn?btn.textContent:'';
     if(kwEl)kwEl.blur(); /* 키보드를 닫아야 목록이 보인다 */
     if(wrap)wrap.innerHTML='';
@@ -14687,6 +14816,7 @@
     return chunks.filter(function(x){return x.trim();});
   }
   window.previewBulkExpenses=function(text,opts){
+    if(window.setFillMode)window.setFillMode('expense','sms');
     var status=document.getElementById('msg-status');
     var wrap=document.getElementById('bulk-expense-preview');
     if(!wrap)return;
@@ -14966,6 +15096,7 @@
       .trim().slice(0,500);
   }
   window.previewBulkDiary=function(text,opts){
+    if(window.setFillMode)window.setFillMode('diary','sms');
     var status=document.getElementById('diary-msg-status');
     var wrap=document.getElementById('bulk-diary-preview');
     if(!wrap)return;
