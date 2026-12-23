@@ -3444,6 +3444,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">키보드 아래 빈 공간이 남던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>아래쪽 빈 공간을 없앴어요</strong> — 글자를 입력하다 키보드가 닫히면 화면 높이가 줄어든 채로 남아 하단 메뉴 아래에 빈 공간이 생기던 문제를 고쳤어요. 이제 키보드가 닫히면 메뉴가 화면 맨 아래로 돌아와요.</li></ul>
       <div class="changelog-ver">문자 찾기 목록이 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>찾는 속도를 크게 줄였어요</strong> — 긴 문자(MMS)를 훑을 때 문자마다 날짜·보낸 사람을 따로 조회해서 목록이 한참 안 떴어요. 이제 키워드가 걸린 문자만 조회하고, 찾는 동안에는 버튼에 “찾는 중”이라고 보여줘요. 못 찾았을 때도 이유가 화면에 바로 보여요.</li></ul>
       <div class="changelog-ver">긴 문자(MMS) 본문도 찾아요 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11800,7 +11802,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v167';
+      const PAGE_VERSION = 'v168';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
