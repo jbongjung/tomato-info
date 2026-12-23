@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=33",
-  "notes": "문자 여러 개와 백업 파일을 공유로 한꺼번에 받아요. 문자 가져오기 화면도 간단해졌어요.",
-  "versionCode": 33,
-  "versionName": "1.32",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=34",
+  "notes": "문자함을 직접 읽어 키워드로 경비·일지를 한 번에 정리해요. 처음 한 번만 문자 읽기 허용이 필요해요.",
+  "versionCode": 34,
+  "versionName": "1.33",
   "changes": [
-    "💬 문자 여러 개·백업 파일을 공유로 한꺼번에 받아요.",
-    "✨ 문자 가져오기 버튼을 네 개로 줄였어요."
+    "💬 문자함에서 키워드로 바로 찾아요.",
+    "✨ 경비·일지 문자 카드가 간단해졌어요."
   ]
 }

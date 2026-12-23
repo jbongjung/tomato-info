@@ -3412,6 +3412,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자함에서 바로 찾기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>키워드만 적으면 돼요</strong> — 경비·일지 카드에서 키워드를 적고 “문자함에서 찾아 미리보기”를 누르면, 문자함에서 그 말이 든 문자만 골라 한 번에 정리해요. 복사·공유·파일 고르기 버튼들은 걷어냈어요. 처음 한 번만 문자 읽기 허용이 필요해요.</li></ul>
       <div class="changelog-ver">문자 가져오기, 더 간단하게 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>버튼을 네 개로 줄이고 단계로 나눴어요</strong> — 문자 앱 열기·복사한 문자·파일 고르기·직접 붙여넣기 중 하나로 가져오면 바로 미리보기가 떠요. 붙여넣어도 자동이고, 키워드는 다음에도 기억해요. 문자 앱이나 파일에서 여러 개를 공유해도 토마가 한꺼번에 받아요. 날짜 칸이 화면 밖으로 넘치던 것도 고쳤어요.</li></ul>
       <div class="changelog-ver">문자 백업 파일을 토마가 직접 만들어요 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4584,27 +4586,15 @@
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자에서 경비 한 번에 정리</div><p class="sms-sub">여러 날 문자를 한꺼번에 가져오면, 키워드가 든 것만 골라 경비로 정리해요.</p></div></div>
-          <div class="sms-step"><b>1</b> 문자 가져오기</div>
-          <div class="sms-actions">
-            <button type="button" class="sms-tile primary" onclick="openMessagesApp()">📩 문자 앱 열기<small>여러 개 골라 공유 → 토마와 마토</small></button>
-            <button type="button" class="sms-tile" onclick="fillExpenseFromClipboard()">📋 복사한 문자<small>복사했다면 바로 불러와요</small></button>
-            <label class="sms-tile" for="bulk-text-file">📄 파일 고르기<small>백업 .xml · .txt · .csv</small></label>
-            <button type="button" class="sms-tile" onclick="toggleSmsPaste('msg-paste')">✍️ 직접 붙여넣기<small>여러 문자를 한꺼번에</small></button>
-          </div>
-          <input type="file" id="bulk-text-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleBulkTextFile(this)" />
-          <textarea class="sms-paste msg-paste" id="msg-paste" hidden placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 문자 내용"></textarea>
-          <div class="sms-step"><b>2</b> 찾을 키워드</div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">키워드를 적고 버튼을 누르면, 문자함에서 그 말이 든 문자만 골라 경비로 정리해요.</p></div></div>
           <input class="sms-keyword" type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" aria-label="찾을 키워드" />
-          <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button><button type="button" onclick="setBulkKeyword('')">전부</button></div>
-          <button type="button" class="sms-preview-btn" onclick="fillExpenseFromPaste()">키워드로 골라 미리보기</button>
-          <details class="sms-more"><summary>기간 좁히기 · 백업 파일 만들기</summary>
+          <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button></div>
+          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('expense')">🔍 문자함에서 찾아 미리보기</button>
+          <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="bulk-from">시작 날짜</label><input type="date" id="bulk-from" /></div>
               <div><label for="bulk-to">끝 날짜</label><input type="date" id="bulk-to" /></div>
             </div>
-            <p class="sms-note">공유·복사로 받은 문자를 파일로 모아 두고 싶을 때만 눌러 주세요. 다른 백업 앱은 필요 없어요.</p>
-            <button type="button" class="sms-tile" style="width:100%;min-height:58px;margin-top:10px" onclick="makeSmsBackupFile('expense')">🗂️ 받은 문자로 백업 파일 만들기</button>
           </details>
           <div id="msg-status" aria-live="polite"></div>
           <div id="bulk-expense-preview"></div>
@@ -4813,27 +4803,15 @@
       </h2>
       <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
       <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자에서 일지 한 번에 정리</div><p class="sms-sub">여러 날 문자를 한꺼번에 가져오면, 키워드가 든 것만 골라 일지로 정리해요.</p></div></div>
-          <div class="sms-step"><b>1</b> 문자 가져오기</div>
-          <div class="sms-actions">
-            <button type="button" class="sms-tile primary" onclick="openMessagesApp()">📩 문자 앱 열기<small>여러 개 골라 공유 → 토마와 마토</small></button>
-            <button type="button" class="sms-tile" onclick="fillDiaryBulkFromClipboard()">📋 복사한 문자<small>복사했다면 바로 불러와요</small></button>
-            <label class="sms-tile" for="diary-bulk-file">📄 파일 고르기<small>백업 .xml · .txt · .csv</small></label>
-            <button type="button" class="sms-tile" onclick="toggleSmsPaste('diary-bulk-paste')">✍️ 직접 붙여넣기<small>여러 문자를 한꺼번에</small></button>
-          </div>
-          <input type="file" id="diary-bulk-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleDiaryBulkFile(this)" />
-          <textarea class="sms-paste msg-paste" id="diary-bulk-paste" hidden placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 문자 내용"></textarea>
-          <div class="sms-step"><b>2</b> 찾을 키워드</div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">키워드를 적고 버튼을 누르면, 문자함에서 그 말이 든 문자만 골라 일지로 정리해요.</p></div></div>
           <input class="sms-keyword" type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" aria-label="찾을 키워드" />
-          <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button><button type="button" onclick="setDiaryBulkKeyword('')">전부</button></div>
-          <button type="button" class="sms-preview-btn" onclick="fillDiaryBulkFromPaste()">키워드로 골라 미리보기</button>
-          <details class="sms-more"><summary>기간 좁히기 · 백업 파일 만들기</summary>
+          <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button></div>
+          <button type="button" class="sms-preview-btn" onclick="searchSmsDirect('diary')">🔍 문자함에서 찾아 미리보기</button>
+          <details class="sms-more"><summary>기간 좁히기</summary>
             <div class="sms-dates">
               <div><label for="diary-bulk-from">시작 날짜</label><input type="date" id="diary-bulk-from" /></div>
               <div><label for="diary-bulk-to">끝 날짜</label><input type="date" id="diary-bulk-to" /></div>
             </div>
-            <p class="sms-note">공유·복사로 받은 문자를 파일로 모아 두고 싶을 때만 눌러 주세요. 다른 백업 앱은 필요 없어요.</p>
-            <button type="button" class="sms-tile" style="width:100%;min-height:58px;margin-top:10px" onclick="makeSmsBackupFile('diary')">🗂️ 받은 문자로 백업 파일 만들기</button>
           </details>
           <div id="diary-msg-status" aria-live="polite"></div>
           <div id="bulk-diary-preview"></div>
@@ -11780,7 +11758,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v162';
+      const PAGE_VERSION = 'v163';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14009,6 +13987,38 @@
   };
 
 
+
+  /* 문자함 직접 읽기: 앱이 키워드 든 문자만 골라 건네준다.
+     찾은 문자는 폰 안에서만 쓰고, 미리보기에서 체크한 것만 저장한다. */
+  window.searchSmsDirect=function(kind){
+    var status=document.getElementById(kind==='diary'?'diary-msg-status':'msg-status');
+    var kwEl=document.getElementById(kind==='diary'?'diary-bulk-keyword':'bulk-keyword');
+    var kw=kwEl?kwEl.value.trim():'';
+    if(!kw){if(status)status.textContent='찾을 키워드를 먼저 적어 주세요. 예: 승인, 전기요금';if(kwEl)kwEl.focus();return;}
+    if(!window.TomatoNative||typeof TomatoNative.searchSms!=='function'){
+      if(status)status.textContent='문자함 찾기는 새 앱(1.33)에서 돼요. 앱 업데이트 안내가 뜨면 먼저 업데이트해 주세요.';
+      return;
+    }
+    if(status)status.textContent='문자함에서 찾는 중이에요…';
+    var res;
+    try{res=JSON.parse(TomatoNative.searchSms(kw));}catch(e){res=null;}
+    if(!res||!res.ok){
+      if(status)status.textContent='문자 읽기 허용이 필요해요. 허용 창이 뜨면 허용해 주시고, 창이 안 뜨면 설정 → 앱 → 토마와 마토 → 오른쪽 위 점 세 개 → 제한된 설정 허용을 켠 뒤 권한 → 문자 → 허용해 주세요. 그다음 이 버튼을 다시 눌러 주세요.';
+      return;
+    }
+    if(!res.items||!res.items.length){
+      if(status)status.textContent='키워드 “'+kw+'”가 든 문자를 못 찾았어요. 키워드를 바꿔 보세요.';
+      return;
+    }
+    var text=res.items.map(function(it){
+      var d=new Date(it.date);
+      var head='💬 '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+        +' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      return head+'\n'+it.body;
+    }).join('\n\n');
+    if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 미리보기에서 체크한 것만 저장돼요.';
+    if(kind==='diary')window.previewBulkDiary(text);else window.previewBulkExpenses(text);
+  };
   window.toggleSmsPaste=function(id){var t=document.getElementById(id);if(!t)return;t.hidden=!t.hidden;if(!t.hidden)t.focus();};
   document.addEventListener('paste',function(e){
     var t=e.target; if(!t||(t.id!=='msg-paste'&&t.id!=='diary-bulk-paste'))return;
