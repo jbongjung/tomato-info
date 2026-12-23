@@ -3306,6 +3306,106 @@
     html.big-contrast .quick-menu-item.hover,html.big-contrast .quick-menu-item:active{background:#000000;color:#ffffff}
     @media (prefers-reduced-motion: reduce){.quick-menu.open{animation:none}}
     @media print{.quick-menu{display:none !important}}
+    /* ===== v172 가다듬기: 카드 중첩·장식·색 남발 걷어내기 =====
+       몬헌 앱처럼 헤어라인과 여백으로 나누고, 색은 주요 행동(빨강)과
+       선택 상태(초록)에만 쓴다. 큰 글자·진한 대비·44px 터치는 유지. */
+    :root{
+      --bg:#f4eee1; --surface:#fffdf9; --text:#2a201b; --muted:#5c4638;
+      --border:rgba(96,64,42,.18); --hairline:rgba(96,64,42,.15);
+      --primary:#b92a1f; --primary-dark:#962117; --primary-soft:#fae9e2;
+      --stem:#2f6336; --stem-dark:#234c29; --stem-soft:#e8f1e2;
+      --shadow:0 1px 2px rgba(80,48,24,.05),0 12px 32px rgba(80,48,24,.05);
+      --radius:18px; --radius-in:13px; --radius-ctl:12px;
+      --track:rgba(96,64,42,.09);
+    }
+    body{background-color:var(--bg);background-image:none;padding-top:14px;letter-spacing:-.011em}
+    .container{max-width:800px}
+    /* 히어로: 수채화는 주인공으로 두되 알약·캡션 장식은 걷는다 */
+    .hero{border-radius:22px;box-shadow:var(--shadow);margin-bottom:14px}
+    .hero h1{font-size:clamp(28px,7.6vw,38px);font-weight:800}
+    .hero-date,.hero-place{background:rgba(52,26,18,.34);border:1px solid rgba(255,255,255,.34);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;font-weight:600}
+    .hero-chip{background:rgba(52,26,18,.34);border:1px solid rgba(255,255,255,.34);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;font-weight:700}
+    .hero-chip.alert{background:rgba(185,42,31,.94)}
+    .hero-art img{border-radius:20%;box-shadow:0 8px 20px rgba(52,26,18,.28)}
+    /* 섹션: 흰 표면 + 헤어라인, 제목 아이콘 상자 제거 */
+    .section,.briefing-card,.photo-showcase,.summary-box{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .section{padding:20px;margin-bottom:14px}
+    .briefing-card{padding:20px;margin-bottom:14px}
+    .section-title{font-size:21px;font-weight:750;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--hairline);word-break:keep-all}
+    .section-num{width:auto;height:auto;background:none;border:0;font-size:20px;line-height:1}
+    .desc-text{color:var(--muted);line-height:1.55;word-break:keep-all}
+    /* 안쪽 카드: 또 카드로 가두지 않고 옅은 인셋 + 헤어라인으로 */
+    .filter-bar,.timeline-box,.kpi-card,.compare-card,.seed-card,.dis-card,
+    .dilution-box,.ledger-stats-box,.ledger-entry-summary,.grade-row,.expense-row,
+    .sms-card,.receipt-box,.receipt-history,.pesticide-box,.sheet-auth-card,
+    .harvest-card,.lastyear-card,.wx-alert-card,.map-news-card,.news-filter-panel,
+    .bulk-item,.price-chart-summary,.ledger-stats-table-wrap{
+      background:#fbf6ec;border:1px solid var(--hairline);border-radius:var(--radius-in);box-shadow:none}
+    .sms-card{background:#fbf6ec}
+    .sms-icon{background:var(--stem-soft);border-radius:12px}
+    .receipt-box,.pesticide-box,.grade-add-btn{border-style:solid}
+    .grade-add-btn{background:#fff;border:1px solid var(--hairline);color:var(--stem-dark)}
+    .news-empty{background:#fdf6e3;border:1px solid #e3cf9e}
+    /* 브리핑: 날짜는 칩 없이 그냥, 태그는 절제, 행동 버튼은 중립 */
+    .briefing-date{background:none;color:var(--muted);padding:0;font-size:14px;font-weight:650}
+    .briefing-list{background:#fbf6ec}
+    .briefing-tag{font-weight:700}
+    .briefing-action-btn{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:var(--radius-ctl);font-weight:750;box-shadow:none}
+    .briefing-action-btn.share{background:#f7e600;color:#3a1d1d;border-color:rgba(58,29,29,.14)}
+    .harvest-card,.lastyear-card{margin-top:12px}
+    /* 버튼 색 규칙: 빨강=주요 행동 하나, 초록=선택 상태, 나머지=중립 */
+    .btn-primary,.ledger-fill-btn,.sms-preview-btn,.sms-fill-bar button{background:var(--primary);border-radius:var(--radius-ctl);box-shadow:none}
+    .btn-secondary,.ledger-quote-btn,.ledger-more-btn,.seed-more-btn,.sms-reset-btn,.sms-back-btn,.sms-more-btn{
+      background:#fff;color:var(--text);border:1px solid var(--border);border-radius:var(--radius-ctl);box-shadow:none}
+    .receipt-btn{background:var(--stem);border-radius:var(--radius-ctl)}
+    .receipt-btn.secondary{background:#fff;color:var(--stem-dark);border:1px solid var(--border)}
+    .receipt-retry-btn{background:var(--stem)}
+    .bulk-kw button,.sms-filter-row button,.sms-page-size button{
+      background:#fff;color:var(--stem-dark);border:1px solid rgba(47,99,54,.45);font-weight:700}
+    .sms-filter-row button.on,.sms-page-size button.on,.sms-scope button.on{background:var(--stem);border-color:var(--stem);color:#fff}
+    .sms-scope button{background:#fff;border:1px solid var(--border);color:var(--text);border-radius:var(--radius-ctl)}
+    .sms-full-btn{background:#fff;color:var(--stem-dark);border:1px solid rgba(47,99,54,.45)}
+    .sms-sender{background:#f6e8d8;color:#6d3a1a}
+    .sms-match{background:var(--stem-soft);color:var(--stem-dark)}
+    .sms-match.body{background:#f1e9dc;color:#5c4638}
+    .sms-list{border:1px solid var(--hairline);border-radius:var(--radius-in)}
+    .sms-row{border-top:1px solid var(--hairline)}
+    .sms-row:has(input:checked){background:#eef5e9;box-shadow:inset 3px 0 0 var(--stem)}
+    .sms-full-body{background:#fff;border:1px solid var(--hairline)}
+    .sms-keyword,.sms-dates input,.bulk-grid input,.bulk-grid select{border:1px solid var(--border);border-radius:var(--radius-ctl)}
+    /* 세그먼트·하위탭: 회색 트랙 + 또렷한 선택 */
+    .ledger-subtabs,.diary-subtabs,.bio-tabs,.guide-toggle,.price-subtabs{
+      background:var(--track);border:0;border-radius:14px;padding:5px;gap:4px}
+    .ledger-subtabs button,.diary-subtabs button,.bio-tabs button,.guide-toggle button,.price-subtabs button{
+      border-radius:10px;font-weight:750;box-shadow:none}
+    /* 입력: 흰 배경 + 헤어라인, 포커스만 또렷하게 */
+    input,select,textarea{border-color:var(--border)}
+    input:focus,select:focus,textarea:focus{outline:3px solid rgba(185,42,31,.28);outline-offset:1px;border-color:var(--primary)}
+    /* 하단 플로팅바: 유리 질감은 유지하되 그림자·그라데이션 절제 */
+    .bottom-nav{background:rgba(255,251,243,.82);border:1px solid rgba(255,255,255,.8);
+      box-shadow:0 10px 30px rgba(80,48,24,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+    .bottom-nav a.active{background:var(--primary);box-shadow:0 6px 16px rgba(185,42,31,.28)}
+    .quick-menu{background:var(--surface);border:1px solid var(--hairline);border-radius:20px;box-shadow:0 16px 40px rgba(52,26,18,.24)}
+    .quick-menu-item{background:#fbf6ec;border:1px solid var(--hairline);border-radius:var(--radius-ctl)}
+    .quick-menu-item.hover,.quick-menu-item:active{background:var(--primary);border-color:var(--primary)}
+    /* 움직임: 눌림·전환만 부드럽게, 줄이기 설정 존중 */
+    button{transition:transform .14s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+    button:active{transform:scale(.98)}
+    .tab-panel.slide-from-right{animation:tabInRight .32s cubic-bezier(.22,1,.36,1)}
+    .tab-panel.slide-from-left{animation:tabInLeft .32s cubic-bezier(.22,1,.36,1)}
+    @media (prefers-reduced-motion:reduce){
+      .tab-panel.slide-from-right,.tab-panel.slide-from-left,.quick-menu.open{animation:none}
+      button{transition:none} button:active{transform:none}
+    }
+    @media (max-width:680px){
+      body{padding-left:12px;padding-right:12px}
+      .section,.briefing-card{padding:18px 16px}
+      .hero{padding:18px 16px;border-radius:20px}
+    }
+    /* 고대비 모드는 기존 규칙이 이기도록 흰 배경·검은 글자 유지 */
+    html.big-contrast body{background:#fff}
+    html.big-contrast .section,html.big-contrast .briefing-card{background:#fff;border-color:#000;box-shadow:none}
+
 </style>
   <noscript><style>.tab-panel{display:block!important}</style></noscript>
 </head>
@@ -3341,16 +3441,14 @@
         <div class="hero-text">
           <p class="hero-greeting" id="hero-greeting">오늘도 좋은 하루예요</p>
           <h1>토마와 마토의<br />농촌라이프</h1>
-          <p class="hero-sub">강원 영월 무릉도원면 토마토 농장<br />날씨 · 시세 · 방역 · 출하장부 · 일지</p>
+          <p class="hero-sub">영월 무릉도원면 · 날씨 · 시세 · 방역 · 장부 · 일지</p>
         </div>
         <div class="hero-art">
           <img src="./icons/toma-mato-512.png" alt="토마토와 함께 있는 농장 지킴이 토마와 마토" width="512" height="512" />
-          <span class="hero-art-caption">🐱 농장 지킴이 토마와 마토</span>
-        </div>
+                  </div>
       </div>
       <div class="hero-chips">
         <span class="hero-chip alert">🛡️ 토마토 바이러스 주의</span>
-        <span class="hero-chip">🌱 오늘 소식 자동 확인</span>
         <a class="hero-app-btn" id="android-app-download-btn" href="./tomato-app.apk?v=10" download hidden>📱 안드로이드 앱 다운로드</a>
       </div>
       <p class="hero-app-note" id="android-app-download-note" hidden>
@@ -3465,6 +3563,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">화면 가다듬기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>덜 복잡하게 정리했어요</strong> — 카드 안에 카드가 겹치던 부분과 점선 박스, 긴 설명을 걷어내고 여백과 가는 줄로 나눴어요. 빨간 버튼은 지금 해야 할 일에만, 초록은 고른 상태에만 써서 어디를 눌러야 할지 더 또렷해요. 글자 크기와 진한 대비는 그대로예요.</li></ul>
       <div class="changelog-ver">문자 목록을 짧게 압축 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>한 화면에 더 많이 보여요</strong> — 경비·일지 문자 목록에서 날짜·보낸 사람을 한 줄로 줄이고, 찾은 키워드는 노랗게 칠해 바로 보이게 했어요. “본문 전체보기”는 작은 버튼으로 줄여 같은 줄에 넣었고, 기본으로 한 페이지에 5건씩 보여줘요(10·20건으로 바꿀 수 있어요). 체크한 문자는 초록 바탕이라 한눈에 보여요.</li></ul>
       <div class="changelog-ver">문자 본문 전체보기 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4655,7 +4755,7 @@
           <button type="button" class="receipt-clear-btn" id="receipt-clear-btn" onclick="clearReceiptPhoto()" hidden>이 사진 빼기 (저장하지 않기)</button>
         </div>
         <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">보낸 사람에서 찾을지 본문에서 찾을지 고르고 키워드를 적으면, 간략한 목록으로 나와요. 골라서 정리한 뒤 경비로 채워요.</p></div></div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 경비 찾기</div><p class="sms-sub">키워드를 적으면 문자함에서 골라 목록으로 보여줘요.</p></div></div>
           <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="expense" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('expense','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('expense','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('expense','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setBulkKeyword('승인')">승인</button><button type="button" onclick="setBulkKeyword('전기요금, 한전')">전기요금</button><button type="button" onclick="setBulkKeyword('경매, 정산')">경매·정산</button><button type="button" onclick="setBulkKeyword('등유, 경유, 주유')">유류</button></div>
@@ -4778,7 +4878,7 @@
       <h2 class="section-title"><span class="section-num">⏰</span>
         작업 알람
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">작업을 시작할 때 눌러 두면, 확인할 시간이 됐을 때 소리와 진동으로 알려드려요. <strong>공유 알람</strong>이라 한 폰에서 켜면 다른 폰에서도 함께 울려요.</p>
+      <p class="desc-text" style="margin-bottom:14px;">눌러 두면 확인할 시간에 소리·진동으로 알려요. 두 분 폰에서 함께 울려요.</p>
       <div class="diary-presets">
         <button type="button" class="diary-preset" data-preset-label="물·양액 확인" data-preset-kind="물·양액" data-preset-min="30">💧 물·양액 확인<small>30분 뒤 알람</small></button>
         <button type="button" class="diary-preset" data-preset-label="환기 확인" data-preset-kind="환기" data-preset-min="60">🌬 환기 확인<small>1시간 뒤 알람</small></button>
@@ -4836,7 +4936,7 @@
       <h2 class="section-title"><span class="section-num">🗓️</span>
         하루 일정 알람
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">매일 반복되는 하우스 일정을 시계 알람 대신 여기서 켜 두세요. 시간과 요일을 바꾸면 <strong>두 분 폰 모두</strong> 같은 일정으로 울려요. 처음에는 꺼져 있으니, 쓰실 일정만 오른쪽 스위치를 켜 주세요.</p>
+      <p class="desc-text" style="margin-bottom:14px;">매일 반복되는 일정만 오른쪽 스위치를 켜 두세요. 두 분 폰에서 함께 울려요.</p>
       <div class="schedule-list" id="schedule-list"></div>
       <div class="schedule-add">
         <div class="schedule-add-title">새 일정 추가</div>
@@ -4871,9 +4971,9 @@
       <h2 class="section-title"><span class="section-num">📔</span>
         농사 일지
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
+      <p class="desc-text" style="margin-bottom:14px;">적어 두면 두 분 폰에서 같은 일지가 보여요.</p>
       <div class="sms-card">
-          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">보낸 사람에서 찾을지 본문에서 찾을지 고르고 키워드를 적으면, 간략한 목록으로 나와요. 골라서 정리한 뒤 일지로 채워요.</p></div></div>
+          <div class="sms-head"><div class="sms-icon" aria-hidden="true">💬</div><div><div class="sms-title">문자함에서 일지 찾기</div><p class="sms-sub">키워드를 적으면 문자함에서 골라 목록으로 보여줘요.</p></div></div>
           <div class="sms-scope-label">어디에서 찾을까요?</div><div class="sms-scope" data-sms-scope="diary" role="group" aria-label="문자 검색 범위"><button type="button" data-scope="sender" aria-pressed="false" onclick="setSmsScope('diary','sender')">보낸 사람</button><button type="button" data-scope="body" aria-pressed="false" onclick="setSmsScope('diary','body')">본문 내용</button><button type="button" data-scope="all" class="on" aria-pressed="true" onclick="setSmsScope('diary','all')">둘 다</button></div>
           <input class="sms-keyword" type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" aria-label="찾을 키워드" />
           <div class="bulk-kw" aria-label="키워드 빠른 선택"><button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button><button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button><button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button><button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button></div>
@@ -4931,7 +5031,7 @@
       <h2 class="section-title"><span class="section-num">🔍</span>
         일지 조회
       </h2>
-      <p class="desc-text" style="margin-bottom:14px;">여러 날 일지를 기간·작업 종류·검색어로 모아 볼 수 있어요. 예: 최근 한달 동안 소독한 날만 보기.</p>
+      <p class="desc-text" style="margin-bottom:14px;">기간·작업 종류·검색어로 모아 봐요.</p>
       <div class="diary-form">
         <div class="diary-field">
           <label>기간</label>
@@ -11829,7 +11929,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v171';
+      const PAGE_VERSION = 'v172';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
