@@ -1,10 +1,10 @@
 {
-  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=31",
-  "notes": "새 앱을 다 받으면 설치 화면이 바로 떠요. 전에는 다운로드 관리자 팝업만 뜨고 설치로 안 이어졌어요.",
-  "versionCode": 31,
-  "versionName": "1.30",
+  "apkUrl": "https://jbongjung.github.io/tomato-info/tomato-app.apk?v=32",
+  "notes": "문자 백업 파일을 토마가 직접 만들어 다운로드 폴더에 저장해요. 다른 백업 앱이 필요 없어요.",
+  "versionCode": 32,
+  "versionName": "1.31",
   "changes": [
-    "⬇️ 다 받으면 설치 화면이 바로 떠요.",
-    "🔐 설치 허용이 꺼져 있으면 안내 후 바로 이어서 설치해요."
+    "🗂️ 공유·복사로 받은 문자로 백업 파일(.xml)을 직접 만들어요.",
+    "📥 만든 파일은 다운로드 폴더에 저장돼요."
   ]
 }

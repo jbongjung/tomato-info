@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 백업 파일을 토마가 직접 만들어요 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>다른 백업 앱이 필요 없어요</strong> — 토마가 문자함을 직접 읽는 권한을 넣으면 설치가 막혀서(지난번 그 차단), 문자 앱에서 여러 개 골라 공유하거나 복사해 주시면 토마가 백업 파일(.xml)을 직접 만들어 다운로드 폴더에 저장해요. 여러 번 나눠 공유하면 “문자 백업에 쌓아 두기”로 모아 둘 수도 있어요. 만든 파일은 경비·일지 일괄 정리에 그대로 쓸 수 있어요.</li></ul>
       <div class="changelog-ver">문자 백업 파일로 일지도 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>일지도 문자 대량 일괄 정리가 돼요</strong> — 문자 백업 파일(.xml)이나 여러 문자를 한꺼번에 가져오고 키워드(예: 출하, 소독)를 적으면, 그 키워드가 든 문자만 골라 날짜·작업 종류·메모로 미리보기로 보여줘요. 체크한 것만 한 번에 저장하고, 이미 일지에 있는 건 빼 둬요. 문자 하나씩 찾을 필요 없어요.</li></ul>
       <div class="changelog-ver">문자 백업 파일로 경비 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4560,7 +4562,7 @@
         </div>
         <div class="receipt-box">
           <div class="ledger-form-title">💬 문자 대량 일괄 정리</div>
-          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 텍스트로 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 경비로 정리해요.<br />① 문자 앱에서 검색·복사하거나, 문자 백업 <strong>파일(.xml·.txt·.csv)</strong>을 골라요. ② 키워드를 적어요(쉼표로 여러 개, 예: 승인, 전기요금). ③ 미리보기에서 날짜·금액을 확인하고 체크한 것만 한 번에 저장해요. 이미 장부에 있는 건 자동으로 빼 둬요.</div>
+          <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 경비로 정리해요.<br />① 문자 앱에서 여러 개 골라 <strong>공유 → 토마와 마토</strong> 하거나 복사해 붙여넣어요. 토마가 문자함을 직접 읽으면 설치가 막혀서, 건네주신 문자만 받아요. <strong>다른 백업 앱은 필요 없어요.</strong> ② 키워드를 적어요(쉼표로 여러 개, 예: 승인, 전기요금). ③ 미리보기에서 확인하고 체크한 것만 한 번에 저장해요.</div>
           <div class="form-field span-2"><label for="bulk-keyword">찾을 키워드 (쉼표로 여러 개)</label>
           <input type="text" id="bulk-keyword" placeholder="예: 승인, 전기요금, 경매" style="min-height:58px;font-size:20px;" /></div>
           <div class="bulk-kw" aria-label="키워드 빠른 선택">
@@ -4578,6 +4580,7 @@
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromClipboard()">📋 복사한 텍스트 불러오기</button></div>
           <textarea class="msg-paste" id="msg-paste" style="min-height:170px;" placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 메시지 내용"></textarea>
           <div class="msg-search-row"><button type="button" onclick="fillExpenseFromPaste()">🔎 키워드로 골라 미리보기</button></div>
+          <div class="msg-search-row"><button type="button" onclick="makeSmsBackupFile('expense')">🗂️ 토마가 문자 백업 파일 만들기</button></div>
           <div class="msg-search-row"><label class="receipt-btn secondary" for="bulk-text-file" style="flex:1 1 160px;text-align:center;">📄 문자 백업·텍스트 파일 가져오기</label></div>
           <input type="file" id="bulk-text-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleBulkTextFile(this)" />
           <div id="msg-status" aria-live="polite"></div>
@@ -4788,7 +4791,7 @@
       <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
       <div class="receipt-box">
         <div class="ledger-form-title">💬 문자 대량 일괄 정리</div>
-        <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 일지로 정리해요. 하나씩 찾을 필요 없어요.<br />① 문자 백업 <strong>파일(.xml·.txt·.csv)</strong>을 고르거나, 여러 문자를 한꺼번에 붙여넣어요. 백업 파일이 없으면 문자 백업 앱으로 한 번만 만들어 두면 돼요. ② 키워드를 적어요(쉼표로 여러 개, 예: 출하, 소독). ③ 미리보기에서 날짜·작업 종류를 확인하고 체크한 것만 한 번에 저장해요. 이미 일지에 있는 건 자동으로 빼 둬요. 파일은 폰 안에서만 읽어요.</div>
+        <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 일지로 정리해요. 하나씩 찾을 필요 없어요.<br />① 문자 앱에서 여러 개 골라 <strong>공유 → 토마와 마토</strong> 하거나 복사해 붙여넣어요. 토마가 문자함을 직접 읽으면 설치가 막혀서, 건네주신 문자만 받아요. <strong>다른 백업 앱은 필요 없어요.</strong> ② 키워드를 적어요(쉼표로 여러 개, 예: 출하, 소독). ③ 미리보기에서 확인하고 체크한 것만 한 번에 저장해요.</div>
         <div class="form-field span-2"><label for="diary-bulk-keyword">찾을 키워드 (쉼표로 여러 개)</label>
         <input type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" style="min-height:58px;font-size:20px;" /></div>
         <div class="bulk-kw" aria-label="키워드 빠른 선택">
@@ -4802,6 +4805,7 @@
           <div><label for="diary-bulk-from">시작 날짜 (선택)</label><input type="date" id="diary-bulk-from" /></div>
           <div><label for="diary-bulk-to">끝 날짜 (선택)</label><input type="date" id="diary-bulk-to" /></div>
         </div>
+        <div class="msg-search-row"><button type="button" onclick="makeSmsBackupFile('diary')">🗂️ 토마가 문자 백업 파일 만들기</button></div>
         <div class="msg-search-row"><label class="receipt-btn" for="diary-bulk-file" style="flex:1 1 160px;text-align:center;">📄 문자 백업·텍스트 파일 가져오기</label></div>
         <input type="file" id="diary-bulk-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleDiaryBulkFile(this)" />
         <div class="msg-search-row"><button type="button" onclick="fillDiaryBulkFromClipboard()">📋 복사한 텍스트 불러오기</button></div>
@@ -11752,7 +11756,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v160';
+      const PAGE_VERSION = 'v161';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14450,6 +14454,61 @@
     try{ if(window.TomatoNative&&window.TomatoNative.openMessagesApp&&window.TomatoNative.openMessagesApp())return; }catch(e){}
     alert('문자 앱을 직접 열어 주세요. 검색에서 키워드를 찾고, 문자를 길게 눌러 공유하거나 복사하면 돼요.');
   };
+
+  /* 토마가 직접 만드는 문자 백업 파일.
+     문자함을 직접 읽는 권한(READ_SMS)을 넣으면 Play 프로텍트가 설치를
+     막는다(실제로 겪음). 그래서 사용자가 문자 앱에서 공유·복사로 건네준
+     문자만 받아 SMS Backup & Restore 형식(.xml)으로 만들어 저장한다.
+     다른 백업 앱을 거칠 필요가 없고, 만든 파일은 위 가져오기로 다시 읽힌다. */
+  var SMS_STASH_KEY='tomato_sms_stash_v1';
+  function smsStash(){ try{return localStorage.getItem(SMS_STASH_KEY)||'';}catch(e){return '';} }
+  window.stashSharedText=function(text){
+    text=String(text||'').trim(); if(!text)return 0;
+    var cur=smsStash();
+    var next=cur?cur+'\n\n'+text:text;
+    try{localStorage.setItem(SMS_STASH_KEY,next);}catch(e){}
+    return splitBulkText(next).length;
+  };
+  function xmlEsc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  window.makeSmsBackupFile=function(kind){
+    var paste=document.getElementById(kind==='diary'?'diary-bulk-paste':'msg-paste');
+    var status=document.getElementById(kind==='diary'?'diary-msg-status':'msg-status');
+    var text=((paste&&paste.value)||'').trim()||smsStash().trim();
+    if(!text){
+      alert('아직 받은 문자가 없어요.\n\n문자 앱에서 문자를 길게 눌러 여러 개 고른 뒤 공유 → 토마와 마토를 고르고 “문자 백업에 쌓아 두기”를 누르거나, 복사해서 위 칸에 붙여넣어 주세요.\n\n토마가 문자함을 직접 읽으면 설치가 막혀서, 건네주신 문자만으로 백업 파일을 만들어요.');
+      window.openMessagesApp();
+      return;
+    }
+    var chunks=splitBulkText(text);
+    if(!chunks.length){alert('문자를 찾지 못했어요. 내용을 봐 주세요.');return;}
+    var rows=chunks.map(function(chunk){
+      var parsed=parseExpenseMessage(chunk,Date.now());
+      var d=parsed&&parsed.date?new Date(parsed.date+'T12:00:00'):new Date();
+      if(isNaN(d.getTime()))d=new Date();
+      var body=chunk.replace(/^💬[^\n]*\n/,'').trim();
+      return ' <sms protocol="0" address="" date="'+d.getTime()+'" type="1" subject="null" body="'+xmlEsc(body)
+        +'" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="'+d.getTime()
+        +'" sub_id="-1" readable_date="'+xmlEsc(parsed&&parsed.date?parsed.date:'')+'" contact_name="" />';
+    });
+    var xml='<?xml version="1.0" encoding="UTF-8"?>\n<smses count="'+rows.length+'" backup_set="tomato" backup_date="'+new Date().toISOString()+'">\n'
+      +rows.join('\n')+'\n</smses>\n';
+    var now=new Date();
+    var name='토마-문자백업-'+now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'.xml';
+    var saved='';
+    try{ if(window.TomatoNative&&window.TomatoNative.saveTextFile)saved=window.TomatoNative.saveTextFile(name,'text/xml',xml)||''; }catch(e){}
+    if(!saved){
+      try{
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([xml],{type:'text/xml'}));
+        a.download=name; document.body.appendChild(a); a.click(); a.remove();
+        saved='다운로드 폴더/'+name;
+      }catch(e){}
+    }
+    if(status)status.textContent=saved
+      ?('✅ 문자 '+rows.length+'건으로 백업 파일을 만들었어요: '+saved+' — 이 파일은 경비·일지 일괄 정리에 그대로 쓸 수 있어요. 파일은 폰에만 두고 클라우드에 올리지 마세요.')
+      :'백업 파일을 저장하지 못했어요. 앱을 최신 버전으로 업데이트한 뒤 다시 눌러 주세요.';
+    if(saved&&status)status.scrollIntoView({behavior:'smooth',block:'center'});
+  };
   window.receiveSharedText=function(text){
     text=String(text||'').trim(); if(!text)return;
     var old=document.getElementById('shared-choice'); if(old)old.remove();
@@ -14465,6 +14524,7 @@
       b.style.cssText='width:100%;min-height:66px;font-size:21px;font-weight:800;border:none;border-radius:14px;margin-bottom:12px;cursor:pointer;background:'+bg+';color:#fff;';
       b.onclick=function(){ov.remove();fn();};return b;}
     box.appendChild(h); box.appendChild(prev);
+    box.appendChild(bigBtn('🗂️ 문자 백업에 쌓아 두기','#6a4c93',function(){var n=window.stashSharedText(text);alert('문자 백업에 쌓아 뒀어요. 지금까지 약 '+n+'건이에요.\n\n더 쌓으려면 문자 앱에서 또 공유해 주세요. 다 모이면 경비 입력이나 일지 기록에서 “토마가 문자 백업 파일 만들기”를 눌러 주세요.');}));
     box.appendChild(bigBtn('📔 일지에 기록하기','#2e7d32',function(){window.fillDiaryFromMessage(text);}));
     box.appendChild(bigBtn('🧾 경비로 채우기','#bf2b20',function(){
       var link=document.querySelector('[data-tab="ledger"]');if(link)link.click();
