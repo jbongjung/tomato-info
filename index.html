@@ -3109,6 +3109,11 @@
     .sms-dup-badge{font-weight:850;color:#7c2d12;background:#fde8e0;border-radius:999px;padding:2px 10px}
     .sms-row-body{margin-top:5px;font-size:17.5px;line-height:1.45;color:#2b2118;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
     .sms-row-chip{margin-top:6px;font-size:16px;font-weight:850;color:#bf2b20}
+    .sms-full-wrap{margin-top:9px}
+    .sms-full-btn{min-height:52px;border:2px solid #2e7d32;border-radius:12px;background:#e7f3e4;color:#1b5e20;font:inherit;font-size:17.5px;font-weight:900;padding:9px 16px;cursor:pointer}
+    .sms-full-body{margin-top:8px;padding:13px 14px;border:1.5px solid #ecd9c3;border-radius:13px;background:#fffaf2;color:#2b2118;font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+    html.big-contrast .sms-full-btn{border-color:#000;background:#fff;color:#000}
+    html.big-contrast .sms-full-body{border-color:#000;background:#fff;color:#000}
     .sms-more-btn{width:100%;min-height:56px;margin-top:10px;border:2px solid #d8b894;border-radius:14px;background:#fff;color:#5b3a24;font:inherit;font-size:18px;font-weight:900;cursor:pointer}
     .sms-fill-bar{position:sticky;bottom:92px;z-index:5;margin-top:14px;padding:10px;border-radius:18px;background:rgba(255,253,247,.96);box-shadow:0 10px 28px rgba(60,30,10,.22)}
     .sms-fill-bar button{width:100%;min-height:64px;border:0;border-radius:15px;background:#bf2b20;color:#fff;font:inherit;font-size:21px;font-weight:900;cursor:pointer}
@@ -3453,6 +3458,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 본문 전체보기 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>잘린 본문을 다 볼 수 있어요</strong> — 경비·일지 문자 목록과 채우기 화면에서 “📄 본문 전체보기”를 누르면 문자 원문이 그 자리에서 다 펼쳐져요. 자동으로 채운 금액·항목이 부족하면 원문을 보고 직접 입력하시면 돼요. 다시 누르면 접히고, 체크한 문자는 그대로 유지돼요.</li></ul>
       <div class="changelog-ver">문자 찾기 초기화·페이지 나누기 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>검색 초기화와 페이지 나누기가 생겼어요</strong> — 경비·일지 문자 찾기에서 “↺ 초기화”를 누르면 키워드·기간·찾을 곳·결과가 한 번에 비워져요. 찾은 문자는 길게 한꺼번에 나오지 않고 한 페이지에 10건씩(5·10·20건 선택) 나눠 보여줘서, 이전/다음과 쪽 번호로 넘겨 볼 수 있어요. 다른 쪽으로 넘어가도 체크한 문자는 그대로 유지되고, 채우기 화면도 같은 방식으로 나뉘어요.</li></ul>
       <div class="changelog-ver">키보드 아래 빈 공간이 남던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11813,7 +11820,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v169';
+      const PAGE_VERSION = 'v170';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14200,6 +14207,27 @@
     if(status)status.textContent='검색을 초기화했어요. 키워드를 새로 적어 주세요.';
     if(scopeWrap)scopeWrap.scrollIntoView({behavior:'smooth',block:'center'});
   };
+  /* 본문 전체보기: 목록에서는 두 줄만 보이니, 자동채우기가 부족하면
+     열어 보고 직접 입력할 수 있게 원문 전체를 그 자리에서 펼친다.
+     펼친 상태는 문자 항목에 남겨 쪽을 넘겼다 돌아와도 유지한다. */
+  function smsFullBodyBox(it){
+    var wrap=el('div','sms-full-wrap');
+    var btn=el('button','sms-full-btn','');btn.type='button';
+    var body=el('div','sms-full-body',String(it.body||'').trim()||'본문이 없어요.');
+    function sync(){
+      body.hidden=!it._showFull;
+      btn.textContent=it._showFull?'본문 접기 ▴':'📄 본문 전체보기 ▾';
+      btn.setAttribute('aria-expanded',it._showFull?'true':'false');
+    }
+    btn.onclick=function(e){
+      /* 목록 행이 label이라, 막지 않으면 체크까지 같이 바뀐다. */
+      e.preventDefault();e.stopPropagation();
+      it._showFull=!it._showFull;sync();
+    };
+    sync();
+    wrap.appendChild(btn);wrap.appendChild(body);
+    return wrap;
+  }
   /* 간략 목록 그리기. chipOf(it)가 경비 금액/일지 종류 같은 한 줄 요약을 준다. */
   function renderSmsList(kind){
     var st=bulkState[kind]; if(!st)return;
@@ -14213,7 +14241,7 @@
     var head=el('div','bulk-total','찾은 문자 '+st.items.length+'건'
       +(st.kws.length?' (키워드: '+st.kws.join(', ')+' · '+smsScopeLabel(st.scope)+'에서 찾음)':''));
     wrap.appendChild(head);
-    var note=el('div','ledger-form-help','최근 문자부터 간략하게 보여줘요. 보낸 사람과 본문을 보고 체크해서 정리한 뒤, 아래 버튼으로 '+label+'를 채워요.'
+    var note=el('div','ledger-form-help','최근 문자부터 간략하게 보여줘요. 본문이 잘려 보이면 “본문 전체보기”를 눌러 원문을 다 볼 수 있어요. 체크해서 정리한 뒤, 아래 버튼으로 '+label+'를 채워요.'
       +(st.extraNote?' '+st.extraNote:''));
     wrap.appendChild(note);
     /* 일치 종류로 나누기 */
@@ -14277,6 +14305,7 @@
       main.appendChild(el('div','sms-row-body',String(it.body||'').replace(/\s+/g,' ').trim()));
       var chip=st.chipOf(it);
       if(chip)main.appendChild(el('div','sms-row-chip',chip));
+      main.appendChild(smsFullBodyBox(it));
       row.appendChild(main);
       list.appendChild(row);
     });
@@ -14303,7 +14332,7 @@
     var label=kind==='diary'?'일지':'경비';
     wrap.innerHTML='';
     wrap.appendChild(el('div','bulk-total',label+' 채우기 · 선택한 '+count+'건'));
-    wrap.appendChild(el('div','ledger-form-help','내용을 고칠 수 있어요. 다 되면 아래 저장 버튼을 눌러 주세요.'));
+    wrap.appendChild(el('div','ledger-form-help','내용을 고칠 수 있어요. 자동으로 채운 게 부족하면 “본문 전체보기”를 열어 원문을 보고 직접 적어 주세요. 다 되면 아래 저장 버튼을 눌러 주세요.'));
     var back=el('button','sms-back-btn','← 목록으로 돌아가기');back.type='button';
     back.onclick=function(){renderSmsList(kind);};
     wrap.appendChild(back);
@@ -14515,8 +14544,7 @@
       mEl.addEventListener('input',function(){it.memo=mEl.value;});
       box.appendChild(grid);
       box.appendChild(smsSrcLine(it));
-      var bodyEl=el('div','bulk-src',String(it.body||'').slice(0,300));
-      box.appendChild(bodyEl);
+      box.appendChild(smsFullBodyBox(it));
       wrap.appendChild(box);
       it._box=box;
     });
@@ -14797,6 +14825,7 @@
       mEl.addEventListener('input',function(){it.memo=mEl.value;});
       box.appendChild(grid);
       box.appendChild(smsSrcLine(it));
+      box.appendChild(smsFullBodyBox(it));
       wrap.appendChild(box);
     });
     wrap.appendChild(smsPager(pageInfo,goFillPage));
