@@ -3444,6 +3444,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 찾기 목록이 안 뜨던 문제 고침 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>찾는 속도를 크게 줄였어요</strong> — 긴 문자(MMS)를 훑을 때 문자마다 날짜·보낸 사람을 따로 조회해서 목록이 한참 안 떴어요. 이제 키워드가 걸린 문자만 조회하고, 찾는 동안에는 버튼에 “찾는 중”이라고 보여줘요. 못 찾았을 때도 이유가 화면에 바로 보여요.</li></ul>
       <div class="changelog-ver">긴 문자(MMS) 본문도 찾아요 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>본문에 있는데 못 찾던 문자를 고쳤어요</strong> — 통신사 안내처럼 긴 문자는 MMS로 저장돼서 전에는 본문이 통째로 빠졌어요. 이제 짧은 문자와 긴 문자 본문을 둘 다 찾고, 오래된 문자도 키워드로 바로 찾아요.</li></ul>
       <div class="changelog-ver">문자 찾기, 보낸 사람·본문 나눠 간략 목록으로 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11798,7 +11800,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v166';
+      const PAGE_VERSION = 'v167';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14217,38 +14219,49 @@
      찾은 문자는 폰 안에서만 쓰고, 미리보기에서 체크한 것만 저장한다. */
   window.searchSmsDirect=function(kind){
     var status=document.getElementById(kind==='diary'?'diary-msg-status':'msg-status');
+    var wrap=document.getElementById(kind==='diary'?'bulk-diary-preview':'bulk-expense-preview');
     var kwEl=document.getElementById(kind==='diary'?'diary-bulk-keyword':'bulk-keyword');
     var kw=kwEl?kwEl.value.trim():'';
     if(!kw){if(status)status.textContent='찾을 키워드를 먼저 적어 주세요. 예: 승인, 전기요금';if(kwEl)kwEl.focus();return;}
     if(!window.TomatoNative||typeof TomatoNative.searchSms!=='function'){
-      if(status)status.textContent='문자함 찾기는 새 앱(1.33)에서 돼요. 앱 업데이트 안내가 뜨면 먼저 업데이트해 주세요.';
+      if(status){status.textContent='문자함 찾기는 새 앱에서 돼요. 앱 업데이트 안내가 뜨면 먼저 업데이트해 주세요.';status.scrollIntoView({behavior:'smooth',block:'center'});}
       return;
     }
     var scope=smsScopeOf(kind);
-    if(status)status.textContent='문자함에서 '+smsScopeLabel(scope)+' 기준으로 찾는 중이에요…';
-    var res;
-    try{
-      res=JSON.parse(typeof TomatoNative.searchSmsIn==='function'
-        ?TomatoNative.searchSmsIn(kw,scope)
-        :TomatoNative.searchSms(kw));
-    }catch(e){res=null;}
-    if(!res||!res.ok){
-      if(status)status.textContent='문자 읽기 허용이 필요해요. 허용 창이 뜨면 허용해 주시고, 창이 안 뜨면 설정 → 앱 → 토마와 마토 → 오른쪽 위 점 세 개 → 제한된 설정 허용을 켠 뒤 권한 → 문자 → 허용해 주세요. 그다음 이 버튼을 다시 눌러 주세요.';
-      return;
-    }
-    if(!res.items||!res.items.length){
-      if(status)status.textContent='키워드 “'+kw+'”가 든 문자를 못 찾았어요. 키워드를 바꿔 보세요.';
-      return;
-    }
-    var text=res.items.map(function(it){
-      var d=new Date(it.date);
-      var head='💬 '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
-        +' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')
-        +(it.address?' '+it.address:'');
-      return head+'\n'+it.body;
-    }).join('\n\n');
-    if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 간략 목록에서 골라 정리해 주세요.';
-    if(kind==='diary')window.previewBulkDiary(text,{fromDirect:true});else window.previewBulkExpenses(text,{fromDirect:true});
+    var btn=document.querySelector('[data-sms-scope="'+kind+'"]')?document.querySelector('[data-sms-scope="'+kind+'"]').parentElement.querySelector('.sms-preview-btn'):null;
+    var btnText=btn?btn.textContent:'';
+    if(kwEl)kwEl.blur(); /* 키보드를 닫아야 목록이 보인다 */
+    if(wrap)wrap.innerHTML='';
+    if(status)status.textContent='문자함에서 '+smsScopeLabel(scope)+' 기준으로 찾는 중이에요… 잠시만 기다려 주세요.';
+    if(btn){btn.disabled=true;btn.textContent='🔍 찾는 중이에요…';}
+    /* 네이티브 호출은 화면이 멈춘 것처럼 보일 수 있어, 찾는 중 안내가
+       먼저 그려진 뒤에 부른다. */
+    setTimeout(function(){
+      var res;
+      try{
+        res=JSON.parse(typeof TomatoNative.searchSmsIn==='function'
+          ?TomatoNative.searchSmsIn(kw,scope)
+          :TomatoNative.searchSms(kw));
+      }catch(e){res=null;}
+      if(btn){btn.disabled=false;btn.textContent=btnText;}
+      if(!res||!res.ok){
+        if(status){status.textContent='문자 읽기 허용이 필요해요. 허용 창이 뜨면 허용해 주시고, 창이 안 뜨면 설정 → 앱 → 토마와 마토 → 오른쪽 위 점 세 개 → 제한된 설정 허용을 켠 뒤 권한 → 문자 → 허용해 주세요. 그다음 이 버튼을 다시 눌러 주세요.';status.scrollIntoView({behavior:'smooth',block:'center'});}
+        return;
+      }
+      if(!res.items||!res.items.length){
+        if(status){status.textContent='키워드 “'+kw+'”가 든 문자를 못 찾았어요. 찾을 곳을 “둘 다”로 바꾸거나 키워드를 바꿔 보세요.';status.scrollIntoView({behavior:'smooth',block:'center'});}
+        return;
+      }
+      var text=res.items.map(function(it){
+        var d=new Date(it.date);
+        var head='💬 '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+          +' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')
+          +(it.address?' '+it.address:'');
+        return head+'\n'+it.body;
+      }).join('\n\n');
+      if(status)status.textContent='문자 '+res.items.length+'건을 찾았어요. 아래 간략 목록에서 골라 정리해 주세요.';
+      if(kind==='diary')window.previewBulkDiary(text,{fromDirect:true});else window.previewBulkExpenses(text,{fromDirect:true});
+    },60);
   };
   window.toggleSmsPaste=function(id){var t=document.getElementById(id);if(!t)return;t.hidden=!t.hidden;if(!t.hidden)t.focus();};
   document.addEventListener('paste',function(e){
@@ -14294,7 +14307,7 @@
     text=String(text||'').replace(/\r\n?/g,'\n').trim();
     if(!text)return [];
     // 문자 백업 변환본은 💬 머리줄 단위로 나눈다 (날짜가 자기 문자에 붙어 있게)
-    if((text.match(/^💬 /gm)||[]).length>=2){
+    if(/^💬 /.test(text)||(text.match(/^💬 /gm)||[]).length>=2){
       return text.split(/(?=^💬 )/m).map(function(x){return x.trim();}).filter(Boolean);
     }
     // [Web발신] 단위가 있으면 그걸로 먼저 나눈다
@@ -14360,6 +14373,7 @@
         +(why.length?' ('+why.join(' · ')+')':'')
         +(skippedScope?' 찾을 곳을 “둘 다”로 바꿔 보세요.':'')
         +(skippedDate?' 기간을 넓히거나 비워 보세요.':'');
+      if(status)status.scrollIntoView({behavior:'smooth',block:'center'});
       return;
     }
     var notes=[];
@@ -14571,7 +14585,7 @@
   function splitDiaryBulkText(text){
     text=String(text||'').replace(/\r\n?/g,'\n').trim();
     if(!text)return [];
-    if((text.match(/^💬 /gm)||[]).length>=2){
+    if(/^💬 /.test(text)||(text.match(/^💬 /gm)||[]).length>=2){
       return text.split(/(?=^💬 )/m).map(function(x){return x.trim();}).filter(Boolean);
     }
     if((text.match(/\[?Web발신\]?/g)||[]).length>=2){
@@ -14641,6 +14655,7 @@
         +(dwhy.length?' ('+dwhy.join(' · ')+')':'')
         +(skippedScope?' 찾을 곳을 “둘 다”로 바꿔 보세요.':'')
         +(skippedDate?' 기간을 넓히거나 비워 보세요.':'');
+      if(status)status.scrollIntoView({behavior:'smooth',block:'center'});
       return;
     }
     var notes=[];
