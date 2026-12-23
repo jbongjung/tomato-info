@@ -3090,27 +3090,33 @@
     .sms-scope button{min-height:54px;border:2px solid #d8b894;border-radius:14px;background:#fff;color:#5b3a24;font:inherit;font-size:18px;font-weight:850;cursor:pointer;padding:8px 4px}
     .sms-scope button.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
     .sms-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-    .sms-filter-row button{min-height:48px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:800;padding:7px 14px;cursor:pointer}
+    .sms-filter-row button{min-height:44px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:800;padding:7px 14px;cursor:pointer}
     .sms-filter-row button.on{background:#2e7d32;color:#fff}
     .sms-sender-row{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-top:10px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-    .sms-sender-row button{flex:0 0 auto;min-height:46px;border:1.5px solid #d8b894;border-radius:999px;background:#fffaf2;color:#5b3a24;font:inherit;font-size:16px;font-weight:800;padding:7px 13px;cursor:pointer}
+    .sms-sender-row button{flex:0 0 auto;min-height:44px;border:1.5px solid #d8b894;border-radius:999px;background:#fffaf2;color:#5b3a24;font:inherit;font-size:16px;font-weight:800;padding:7px 13px;cursor:pointer}
     .sms-sender-row button.on{background:#bf2b20;border-color:#bf2b20;color:#fff}
     .sms-list{margin-top:10px;border:1.5px solid #ecd9c3;border-radius:16px;overflow:hidden;background:#fff}
-    .sms-row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid #f0e2cf;cursor:pointer;box-sizing:border-box}
+    .sms-row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-top:1px solid #f0e2cf;cursor:pointer;box-sizing:border-box}
     .sms-row:first-child{border-top:0}
-    .sms-row input[type=checkbox]{width:30px;height:30px;flex:0 0 auto;margin-top:3px}
+    .sms-row input[type=checkbox]{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
+    .sms-row:has(input:checked){background:#eef7ea;box-shadow:inset 4px 0 0 #2e7d32}
     .sms-row.dup{opacity:.72;background:#f7f1e6}
     .sms-row-main{flex:1;min-width:0}
-    .sms-row-top{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:16.5px;color:#6d513d}
-    .sms-row-top strong{font-size:17.5px;color:#2b1a10}
-    .sms-sender{font-weight:900;color:#7c2d12;background:#fdeeda;border-radius:999px;padding:2px 10px;word-break:break-all}
+    .sms-row-top{display:flex;gap:7px;flex-wrap:nowrap;align-items:center;font-size:16px;color:#6d513d;white-space:nowrap;overflow:hidden}
+    .sms-row-top strong{font-size:16.5px;color:#2b1a10;flex:0 0 auto}
+    .sms-sender{font-weight:900;color:#7c2d12;background:#fdeeda;border-radius:999px;padding:1px 9px;overflow:hidden;text-overflow:ellipsis;max-width:46%}
     .sms-match{font-weight:850;color:#1b5e20;background:#e7f3e4;border-radius:999px;padding:2px 10px}
     .sms-match.body{color:#5b3a8a;background:#efe7fb}
     .sms-dup-badge{font-weight:850;color:#7c2d12;background:#fde8e0;border-radius:999px;padding:2px 10px}
-    .sms-row-body{margin-top:5px;font-size:17.5px;line-height:1.45;color:#2b2118;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-    .sms-row-chip{margin-top:6px;font-size:16px;font-weight:850;color:#bf2b20}
-    .sms-full-wrap{margin-top:9px}
-    .sms-full-btn{min-height:52px;border:2px solid #2e7d32;border-radius:12px;background:#e7f3e4;color:#1b5e20;font:inherit;font-size:17.5px;font-weight:900;padding:9px 16px;cursor:pointer}
+    .sms-row-body{margin-top:3px;font-size:17px;line-height:1.38;color:#2b2118;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+    .sms-row-chip{font-size:15.5px;font-weight:850;color:#bf2b20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sms-row-chip.muted{color:#8a6a52;font-weight:750}
+    .sms-row-foot{display:flex;align-items:center;gap:10px;margin-top:3px;min-height:44px}
+    .sms-hl{background:#ffe58a;border-radius:3px;padding:0 1px;font-weight:900;color:inherit}
+    html.big-contrast .sms-hl{background:#fff;outline:2px solid #000}
+    .sms-full-wrap{margin-top:4px}
+    .sms-full-btn{min-height:44px;border:1.5px solid #2e7d32;border-radius:999px;background:#e7f3e4;color:#1b5e20;font:inherit;font-size:15.5px;font-weight:900;padding:6px 13px;cursor:pointer;white-space:nowrap}
+    .sms-row-foot .sms-full-btn{margin-left:auto;flex:0 0 auto}
     .sms-full-body{margin-top:8px;padding:13px 14px;border:1.5px solid #ecd9c3;border-radius:13px;background:#fffaf2;color:#2b2118;font-size:18px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
     html.big-contrast .sms-full-btn{border-color:#000;background:#fff;color:#000}
     html.big-contrast .sms-full-body{border-color:#000;background:#fff;color:#000}
@@ -3126,10 +3132,11 @@
     .sms-pager button.on{background:#bf2b20;border-color:#bf2b20;color:#fff}.sms-pager button:disabled{opacity:.38;cursor:default}
     .sms-page-info{width:100%;text-align:center;font-size:16.5px;font-weight:850;color:#6d513d}
     .sms-page-size{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;font-size:16.5px;font-weight:850;color:#6d513d}
-    .sms-page-size button{min-width:52px;min-height:48px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:900;padding:6px 12px;cursor:pointer}
+    .sms-page-size button{min-width:52px;min-height:44px;border:2px solid #2e7d32;border-radius:999px;background:#fff;color:#1b5e20;font:inherit;font-size:16.5px;font-weight:900;padding:6px 12px;cursor:pointer}
     .sms-page-size button.on{background:#2e7d32;color:#fff}
     html.big-contrast .sms-scope button,html.big-contrast .sms-list,html.big-contrast .sms-sender-row button{border-color:#000;color:#000;background:#fff}
     html.big-contrast .sms-scope button.on,html.big-contrast .sms-filter-row button.on{background:#000;color:#fff}
+    .sms-list-bar{flex-wrap:nowrap}.sms-list-bar button{flex:1 1 0;min-width:0;min-height:50px;font-size:16.5px;padding:6px 4px;white-space:nowrap}
     .sms-note{font-size:15.5px;line-height:1.55;color:#7a5c45;margin:10px 2px 0}
     .bulk-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bulk-grid>*{min-width:0}.bulk-grid input,.bulk-grid select{min-width:0}
     @media(max-width:380px){.sms-actions{grid-template-columns:1fr 1fr}.sms-tile{font-size:17px;padding:11px 7px}.sms-dates{grid-template-columns:1fr}}
@@ -3458,6 +3465,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 목록을 짧게 압축 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>한 화면에 더 많이 보여요</strong> — 경비·일지 문자 목록에서 날짜·보낸 사람을 한 줄로 줄이고, 찾은 키워드는 노랗게 칠해 바로 보이게 했어요. “본문 전체보기”는 작은 버튼으로 줄여 같은 줄에 넣었고, 기본으로 한 페이지에 5건씩 보여줘요(10·20건으로 바꿀 수 있어요). 체크한 문자는 초록 바탕이라 한눈에 보여요.</li></ul>
       <div class="changelog-ver">문자 본문 전체보기 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>잘린 본문을 다 볼 수 있어요</strong> — 경비·일지 문자 목록과 채우기 화면에서 “📄 본문 전체보기”를 누르면 문자 원문이 그 자리에서 다 펼쳐져요. 자동으로 채운 금액·항목이 부족하면 원문을 보고 직접 입력하시면 돼요. 다시 누르면 접히고, 체크한 문자는 그대로 유지돼요.</li></ul>
       <div class="changelog-ver">문자 찾기 초기화·페이지 나누기 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -11820,7 +11829,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v170';
+      const PAGE_VERSION = 'v171';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -14132,8 +14141,8 @@
   }
   var SMS_PAGE_SIZES=[5,10,20];
   function smsPageSize(){
-    try{var n=Number(localStorage.getItem('tomato_sms_page_size'));if(SMS_PAGE_SIZES.indexOf(n)>=0)return n;}catch(e){}
-    return 10;
+    try{var n=Number(localStorage.getItem('tomato_sms_page_size2'));if(SMS_PAGE_SIZES.indexOf(n)>=0)return n;}catch(e){}
+    return 5;
   }
   function smsPageSlice(st,items,pageKey){
     var size=st.pageSize||smsPageSize();st.pageSize=size;
@@ -14171,7 +14180,7 @@
       b.setAttribute('aria-pressed',(st.pageSize||smsPageSize())===n?'true':'false');
       b.onclick=function(){
         st.pageSize=n;st.page=1;st.fillPage=1;
-        try{localStorage.setItem('tomato_sms_page_size',String(n));}catch(e){}
+        try{localStorage.setItem('tomato_sms_page_size2',String(n));}catch(e){}
         onChange();
       };
       row.appendChild(b);
@@ -14210,8 +14219,7 @@
   /* 본문 전체보기: 목록에서는 두 줄만 보이니, 자동채우기가 부족하면
      열어 보고 직접 입력할 수 있게 원문 전체를 그 자리에서 펼친다.
      펼친 상태는 문자 항목에 남겨 쪽을 넘겼다 돌아와도 유지한다. */
-  function smsFullBodyBox(it){
-    var wrap=el('div','sms-full-wrap');
+  function smsFullBodyParts(it){
     var btn=el('button','sms-full-btn','');btn.type='button';
     var body=el('div','sms-full-body',String(it.body||'').trim()||'본문이 없어요.');
     function sync(){
@@ -14225,8 +14233,29 @@
       it._showFull=!it._showFull;sync();
     };
     sync();
-    wrap.appendChild(btn);wrap.appendChild(body);
+    return {btn:btn,body:body};
+  }
+  function smsFullBodyBox(it){
+    var wrap=el('div','sms-full-wrap');
+    var parts=smsFullBodyParts(it);
+    wrap.appendChild(parts.btn);wrap.appendChild(parts.body);
     return wrap;
+  }
+  /* 목록 본문 한눈에: [Web발신] 같은 머리말을 떼고, 키워드가 뒤에 있으면
+     키워드 앞뒤만 잘라 보여주고 키워드는 노랗게 칠한다. */
+  function smsSnippetInto(parent,it,kws){
+    var text=String(it.body||'').replace(/\s+/g,' ').trim()
+      .replace(/^\[(Web발신|국제발신|국외발신)\]\s*/i,'');
+    var hit=null,hitAt=-1;
+    (kws||[]).forEach(function(kw){
+      var at=text.toLowerCase().indexOf(String(kw).toLowerCase());
+      if(at>=0&&(hitAt<0||at<hitAt)){hit=kw;hitAt=at;}
+    });
+    if(hitAt>42){text='…'+text.slice(hitAt-16);hitAt=17;}
+    if(hitAt<0){parent.textContent=text;return;}
+    parent.appendChild(document.createTextNode(text.slice(0,hitAt)));
+    parent.appendChild(el('mark','sms-hl',text.slice(hitAt,hitAt+hit.length)));
+    parent.appendChild(document.createTextNode(text.slice(hitAt+hit.length)));
   }
   /* 간략 목록 그리기. chipOf(it)가 경비 금액/일지 종류 같은 한 줄 요약을 준다. */
   function renderSmsList(kind){
@@ -14238,12 +14267,13 @@
     var label=kind==='diary'?'일지':'경비';
     var senderHits=st.items.filter(function(it){return it.senderHit;}).length;
     var bodyHits=st.items.filter(function(it){return it.bodyHit;}).length;
+    var filtered=smsFilteredItems(st);
+    var pageInfo=smsPageSlice(st,filtered,'page');pageInfo.total=filtered.length;
     var head=el('div','bulk-total','찾은 문자 '+st.items.length+'건'
-      +(st.kws.length?' (키워드: '+st.kws.join(', ')+' · '+smsScopeLabel(st.scope)+'에서 찾음)':''));
+      +(st.kws.length?' · '+st.kws.join(', '):'')
+      +(pageInfo.pages>1?' · '+pageInfo.page+'/'+pageInfo.pages+'쪽':''));
     wrap.appendChild(head);
-    var note=el('div','ledger-form-help','최근 문자부터 간략하게 보여줘요. 본문이 잘려 보이면 “본문 전체보기”를 눌러 원문을 다 볼 수 있어요. 체크해서 정리한 뒤, 아래 버튼으로 '+label+'를 채워요.'
-      +(st.extraNote?' '+st.extraNote:''));
-    wrap.appendChild(note);
+    if(st.extraNote)wrap.appendChild(el('div','ledger-form-help',st.extraNote));
     /* 일치 종류로 나누기 */
     var frow=el('div','sms-filter-row');
     [['all','전체 '+st.items.length],['sender','보낸 사람 일치 '+senderHits],['body','본문 일치 '+bodyHits]].forEach(function(pair){
@@ -14268,13 +14298,11 @@
       });
       wrap.appendChild(srow);
     }
-    var filtered=smsFilteredItems(st);
-    var pageInfo=smsPageSlice(st,filtered,'page');pageInfo.total=filtered.length;
     wrap.appendChild(smsPageSizeRow(st,function(){renderSmsList(kind);}));
-    var bar=el('div','msg-search-row');
+    var bar=el('div','msg-search-row sms-list-bar');
     var allBtn=el('button',null,'이 쪽 전부 체크');allBtn.type='button';
     var noneBtn=el('button',null,'전부 해제');noneBtn.type='button';
-    var resetBtn=el('button',null,'↺ 검색 초기화');resetBtn.type='button';
+    var resetBtn=el('button',null,'↺ 초기화');resetBtn.type='button';
     resetBtn.style.background='#fff';resetBtn.style.color='#5b3a24';resetBtn.style.border='2px solid #d8b894';
     resetBtn.onclick=function(){window.resetSmsSearch(kind);};
     bar.appendChild(allBtn);bar.appendChild(noneBtn);bar.appendChild(resetBtn);wrap.appendChild(bar);
@@ -14283,7 +14311,6 @@
       var h=wrap.querySelector('.bulk-total');
       if(h)h.scrollIntoView({behavior:'smooth',block:'start'});
     }
-    wrap.appendChild(smsPager(pageInfo,goPage));
     if(!filtered.length){
       wrap.appendChild(el('div','ledger-form-help','이 조건에 맞는 문자가 없어요. 위 나누기 버튼을 바꿔 보세요.'));
     }
@@ -14297,15 +14324,23 @@
       var main=el('div','sms-row-main');
       var top=el('div','sms-row-top');
       top.appendChild(el('strong',null,it.date||'날짜 없음'));
-      top.appendChild(el('span','sms-sender','보낸 사람: '+(it.sender||'없음')));
-      if(it.senderHit)top.appendChild(el('span','sms-match','보낸 사람 일치'));
-      if(it.bodyHit)top.appendChild(el('span','sms-match body','본문 일치'));
+      top.appendChild(el('span','sms-sender',it.sender||'보낸 사람 없음'));
+      /* 일치 배지는 보낸 사람·본문이 섞여 나올 때만 — 전부 같으면 줄만 늘어난다 */
+      if(senderHits&&bodyHits){
+        if(it.senderHit)top.appendChild(el('span','sms-match','보낸 사람'));
+        if(it.bodyHit)top.appendChild(el('span','sms-match body','본문'));
+      }
       if(it.dup)top.appendChild(el('span','sms-dup-badge','이미 있을 수 있어요'));
       main.appendChild(top);
-      main.appendChild(el('div','sms-row-body',String(it.body||'').replace(/\s+/g,' ').trim()));
+      var bodyEl=el('div','sms-row-body');smsSnippetInto(bodyEl,it,st.kws);
+      main.appendChild(bodyEl);
+      var foot=el('div','sms-row-foot');
       var chip=st.chipOf(it);
-      if(chip)main.appendChild(el('div','sms-row-chip',chip));
-      main.appendChild(smsFullBodyBox(it));
+      foot.appendChild(el('span','sms-row-chip'+(chip&&chip.indexOf('못 읽었')>=0?' muted':''),chip||''));
+      var parts=smsFullBodyParts(it);
+      foot.appendChild(parts.btn);
+      main.appendChild(foot);
+      main.appendChild(parts.body);
       row.appendChild(main);
       list.appendChild(row);
     });
@@ -14793,7 +14828,7 @@
     if(dupInText)notes.push('같은 문자 중복 '+dupInText+'건은 제외했어요.');
     bulkState.diary={items:items,kws:kws,scope:scope,text:text,fromDirect:!!(opts&&opts.fromDirect),
       matchFilter:'all',senderFilter:'',page:1,fillPage:1,pageSize:smsPageSize(),extraNote:notes.join(' '),
-      chipOf:function(it){return '작업 종류: '+it.workKind;}};
+      chipOf:function(it){return it.workKind&&it.workKind!=='기타'?('작업 종류: '+it.workKind):'';}};
     renderSmsList('diary');
     wrap.scrollIntoView({behavior:'smooth',block:'start'});
   };
