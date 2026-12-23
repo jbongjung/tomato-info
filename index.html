@@ -3391,6 +3391,8 @@
       </div>
       <p class="changelog-sub">업데이트할 때마다 달라진 점을 여기에 적어둘게요.</p>
       <button type="button" id="app-update-recheck-btn" hidden onclick="if(window.tomatoCheckAppUpdate)window.tomatoCheckAppUpdate()" style="width:100%;background:#bf2b20;color:#fff;font-size:19px;font-weight:800;padding:15px;border:none;border-radius:14px;cursor:pointer;margin-bottom:14px;">⬇️ 앱 업데이트 다시 받기</button>
+      <div class="changelog-ver">문자 백업 파일로 일지도 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
+      <ul class="changelog-list"><li><strong>일지도 문자 대량 일괄 정리가 돼요</strong> — 문자 백업 파일(.xml)이나 여러 문자를 한꺼번에 가져오고 키워드(예: 출하, 소독)를 적으면, 그 키워드가 든 문자만 골라 날짜·작업 종류·메모로 미리보기로 보여줘요. 체크한 것만 한 번에 저장하고, 이미 일지에 있는 건 빼 둬요. 문자 하나씩 찾을 필요 없어요.</li></ul>
       <div class="changelog-ver">문자 백업 파일로 경비 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
       <ul class="changelog-list"><li><strong>문자 백업 파일(.xml)도 바로 가져와요</strong> — 문자 백업 앱으로 만든 파일이나 텍스트 파일을 고르면, 키워드가 든 문자만 골라 경비 미리보기로 정리해요. 파일은 폰 안에서만 읽고 어디에도 올리지 않아요.</li></ul>
       <div class="changelog-ver">문자 대량 일괄 정리 <span class="changelog-date">2026년 12월 23일</span></div>
@@ -4785,11 +4787,28 @@
       </h2>
       <p class="desc-text" style="margin-bottom:14px;">언제, 뭘 했는지 적어 두면 나중에 찾아보기 쉬워요. 일지는 구글 시트로 공유돼서 어머님·아버님 폰에서 같은 일지가 보여요.</p>
       <div class="receipt-box">
-        <div class="ledger-form-title">💬 문자에서 한 번에 기록하기</div>
-        <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">① 아래 버튼으로 <strong>문자 앱</strong>을 열고, 위쪽 검색에서 키워드(예: 출하, 소독, 양액)를 찾아요.<br />② 그 문자를 <strong>길게 눌러 공유 → 토마와 마토</strong>를 고르거나, <strong>복사</strong>해요.<br />③ 복사했으면 이 앱으로 돌아와 아래 <strong>복사한 문자 불러오기</strong>를 눌러요. 날짜와 내용이 일지에 채워지면 “일지에 적기”만 누르면 돼요.</div>
-        <div class="msg-search-row"><button type="button" onclick="openMessagesApp()">📩 문자 앱 열어서 찾기</button></div>
-        <div class="msg-search-row"><button type="button" onclick="fillDiaryFromClipboard()">📋 복사한 문자 불러오기</button></div>
+        <div class="ledger-form-title">💬 문자 대량 일괄 정리</div>
+        <div class="ledger-form-help" style="font-size:18px;line-height:1.6;">여러 날 온 문자를 <strong>한꺼번에 가져오면</strong>, 아래 <strong>키워드가 들어간 문자만</strong> 골라 일지로 정리해요. 하나씩 찾을 필요 없어요.<br />① 문자 백업 <strong>파일(.xml·.txt·.csv)</strong>을 고르거나, 여러 문자를 한꺼번에 붙여넣어요. 백업 파일이 없으면 문자 백업 앱으로 한 번만 만들어 두면 돼요. ② 키워드를 적어요(쉼표로 여러 개, 예: 출하, 소독). ③ 미리보기에서 날짜·작업 종류를 확인하고 체크한 것만 한 번에 저장해요. 이미 일지에 있는 건 자동으로 빼 둬요. 파일은 폰 안에서만 읽어요.</div>
+        <div class="form-field span-2"><label for="diary-bulk-keyword">찾을 키워드 (쉼표로 여러 개)</label>
+        <input type="text" id="diary-bulk-keyword" placeholder="예: 출하, 소독, 양액" style="min-height:58px;font-size:20px;" /></div>
+        <div class="bulk-kw" aria-label="키워드 빠른 선택">
+          <button type="button" onclick="setDiaryBulkKeyword('출하, 경매, 상차')">출하</button>
+          <button type="button" onclick="setDiaryBulkKeyword('소독, 방제, 살포')">소독·방제</button>
+          <button type="button" onclick="setDiaryBulkKeyword('양액, 관수, 물주기')">양액</button>
+          <button type="button" onclick="setDiaryBulkKeyword('수확, 선별')">수확</button>
+          <button type="button" onclick="setDiaryBulkKeyword('')">키워드 없이 전부</button>
+        </div>
+        <div class="bulk-grid">
+          <div><label for="diary-bulk-from">시작 날짜 (선택)</label><input type="date" id="diary-bulk-from" /></div>
+          <div><label for="diary-bulk-to">끝 날짜 (선택)</label><input type="date" id="diary-bulk-to" /></div>
+        </div>
+        <div class="msg-search-row"><label class="receipt-btn" for="diary-bulk-file" style="flex:1 1 160px;text-align:center;">📄 문자 백업·텍스트 파일 가져오기</label></div>
+        <input type="file" id="diary-bulk-file" accept=".txt,.csv,.xml,text/plain,text/csv,text/xml,application/xml" hidden onchange="handleDiaryBulkFile(this)" />
+        <div class="msg-search-row"><button type="button" onclick="fillDiaryBulkFromClipboard()">📋 복사한 텍스트 불러오기</button></div>
+        <textarea class="msg-paste" id="diary-bulk-paste" style="min-height:170px;" placeholder="여러 문자를 한꺼번에 여기에 붙여넣어 주세요. 빈 줄로 나누지 않아도 돼요." aria-label="붙여넣을 문자 내용"></textarea>
+        <div class="msg-search-row"><button type="button" onclick="fillDiaryBulkFromPaste()">🔎 키워드로 골라 미리보기</button></div>
         <div id="diary-msg-status" aria-live="polite"></div>
+        <div id="bulk-diary-preview"></div>
       </div>
       <div class="diary-form">
         <div class="diary-field">
@@ -11733,7 +11752,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v159';
+      const PAGE_VERSION = 'v160';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
@@ -12280,6 +12299,37 @@
           }
         }
       }
+
+      /* 문자 대량 일괄 저장 다리: 미리보기 화면이 여기로 넘긴다.
+         여러 날 일지를 한 번에 넣고, 시트 공유는 기존 syncDiary가 맡는다. */
+      window.TomatoBulkDiary = {
+        existing: () => load(DIARY_KEY).map((e) => ({
+          ts: e.ts, kind: e.kind || '기타', memo: cleanMemo(e)
+        })),
+        save: async (items) => {
+          const entries = load(DIARY_KEY);
+          const saved = items.map((r, i) => ({
+            id: Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 7),
+            ts: r.ts, kind: r.kind, memo: r.memo || '', synced: false
+          }));
+          const merged = entries.concat(saved).sort((a, b) => b.ts - a.ts);
+          save(DIARY_KEY, merged.slice(0, 1000));
+          renderDiary();
+          syncDiary();
+          const msg = '✅ 문자에서 일지 ' + saved.length + '건 저장 완료';
+          if (window.showUndoToast) showUndoToast(msg, async () => {
+            const ids = saved.map((e) => e.id);
+            save(DIARY_KEY, load(DIARY_KEY).filter((e) => !ids.includes(e.id)));
+            const pendingDelete = load(DIARY_DELETE_KEY);
+            ids.forEach((id) => { if (!pendingDelete.includes(id)) pendingDelete.push(id); });
+            save(DIARY_DELETE_KEY, pendingDelete);
+            renderDiary();
+            await syncDiary();
+            setSyncStatus('방금 일괄 저장한 일지를 취소했어요.');
+          });
+          return { saved, failed: null };
+        }
+      };
 
       /* ----- 일지 구글 시트 공유 -----
          장부와 같은 시트에 품종='일지' 행으로 저장한다.
@@ -14200,6 +14250,195 @@
     var t=(await readClipboardText()).trim();
     if(!t){alert('복사한 내용이 없어요. 문자 앱에서 문자를 길게 눌러 먼저 복사해 주세요.');return;}
     window.fillDiaryFromMessage(t);
+  };
+  /* ===== 일지 문자 대량 일괄 정리 =====
+     경비와 같은 방식: 백업 파일·붙여넣기 텍스트에서 키워드 든 문자만
+     골라 날짜·작업 종류·메모로 뽑아 미리보기 후 한 번에 저장한다. */
+  var BULK_DIARY_KINDS=['물·양액','환기','커튼','소독','방제','수확','출하','기타'];
+  window.setDiaryBulkKeyword=function(kw){
+    var el=document.getElementById('diary-bulk-keyword'); if(el)el.value=kw;
+    var t=document.getElementById('diary-bulk-paste');
+    if(t&&t.value.trim())window.previewBulkDiary(t.value);
+  };
+  function diaryBulkKeywords(){
+    var el=document.getElementById('diary-bulk-keyword');
+    return String(el?el.value:'').split(/[,，\/]/).map(function(x){return x.trim();}).filter(Boolean);
+  }
+  function splitDiaryBulkText(text){
+    text=String(text||'').replace(/\r\n?/g,'\n').trim();
+    if(!text)return [];
+    if((text.match(/^💬 /gm)||[]).length>=2){
+      return text.split(/(?=^💬 )/m).map(function(x){return x.trim();}).filter(Boolean);
+    }
+    if((text.match(/\[?Web발신\]?/g)||[]).length>=2){
+      return text.replace(/\[Web발신\]/g,'Web발신').split(/(?=Web발신)/).map(function(x){return x.trim();}).filter(Boolean);
+    }
+    var blocks=text.split(/\n[ \t]*\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    if(blocks.length>=2)return blocks;
+    // 빈 줄 없이 이어 붙인 문자: 새 날짜 줄에서 끊는다
+    var lines=text.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    var chunks=[],cur=[];
+    lines.forEach(function(line){
+      var startsNew=/^(20\d{2})[.:\-\/년 ]+\d{1,2}[.:\-\/월 ]+\d{1,2}/.test(line)&&cur.length>=1;
+      if(startsNew){chunks.push(cur.join('\n'));cur=[];}
+      cur.push(line);
+    });
+    if(cur.length)chunks.push(cur.join('\n'));
+    return chunks.filter(function(x){return x.trim();});
+  }
+  function diaryMemoOf(chunk){
+    return String(chunk||'')
+      .replace(/^💬 [^\n]*\n?/,'')
+      .replace(/^\[?Web발신\]?\s*/,'')
+      .trim().slice(0,500);
+  }
+  window.previewBulkDiary=function(text){
+    var status=document.getElementById('diary-msg-status');
+    var wrap=document.getElementById('bulk-diary-preview');
+    if(!wrap)return;
+    var kws=diaryBulkKeywords();
+    var from=(document.getElementById('diary-bulk-from')||{}).value||'';
+    var to=(document.getElementById('diary-bulk-to')||{}).value||'';
+    var chunks=splitDiaryBulkText(text);
+    var existing=(window.TomatoBulkDiary&&window.TomatoBulkDiary.existing)?window.TomatoBulkDiary.existing():[];
+    function ymdOf(ts){var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+    function norm(t){return String(t||'').replace(/\s+/g,' ').trim().slice(0,120);}
+    var seen={},items=[],skippedKw=0,skippedDate=0,dupInText=0;
+    chunks.forEach(function(chunk){
+      if(kws.length&&!kws.some(function(k){return chunk.indexOf(k)>=0;})){skippedKw++;return;}
+      var parsed=parseExpenseMessage(chunk,Date.now());
+      var memo=diaryMemoOf(chunk);
+      if(!memo)return;
+      if(from&&parsed.date<from||to&&parsed.date>to){skippedDate++;return;}
+      var tm=chunk.match(/(?:^|\D)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?/);
+      var hh=tm?String(tm[1]).padStart(2,'0'):'09';
+      var mi=tm?tm[2]:'00';
+      var kind=guessDiaryKind(chunk);
+      var key=parsed.date+'|'+kind+'|'+norm(memo);
+      if(seen[key]){dupInText++;return;}
+      seen[key]=1;
+      var dup=existing.some(function(e){return ymdOf(e.ts)===parsed.date&&norm(e.memo)===norm(memo);});
+      items.push({date:parsed.date,when:parsed.date+'T'+hh+':'+mi,kind:kind,memo:memo,src:chunk.slice(0,300),dup:dup});
+    });
+    items.sort(function(a,b){return a.when<b.when?-1:a.when>b.when?1:0;});
+    wrap.innerHTML='';
+    if(!items.length){
+      if(status)status.textContent='키워드에 맞는 문자를 못 찾았어요. 키워드를 바꾸거나, 가져온 문자에 그 말이 있는지 봐 주세요.'
+        +(skippedKw?' 키워드와 달라 뺀 문자 '+skippedKw+'건.':'');
+      return;
+    }
+    var head=document.createElement('div');head.className='bulk-total';
+    head.textContent='찾은 일지 '+items.length+'건'+(kws.length?' (키워드: '+kws.join(', ')+')':'')
+      +(skippedKw?' · 키워드 달라 뺀 문자 '+skippedKw+'건':'')
+      +(dupInText?' · 같은 문자 중복 '+dupInText+'건 제외':'');
+    wrap.appendChild(head);
+    var note=document.createElement('div');note.className='ledger-form-help';
+    note.textContent='날짜·시간·작업 종류·메모를 고칠 수 있어요. “이미 일지에 있을 수 있어요”는 체크를 빼 뒀으니, 새로 저장할 것만 체크해 주세요.';
+    wrap.appendChild(note);
+    var bar=document.createElement('div');bar.className='msg-search-row';
+    bar.innerHTML='<button type="button" id="diary-bulk-all">전부 체크</button><button type="button" id="diary-bulk-none">전부 해제</button>';
+    wrap.appendChild(bar);
+    items.forEach(function(it){
+      var box=document.createElement('div');box.className='bulk-item'+(it.dup?' dup':'');
+      var lab=document.createElement('label');
+      var cb=document.createElement('input');cb.type='checkbox';cb.className='bulk-check';cb.checked=!it.dup;
+      var title=document.createElement('span');
+      title.textContent=it.date+' · '+it.kind+(it.dup?' — 이미 일지에 있을 수 있어요':'');
+      lab.appendChild(cb);lab.appendChild(title);box.appendChild(lab);
+      var grid=document.createElement('div');grid.className='bulk-grid';
+      grid.innerHTML='<div><label>날짜와 시간</label><input type="datetime-local" class="bulk-when"></div>'
+        +'<div><label>작업 종류</label><select class="bulk-kind">'
+        +BULK_DIARY_KINDS.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('')
+        +'</select></div>'
+        +'<div class="span2"><label>메모</label><textarea class="bulk-dmemo" rows="3" style="width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:2px solid #b08968;border-radius:12px;"></textarea></div>';
+      grid.querySelector('.bulk-when').value=it.when;
+      grid.querySelector('.bulk-kind').value=it.kind;
+      grid.querySelector('.bulk-dmemo').value=it.memo;
+      box.appendChild(grid);
+      var src=document.createElement('div');src.className='bulk-src';src.textContent=it.src;
+      box.appendChild(src);
+      wrap.appendChild(box);
+    });
+    var totalEl=document.createElement('div');totalEl.className='bulk-total';
+    wrap.appendChild(totalEl);
+    var saveRow=document.createElement('div');saveRow.className='msg-search-row';
+    var saveBtn=document.createElement('button');saveBtn.type='button';
+    saveBtn.style.background='#bf2b20';saveBtn.style.minHeight='64px';saveBtn.style.fontSize='21px';
+    saveRow.appendChild(saveBtn);wrap.appendChild(saveRow);
+    function refreshTotal(){
+      var n=0;
+      wrap.querySelectorAll('.bulk-item').forEach(function(box){
+        if(box.querySelector('.bulk-check').checked)n++;
+      });
+      totalEl.textContent='선택 '+n+'건';
+      saveBtn.textContent='선택한 '+n+'건 한 번에 저장';
+      saveBtn.disabled=!n;
+      return n;
+    }
+    wrap.addEventListener('input',refreshTotal);
+    wrap.addEventListener('change',refreshTotal);
+    bar.querySelector('#diary-bulk-all').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=true;});refreshTotal();};
+    bar.querySelector('#diary-bulk-none').onclick=function(){wrap.querySelectorAll('.bulk-check').forEach(function(c){c.checked=false;});refreshTotal();};
+    saveBtn.onclick=async function(){
+      var picked=[];
+      wrap.querySelectorAll('.bulk-item').forEach(function(box){
+        if(!box.querySelector('.bulk-check').checked)return;
+        var when=box.querySelector('.bulk-when').value;
+        picked.push({box:box,ts:when?new Date(when).getTime():Date.now(),
+          kind:box.querySelector('.bulk-kind').value,
+          memo:box.querySelector('.bulk-dmemo').value.trim()});
+      });
+      picked=picked.filter(function(r){return r.ts&&r.memo;});
+      if(!picked.length){alert('저장할 일지가 없어요. 날짜와 메모를 봐 주세요.');return;}
+      if(!confirm('일지 '+picked.length+'건을 한 번에 저장할까요?'))return;
+      if(!window.TomatoBulkDiary){alert('일지를 아직 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.');return;}
+      saveBtn.disabled=true;
+      try{
+        var res=await window.TomatoBulkDiary.save(picked);
+        picked.slice(0,res.saved.length).forEach(function(r){r.box.remove();});
+        if(status)status.textContent='✅ 일지 '+res.saved.length+'건 저장 완료. 아래 일지와 일지 조회에서 확인할 수 있어요. 다른 폰에도 공유돼요.';
+        var paste=document.getElementById('diary-bulk-paste');if(paste)paste.value='';
+      }catch(e){
+        if(status)status.textContent='저장하지 못했어요. 미리보기는 그대로 있으니 다시 눌러 주세요.';
+      }finally{refreshTotal();}
+    };
+    refreshTotal();
+    if(status)status.textContent='키워드에 맞는 문자 '+items.length+'건을 찾았어요. 아래에서 확인하고 저장해 주세요.'
+      +(skippedDate?' 기간 밖 '+skippedDate+'건은 뺐어요.':'');
+    wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  window.handleDiaryBulkFile=function(input){
+    var file=input.files&&input.files[0]; if(!file)return;
+    var status=document.getElementById('diary-msg-status');
+    if(status)status.textContent='파일을 읽는 중이에요…';
+    file.text().then(function(t){
+      var isXml=/\.xml$/i.test(file.name)||/^\s*<\?xml/.test(t)||/<smses[\s>]/.test(t);
+      if(isXml){
+        var converted=convertSmsBackupXml(t);
+        if(!converted){
+          if(status)status.textContent='문자 백업 파일에서 문자를 못 읽었어요. SMS Backup & Restore로 만든 .xml 파일인지 봐 주세요.';
+          return;
+        }
+        t=converted;
+        if(status)status.textContent='문자 백업 파일에서 문자를 읽었어요. 키워드로 골라 미리보기를 만들게요.';
+      }
+      var paste=document.getElementById('diary-bulk-paste');if(paste)paste.value=t;
+      window.previewBulkDiary(t);
+    }).catch(function(){
+      if(status)status.textContent='파일을 읽지 못했어요. 문자 백업(.xml)이나 텍스트(.txt) 파일인지 봐 주세요.';
+    });
+    input.value='';
+  };
+  window.fillDiaryBulkFromPaste=function(){
+    var t=document.getElementById('diary-bulk-paste').value.trim();
+    if(!t){alert('붙여넣은 내용이 없어요. 여러 문자를 한꺼번에 붙여넣어 주세요.');return;}
+    window.previewBulkDiary(t);
+  };
+  window.fillDiaryBulkFromClipboard=async function(){
+    var t=(await readClipboardText()).trim();
+    if(!t){alert('복사한 내용이 없어요. 여러 문자를 한꺼번에 복사해 주세요.');return;}
+    var paste=document.getElementById('diary-bulk-paste'); if(paste)paste.value=t;
+    window.previewBulkDiary(t);
   };
   window.fillExpenseFromClipboard=async function(){
     var t=(await readClipboardText()).trim();
