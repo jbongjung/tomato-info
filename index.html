@@ -3188,7 +3188,10 @@
     }
 
     /* ===== 제스처: 플로팅바 슬라이드·꾹 누르기 단축메뉴 (v145) ===== */
-    .bottom-nav{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+    body{touch-action:pan-y;overscroll-behavior-x:none}
+    .ledger-table-wrap,.dis-thumbs,.briefing-gs-wrap{touch-action:pan-x pan-y}
+    .bottom-nav,.bottom-nav a,.bottom-nav a *{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+    .quick-menu,.quick-menu-item{touch-action:none}
     .bottom-nav a.gesture-target{background:rgba(217,44,31,.20);color:#7a1d12;transform:scale(1.06)}
     .bottom-nav a.menu-open{box-shadow:inset 0 0 0 3px #3e7d3a}
     .quick-menu{position:fixed;left:12px;right:12px;bottom:calc(94px + env(safe-area-inset-bottom));
@@ -3371,6 +3374,7 @@
       <ul class="changelog-list">
         <li><strong>아래 메뉴를 꾹 누르면 바로 가기 메뉴가 떠요</strong> — 예를 들어 장부를 꾹 누르면 출하 입력·경비 입력으로 바로 갈 수 있어요. 누른 채 밀어 고르거나, 손을 떼고 큰 글씨 메뉴를 눌러도 돼요. 같은 메뉴를 다시 누르면 닫혀요.</li>
         <li><strong>화면을 좌우로 밀면 옆 화면으로 넘어가요</strong> — 아래 메뉴 위를 좌우로 밀어도 화면이 바뀌고, 팝업은 아래로 끌어 닫을 수 있어요. 지도·표·입력 칸에서는 기존대로 동작해요.</li>
+        <li><strong>밀기가 안 되던 것을 고쳤어요</strong> — 폰이 가로 밀기를 스크롤로 가져가던 것을 막고, 아래 메뉴를 짧게 튕겨도 옆 화면으로 넘어가게 했어요.</li>
       </ul>
       <div class="changelog-ver">앱 1.25 · 가족 암호 <span class="changelog-date">2026년 12월 20일</span></div>
       <ul class="changelog-list">
@@ -10809,7 +10813,7 @@
 
       /* ===== 제스처 (v145): 플로팅바 슬라이드·꾹 누르기 단축메뉴·화면 스와이프·팝업 끌어 닫기 =====
          부모님이 쓰시는 화면이라 단축메뉴는 큰 글자·큰 버튼으로 띄우고,
-         지도·표·가로 스크롤·입력 칸·버튼 위에서는 스와이프가 끼어들지 않는다.
+         지도·표·가로 스크롤·입력 칸 위에서는 스와이프가 끼어들지 않는다. 버튼·카드 위에서 밀어도 넘어가고, 그때 뒤따라오는 눌림은 막는다.
          움직임 줄이기 설정에서는 따라오기 애니메이션 없이 판정만 한다. */
       let suppressNavClickUntil = 0;
       let quickMenuTab = null;
@@ -10912,7 +10916,9 @@
       }
       const bottomNav = document.querySelector('.bottom-nav');
       if (bottomNav) {
+        navLinks.forEach((a) => { a.draggable = false; });
         bottomNav.addEventListener('contextmenu', (e) => e.preventDefault());
+        bottomNav.addEventListener('dragstart', (e) => e.preventDefault());
         let press = null;
         const clearGestureTarget = () => navLinks.forEach((a) => a.classList.remove('gesture-target'));
         const tabAtX = (x) => {
@@ -10942,9 +10948,9 @@
             press.hoverBtn = btn;
             return;
           }
-          if (press.mode === 'pending' && Math.hypot(dx, dy) > 14) {
-            if (Math.abs(dx) > Math.abs(dy)) { press.mode = 'slide'; clearTimeout(press.timer); }
-            else { press.mode = 'cancelled'; clearTimeout(press.timer); }
+          if (press.mode === 'pending' && Math.hypot(dx, dy) > 10) {
+            if (Math.abs(dx) > Math.abs(dy) * 0.8) { press.mode = 'slide'; clearTimeout(press.timer); }
+            else if (Math.abs(dy) > 18) { press.mode = 'cancelled'; clearTimeout(press.timer); }
           }
           if (press.mode === 'slide') {
             press.targetTab = tabAtX(e.clientX);
@@ -10960,11 +10966,22 @@
             if (done.hoverBtn && done.hoverBtn._quickItem) runQuickItem(done.hoverBtn._quickItem);
             return;
           }
+          const upDx = e.clientX - done.x, upDy = e.clientY - done.y;
+          if (done.mode === 'pending' && Math.abs(upDx) > 32 && Math.abs(upDx) > Math.abs(upDy)) {
+            done.mode = 'slide';
+            done.targetTab = tabAtX(e.clientX);
+          }
           if (done.mode === 'slide') {
             suppressNavClickUntil = Date.now() + 700;
-            if (done.targetTab && done.targetTab !== currentTab) {
+            let target = done.targetTab || tabAtX(e.clientX);
+            /* 같은 칸 안에서 짧게 튕겨도 방향대로 옆 화면으로 넘어간다 */
+            if (target === done.tab && Math.abs(upDx) > 32) {
+              const idx = TAB_ORDER.indexOf(done.tab) + (upDx < 0 ? 1 : -1);
+              if (idx >= 0 && idx < TAB_ORDER.length) target = TAB_ORDER[idx];
+            }
+            if (target && target !== currentTab) {
               if (quickMenuTab) closeQuickMenu();
-              goToHash('#' + done.targetTab, null, done.targetTab);
+              goToHash('#' + target, null, target);
             }
             return;
           }
@@ -10975,8 +10992,10 @@
           endPress();
         }
         bottomNav.addEventListener('pointerdown', (e) => {
+          if (e.isPrimary === false || (e.button && e.button !== 0)) return;
           const link = e.target.closest ? e.target.closest('a[data-tab]') : null;
           if (!link) return;
+          try { bottomNav.setPointerCapture(e.pointerId); } catch (err) {}
           if (quickMenuTab === link.dataset.tab) return; /* 같은 버튼 다시 누르면 클릭에서 닫힌다 */
           press = { id: e.pointerId, tab: link.dataset.tab, x: e.clientX, y: e.clientY, mode: 'pending', targetTab: null, hoverBtn: null, timer: null };
           press.timer = setTimeout(() => {
@@ -10998,7 +11017,7 @@
         '.changelog-overlay.open, .dis-detail-overlay.open, .lightbox.open, .alarm-overlay.show');
       const swipeExcluded = (target) => {
         if (!target || !target.closest) return true;
-        if (target.closest('a,button,input,select,textarea,label,summary,[contenteditable="true"],' +
+        if (target.closest('input,select,textarea,summary,[contenteditable="true"],' +
           '.bottom-nav,.quick-menu,.leaflet-container,#outbreak-map,table,canvas,video,iframe,' +
           '.changelog-overlay,.dis-detail-overlay,.lightbox,.alarm-overlay')) return true;
         let el = target;
@@ -11009,6 +11028,13 @@
         return false;
       };
       let swipe = null;
+      let suppressSwipeClickUntil = 0;
+      document.addEventListener('click', (e) => {
+        if (Date.now() < suppressSwipeClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
       document.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
         if (quickMenuTab && !(e.target.closest && e.target.closest('.quick-menu,.bottom-nav'))) {
@@ -11026,16 +11052,24 @@
         if (!swipe || e.pointerId !== swipe.id || swipe.cancelled) return;
         const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
         if (!swipe.decided) {
-          if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
-          if (Math.abs(dy) >= Math.abs(dx)) { swipe.cancelled = true; return; }
-          swipe.decided = true;
-          if (swipe.panel) swipe.panel.classList.remove('slide-from-right', 'slide-from-left');
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            swipe.decided = true;
+            suppressSwipeClickUntil = Date.now() + 700;
+            if (swipe.panel) swipe.panel.classList.remove('slide-from-right', 'slide-from-left');
+          } else if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) {
+            swipe.cancelled = true; return;
+          } else return;
         }
+        if (e.cancelable) e.preventDefault();
         if (!prefersReducedMotion && swipe.panel) {
           swipe.panel.style.transition = 'none';
           swipe.panel.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx * 0.35)) + 'px)';
         }
-      }, { passive: true });
+      }, { passive: false });
+      /* 가로로 잠긴 뒤에는 세로 스크롤이 끼어들지 않게 막는다 (몬헌 방식) */
+      document.addEventListener('touchmove', (e) => {
+        if (swipe && swipe.decided && !swipe.cancelled && e.cancelable) e.preventDefault();
+      }, { passive: false });
       const endSwipe = (e, commit) => {
         if (!swipe || e.pointerId !== swipe.id) return;
         const done = swipe;
@@ -11045,11 +11079,12 @@
           done.panel.style.transform = '';
           setTimeout(() => { done.panel.style.transition = ''; }, 220);
         }
-        if (!commit || done.cancelled || !done.decided) return;
+        if (!commit || done.cancelled) return;
         const dx = e.clientX - done.x, dy = e.clientY - done.y;
-        const threshold = done.edge ? 48 : 68;
-        if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        if (Date.now() - done.t > 900) return;
+        const threshold = done.edge ? 40 : 56;
+        if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        if (Date.now() - done.t > 1200) return;
+        suppressSwipeClickUntil = Date.now() + 700;
         const idx = TAB_ORDER.indexOf(currentTab) + (dx < 0 ? 1 : -1);
         if (idx < 0 || idx >= TAB_ORDER.length) return;
         goToHash('#' + TAB_ORDER[idx], null, TAB_ORDER[idx]);
@@ -11116,7 +11151,7 @@
          새 서비스 워커가 준비되면 새로고침한다. 단, 글자를 입력 중이거나
          입력한 내용이 남아 있거나 팝업이 떠 있으면 방해하지 않고 미뤘다가,
          입력이 끝나거나 화면을 벗어날 때 조용히 새로고침한다. */
-      const PAGE_VERSION = 'v145';
+      const PAGE_VERSION = 'v146';
       let pendingReload = false;
       let reloadTimer = null;
       let toastShown = false;
