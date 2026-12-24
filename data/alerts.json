@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 00:40 KST",
+  "updated_at": "2026-12-25 04:40 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -36,12 +36,12 @@
       "source": "아산데일리"
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 인사이드피플",
+      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 한방통신사",
       "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE10cW1SMFVfMXlOSDhYRnVjYkctYnhZejcwZ2VfNEtIcERoY1FUM1g4bFhxUnFva3pzTk9vS193RFJFQVRsd20yOTg0cFRXRWpnOFFxVHJ6ZlBvZ1hEeTJ3Z0Nya1lseTlWUHc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE95bWpIUFE1aTZ0NGMtemJkWWJZU0Q0YXZlRkdYbGZKelVmZFVjdkp6Nm8zcXU3WGlJMFp4cTFaMjBvdDE4S3pReUFJN1RWYkpxNU1yOTNvVlMwUDA?oc=5",
       "kind": "watch",
       "regions": [],
-      "source": "인사이드피플"
+      "source": "한방통신사"
     },
     {
       "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 웹이코노미",
@@ -138,20 +138,20 @@
       "source": "시사줌뉴스"
     },
     {
-      "title": "농진청, 토마토 바이러스 확진 육묘장 파종 전 종자검사 강화 - 전북도민일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVE5iYVVTMFZrdWU5VzVTdEJoWldxdU5UMUxXUXdpN0g1RlJFVzlvMEZBNUxKLWlkVENyVlZwcjY4MGN5Nk5rZ3FNRXFubjlPdGxUalF5amlYcXAwRHI3R29rY0FET1JVR0djeUNyTnpmZk9LaS1zNHNyRlBvM1hldkgweFN6dw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "전북도민일보"
-    },
-    {
       "title": "충주농업기술센터, 토마토 바이러스·과수화상병 선제 대응 - 충청투데이",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80MHlJRXRLZlJqOGM2eDI5aWpqMVVzc2VtQWVKd0RJLVdEazBfcW03TDdhMDJqMVJMNUVQbW85bUJyb1A5M2gxcVlCV0JqOXlVZUo1OE0wZ05tWG9yeU5Sc3UwYVlXLXlvQXVUSml3?oc=5",
       "kind": "none",
       "regions": [],
       "source": "충청투데이"
+    },
+    {
+      "title": "농진청, 토마토 바이러스 확진 육묘장 파종 전 종자검사 강화 - 전북도민일보",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9YaF9OUVZKWmJXUVZJbU91QWVpdW1CZFVXbzJiSU9XeDhiUFE2NGpRVlBsOUdBZXFmNXFieU1lRlQybkNGMTk3UVpWZm5ZdkNYRG1GWWlXanY5NV9JT0FrYzZFSFhjTEJUSTB3?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "전북도민일보"
     },
     {
       "title": "육묘장 토마토바이러스 재유입 막는다 - 전북중앙",
