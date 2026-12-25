@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 02:40 KST",
+  "updated_at": "2026-12-26 06:40 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -36,14 +36,6 @@
       "source": "당진신문"
     },
     {
-      "title": "충남도, 토마토 바이러스 대응 상황 점검 - 금산중앙신문방송",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0waEFvWFRYX1BJcHFWUGo4bFpsd1FuYVVqOTJBZkF2cU1qMFVEUVhiRjcxZnlpSG1jQURZSkFhSmxjZnc0OGpaVHNnRXg2Zjd0cnlBVkd5YlVYc3Vway16LTlXdWpFUGU4bTJzaTZ3RQ?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "금산중앙신문방송"
-    },
-    {
       "title": "농진청, 토마토 바이러스 재유입 차단 칼 뺐다 - 농축유통신문",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSlJqMklPeTAyNTNLMWRTcVpqNFFzcm40UVlsY0ptZDFCTm1ZU0RZbGdfWThqb3J2bVlBVmpZWU0yVng2ZXZOZ1lOb200ZWp1NUJnZUMyQ0UyY2taRk5EeUtLTXZfWFc1eEE?oc=5",
@@ -58,6 +50,14 @@
       "kind": "watch",
       "regions": [],
       "source": "경찰연합신문"
+    },
+    {
+      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 장애인문화복지신문",
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uQUlEOHFIc0Q4Q1ZqVFdBVGxCUHBuakZVcjVRU19vVm5pVHlfRE5YT3BXbXNKNm5sbnpHbEdjdTdZOTI0ZVZiSHhneHZkN0F2cjlCYTg1NFZIUlFfbGZueloyWkEydFg0Y2tR0gFvQVVfeXFMT3J5VXplQkNSMnNza2pSbkctS3hjR29VT1cwU3VONFVjNFFYbkNZTTdsd255ZjUyVkROWTM0cmlDQlF6MHl4S21hcUZ3MlNxMG5qSHhnWGlJQlNUOTJ1TzFBLUZhcDI3R1NRZWpPWEdB?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "장애인문화복지신문"
     },
     {
       "title": "충남도, 토마토 바이러스 방제 지연 점검…피해 농가 손실보상·영농 재개 논의 - 아산데일리",
@@ -76,14 +76,6 @@
         "춘천"
       ],
       "source": "강원일보"
-    },
-    {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 문화매일신문",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rTGVOUWQ3SFcxcTBQaTVwNEV5VnpuU2ZldEljbVFRZmV6S2d6WEh4LW8taW5zWGUwcExGZnI1dDM3bDEydmd4VFItRTNkUk8zSHpMZkdR?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "문화매일신문"
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
@@ -110,14 +102,6 @@
         "철원"
       ],
       "source": "매일경제 마켓"
-    },
-    {
-      "title": "\"파종 전 종자 검사 추가합니다\"…토마토 바이러스 '재유입 차단' 강화 안간힘 - 프레시안",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuNW1zT0M5T3BvTHF6eERNcVNvaUM0YVJsWHRoeHZZZGRDTEpxLS03ZU1zT1FpUFZ6UnhOQ1M4UFh4eGwydXBLeDlYUTRFamRUaldDZFRPb1gtNzVUU0tJWmpjZVdXSTREMFdv?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "프레시안"
     },
     {
       "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
@@ -176,6 +160,22 @@
       "kind": "detected",
       "regions": [],
       "source": "전라일보"
+    },
+    {
+      "title": "\"파종 전 종자 검사 추가합니다\"…토마토 바이러스 '재유입 차단' 강화 안간힘 - 프레시안",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mZUhoYUVrUUhxMy1nRzZGa3hTWVlYX0tKM3h3UU1HUWZyNEM5OTJqd3VjTWxHbUk5Qzh0emlRdk8zTVVkSjViNlFZN0dJbE9hdW1OLUtfcEFoVWZtNkVxZ1I1SVB1cDVhdGR3?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "프레시안"
+    },
+    {
+      "title": "농진청, 토마토 바이러스 확진 육묘장 검사 강화…시설·종자 검사 의무화 - 아주경제",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kVkFXOW5tZHltc0ZQT1Faemxxd0R5SVhwSWJRNURuT2R3cmtHX2tYdzR2N3BKaGwxMVpDTnRKYl9xWlJkbG9MTmdTUmFtTm1JbkwzM0UzdjVfZw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "아주경제"
     }
   ],
   "price": {
