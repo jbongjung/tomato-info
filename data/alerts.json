@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 15:40 KST",
+  "updated_at": "2026-12-25 18:37 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -104,6 +104,16 @@
       "source": "매일경제 마켓"
     },
     {
+      "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사일보",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB5aVhKcjdDLUJNQVljMHF4Zjh0ZVRPelFUMkdDTHNObUthc21HSXdTUHB2ODZvNHREc0txOS1qcFJNWTlaRnF4Q0l3VEM?oc=5",
+      "kind": "watch",
+      "regions": [
+        "철원"
+      ],
+      "source": "시사일보"
+    },
+    {
       "title": "\"파종 전 종자 검사 추가합니다\"…토마토 바이러스 '재유입 차단' 강화 안간힘 - 프레시안",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuNW1zT0M5T3BvTHF6eERNcVNvaUM0YVJsWHRoeHZZZGRDTEpxLS03ZU1zT1FpUFZ6UnhOQ1M4UFh4eGwydXBLeDlYUTRFamRUaldDZFRPb1gtNzVUU0tJWmpjZVdXSTREMFdv?oc=5",
@@ -126,16 +136,6 @@
       "kind": "detected",
       "regions": [],
       "source": "월간친환경"
-    },
-    {
-      "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사줌뉴스",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5nNk54am9CTHFCbS1iLU1Jb0Z0c2tuVEY2NTRLMDFtRUpSaEJVSndMbUVnWnhvWkpiTTRFaDhUa2FrdUt6QVZZ?oc=5",
-      "kind": "watch",
-      "regions": [
-        "철원"
-      ],
-      "source": "시사줌뉴스"
     },
     {
       "title": "충주농업기술센터, 토마토 바이러스·과수화상병 선제 대응 - 충청투데이",
