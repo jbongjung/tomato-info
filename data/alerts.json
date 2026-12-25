@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 18:37 KST",
+  "updated_at": "2026-12-25 19:46 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -70,17 +70,17 @@
       "source": "강원일보"
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 웹이코노미",
+      "title": "모종 검사서 토마토 바이러스 확진 잇따라…농진청, 파종 전 종자도 검사한다 - 데일리안",
       "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFByVmpBZlZ6dlg1LW9DaVI1OC00ZnRqWFdva0tSZUtwRGJEZnEyTTFjMUUzdHB3YzdVZVVVQzdhSkgzeWZXcnA4QVVQNUVtU0VFbjdFUlJxUjlaX0FtVmxYVXp0TXJKUUVRd2liSEwzQ0ctUQ?oc=5",
-      "kind": "watch",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNREZBUkF5QVVxTDh6VXEydmh0Zng1SVVzOVJPSEI4NjNHaHJmUjhzT1NuZUI0andaelZQZE5rXzdRdkgweWRxZWNPcXh0eXRwem5lVG95UC14OVJTUTliTWNxQVRfLWNUcDQ1SDdoNDU0U3ZuY0E5V1BrTjJqVlREdU9QMExnWGlwWHVuTlQwLXhYR2pMYmZXc1puajZnY2FZQjhyOHF3S0MwbTUwREhYVHFwYlAxQS1Uc3BvU19jR1pfaldSSG00MV9DNDNXek1OLU52amJzdWVESmtOUzJTTXdVcGV6M3BDNmRRdHU3Q0RVXy1ES2tncXdkbUUzNmV1cjREMERhOXpxQmRGdUtBd3EtN2JjZUJO?oc=5",
+      "kind": "detected",
       "regions": [],
-      "source": "웹이코노미"
+      "source": "데일리안"
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
       "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzX3FjOHRCNmNXTG9yNDFsQkIycjJMQWRJTWZBaEpWVzk0U1Y5N1lGeUVFbWVLNm8yOVd0SmZDVlJ5T05uVm9hNm5kLWd6MElqZUlNaDBSWURMVG1NUHR2ZGR3QnU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0zT3d1NGl4M0NOZ2d6WnZUVWpXSnpSQUlsS3p2OVN5MnpObUU4dXRfdVF1OWNIa3VkaUhDcE8xNVM3YjFHMzNPanZucjhrUU1uYS1rM1hUaHh6czM4NUdpeDNKX1hEUDZTU0pIcHB4bHNzWWNQWnZ2TVh3?oc=5",
       "kind": "none",
       "regions": [],
       "source": "G1방송"
@@ -104,16 +104,6 @@
       "source": "매일경제 마켓"
     },
     {
-      "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB5aVhKcjdDLUJNQVljMHF4Zjh0ZVRPelFUMkdDTHNObUthc21HSXdTUHB2ODZvNHREc0txOS1qcFJNWTlaRnF4Q0l3VEM?oc=5",
-      "kind": "watch",
-      "regions": [
-        "철원"
-      ],
-      "source": "시사일보"
-    },
-    {
       "title": "\"파종 전 종자 검사 추가합니다\"…토마토 바이러스 '재유입 차단' 강화 안간힘 - 프레시안",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuNW1zT0M5T3BvTHF6eERNcVNvaUM0YVJsWHRoeHZZZGRDTEpxLS03ZU1zT1FpUFZ6UnhOQ1M4UFh4eGwydXBLeDlYUTRFamRUaldDZFRPb1gtNzVUU0tJWmpjZVdXSTREMFdv?oc=5",
@@ -122,20 +112,30 @@
       "source": "프레시안"
     },
     {
-      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Xb3ZJSFdSRFhDRUw0TlYyN19ISXdUVDVfaWxzZmVqNmRtMnV6SmRIX3BBaHIwODdSZzZIYnQ1N1d0T0JQMjRYTVg4T1FOZmpxb2V5R1FmanRkWUJueHUyNXRLYjNqcmdYaUFRVg?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "전민일보"
-    },
-    {
       "title": "[농진청] 토마토갈색주름과실바이러스 확진 육묘장, 파종 전 종자 검사 추가 - 월간친환경",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9tZjdkcGtjTjJyNVBrWElDalVCYkV6RWVIRVNpbTJRMXJvTjZEa3Z1WVBndS1IUERtVGw5LWd3dWppWXhJR1Fzdm9icHFVcUc2d0hFNndnQzdwLVFIWWR6Sml0STBXdHlFWmlxeFhjdnN1UQ?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "월간친환경"
+    },
+    {
+      "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사줌뉴스",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5nNk54am9CTHFCbS1iLU1Jb0Z0c2tuVEY2NTRLMDFtRUpSaEJVSndMbUVnWnhvWkpiTTRFaDhUa2FrdUt6QVZZ?oc=5",
+      "kind": "watch",
+      "regions": [
+        "철원"
+      ],
+      "source": "시사줌뉴스"
+    },
+    {
+      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OM05XdHB1YzBLOUtpclc1TlhjRF84ZkxxcDh6a29mR3FVYVNGU1FxdXhpRFpzakV4cFNfVUMweHQ2Mk9BM2xnUTdsS21aYTNTUnRWOG8tMW9VNXExUURadXJYWXNZdw?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "전민일보"
     },
     {
       "title": "충주농업기술센터, 토마토 바이러스·과수화상병 선제 대응 - 충청투데이",
