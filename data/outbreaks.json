@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 03:44 KST",
+  "updated_at": "2026-12-27 08:45 KST",
   "new_detected_count": 3,
   "new_watch_count": 3,
   "stages": [
@@ -305,7 +305,7 @@
     },
     {
       "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMkhmVlZQaXVQVmlULUxBVWQ4RUdtZGZhR0RXd3docy1pY3lvTnJyRkRxQ0djZUozblpoME0tbmpJNThSWE1rbU5NYnFKbFpGa1REeDhrSmx2Z2lRMGc0ajRQVnFOaGpvUDRZdVdhaHpseTlQUFJYMmI1ck9LeGdndUE5NkxyNXl1dXlpRDhXUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQmV1dG9oc1ZYTGlDZjQyQ2dJdEtCVTVVZnhzaFd5VHdCdjNzUkxZdXRfdGxTaEVnMTc5aWJCYXFDWTYzQ0ZWZnNmY1REeTdqY182NzA5N19xeG5sUVFXNk12WV9kbElYaDNVSFJmS3FlZUJGY1M0N3VwcTZCLUFtNF9DM3ZTcHNPYnRTY1ZzZ08wV0xLcnFELVNuelB3bjVRUHlxaE9iS3JRaXFUb29EWjBZc2lZdDNMYThCSUozc24wcUZiN3NhUF8zLVliX1R5LTRUOEw4dzhuR3VhMFZVT2dsVmwtQQ?oc=5",
       "date": "2026-12-26",
       "source": "굿뉴스365",
       "regions": [],
@@ -580,6 +580,16 @@
       "is_alert": false
     },
     {
+      "title": "토마토바이러스 방제 완료 고작 20%…“먼저 신고한 농가만 손해” - 한국농어민신문",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PcXMyM1NJdUFnaVJZUjA0VU1sSTIwVUozeVJ5Y2NQOXZzbWw4Rm11UWxaYzFlMkJidEM4bUxKd1h6SG1mYUpYUU9tSURwLTRsa0gtU0NkMzFoZWlxY1RlVlhPekVZREVmVF92OQ?oc=5",
+      "date": "2026-12-21",
+      "source": "한국농어민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "부산 대저농협·농협자산관리 부산울산지사, 토마토바이러스 피해농가에 생필품 - 농민신문",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1Fci1CYnZFQ2xkNjNlN0pFR0JzQ1ZQelRJeEw1TzFnUjY0MWxMZ3F2STRIVHZyQnlveUp3WE5iMDFyUEwtamN1SXRXWldNaW0tXzFUc0M5RHdzQQ?oc=5",
       "date": "2026-12-21",
@@ -590,16 +600,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "토마토바이러스 방제 완료 고작 20%…“먼저 신고한 농가만 손해” - 한국농어민신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PcXMyM1NJdUFnaVJZUjA0VU1sSTIwVUozeVJ5Y2NQOXZzbWw4Rm11UWxaYzFlMkJidEM4bUxKd1h6SG1mYUpYUU9tSURwLTRsa0gtU0NkMzFoZWlxY1RlVlhPekVZREVmVF92OQ?oc=5",
-      "date": "2026-12-21",
-      "source": "한국농어민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
     },
     {
       "title": "장성에도 퍼진 신종 토마토 바이러스 - 주간장성신문",
