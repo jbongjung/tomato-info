@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 16:12 KST",
+  "updated_at": "2026-12-26 19:24 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -18,14 +18,6 @@
       "kind": "none",
       "regions": [],
       "source": "천안신문"
-    },
-    {
-      "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
-      "date": "2026-12-26",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMkhmVlZQaXVQVmlULUxBVWQ4RUdtZGZhR0RXd3docy1pY3lvTnJyRkRxQ0djZUozblpoME0tbmpJNThSWE1rbU5NYnFKbFpGa1REeDhrSmx2Z2lRMGc0ajRQVnFOaGpvUDRZdVdhaHpseTlQUFJYMmI1ck9LeGdndUE5NkxyNXl1dXlpRDhXUQ?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "굿뉴스365"
     },
     {
       "title": "충남 토마토 바이러스 확산 비상…폐기 중심 방제 넘어 농가 생존대책 마련해야 - 시사매거진",
@@ -68,14 +60,6 @@
       "source": "농축유통신문"
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검:경찰연합신문 - 경찰연합신문",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE02ZV9ydjN0VGVnNWkxWFN0YmtWczBsUm11QkhoOEtiZVNleFMtRzYwWS1sYk05X0FLaktvTUpZbGpkNFFVaGhWNDdFRThfLXJFcG53WWZUVHMxczdT0gFsQVVfeXFMTWg5NFV0ZnQ0eXQzNUVNaUpkWEtkRTMtN05qdTkwcEQ0TGlNVWItazY4VXlGR294VFdZR0NzRHVBWjN5OUtxQzc0UTVjTUxlVi15MHFySURObjF1VVIwM0RHZWp0NkNtNGhwdWZy?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "경찰연합신문"
-    },
-    {
       "title": "토마토 바이러스 대응 상황 점검 - 환경in뉴스",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uWldlLW9kRkFWcENDMmQ0dWN0WmhhME5tLTQyLVVVbWc5cUwwbWEzclNsX3dnbnRzUkJXMERSSy1xZmFxNGdfVXg2RTJ3TVM5Y3FsNDF3Z0t0MEpEcERmTkdsdjlRSjlo?oc=5",
@@ -100,6 +84,14 @@
         "춘천"
       ],
       "source": "강원일보"
+    },
+    {
+      "title": "모종 검사서 토마토 바이러스 확진 잇따라…농진청, 파종 전 종자도 검사한다 - 데일리안",
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNREZBUkF5QVVxTDh6VXEydmh0Zng1SVVzOVJPSEI4NjNHaHJmUjhzT1NuZUI0andaelZQZE5rXzdRdkgweWRxZWNPcXh0eXRwem5lVG95UC14OVJTUTliTWNxQVRfLWNUcDQ1SDdoNDU0U3ZuY0E5V1BrTjJqVlREdU9QMExnWGlwWHVuTlQwLXhYR2pMYmZXc1puajZnY2FZQjhyOHF3S0MwbTUwREhYVHFwYlAxQS1Uc3BvU19jR1pfaldSSG00MV9DNDNXek1OLU52amJzdWVESmtOUzJTTXdVcGV6M3BDNmRRdHU3Q0RVXy1ES2tncXdkbUUzNmV1cjREMERhOXpxQmRGdUtBd3EtN2JjZUJO?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "데일리안"
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
@@ -176,6 +168,14 @@
       "kind": "none",
       "regions": [],
       "source": "전북중앙"
+    },
+    {
+      "title": "농진청, 토마토바이러스 원천 차단··· 확진 육묘장, 시설·종자 검사 통과해야 생산 재개 - 전라일보",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIbjNnMEpmaWxhY1o5ODJ6YUhyeFZqRTJWQ09TZDg4bk1rYW9mMUhjMUc3YkFuVGlnZGx3VkVzU2puTkFOTTFiNjNJUmR1QXNZaEtGOUxCYkIxRUdmMkJ3TmhjZFg4bVlHdDVXOdIBcEFVX3lxTE5lRlZJNTRDc0RkMnRGSG4zVTV0eE1Sd2E4VVhzT0o4d3BncjZHN1Jmb294eDRRU0NuOVBQMUJtS04wem9rRTBrRXAtRFZwMG5tcFl0ZEhIRXZqMjEydVotS1hfLXJoNFVWblJGaTk4RE0?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "전라일보"
     }
   ],
   "price": {
