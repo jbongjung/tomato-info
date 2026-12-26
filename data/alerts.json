@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 19:24 KST",
+  "updated_at": "2026-12-27 00:00 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -179,12 +179,12 @@
     }
   ],
   "price": {
-    "trade_date": "2026-12-25",
+    "trade_date": "2026-12-26",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 12456,
-    "prev_date": "2026-12-24",
-    "prev_avg": 11642,
-    "pct": 7.0
+    "avg": 14052,
+    "prev_date": "2026-12-25",
+    "prev_avg": 12456,
+    "pct": 12.8
   }
 }
