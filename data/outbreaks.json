@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 00:00 KST",
+  "updated_at": "2026-12-27 03:44 KST",
   "new_detected_count": 3,
   "new_watch_count": 3,
   "stages": [
@@ -304,6 +304,18 @@
       "is_alert": false
     },
     {
+      "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMkhmVlZQaXVQVmlULUxBVWQ4RUdtZGZhR0RXd3docy1pY3lvTnJyRkRxQ0djZUozblpoME0tbmpJNThSWE1rbU5NYnFKbFpGa1REeDhrSmx2Z2lRMGc0ajRQVnFOaGpvUDRZdVdhaHpseTlQUFJYMmI1ck9LeGdndUE5NkxyNXl1dXlpRDhXUQ?oc=5",
+      "date": "2026-12-26",
+      "source": "굿뉴스365",
+      "regions": [],
+      "provinces": [
+        "충남"
+      ],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "충남 토마토 바이러스 확산 비상…폐기 중심 방제 넘어 농가 생존대책 마련해야 - 시사매거진",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBmX2xNT1Jtc08taXQ1LWNTRy1VWDdmaEN3V040cFZnWHdEbkl3Q1NRT0lXM1dvZ3JNcW5ab1Q3VGtCNUVlM1FORnB6c2dfbGkzUjJiZTNVeDRWY3dvZ0xQWlNn?oc=5",
       "date": "2026-12-25",
@@ -394,16 +406,6 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
-    },
-    {
-      "title": "모종 검사서 토마토 바이러스 확진 잇따라…농진청, 파종 전 종자도 검사한다 - 데일리안",
-      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNREZBUkF5QVVxTDh6VXEydmh0Zng1SVVzOVJPSEI4NjNHaHJmUjhzT1NuZUI0andaelZQZE5rXzdRdkgweWRxZWNPcXh0eXRwem5lVG95UC14OVJTUTliTWNxQVRfLWNUcDQ1SDdoNDU0U3ZuY0E5V1BrTjJqVlREdU9QMExnWGlwWHVuTlQwLXhYR2pMYmZXc1puajZnY2FZQjhyOHF3S0MwbTUwREhYVHFwYlAxQS1Uc3BvU19jR1pfaldSSG00MV9DNDNXek1OLU52amJzdWVESmtOUzJTTXdVcGV6M3BDNmRRdHU3Q0RVXy1ES2tncXdkbUUzNmV1cjREMERhOXpxQmRGdUtBd3EtN2JjZUJO?oc=5",
-      "date": "2026-12-24",
-      "source": "데일리안",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
@@ -578,16 +580,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토바이러스 방제 완료 고작 20%…“먼저 신고한 농가만 손해” - 한국농어민신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PcXMyM1NJdUFnaVJZUjA0VU1sSTIwVUozeVJ5Y2NQOXZzbWw4Rm11UWxaYzFlMkJidEM4bUxKd1h6SG1mYUpYUU9tSURwLTRsa0gtU0NkMzFoZWlxY1RlVlhPekVZREVmVF92OQ?oc=5",
-      "date": "2026-12-21",
-      "source": "한국농어민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
       "title": "부산 대저농협·농협자산관리 부산울산지사, 토마토바이러스 피해농가에 생필품 - 농민신문",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1Fci1CYnZFQ2xkNjNlN0pFR0JzQ1ZQelRJeEw1TzFnUjY0MWxMZ3F2STRIVHZyQnlveUp3WE5iMDFyUEwtamN1SXRXWldNaW0tXzFUc0M5RHdzQQ?oc=5",
       "date": "2026-12-21",
@@ -598,6 +590,16 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "토마토바이러스 방제 완료 고작 20%…“먼저 신고한 농가만 손해” - 한국농어민신문",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PcXMyM1NJdUFnaVJZUjA0VU1sSTIwVUozeVJ5Y2NQOXZzbWw4Rm11UWxaYzFlMkJidEM4bUxKd1h6SG1mYUpYUU9tSURwLTRsa0gtU0NkMzFoZWlxY1RlVlhPekVZREVmVF92OQ?oc=5",
+      "date": "2026-12-21",
+      "source": "한국농어민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
     },
     {
       "title": "장성에도 퍼진 신종 토마토 바이러스 - 주간장성신문",
