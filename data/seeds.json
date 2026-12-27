@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 04:13 KST",
+  "updated_at": "2026-12-28 08:20 KST",
   "count": 53,
   "items": [
     {
@@ -42,6 +42,19 @@
       }
     },
     {
+      "name": "[최신 소식] 대상 청정원, 토마토퓨레·치즈소스·글레이즈 3종 출시",
+      "category": "서양계",
+      "meta": "한국영농신문 · 2026년 10월 27일",
+      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
+      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94MHlEVllmZTJ1UzUtYUwwaTZNTk00RzFUMUpFeHl6X0kwMmVIMXp4aWljRHJXekx5X2lrTkVPYkRTbzBVWVdyN2xYdXNfZmtDbmNvRk4ycnZzdXRRdEptUHNManZDRS1aazhRZUZR?oc=5",
+      "photo": {
+        "src": "./assets/seeds/sketch-dabol.jpg",
+        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
+        "title": "적색 완숙 스케치"
+      }
+    },
+    {
       "name": "[최신 소식] 충남농업기술원, ‘2026 토마토 신품종 데이(Day)’ 개최",
       "category": "서양계",
       "meta": "충청메시지 · 2026년 05월 27일",
@@ -61,19 +74,6 @@
       "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
       "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE01djlEZGZkSXg0ZXN0bUNnUnNfTWhXU1lvMGxLcU1EMG9qLVpMS2E3b1JUMldpdkp3ZzZGMVZpRHVqWkhUdklLNnVNcTU5M05ybml0emhkcGlzeFM0M0pkeXRVOFd4aGhtZzRubm93?oc=5",
-      "photo": {
-        "src": "./assets/seeds/sketch-dotaerang.jpg",
-        "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",
-        "title": "분홍 찰토마토 스케치"
-      }
-    },
-    {
-      "name": "[최신 소식] 아시아종묘, 하이브리드토마토 ‘TY빅핑크’ 추천",
-      "category": "동양계",
-      "meta": "아시아종묘 · 농수축산신문 · 2026년 04월 15일",
-      "desc": "종묘사 신품종 홍보·추천품종 소식을 자동으로 모았어요. 제목을 누르면 원문으로 이동합니다.",
-      "note": "신규 품종 도입 시에는 반드시 육묘장·종묘사 공식 카탈로그의 내병성(HR/IR) 표기를 최종 확인하세요.",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE81ZFFwWGk2amp4T1A1LXJfVzNoTVgzaXFJd2ZKU3E4bGdYVkh3ZnlfV1EwQXJ3YWRGUmY1Y0ptcW11SmRraVF1YTgtRVVzaldnYkMwdlROamNQRUU5M1I0Yks1bDA3M09qSDdBcg?oc=5",
       "photo": {
         "src": "./assets/seeds/sketch-dotaerang.jpg",
         "credit": "과실 특징을 참고해 새로 그린 현실감 있는 연필 스케치",

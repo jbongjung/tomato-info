@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 04:13 KST",
+  "updated_at": "2026-12-28 08:20 KST",
   "new_detected_count": 2,
   "new_watch_count": 2,
   "stages": [
@@ -362,18 +362,6 @@
       "is_alert": true
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 문화매일신문",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rTGVOUWQ3SFcxcTBQaTVwNEV5VnpuU2ZldEljbVFRZmV6S2d6WEh4LW8taW5zWGUwcExGZnI1dDM3bDEydmd4VFItRTNkUk8zSHpMZkdR?oc=5",
-      "date": "2026-12-24",
-      "source": "문화매일신문",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "국내 최대 규모 춘천 육묘장 토마토 모종 150만포기 폐기 ‘날벼락’ - 강원일보",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sU0ZGRngzLXgtUWhOWHBmb1FndjdUeFVXakxvRVB2Ymd5ZDZydjh1emJiYVZOaVRWQm9wNXptV25saXhrbmlaX051RkEtNF8xaHluNDdkOGZ4bUE?oc=5",
       "date": "2026-12-24",
@@ -580,16 +568,6 @@
       "is_alert": false
     },
     {
-      "title": "ToBRFV 확진 육묘장, 시설·종자검사 통과해야 생산 가능 - 농수축산신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNeVVjOTRvRmFXMWlsLUF2YUpzQWdjdWdsR25YZkhYUFExOTU1MXhrUkxwa1ZMT2Jld2pzRDVqZ2EzN3B6TFVGWWJRUWNLQS0wdXllc3pyVmd6NGQwUXJ6MEJ0OWRVMVBBbzM0Uw?oc=5",
-      "date": "2026-12-21",
-      "source": "농수축산신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQU11RnRsTFY3V09oSlo2UTRfeVFsUVVnSGxHb1VzT1ZJWXE5eUVqNWVZTnkxdVJjRmI4cVB6MGV6eTg2OHRiT1dfSThKbjdHdDJZUGlsMmE5UHpfREJWaGlQdExfYjBWaTNrMnU3SVhTcmNhaVVDZVRMTGpWUkJDN1hob1EyXzBfN3cw?oc=5",
       "date": "2026-12-19",
@@ -674,11 +652,37 @@
       "is_alert": false
     },
     {
+      "title": "예천군, 토마토갈색주름과실바이러스 유입 차단 총력 - 데일리대구경북뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBJRmpfaVgxNmNRX0R2QURlZmlTd21ic011UDN6TklEcHl6S3VRM2lZcllHY0h5ZS1RUDVoajh3cXZQdXloanFzeUF1OHlvVEVJTjRMWUM0NWg5Vl9BUTlkSzlrS096UQ?oc=5",
+      "date": "2026-12-08",
+      "source": "데일리대구경북뉴스",
+      "regions": [
+        "예천"
+      ],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "경기도, 토마토갈색주름과실바이러스 도내 첫 발생…확산 차단 총력 - 경기도뉴스포털",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOank0emJqZ1lFYkF1VC0zR1dYaVdXYUJNMVkyYzU2UVFyVFNWMGNRRjBNeHM5Q0RRQkphNmY4bXJZaVhuOTg1UnpXVzZGUGptVzQ1c0xmSGJmVl8zcXhtVzJmOUg0RjVaTXA5RWp4SjZIT2x4OVM5TU9pTDlIV1NMZm80M2k?oc=5",
       "date": "2026-12-07",
       "source": "경기도뉴스포털",
       "regions": [],
+      "provinces": [
+        "경기"
+      ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "경기도서 '토마토 바이러스' 첫 발생…화성 농가 긴급 방제 - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Nm8wM2VkbC1Qa2ctaDNtU2JPR0xpNDZjNlFVVFJzd1BwSUVtS3YtczQ3VmN4dWs0T2RnZXZYRUNkOU04UlFQTDRpWmVKY2FuVVA4TncwYU4yNDjSAWBBVV95cUxQTzYzVk4tb0tsR0tPZ2VFV203MWtEM1h0V2E1cjFNYmhLU29RN2xHS0ZHTWFQd3IzZ0tsRkR2V1gzNnFGVmNvd1JUYlpEc0VTd0FFazR4OWJZTGxrS0tLdVM?oc=5",
+      "date": "2026-12-07",
+      "source": "연합뉴스",
+      "regions": [
+        "화성"
+      ],
       "provinces": [
         "경기"
       ],
