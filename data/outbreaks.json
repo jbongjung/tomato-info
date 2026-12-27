@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 01:40 KST",
+  "updated_at": "2026-12-28 04:13 KST",
   "new_detected_count": 2,
   "new_watch_count": 2,
   "stages": [
@@ -268,18 +268,6 @@
   ],
   "news": [
     {
-      "title": "충남도, 토마토 바이러스 대응 상황 점검 - e-빠른뉴스",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EYlJOV3FxbnplOFp6UHZrSTBOSlNCM3JiSXZMT2ROQS1oLWFBWS1ya0xncEZGdHdNMkxTUmJ3R1dSeENtelVrZ2VpOW9PLWNvTXdoOGtKZFVINllBelQ4YWJnaTdER3JudWdCTEZ5a9IBb0FVX3lxTE9EYlJOV3FxbnplOFp6UHZrSTBOSlNCM3JiSXZMT2ROQS1oLWFBWS1ya0xncEZGdHdNMkxTUmJ3R1dSeENtelVrZ2VpOW9PLWNvTXdoOGtKZFVINllBelQ4YWJnaTdER3JudWdCTEZ5aw?oc=5",
-      "date": "2026-12-27",
-      "source": "e-빠른뉴스",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "충남도, 토마토갈색주름과실바이러스 대응 강화…농가 피해 최소화 나서  뉴스 - 천안신문",
       "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE92OVFrSmZBSi1XMnl1YmEtNm1KeVFva0JkVVNoZkxNa2dUcW5ydUtRU3I3RmFSTVJ5RUdROGhkZU9fdHM?oc=5",
       "date": "2026-12-26",
@@ -340,6 +328,18 @@
       "is_alert": false
     },
     {
+      "title": "충남도, 토마토 바이러스 대응 상황 점검 - 금산중앙신문방송",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0waEFvWFRYX1BJcHFWUGo4bFpsd1FuYVVqOTJBZkF2cU1qMFVEUVhiRjcxZnlpSG1jQURZSkFhSmxjZnc0OGpaVHNnRXg2Zjd0cnlBVkd5YlVYc3Vway16LTlXdWpFUGU4bTJzaTZ3RQ?oc=5",
+      "date": "2026-12-24",
+      "source": "금산중앙신문방송",
+      "regions": [],
+      "provinces": [
+        "충남"
+      ],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "농진청, 토마토 바이러스 재유입 차단 칼 뺐다 - 농축유통신문",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSlJqMklPeTAyNTNLMWRTcVpqNFFzcm40UVlsY0ptZDFCTm1ZU0RZbGdfWThqb3J2bVlBVmpZWU0yVng2ZXZOZ1lOb200ZWp1NUJnZUMyQ0UyY2taRk5EeUtLTXZfWFc1eEE?oc=5",
       "date": "2026-12-24",
@@ -362,6 +362,18 @@
       "is_alert": true
     },
     {
+      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 문화매일신문",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rTGVOUWQ3SFcxcTBQaTVwNEV5VnpuU2ZldEljbVFRZmV6S2d6WEh4LW8taW5zWGUwcExGZnI1dDM3bDEydmd4VFItRTNkUk8zSHpMZkdR?oc=5",
+      "date": "2026-12-24",
+      "source": "문화매일신문",
+      "regions": [],
+      "provinces": [
+        "충남"
+      ],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "국내 최대 규모 춘천 육묘장 토마토 모종 150만포기 폐기 ‘날벼락’ - 강원일보",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sU0ZGRngzLXgtUWhOWHBmb1FndjdUeFVXakxvRVB2Ymd5ZDZydjh1emJiYVZOaVRWQm9wNXptV25saXhrbmlaX051RkEtNF8xaHluNDdkOGZ4bUE?oc=5",
       "date": "2026-12-24",
@@ -375,7 +387,7 @@
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0zT3d1NGl4M0NOZ2d6WnZUVWpXSnpSQUlsS3p2OVN5MnpObUU4dXRfdVF1OWNIa3VkaUhDcE8xNVM3YjFHMzNPanZucjhrUU1uYS1rM1hUaHh6czM4NUdpeDNKX1hEUDZTU0pIcHB4bHNzWWNQWnZ2TVh3?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzX3FjOHRCNmNXTG9yNDFsQkIycjJMQWRJTWZBaEpWVzk0U1Y5N1lGeUVFbWVLNm8yOVd0SmZDVlJ5T05uVm9hNm5kLWd6MElqZUlNaDBSWURMVG1NUHR2ZGR3QnU?oc=5",
       "date": "2026-12-23",
       "source": "G1방송",
       "regions": [],
@@ -408,6 +420,16 @@
       "is_alert": false
     },
     {
+      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Xb3ZJSFdSRFhDRUw0TlYyN19ISXdUVDVfaWxzZmVqNmRtMnV6SmRIX3BBaHIwODdSZzZIYnQ1N1d0T0JQMjRYTVg4T1FOZmpxb2V5R1FmanRkWUJueHUyNXRLYjNqcmdYaUFRVg?oc=5",
+      "date": "2026-12-23",
+      "source": "전민일보",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "[농진청] 토마토갈색주름과실바이러스 확진 육묘장, 파종 전 종자 검사 추가 - 월간친환경",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9tZjdkcGtjTjJyNVBrWElDalVCYkV6RWVIRVNpbTJRMXJvTjZEa3Z1WVBndS1IUERtVGw5LWd3dWppWXhJR1Fzdm9icHFVcUc2d0hFNndnQzdwLVFIWWR6Sml0STBXdHlFWmlxeFhjdnN1UQ?oc=5",
       "date": "2026-12-23",
@@ -430,16 +452,6 @@
       "is_alert": false
     },
     {
-      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5OM05XdHB1YzBLOUtpclc1TlhjRF84ZkxxcDh6a29mR3FVYVNGU1FxdXhpRFpzakV4cFNfVUMweHQ2Mk9BM2xnUTdsS21aYTNTUnRWOG8tMW9VNXExUURadXJYWXNZdw?oc=5",
-      "date": "2026-12-23",
-      "source": "전민일보",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "농진청, 토마토 바이러스 확진 육묘장 파종 전 종자검사 강화 - 전북도민일보",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9YaF9OUVZKWmJXUVZJbU91QWVpdW1CZFVXbzJiSU9XeDhiUFE2NGpRVlBsOUdBZXFmNXFieU1lRlQybkNGMTk3UVpWZm5ZdkNYRG1GWWlXanY5NV9JT0FrYzZFSFhjTEJUSTB3?oc=5",
       "date": "2026-12-23",
@@ -454,16 +466,6 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80MHlJRXRLZlJqOGM2eDI5aWpqMVVzc2VtQWVKd0RJLVdEazBfcW03TDdhMDJqMVJMNUVQbW85bUJyb1A5M2gxcVlCV0JqOXlVZUo1OE0wZ05tWG9yeU5Sc3UwYVlXLXlvQXVUSml3?oc=5",
       "date": "2026-12-23",
       "source": "충청투데이",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "육묘장 토마토바이러스 재유입 막는다 - 전북중앙",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1OQjRfVHhsSTdmUnl0dmI2SEI3WFZ3TWJoUE1PNGVMUVFmVGl0ZGZQcFZMUTNsZ0NQb2FxelBGbVlyQ0RrQWc3WGZVaDlzN05kaTZNeV82RzV1cDRDcGlSbVZDM1VZa0HSAWtBVV95cUxQeEZvR294bkxuYVBpdHR1aUZCZGdDQndjZ3NxNnVaY2ZXekg0eTQ4RmNvQzZfbWctNkpKSHAwbFF5R2JnRkVyNTBvNEpGUzlPUWhZOGtpYk5OT3J5WldSNTBQWDdteUk4MVkwSQ?oc=5",
-      "date": "2026-12-23",
-      "source": "전북중앙",
       "regions": [],
       "provinces": [],
       "kind": "none",
@@ -628,16 +630,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토갈색주름과실바이러스 피해 농가의 조속한 영농 안정화를 위해 노력하겠습니다. - 대한민국 정책브리핑",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBEck5ObjQwcHA2YV9LczBmVFFRU2tzcE92cDgtcU9wbzhZbEphMGdVRE13TklESkFSNC0xalZEM3RmUk5HZHFmcWxUMTAzZlB4S1ZiY1BnaEVFZktraGpLMmlrQVVWeUp0dXRsSTRnSQ?oc=5",
-      "date": "2026-12-11",
-      "source": "대한민국 정책브리핑",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
       "title": "강원인접지역까지 발생⋯치료제 없는 ‘토마토갈색주름과실바이러스’확산 방지 총력 - 강원일보",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMU1JnVnJhMS1mUlU2MTFrREs1WUM4V3V3NTdKc2lFRExCeGh3UXF0VERBbFlkbnhIVVZsclUtbGladWhEc1d2Qklodzd0NndUXzRubHRUcldKYVk?oc=5",
       "date": "2026-12-11",
@@ -690,6 +682,16 @@
       "provinces": [
         "경기"
       ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 실질적인 손실보상을 위해 노력하고 있습니다. - 대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EcGFnbnNBcG4wYWt2SVFiZXBJbHN0LW41RDRiS19mQXBTNUhWa0NkTDZBVmRfV2JEMGxHbGNwb2lOSmFIRUdqM05Ya0VmdjdhRmx2TFZMZzc1UUxKbTVOV2VQUUVISzFwWUtaNm52RQ?oc=5",
+      "date": "2026-12-04",
+      "source": "대한민국 정책브리핑",
+      "regions": [],
+      "provinces": [],
       "kind": "detected",
       "is_alert": true
     },
