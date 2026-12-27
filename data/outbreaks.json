@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 15:40 KST",
+  "updated_at": "2026-12-27 22:28 KST",
   "new_detected_count": 2,
   "new_watch_count": 2,
   "stages": [
@@ -268,6 +268,18 @@
   ],
   "news": [
     {
+      "title": "충남도, 토마토 바이러스 대응 상황 점검 - e-빠른뉴스",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EYlJOV3FxbnplOFp6UHZrSTBOSlNCM3JiSXZMT2ROQS1oLWFBWS1ya0xncEZGdHdNMkxTUmJ3R1dSeENtelVrZ2VpOW9PLWNvTXdoOGtKZFVINllBelQ4YWJnaTdER3JudWdCTEZ5a9IBb0FVX3lxTE9EYlJOV3FxbnplOFp6UHZrSTBOSlNCM3JiSXZMT2ROQS1oLWFBWS1ya0xncEZGdHdNMkxTUmJ3R1dSeENtelVrZ2VpOW9PLWNvTXdoOGtKZFVINllBelQ4YWJnaTdER3JudWdCTEZ5aw?oc=5",
+      "date": "2026-12-27",
+      "source": "e-빠른뉴스",
+      "regions": [],
+      "provinces": [
+        "충남"
+      ],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "충남도, 토마토갈색주름과실바이러스 대응 강화…농가 피해 최소화 나서  뉴스 - 천안신문",
       "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE92OVFrSmZBSi1XMnl1YmEtNm1KeVFva0JkVVNoZkxNa2dUcW5ydUtRU3I3RmFSTVJ5RUdROGhkZU9fdHM?oc=5",
       "date": "2026-12-26",
@@ -328,32 +340,10 @@
       "is_alert": false
     },
     {
-      "title": "충남도, 토마토 바이러스 대응 상황 점검 - 금산중앙신문방송",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0waEFvWFRYX1BJcHFWUGo4bFpsd1FuYVVqOTJBZkF2cU1qMFVEUVhiRjcxZnlpSG1jQURZSkFhSmxjZnc0OGpaVHNnRXg2Zjd0cnlBVkd5YlVYc3Vway16LTlXdWpFUGU4bTJzaTZ3RQ?oc=5",
-      "date": "2026-12-24",
-      "source": "금산중앙신문방송",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "농진청, 토마토 바이러스 재유입 차단 칼 뺐다 - 농축유통신문",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSlJqMklPeTAyNTNLMWRTcVpqNFFzcm40UVlsY0ptZDFCTm1ZU0RZbGdfWThqb3J2bVlBVmpZWU0yVng2ZXZOZ1lOb200ZWp1NUJnZUMyQ0UyY2taRk5EeUtLTXZfWFc1eEE?oc=5",
       "date": "2026-12-24",
       "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "토마토 바이러스 대응 상황 점검 - 환경in뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uWldlLW9kRkFWcENDMmQ0dWN0WmhhME5tLTQyLVVVbWc5cUwwbWEzclNsX3dnbnRzUkJXMERSSy1xZmFxNGdfVXg2RTJ3TVM5Y3FsNDF3Z0t0MEpEcERmTkdsdjlRSjlo?oc=5",
-      "date": "2026-12-24",
-      "source": "환경in뉴스",
       "regions": [],
       "provinces": [],
       "kind": "watch",
@@ -381,18 +371,6 @@
       ],
       "provinces": [],
       "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 문화매일신문",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rTGVOUWQ3SFcxcTBQaTVwNEV5VnpuU2ZldEljbVFRZmV6S2d6WEh4LW8taW5zWGUwcExGZnI1dDM3bDEydmd4VFItRTNkUk8zSHpMZkdR?oc=5",
-      "date": "2026-12-24",
-      "source": "문화매일신문",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
-      "kind": "watch",
       "is_alert": false
     },
     {
@@ -610,6 +588,16 @@
       "is_alert": true
     },
     {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 안정적인 영농 복귀를 위해 노력하겠습니다. - 대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQU11RnRsTFY3V09oSlo2UTRfeVFsUVVnSGxHb1VzT1ZJWXE5eUVqNWVZTnkxdVJjRmI4cVB6MGV6eTg2OHRiT1dfSThKbjdHdDJZUGlsMmE5UHpfREJWaGlQdExfYjBWaTNrMnU3SVhTcmNhaVVDZVRMTGpWUkJDN1hob1EyXzBfN3cw?oc=5",
+      "date": "2026-12-19",
+      "source": "대한민국 정책브리핑",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
       "date": "2026-12-18",
@@ -679,6 +667,18 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "예천군, 토마토 바이러스 유입 차단 총력 농가 예방수칙 준수 당부 - 경북매일",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1N2NpaUNKaHZJdTNXb1pqZFR2ZlUzRV9mbDJhajFqaE4zWlBBVXF2dklMTkd1cVBGYlUwYjM4YjZlNXpKc2pGZUsxanFhLWZjd244OU1fblloZw?oc=5",
+      "date": "2026-12-08",
+      "source": "경북매일",
+      "regions": [
+        "예천"
+      ],
+      "provinces": [],
+      "kind": "watch",
       "is_alert": false
     },
     {
