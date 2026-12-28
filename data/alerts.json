@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 08:38 KST",
+  "updated_at": "2026-12-28 11:45 KST",
   "gangwon_detected": [
     {
       "title": "춘천서 토마토갈색주름과실바이러스 확진..방역 비상 - G1방송",
@@ -68,6 +68,14 @@
       "source": "농축유통신문"
     },
     {
+      "title": "“토마토 바이러스 재유입 막는다”…확진 육묘장에 종자 검사 추가 - 농민신문",
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CSlNFUlJmUnFLcWlib3BlZ2E4TzFPLVRmRlhTSjREb3JEV3B6T0E3XzQtNTdfSVZ4aU0ybnhuZW5uMk8tcDZVa3ZvUGE0SFhMZFNUZkxPRW9jZw?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "농민신문"
+    },
+    {
       "title": "충남도, 토마토 바이러스 방제 지연 점검…피해 농가 손실보상·영농 재개 논의 - 아산데일리",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE45Z2xJU2tkYVotVkZ6NGNsZmFSRnZMdU50c3RRRlNoYTZUMHgwb3B4RWtaX2NUcVI5cklGNTlNN3h4WXhlVTI2T0NRVTVDTUlxczRV?oc=5",
@@ -94,14 +102,6 @@
       "source": "G1방송"
     },
     {
-      "title": "토마토바이러스 방제 여파…육묘장·재배농가 ‘시름’ - 농민신문",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvcXNkMkNEcGh1Zy1BMGlZQkdWMkdKQ1MtdGhOb0FfeEx1WmlSdTY2c3pEdUx4YVJFZHYzdmtGRkgyOUJlRE9uS2c3ZjdDazlvUDZUcHlyUmx5UQ?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "농민신문"
-    },
-    {
       "title": "철원군, 토마토 바이러스 차단 총력…방역 수칙 준수 농가 당부 - 매일경제 마켓",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9iWlMxOUZ6UUx0aTA3TFVuelRMRmVDSTZUY250Q1BoUG45cmhoZVdUNFBnbDdVRUdMVTNLVUpHZmhncnByaGREV1VKb1g2SWh2YVE?oc=5",
@@ -126,6 +126,14 @@
       "kind": "detected",
       "regions": [],
       "source": "월간친환경"
+    },
+    {
+      "title": "토마토바이러스 방제 여파…육묘장·재배농가 ‘시름’ - 농민신문",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvcXNkMkNEcGh1Zy1BMGlZQkdWMkdKQ1MtdGhOb0FfeEx1WmlSdTY2c3pEdUx4YVJFZHYzdmtGRkgyOUJlRE9uS2c3ZjdDazlvUDZUcHlyUmx5UQ?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "농민신문"
     },
     {
       "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 시사줌뉴스",
@@ -168,14 +176,6 @@
       "kind": "watch",
       "regions": [],
       "source": "프레시안"
-    },
-    {
-      "title": "농진청, 토마토 바이러스 확진 육묘장 검사 강화…시설·종자 검사 의무화 - 아주경제",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kVkFXOW5tZHltc0ZQT1Faemxxd0R5SVhwSWJRNURuT2R3cmtHX2tYdzR2N3BKaGwxMVpDTnRKYl9xWlJkbG9MTmdTUmFtTm1JbkwzM0UzdjVfZw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "아주경제"
     }
   ],
   "price": {
