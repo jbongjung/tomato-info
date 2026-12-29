@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 01:08 KST",
+  "updated_at": "2026-12-30 05:50 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -89,6 +89,14 @@
       "source": "시사매거진"
     },
     {
+      "title": "충남도, 토마토 바이러스 방제 상황 점검… 피해 농가 지원책 논의 - 포인트데일리",
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41RmRlYlNDQ0xfZ25sdktlT1I5a1Z4TWY0NkdDWVltY1NLOGE1Undncl9udDJSeUtBdVpKZmk2dlBpQ09PY0FKZDdMSDVpSVh2LVFaU2Z2N1kzSy1JcWdYOHZabXFGWE1hT1R5Qy1nNl_SAXRBVV95cUxOLVJSTm1xSm5uVHJxa1VHTEhtRmZJR1BjM2pnc3lMcEFVOHFqZmxSRXRKMWREZGZteTBjZVZaREVUOURDclkwQlpaYjI5aTVvUk9JbUVzdDl2b2FtbTlRSWZmVlB2NTdiSWs5a1p4UEVzQ0dSdg?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "포인트데일리"
+    },
+    {
       "title": "충남도, 토마토갈색주름과실바이러스 대응 상황 점검 - 당진신문",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBjLXVYcUNnOXVTemNMREJWRGVrel9RYlBpajhvWlpiSVhwOGFaekNKT0prTmcwX0JSYTM4RURNVzBoMmVRVDAxYnc1VWVjQ1FRa2lTRmpRdGpmblNTRWxSalRFR1VDcVI0?oc=5",
@@ -121,6 +129,14 @@
       "source": "누리일보"
     },
     {
+      "title": "토마토 바이러스 대응 상황 점검 - 환경in뉴스",
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uWldlLW9kRkFWcENDMmQ0dWN0WmhhME5tLTQyLVVVbWc5cUwwbWEzclNsX3dnbnRzUkJXMERSSy1xZmFxNGdfVXg2RTJ3TVM5Y3FsNDF3Z0t0MEpEcERmTkdsdjlRSjlo?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "환경in뉴스"
+    },
+    {
       "title": "충남도, 토마토 바이러스 방제 지연 점검…피해 농가 손실보상·영농 재개 논의 - 아산데일리",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE45Z2xJU2tkYVotVkZ6NGNsZmFSRnZMdU50c3RRRlNoYTZUMHgwb3B4RWtaX2NUcVI5cklGNTlNN3h4WXhlVTI2T0NRVTVDTUlxczRV?oc=5",
@@ -137,14 +153,14 @@
       "source": "G1방송"
     },
     {
-      "title": "철원군, 토마토 바이러스 차단 총력…방역 수칙 준수 농가 당부 - 매일경제 마켓",
+      "title": "철원군, 토마토 바이러스 차단 총력…방역 수칙 준수 농가 당부 - 연합뉴스",
       "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9iWlMxOUZ6UUx0aTA3TFVuelRMRmVDSTZUY250Q1BoUG45cmhoZVdUNFBnbDdVRUdMVTNLVUpHZmhncnByaGREV1VKb1g2SWh2YVE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UaW1KVUlDMHRhMmhsQUNOblhPd3N3S2g3LUhTQ2M1NmJtVjBSRDdsdVYxMmQ1WDVHdXZHdHpVY2pQazh4aDdqMUotNEdyakhQZ2hKaHRrOVBOWknSAWBBVV95cUxOQVI0LXJ3emZXU0NGSmwxQ25aVGkzRTA1N2kycEtubDBPeW9vYjVqSUtROUtYdkJIMzNJVjRaNS1MOGFJallSQ2pjQ2h5RDZSTFMwcWgyYXNwVHpiU25XeWk?oc=5",
       "kind": "watch",
       "regions": [
         "철원"
       ],
-      "source": "매일경제 마켓"
+      "source": "연합뉴스"
     },
     {
       "title": "토마토바이러스 방제 여파…육묘장·재배농가 ‘시름’ - 농민신문",
@@ -153,22 +169,6 @@
       "kind": "none",
       "regions": [],
       "source": "농민신문"
-    },
-    {
-      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Xb3ZJSFdSRFhDRUw0TlYyN19ISXdUVDVfaWxzZmVqNmRtMnV6SmRIX3BBaHIwODdSZzZIYnQ1N1d0T0JQMjRYTVg4T1FOZmpxb2V5R1FmanRkWUJueHUyNXRLYjNqcmdYaUFRVg?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "전민일보"
-    },
-    {
-      "title": "농진청, 토마토 바이러스 확진 육묘장 파종 전 종자검사 강화 - 전북도민일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVE5iYVVTMFZrdWU5VzVTdEJoWldxdU5UMUxXUXdpN0g1RlJFVzlvMEZBNUxKLWlkVENyVlZwcjY4MGN5Nk5rZ3FNRXFubjlPdGxUalF5amlYcXAwRHI3R29rY0FET1JVR0djeUNyTnpmZk9LaS1zNHNyRlBvM1hldkgweFN6dw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "전북도민일보"
     }
   ],
   "price": {
