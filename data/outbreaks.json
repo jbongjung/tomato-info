@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 20:48 KST",
+  "updated_at": "2026-12-30 01:08 KST",
   "new_detected_count": 2,
   "new_watch_count": 3,
   "stages": [
@@ -156,7 +156,7 @@
       ]
     },
     {
-      "date": "2026.12.29 (최신)",
+      "date": "2026.12.30 (최신)",
       "summary": "뉴스에서 신규 발생 언급 지역(전주, 부산)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(철원, 춘천, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
       "points": [
         {
@@ -438,16 +438,6 @@
       "is_alert": false
     },
     {
-      "title": "토마토 바이러스 대응 상황 점검 - 환경in뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1uWldlLW9kRkFWcENDMmQ0dWN0WmhhME5tLTQyLVVVbWc5cUwwbWEzclNsX3dnbnRzUkJXMERSSy1xZmFxNGdfVXg2RTJ3TVM5Y3FsNDF3Z0t0MEpEcERmTkdsdjlRSjlo?oc=5",
-      "date": "2026-12-24",
-      "source": "환경in뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "충남도, 토마토 바이러스 방제 지연 점검…피해 농가 손실보상·영농 재개 논의 - 아산데일리",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE45Z2xJU2tkYVotVkZ6NGNsZmFSRnZMdU50c3RRRlNoYTZUMHgwb3B4RWtaX2NUcVI5cklGNTlNN3h4WXhlVTI2T0NRVTVDTUlxczRV?oc=5",
       "date": "2026-12-24",
@@ -458,18 +448,6 @@
       ],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 충남인터넷뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4xVnRkQWg0RGRqR1lhd2JBNUhqcGpoV3BLTGlhbjdmUF9XQ3dnakZxYUpJNmY1aTJBYkxadGhqQjBKQVdLMHpXZlBESVQ4UHZTUlZ5cnhocWs0bmp3V2hlLWVtN2pDU3U0?oc=5",
-      "date": "2026-12-24",
-      "source": "충남인터넷뉴스",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
-      "kind": "watch",
-      "is_alert": false
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
@@ -568,6 +546,18 @@
       "is_alert": false
     },
     {
+      "title": "철원군, 토마토갈색주름과실바이러스(ToBRFV) 차단 총력… 출하 후 잔재물 처리 당부 - 뉴스줌",
+      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE0tOHhkamZwZm5VbDlXQ1Q5NlpFTll6VWViR2JLMnVKNXowVDVaeUlDT3Z0aUl6bFNLZllOWkY3UmdVZWlM?oc=5",
+      "date": "2026-12-23",
+      "source": "뉴스줌",
+      "regions": [
+        "철원"
+      ],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
+    },
+    {
       "title": "토마토갈색주름과실바이러스 확산 우려에 춘천시 농업인 대상 교육 연기 - 강원도민일보",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TMjdFaDJKZmtTZGZtdkI3QXYtbGhBM29ISGdmVFdweldZbkx1Unl6cHdQNk9VY0NsSnJXWjhlZVdvUmJVY0RyNzRqUUJJUkZzYV9wTEdIek9BTnhHRk1GcW9IN3JZbWc?oc=5",
       "date": "2026-12-22",
@@ -626,16 +616,6 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
       "date": "2026-12-18",
       "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "“폐기모종 파종비 전액 보전”…‘토마토바이러스’ 육묘 손실보상금 기준안 마련 - 농민신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1mS2lGZksxc3NLanZjdlRDU1JnMFhwV3QyUGdKU0NDVkhReGx6ZEltaDI0c3ZIM0VHMF84N2d2ZnJ0Tjl0amUtQ013R3ZQS2dON0ZBWndOdVpoQQ?oc=5",
-      "date": "2026-12-16",
-      "source": "농민신문",
       "regions": [],
       "provinces": [],
       "kind": "none",
@@ -706,6 +686,30 @@
       "provinces": [
         "경기"
       ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "‘토마토 바이러스’ 경기도 첫 발생…화성 농가 긴급 방역 - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5hREJwWlRGc2VOeElsREVUZUY3SkVPMDdFSUpFVmJOSVN4bWRGVWRGaUNUUkxPRkpVa2JheFM3RUN6UHRkTlNpS1Qtb3hFNExCRFg3OU42STRtUzlQVmtWM1hoSQ?oc=5",
+      "date": "2026-12-07",
+      "source": "한겨레",
+      "regions": [
+        "화성"
+      ],
+      "provinces": [
+        "경기"
+      ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 피해 농가의 실질적인 손실보상을 위해 노력하고 있습니다. - 대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9EcGFnbnNBcG4wYWt2SVFiZXBJbHN0LW41RDRiS19mQXBTNUhWa0NkTDZBVmRfV2JEMGxHbGNwb2lOSmFIRUdqM05Ya0VmdjdhRmx2TFZMZzc1UUxKbTVOV2VQUUVISzFwWUtaNm52RQ?oc=5",
+      "date": "2026-12-04",
+      "source": "대한민국 정책브리핑",
+      "regions": [],
+      "provinces": [],
       "kind": "detected",
       "is_alert": true
     },
