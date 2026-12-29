@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-29 12:48 KST",
+  "updated_at": "2026-12-29 16:53 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
+      "date": "2026-12-29",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE83S1NveFRTazJzTWRhV2FZdVFWbzVkUm9UQXpQbk9fc0RDV1NjUDlYZUhVY0FkNzRhQUJUYkVlaXZKdWVRWWVvZ2hndWpGVm1idzVmWXRkT0o5Vy1ZNy0wekVWNGlYQQ?oc=5",
+      "kind": "none",
+      "regions": [
+        "부여"
+      ],
+      "source": "엔지오충청"
+    },
+    {
+      "title": "토마토갈색주름과실바이러스 국내 공적방제…EU는 종자·묘 관리로 전환 - 얼리어답터뉴스",
+      "date": "2026-12-29",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5aaEI4N092UnRfeVhla3RNQVg1OXZNcWRVNkFZUmFyV1dpb3lsYXZMazdMZWFGTmV1eEsxT0ptR1o5RVJHemtDVmR3?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "얼리어답터뉴스"
+    },
     {
       "title": "토마토 바이러스, ‘손실보상금 지급 절차 지침’ 확정…육묘장 검사 강화 - 전업농신문",
       "date": "2026-12-28",
@@ -95,14 +113,6 @@
       "source": "농축유통신문"
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검:경찰연합신문 - 경찰연합신문",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE02ZV9ydjN0VGVnNWkxWFN0YmtWczBsUm11QkhoOEtiZVNleFMtRzYwWS1sYk05X0FLaktvTUpZbGpkNFFVaGhWNDdFRThfLXJFcG53WWZUVHMxczdT0gFsQVVfeXFMTWg5NFV0ZnQ0eXQzNUVNaUpkWEtkRTMtN05qdTkwcEQ0TGlNVWItazY4VXlGR294VFdZR0NzRHVBWjN5OUtxQzc0UTVjTUxlVi15MHFySURObjF1VVIwM0RHZWp0NkNtNGhwdWZy?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "경찰연합신문"
-    },
-    {
       "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 누리일보",
       "date": "2026-12-24",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBma29xWHVQZGtWT1RjMnE4Nl93ZF9LdU1NQXBuQmxBZHIxc0kwMlFvYzAzaXE4N0Z0Z3NTZlRLc2RvcG5YN3VCa3ZIano0WUpJNzdFU2ttOFAtRUhqaWV5S1lB?oc=5",
@@ -125,16 +135,6 @@
       "kind": "detected",
       "regions": [],
       "source": "아산데일리"
-    },
-    {
-      "title": "국내 최대 규모 춘천 육묘장 토마토 모종 150만포기 폐기 ‘날벼락’ - 강원일보",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sU0ZGRngzLXgtUWhOWHBmb1FndjdUeFVXakxvRVB2Ymd5ZDZydjh1emJiYVZOaVRWQm9wNXptV25saXhrbmlaX051RkEtNF8xaHluNDdkOGZ4bUE?oc=5",
-      "kind": "none",
-      "regions": [
-        "춘천"
-      ],
-      "source": "강원일보"
     },
     {
       "title": "전국 확산 토마토 바이러스..\"강원도 뚫렸다\" - G1방송",
