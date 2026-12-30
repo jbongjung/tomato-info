@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 05:58 KST",
+  "updated_at": "2026-12-31 08:50 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -280,16 +280,6 @@
   ],
   "news": [
     {
-      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
-      "date": "2026-12-30",
-      "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kSWxvNXQ3cmZoMlZVUjFLb2JVdVJEM2lqY1k2TUFsRThBZ3ZvZXkwZDRQUldoWF9PdWpIYmZsUWpVWGoyeHNKYkxkSG1yOEtBQjVoU2stWXJWRnNESEcycWRobzRfOWtoNmJSLQ?oc=5",
       "date": "2026-12-30",
@@ -297,6 +287,16 @@
       "regions": [],
       "provinces": [],
       "kind": "none",
+      "is_alert": false
+    },
+    {
+      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
+      "date": "2026-12-30",
+      "source": "농축유통신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
       "is_alert": false
     },
     {

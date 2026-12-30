@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-31 05:58 KST",
+  "updated_at": "2026-12-31 08:50 KST",
   "gangwon_detected": [],
   "virus_news": [
-    {
-      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "농축유통신문"
-    },
     {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
       "date": "2026-12-30",
@@ -17,6 +9,14 @@
       "kind": "none",
       "regions": [],
       "source": "농수축산신문"
+    },
+    {
+      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "농축유통신문"
     },
     {
       "title": "충남 토마토 바이러스 비상…피해 농가 보상 점검 - 충남내포뉴스",
