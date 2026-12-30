@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 21:40 KST",
+  "updated_at": "2026-12-31 02:23 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -17,6 +17,14 @@
       "kind": "none",
       "regions": [],
       "source": "농수축산신문"
+    },
+    {
+      "title": "충남 토마토 바이러스 비상…피해 농가 보상 점검 - 충남내포뉴스",
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9rTnlEdzR1R2dwM3ZzZ2RTcmdKVndTdzZVOWFXNGZfWlo2RVlyOUFRa2tYWFdvTXFGSFFXMXpFMVpGVnNscW9BU3RUZWdVTkptSEV1RjVOQWEtWVZWTTZGVzZYUnZNU294VnNoRkl3?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "충남내포뉴스"
     },
     {
       "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
@@ -163,23 +171,15 @@
         "철원"
       ],
       "source": "시사일보"
-    },
-    {
-      "title": "농진청, 토마토 바이러스 확진 육묘장 파종 전 종자검사 강화 - 전북도민일보",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVE5iYVVTMFZrdWU5VzVTdEJoWldxdU5UMUxXUXdpN0g1RlJFVzlvMEZBNUxKLWlkVENyVlZwcjY4MGN5Nk5rZ3FNRXFubjlPdGxUalF5amlYcXAwRHI3R29rY0FET1JVR0djeUNyTnpmZk9LaS1zNHNyRlBvM1hldkgweFN6dw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "전북도민일보"
     }
   ],
   "price": {
-    "trade_date": "2026-12-29",
+    "trade_date": "2026-12-30",
     "market": "부산 반여도매시장",
     "variety": "찰토마토 5kg",
-    "avg": 16738,
-    "prev_date": "2026-12-28",
-    "prev_avg": 15930,
-    "pct": 5.1
+    "avg": 17610,
+    "prev_date": "2026-12-29",
+    "prev_avg": 16738,
+    "pct": 5.2
   }
 }

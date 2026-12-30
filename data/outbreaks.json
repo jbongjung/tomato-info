@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30 21:40 KST",
+  "updated_at": "2026-12-31 02:23 KST",
   "new_detected_count": 1,
-  "new_watch_count": 4,
+  "new_watch_count": 3,
   "stages": [
     {
       "date": "2026.10 중순",
@@ -156,8 +156,8 @@
       ]
     },
     {
-      "date": "2026.12.30 (최신)",
-      "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(철원, 춘천, 경주, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
+      "date": "2026.12.31 (최신)",
+      "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(철원, 춘천, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
       "points": [
         {
           "name": "전북 김제",
@@ -252,18 +252,6 @@
           "news_link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TMjdFaDJKZmtTZGZtdkI3QXYtbGhBM29ISGdmVFdweldZbkx1Unl6cHdQNk9VY0NsSnJXWjhlZVdvUmJVY0RyNzRqUUJJUkZzYV9wTEdIek9BTnhHRk1GcW9IN3JZbWc?oc=5"
         },
         {
-          "name": "경북 경주 (예방·차단 보도)",
-          "lat": 35.8562,
-          "lng": 129.2247,
-          "radius": 12000,
-          "type": "watch",
-          "desc": "[2026-12-11] 예방·차단 보도 (확진 아님): 경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화...",
-          "region": "경주",
-          "news_title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화",
-          "news_date": "2026-12-11",
-          "news_link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5"
-        },
-        {
           "name": "경북 예천 (예방·차단 보도)",
           "lat": 36.6574,
           "lng": 128.4524,
@@ -298,6 +286,18 @@
       "provinces": [],
       "kind": "none",
       "is_alert": false
+    },
+    {
+      "title": "충남 토마토 바이러스 비상…피해 농가 보상 점검 - 충남내포뉴스",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9rTnlEdzR1R2dwM3ZzZ2RTcmdKVndTdzZVOWFXNGZfWlo2RVlyOUFRa2tYWFdvTXFGSFFXMXpFMVpGVnNscW9BU3RUZWdVTkptSEV1RjVOQWEtWVZWTTZGVzZYUnZNU294VnNoRkl3?oc=5",
+      "date": "2026-12-30",
+      "source": "충남내포뉴스",
+      "regions": [],
+      "provinces": [
+        "충남"
+      ],
+      "kind": "detected",
+      "is_alert": true
     },
     {
       "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
@@ -616,18 +616,6 @@
       "provinces": [],
       "kind": "detected",
       "is_alert": true
-    },
-    {
-      "title": "경주시, 토마토 바이러스 유입 차단 위해 산지유통센터 방역 강화 - 농민신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKQmp2MV9mSnRtNHFyeUs2LVNWbVp2SXFnQnlCU3pwX0Vvc3RpdV9md09pMUQ1bkl2REFMYzdXS3FYSUhlN0JoNngwWTRBSmdNZmRoeDNXS05mUQ?oc=5",
-      "date": "2026-12-11",
-      "source": "농민신문",
-      "regions": [
-        "경주"
-      ],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
     },
     {
       "title": "토마토 바이러스 전국 확산…예천군, 유입 차단 나서 - 한국농어민신문",
