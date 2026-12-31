@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-31 08:50 KST",
+  "updated_at": "2026-12-31 12:58 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1vMWFJY2M4WDR3SlRhR3lvZHEwcllRbHVod1lrQ25iSEUzRUZoVXg2UWN1ZnM5cWIwV2F2ZlVIRDRDb0ZEWER0MlBuaTdiaFd2dGszVEEwU2o5eFUteTlWeXJNY3hVd3JjeTJSZw?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "농업인신문"
+    },
     {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
       "date": "2026-12-30",
@@ -163,16 +171,6 @@
       "kind": "detected",
       "regions": [],
       "source": "전북도민일보"
-    },
-    {
-      "title": "토마토갈색주름과실바이러스 확산 우려에 춘천시 농업인 대상 교육 연기 - 강원도민일보",
-      "date": "2026-12-22",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TMjdFaDJKZmtTZGZtdkI3QXYtbGhBM29ISGdmVFdweldZbkx1Unl6cHdQNk9VY0NsSnJXWjhlZVdvUmJVY0RyNzRqUUJJUkZzYV9wTEdIek9BTnhHRk1GcW9IN3JZbWc?oc=5",
-      "kind": "watch",
-      "regions": [
-        "춘천"
-      ],
-      "source": "강원도민일보"
     }
   ],
   "price": {
