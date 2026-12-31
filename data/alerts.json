@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 12:58 KST",
+  "updated_at": "2026-12-31 15:57 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,20 +19,20 @@
       "source": "농수축산신문"
     },
     {
-      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "농축유통신문"
-    },
-    {
       "title": "충남 토마토 바이러스 비상…피해 농가 보상 점검 - 충남내포뉴스",
       "date": "2026-12-30",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9rTnlEdzR1R2dwM3ZzZ2RTcmdKVndTdzZVOWFXNGZfWlo2RVlyOUFRa2tYWFdvTXFGSFFXMXpFMVpGVnNscW9BU3RUZWdVTkptSEV1RjVOQWEtWVZWTTZGVzZYUnZNU294VnNoRkl3?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "충남내포뉴스"
+    },
+    {
+      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "농축유통신문"
     },
     {
       "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
@@ -129,14 +129,6 @@
       "source": "경찰연합신문"
     },
     {
-      "title": "충남도 농업기술원, 토마토 바이러스 대응 상황 점검 - 누리일보",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBma29xWHVQZGtWT1RjMnE4Nl93ZF9LdU1NQXBuQmxBZHIxc0kwMlFvYzAzaXE4N0Z0Z3NTZlRLc2RvcG5YN3VCa3ZIano0WUpJNzdFU2ttOFAtRUhqaWV5S1lB?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "누리일보"
-    },
-    {
       "title": "철원군, 토마토 바이러스 차단 총력…방역 수칙 준수 농가 당부 - 연합뉴스",
       "date": "2026-12-23",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UaW1KVUlDMHRhMmhsQUNOblhPd3N3S2g3LUhTQ2M1NmJtVjBSRDdsdVYxMmQ1WDVHdXZHdHpVY2pQazh4aDdqMUotNEdyakhQZ2hKaHRrOVBOWknSAWBBVV95cUxOQVI0LXJ3emZXU0NGSmwxQ25aVGkzRTA1N2kycEtubDBPeW9vYjVqSUtROUtYdkJIMzNJVjRaNS1MOGFJallSQ2pjQ2h5RDZSTFMwcWgyYXNwVHpiU25XeWk?oc=5",
@@ -171,6 +163,14 @@
       "kind": "detected",
       "regions": [],
       "source": "전북도민일보"
+    },
+    {
+      "title": "농진청 토마토 바이러스 차단 강화…시설·종자 검사 추가 - 전민일보",
+      "date": "2026-12-23",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Xb3ZJSFdSRFhDRUw0TlYyN19ISXdUVDVfaWxzZmVqNmRtMnV6SmRIX3BBaHIwODdSZzZIYnQ1N1d0T0JQMjRYTVg4T1FOZmpxb2V5R1FmanRkWUJueHUyNXRLYjNqcmdYaUFRVg?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "전민일보"
     }
   ],
   "price": {
