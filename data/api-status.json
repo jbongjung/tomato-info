@@ -1,9 +1,9 @@
 {
-  "checked_at": "2027-01-01 06:37 KST",
+  "checked_at": "2027-01-01 19:04 KST",
   "kat_sale": "down",
   "recent": {
     "alive": false,
-    "elapsed_sec": 90.0,
+    "elapsed_sec": 90.1,
     "error": "HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B552845/recent/price?serviceKey=***&returnType=json&pageNo=1&numOfRows=10&cond%5Bitem_cd%3A%3AEQ%5D=225 (Caused b"
   }
 }

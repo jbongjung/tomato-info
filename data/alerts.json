@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 15:11 KST",
+  "updated_at": "2027-01-01 19:06 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -11,12 +11,20 @@
       "source": "농축유통신문"
     },
     {
-      "title": "토마토바이러스 방제 농가에 손실보상금 우선 지급 시작 - 한국농정신문",
+      "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진경제",
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5UmN5NlhSX0pYdUlZSlNHVHRBemozVEdyNUxBSEpEZ0xrX2tranlZcXZ2S2RUcUxJYmJmc3d0SDcyaDd0d2lXQUZ5SElScGtobHMwdV94aWoxWkNfczlkOG1MdGpZeWZ3Uk95dA?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "프리진경제"
+    },
+    {
+      "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
       "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeXhCZkJDempIQnR1M0pBV0pLamtnYVFUOUJ6ZUdZVVpUWFhjQlhnLVVMX09yQzJsWGhoVF9LNGRrUnpQbGNSLWM3ajQ2a2hLbDVBTWJTVnI3TWFOV0cyejNLaVgxMnfSAWtBVV95cUxOOVctT1hEdmdWczJvbkttRkNKUHJEdGNlUnduVUFBNktMRXg3NlAyckFHQ3NKNXZPNllYd1ZBOVJiRUJFdEFvMmtMV1Q1V1FTc3I1Q1daTlI1M1lhdWlRZV8yTmxMaUtvR3dNOA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mMmJYSmdPRW5VZGlMRXZZWTZNdzBGSmtsNzZvQ3dTbnFEVG1vQkswaHlrcFk1UVNRa2VTcDZXVVVjNURudmwzeTF3Vzk2eWZyVE9NWUtfWTVFRFEwaTRPSS1XYUVHdUhEUkI1WnJB?oc=5",
       "kind": "none",
       "regions": [],
-      "source": "한국농정신문"
+      "source": "농업인신문"
     },
     {
       "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
@@ -25,6 +33,14 @@
       "kind": "none",
       "regions": [],
       "source": "G1방송"
+    },
+    {
+      "title": "토마토바이러스 방제 농가에 손실보상금 우선 지급 시작 - 한국농정신문",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeXhCZkJDempIQnR1M0pBV0pLamtnYVFUOUJ6ZUdZVVpUWFhjQlhnLVVMX09yQzJsWGhoVF9LNGRrUnpQbGNSLWM3ajQ2a2hLbDVBTWJTVnI3TWFOV0cyejNLaVgxMnfSAWtBVV95cUxOOVctT1hEdmdWczJvbkttRkNKUHJEdGNlUnduVUFBNktMRXg3NlAyckFHQ3NKNXZPNllYd1ZBOVJiRUJFdEFvMmtMV1Q1V1FTc3I1Q1daTlI1M1lhdWlRZV8yTmxMaUtvR3dNOA?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "한국농정신문"
     },
     {
       "title": "경남 김해 대동농협, 토마토바이러스 예방 위한 농약물품 지원 - 농민신문",
@@ -43,14 +59,6 @@
       "kind": "none",
       "regions": [],
       "source": "부산일보"
-    },
-    {
-      "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
-      "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mMmJYSmdPRW5VZGlMRXZZWTZNdzBGSmtsNzZvQ3dTbnFEVG1vQkswaHlrcFk1UVNRa2VTcDZXVVVjNURudmwzeTF3Vzk2eWZyVE9NWUtfWTVFRFEwaTRPSS1XYUVHdUhEUkI1WnJB?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "농업인신문"
     },
     {
       "title": "농촌진흥청, 토마토 바이러스 피해 농가 손실보상금 지급 속도 - 전라일보",
@@ -161,14 +169,6 @@
       "kind": "watch",
       "regions": [],
       "source": "당진신문"
-    },
-    {
-      "title": "농진청, 토마토 바이러스 재유입 차단 칼 뺐다 - 농축유통신문",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSlJqMklPeTAyNTNLMWRTcVpqNFFzcm40UVlsY0ptZDFCTm1ZU0RZbGdfWThqb3J2bVlBVmpZWU0yVng2ZXZOZ1lOb200ZWp1NUJnZUMyQ0UyY2taRk5EeUtLTXZfWFc1eEE?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "농축유통신문"
     }
   ],
   "price": {
