@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:37 KST",
+  "updated_at": "2027-01-01 15:11 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -11,20 +11,20 @@
       "source": "농축유통신문"
     },
     {
-      "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
-      "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ndlQ4SHJZRjQ5MGhQTFB1bjlaRWZmZVhRQ0txMlAwSkoxem9LaHZEcDdSZDN1dE8tcFEwRVFuQlBiZUlWcDVLQ3puMTNTVXlOMFB4OXZEM1FNXzRlTXRITDV1emtkTFlvcTlubGZCNWNSUlRFa2swUVd3?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "G1방송"
-    },
-    {
       "title": "토마토바이러스 방제 농가에 손실보상금 우선 지급 시작 - 한국농정신문",
       "date": "2026-12-31",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeXhCZkJDempIQnR1M0pBV0pLamtnYVFUOUJ6ZUdZVVpUWFhjQlhnLVVMX09yQzJsWGhoVF9LNGRrUnpQbGNSLWM3ajQ2a2hLbDVBTWJTVnI3TWFOV0cyejNLaVgxMnfSAWtBVV95cUxOOVctT1hEdmdWczJvbkttRkNKUHJEdGNlUnduVUFBNktMRXg3NlAyckFHQ3NKNXZPNllYd1ZBOVJiRUJFdEFvMmtMV1Q1V1FTc3I1Q1daTlI1M1lhdWlRZV8yTmxMaUtvR3dNOA?oc=5",
       "kind": "none",
       "regions": [],
       "source": "한국농정신문"
+    },
+    {
+      "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ndlQ4SHJZRjQ5MGhQTFB1bjlaRWZmZVhRQ0txMlAwSkoxem9LaHZEcDdSZDN1dE8tcFEwRVFuQlBiZUlWcDVLQ3puMTNTVXlOMFB4OXZEM1FNXzRlTXRITDV1emtkTFlvcTlubGZCNWNSUlRFa2swUVd3?oc=5",
+      "kind": "none",
+      "regions": [],
+      "source": "G1방송"
     },
     {
       "title": "경남 김해 대동농협, 토마토바이러스 예방 위한 농약물품 지원 - 농민신문",
