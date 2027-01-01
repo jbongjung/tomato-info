@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 22:40 KST",
+  "updated_at": "2027-01-02 03:35 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -11,17 +11,17 @@
       "source": "농축유통신문"
     },
     {
-      "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진경제",
+      "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진뉴스",
       "date": "2027-01-01",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5UmN5NlhSX0pYdUlZSlNHVHRBemozVEdyNUxBSEpEZ0xrX2tranlZcXZ2S2RUcUxJYmJmc3d0SDcyaDd0d2lXQUZ5SElScGtobHMwdV94aWoxWkNfczlkOG1MdGpZeWZ3Uk95dA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84dVFYNzNnZlgtZ2ZLTk95c2NGX0l0N1BxOTJSRFhORkJmdm1wZW5YMFdweDBIaVhieGFOMXgxMmJ1TUZDVEFiYXZvRmItZ3ptUnQwUnRxOE5mWC1xdktERGZ3UEN5SXdZUzlNekZLMA?oc=5",
       "kind": "detected",
       "regions": [],
-      "source": "프리진경제"
+      "source": "프리진뉴스"
     },
     {
       "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
       "date": "2027-01-01",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB1UTVpN3N4aVRrOUN4bTc3WjdDcHBiSjBHQzd6TGFENHpRWWdPVnFRRU01bko5N0MxMzVN?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE12U0hZUFpxdDV5bHZsaENWSml1Z0JvOTc4clJHcjFXMTltSVJVUGJOdmdCRmlhSWxUNXFUWU8tbllCQQ?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "식약일보"

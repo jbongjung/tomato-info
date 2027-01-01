@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 22:40 KST",
+  "updated_at": "2027-01-02 03:35 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -156,7 +156,7 @@
       ]
     },
     {
-      "date": "2027.01.01 (최신)",
+      "date": "2027.01.02 (최신)",
       "summary": "뉴스에서 신규 발생 언급 지역(전주)이 감지되었습니다. 실제 확진 여부는 기사 링크에서 확인하세요. 예방·차단 보도가 나온 지역(김해, 철원, 춘천, 예천)은 노란 원으로 표시했습니다 (확진 아님).",
       "points": [
         {
@@ -290,10 +290,10 @@
       "is_alert": true
     },
     {
-      "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진경제",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5UmN5NlhSX0pYdUlZSlNHVHRBemozVEdyNUxBSEpEZ0xrX2tranlZcXZ2S2RUcUxJYmJmc3d0SDcyaDd0d2lXQUZ5SElScGtobHMwdV94aWoxWkNfczlkOG1MdGpZeWZ3Uk95dA?oc=5",
+      "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진뉴스",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84dVFYNzNnZlgtZ2ZLTk95c2NGX0l0N1BxOTJSRFhORkJmdm1wZW5YMFdweDBIaVhieGFOMXgxMmJ1TUZDVEFiYXZvRmItZ3ptUnQwUnRxOE5mWC1xdktERGZ3UEN5SXdZUzlNekZLMA?oc=5",
       "date": "2027-01-01",
-      "source": "프리진경제",
+      "source": "프리진뉴스",
       "regions": [],
       "provinces": [
         "충남",
@@ -304,7 +304,7 @@
     },
     {
       "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB1UTVpN3N4aVRrOUN4bTc3WjdDcHBiSjBHQzd6TGFENHpRWWdPVnFRRU01bko5N0MxMzVN?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE12U0hZUFpxdDV5bHZsaENWSml1Z0JvOTc4clJHcjFXMTltSVJVUGJOdmdCRmlhSWxUNXFUWU8tbllCQQ?oc=5",
       "date": "2027-01-01",
       "source": "식약일보",
       "regions": [],
