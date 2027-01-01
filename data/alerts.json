@@ -1,7 +1,15 @@
 {
-  "updated_at": "2027-01-01 11:14 KST",
+  "updated_at": "2027-01-01 11:37 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "토마토 바이러스 피해 농가 손실보상금 우선 지급 - 농축유통신문",
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE10VEJwUkh2VGlXTHozSDRTQV93WkF2NjliTzF1NW93WnoyOTJZM2dOSUxYdWFYZ0xEazhEY1YwMGNFcDRKT3ZqUXBqRzF6QUxpcnBfNW1NNGZEQlFPUUpiWWtxZGVDdDFE?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "농축유통신문"
+    },
     {
       "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
       "date": "2026-12-31",
@@ -61,14 +69,6 @@
       "source": "https://www.ppss.kr/"
     },
     {
-      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
-      "kind": "watch",
-      "regions": [],
-      "source": "농축유통신문"
-    },
-    {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
       "date": "2026-12-30",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kSWxvNXQ3cmZoMlZVUjFLb2JVdVJEM2lqY1k2TUFsRThBZ3ZvZXkwZDRQUldoWF9PdWpIYmZsUWpVWGoyeHNKYkxkSG1yOEtBQjVoU2stWXJWRnNESEcycWRobzRfOWtoNmJSLQ?oc=5",
@@ -83,6 +83,14 @@
       "kind": "detected",
       "regions": [],
       "source": "충남내포뉴스"
+    },
+    {
+      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
+      "date": "2026-12-30",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "농축유통신문"
     },
     {
       "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
@@ -161,16 +169,6 @@
       "kind": "watch",
       "regions": [],
       "source": "농축유통신문"
-    },
-    {
-      "title": "철원군, 토마토 바이러스 차단 총력…방역 수칙 준수 농가 당부 - 연합뉴스",
-      "date": "2026-12-23",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UaW1KVUlDMHRhMmhsQUNOblhPd3N3S2g3LUhTQ2M1NmJtVjBSRDdsdVYxMmQ1WDVHdXZHdHpVY2pQazh4aDdqMUotNEdyakhQZ2hKaHRrOVBOWknSAWBBVV95cUxOQVI0LXJ3emZXU0NGSmwxQ25aVGkzRTA1N2kycEtubDBPeW9vYjVqSUtROUtYdkJIMzNJVjRaNS1MOGFJallSQ2pjQ2h5RDZSTFMwcWgyYXNwVHpiU25XeWk?oc=5",
-      "kind": "watch",
-      "regions": [
-        "철원"
-      ],
-      "source": "연합뉴스"
     }
   ],
   "price": {

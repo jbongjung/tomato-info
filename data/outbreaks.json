@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:14 KST",
+  "updated_at": "2027-01-01 11:37 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -280,6 +280,16 @@
   ],
   "news": [
     {
+      "title": "토마토 바이러스 피해 농가 손실보상금 우선 지급 - 농축유통신문",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE10VEJwUkh2VGlXTHozSDRTQV93WkF2NjliTzF1NW93WnoyOTJZM2dOSUxYdWFYZ0xEazhEY1YwMGNFcDRKT3ZqUXBqRzF6QUxpcnBfNW1NNGZEQlFPUUpiWWtxZGVDdDFE?oc=5",
+      "date": "2027-01-01",
+      "source": "농축유통신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ndlQ4SHJZRjQ5MGhQTFB1bjlaRWZmZVhRQ0txMlAwSkoxem9LaHZEcDdSZDN1dE8tcFEwRVFuQlBiZUlWcDVLQ3puMTNTVXlOMFB4OXZEM1FNXzRlTXRITDV1emtkTFlvcTlubGZCNWNSUlRFa2swUVd3?oc=5",
       "date": "2026-12-31",
@@ -354,16 +364,6 @@
       "is_alert": true
     },
     {
-      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
-      "date": "2026-12-30",
-      "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kSWxvNXQ3cmZoMlZVUjFLb2JVdVJEM2lqY1k2TUFsRThBZ3ZvZXkwZDRQUldoWF9PdWpIYmZsUWpVWGoyeHNKYkxkSG1yOEtBQjVoU2stWXJWRnNESEcycWRobzRfOWtoNmJSLQ?oc=5",
       "date": "2026-12-30",
@@ -384,6 +384,16 @@
       ],
       "kind": "detected",
       "is_alert": true
+    },
+    {
+      "title": "토마토바이러스 공적 방제·농가 지원 상황 점검 - 농축유통신문",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHWHVvUWhLMXRsbUNLMW9LaDlfcFFxNzJVV3NQUkU0Uml2eGM5QTNhUXNUWnRMSmFyQkpsYkhSc3RjVWZRMnVQMkd1ZFFZblR4ZUNwSWpjTXVyV3REM2FmVEh4anFTSnBjWnc?oc=5",
+      "date": "2026-12-30",
+      "source": "농축유통신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "watch",
+      "is_alert": false
     },
     {
       "title": "[속보] 부여 토마토 바이러스 확산… 정부 컨트롤타워 부재·전문성 부족 ‘도마 위’ - 엔지오충청",
@@ -582,16 +592,6 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
       "date": "2026-12-18",
       "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
-      "date": "2026-12-18",
-      "source": "농수축산신문",
       "regions": [],
       "provinces": [],
       "kind": "none",
