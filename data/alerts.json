@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 19:20 KST",
+  "updated_at": "2027-01-01 22:40 KST",
   "gangwon_detected": [],
   "virus_news": [
     {
@@ -19,20 +19,20 @@
       "source": "프리진경제"
     },
     {
-      "title": "토마토갈색주름과실바이러스, 바이러스 재유입 차단 강화 - 농업인신문",
-      "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ISHFyeFNPMGhQU1ZJdnBlODFXV3dUZkJsZEk4N2ZaWXVxVXNYNkdPbk9SVmloVXoxeEtLRng0S0pUYUZhVWQ0dEZGR3hBTGNHZk53cnRmU1pZQ3Q2bmZQTG1mMFh5c2ctOWE1dVl3?oc=5",
-      "kind": "watch",
+      "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB1UTVpN3N4aVRrOUN4bTc3WjdDcHBiSjBHQzd6TGFENHpRWWdPVnFRRU01bko5N0MxMzVN?oc=5",
+      "kind": "detected",
       "regions": [],
-      "source": "농업인신문"
+      "source": "식약일보"
     },
     {
-      "title": "토마토바이러스 방제 농가에 손실보상금 우선 지급 시작 - 한국농정신문",
+      "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
       "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeXhCZkJDempIQnR1M0pBV0pLamtnYVFUOUJ6ZUdZVVpUWFhjQlhnLVVMX09yQzJsWGhoVF9LNGRrUnpQbGNSLWM3ajQ2a2hLbDVBTWJTVnI3TWFOV0cyejNLaVgxMnfSAWtBVV95cUxOOVctT1hEdmdWczJvbkttRkNKUHJEdGNlUnduVUFBNktMRXg3NlAyckFHQ3NKNXZPNllYd1ZBOVJiRUJFdEFvMmtMV1Q1V1FTc3I1Q1daTlI1M1lhdWlRZV8yTmxMaUtvR3dNOA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mMmJYSmdPRW5VZGlMRXZZWTZNdzBGSmtsNzZvQ3dTbnFEVG1vQkswaHlrcFk1UVNRa2VTcDZXVVVjNURudmwzeTF3Vzk2eWZyVE9NWUtfWTVFRFEwaTRPSS1XYUVHdUhEUkI1WnJB?oc=5",
       "kind": "none",
       "regions": [],
-      "source": "한국농정신문"
+      "source": "농업인신문"
     },
     {
       "title": "허영 의원, 도내 첫 ‘토마토 바이러스’ 대책 마련 촉구 - G1방송",
@@ -75,14 +75,6 @@
       "kind": "detected",
       "regions": [],
       "source": "https://www.ppss.kr/"
-    },
-    {
-      "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
-      "date": "2026-12-31",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mMmJYSmdPRW5VZGlMRXZZWTZNdzBGSmtsNzZvQ3dTbnFEVG1vQkswaHlrcFk1UVNRa2VTcDZXVVVjNURudmwzeTF3Vzk2eWZyVE9NWUtfWTVFRFEwaTRPSS1XYUVHdUhEUkI1WnJB?oc=5",
-      "kind": "none",
-      "regions": [],
-      "source": "농업인신문"
     },
     {
       "title": "토마토갈색주름과실바이러스, 진단키트부터 개발해야 - 농수축산신문",
@@ -161,6 +153,14 @@
       "kind": "none",
       "regions": [],
       "source": "시사매거진"
+    },
+    {
+      "title": "농진청, 토마토 바이러스 재유입 차단 칼 뺐다 - 농축유통신문",
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jSlJqMklPeTAyNTNLMWRTcVpqNFFzcm40UVlsY0ptZDFCTm1ZU0RZbGdfWThqb3J2bVlBVmpZWU0yVng2ZXZOZ1lOb200ZWp1NUJnZUMyQ0UyY2taRk5EeUtLTXZfWFc1eEE?oc=5",
+      "kind": "watch",
+      "regions": [],
+      "source": "농축유통신문"
     },
     {
       "title": "“토마토 바이러스 재유입 막는다”…확진 육묘장에 종자 검사 추가 - 농민신문",
