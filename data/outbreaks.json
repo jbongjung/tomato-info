@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 07:00 KST",
+  "updated_at": "2027-01-01 11:14 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -290,6 +290,16 @@
       "is_alert": false
     },
     {
+      "title": "토마토바이러스 방제 농가에 손실보상금 우선 지급 시작 - 한국농정신문",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xeXhCZkJDempIQnR1M0pBV0pLamtnYVFUOUJ6ZUdZVVpUWFhjQlhnLVVMX09yQzJsWGhoVF9LNGRrUnpQbGNSLWM3ajQ2a2hLbDVBTWJTVnI3TWFOV0cyejNLaVgxMnfSAWtBVV95cUxOOVctT1hEdmdWczJvbkttRkNKUHJEdGNlUnduVUFBNktMRXg3NlAyckFHQ3NKNXZPNllYd1ZBOVJiRUJFdEFvMmtMV1Q1V1FTc3I1Q1daTlI1M1lhdWlRZV8yTmxMaUtvR3dNOA?oc=5",
+      "date": "2026-12-31",
+      "source": "한국농정신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "경남 김해 대동농협, 토마토바이러스 예방 위한 농약물품 지원 - 농민신문",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9VdklBYnNfOW1jb2dnSFBnZmhGa25aUk1oU2Q2R2s0Y0ZOczNJNUphNW52OHMzR253MTJvZmVjLXdjSlJYcW9hdFFUNlFKQUdWYW1IYmh2WXBDUQ?oc=5",
       "date": "2026-12-31",
@@ -315,7 +325,7 @@
     },
     {
       "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1vMWFJY2M4WDR3SlRhR3lvZHEwcllRbHVod1lrQ25iSEUzRUZoVXg2UWN1ZnM5cWIwV2F2ZlVIRDRDb0ZEWER0MlBuaTdiaFd2dGszVEEwU2o5eFUteTlWeXJNY3hVd3JjeTJSZw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1mMmJYSmdPRW5VZGlMRXZZWTZNdzBGSmtsNzZvQ3dTbnFEVG1vQkswaHlrcFk1UVNRa2VTcDZXVVVjNURudmwzeTF3Vzk2eWZyVE9NWUtfWTVFRFEwaTRPSS1XYUVHdUhEUkI1WnJB?oc=5",
       "date": "2026-12-31",
       "source": "농업인신문",
       "regions": [],
@@ -474,18 +484,6 @@
       "source": "농축유통신문",
       "regions": [],
       "provinces": [],
-      "kind": "watch",
-      "is_alert": false
-    },
-    {
-      "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1QTHZiU3dWOWFFUzZUbW9Kdk5jejNkZ2dWU3BHNzdWUnZaV0VvZkg1OWREajZicUZWZDdyS3hGZnU1SEhZQkItT1hBWTdnOEY2anBUOQ?oc=5",
-      "date": "2026-12-24",
-      "source": "굿뉴스365",
-      "regions": [],
-      "provinces": [
-        "충남"
-      ],
       "kind": "watch",
       "is_alert": false
     },
