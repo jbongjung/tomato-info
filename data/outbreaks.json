@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 17:45 KST",
+  "updated_at": "2027-01-02 21:41 KST",
   "new_detected_count": 1,
   "new_watch_count": 4,
   "stages": [
@@ -280,20 +280,23 @@
   ],
   "news": [
     {
+      "title": "'토마토 바이러스' 전국 729농가 강타…피해 큰 익산·부여 '손실보상금' 우선 지급 - 프레시안",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAxdGpMN3p4bzdTNVZoenc1bGFNR3NZRU52YlBwNkxDMFRKLVdwWmhlT0QzQTl3NzMtTmFkbmZZTlR2bGU1M3J2YnROMzhnWjFKTkhYOEU0VThmRVExSWpSOGZuNFdXUHVLbVdF?oc=5",
+      "date": "2027-01-02",
+      "source": "프레시안",
+      "regions": [
+        "익산",
+        "부여"
+      ],
+      "provinces": [],
+      "kind": "none",
+      "is_alert": false
+    },
+    {
       "title": "토마토 바이러스 피해 농가 손실보상금 우선 지급 - 농축유통신문",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE10VEJwUkh2VGlXTHozSDRTQV93WkF2NjliTzF1NW93WnoyOTJZM2dOSUxYdWFYZ0xEazhEY1YwMGNFcDRKT3ZqUXBqRzF6QUxpcnBfNW1NNGZEQlFPUUpiWWtxZGVDdDFE?oc=5",
       "date": "2027-01-01",
       "source": "농축유통신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "detected",
-      "is_alert": true
-    },
-    {
-      "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE12U0hZUFpxdDV5bHZsaENWSml1Z0JvOTc4clJHcjFXMTltSVJVUGJOdmdCRmlhSWxUNXFUWU8tbllCQQ?oc=5",
-      "date": "2027-01-01",
-      "source": "식약일보",
       "regions": [],
       "provinces": [],
       "kind": "detected",
@@ -309,6 +312,16 @@
         "충남",
         "전북"
       ],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
+      "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB1UTVpN3N4aVRrOUN4bTc3WjdDcHBiSjBHQzd6TGFENHpRWWdPVnFRRU01bko5N0MxMzVN?oc=5",
+      "date": "2027-01-01",
+      "source": "식약일보",
+      "regions": [],
+      "provinces": [],
       "kind": "detected",
       "is_alert": true
     },
@@ -499,10 +512,10 @@
       "is_alert": true
     },
     {
-      "title": "충남도, 토마토갈색주름과실바이러스 대응 상황 점검 - 당진신문",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBjLXVYcUNnOXVTemNMREJWRGVrel9RYlBpajhvWlpiSVhwOGFaekNKT0prTmcwX0JSYTM4RURNVzBoMmVRVDAxYnc1VWVjQ1FRa2lTRmpRdGpmblNTRWxSalRFR1VDcVI0?oc=5",
+      "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1QTHZiU3dWOWFFUzZUbW9Kdk5jejNkZ2dWU3BHNzdWUnZaV0VvZkg1OWREajZicUZWZDdyS3hGZnU1SEhZQkItT1hBWTdnOEY2anBUOQ?oc=5",
       "date": "2026-12-24",
-      "source": "당진신문",
+      "source": "굿뉴스365",
       "regions": [],
       "provinces": [
         "충남"
@@ -511,10 +524,10 @@
       "is_alert": false
     },
     {
-      "title": "충남도, 토마토 바이러스 대응 점검 - 굿뉴스365",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1QTHZiU3dWOWFFUzZUbW9Kdk5jejNkZ2dWU3BHNzdWUnZaV0VvZkg1OWREajZicUZWZDdyS3hGZnU1SEhZQkItT1hBWTdnOEY2anBUOQ?oc=5",
+      "title": "충남도, 토마토갈색주름과실바이러스 대응 상황 점검 - 당진신문",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1mQXRwR2Q3MTZnOUNCQU0xeW5BQzBGM3QyYmlSYi14akR6SEMyVWt2UU5FLWVWb0lNcHR0U1BWQ0IyWUZad1FITk1fX0VVWWtzOEdPWHpGb1lrdFZqVkEwdDhwUWlDU1dNSnc?oc=5",
       "date": "2026-12-24",
-      "source": "굿뉴스365",
+      "source": "당진신문",
       "regions": [],
       "provinces": [
         "충남"
@@ -613,20 +626,20 @@
       "is_alert": false
     },
     {
+      "title": "‘토마토바이러스’ 확진농가 손실보상금 연내 받는다 - 농민신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XVXgwRkljajExYWhNcy1nTldfZGppNmNvdGZRR0ZLUFdnZW5sSGVqTC1sX2hjY29ZYWlULXZjSTdPZ012V29xVFZwUGQ5eFZDU3ZOOEpnYXR2dw?oc=5",
+      "date": "2026-12-18",
+      "source": "농민신문",
+      "regions": [],
+      "provinces": [],
+      "kind": "detected",
+      "is_alert": true
+    },
+    {
       "title": "농진청, 토마토바이러스 농가 '손실보상금 지급 지침' 확정 - 연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNUDdqOE5MTXgwWTk2YVpDdTc3UU1QNTJOSWRnZl9ucFN3ME11MVNhSE4xMVVvTHFDMERDOGNRekpZV3oyQ3lhaXdycnhjT2FYR2V2ZUpIcFUxd3fSAWBBVV95cUxPV2JuaG0tSU5UTnFBVzdRUEkzUnpKZUg1ajVselBkWE12dXZteWRtWXhBSXVRMzl4TXFOYXBLOEhlTFQ3endRS002bXRHbTFIR0hFYkpWck83TjFZdnpkTVY?oc=5",
       "date": "2026-12-18",
       "source": "연합뉴스",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "토마토 바이러스 공적 방제 농가 ‘손실보상금 지급 기준’ 확정 - 농수축산신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3U1NYZ0dUWVhMbEJONzROWElqeUwxd0RuSGtGZzVzYzFja0VrMncwNEE0dWNvdzFWRENSd1pWSWFTUS1IWENyc1JzQ3l3b1Nvb3NjV1JsaDRUVUhTd3pNajB5aWNVNTI4SS1NbQ?oc=5",
-      "date": "2026-12-18",
-      "source": "농수축산신문",
       "regions": [],
       "provinces": [],
       "kind": "none",
@@ -647,16 +660,6 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1mS2lGZksxc3NLanZjdlRDU1JnMFhwV3QyUGdKU0NDVkhReGx6ZEltaDI0c3ZIM0VHMF84N2d2ZnJ0Tjl0amUtQ013R3ZQS2dON0ZBWndOdVpoQQ?oc=5",
       "date": "2026-12-16",
       "source": "농민신문",
-      "regions": [],
-      "provinces": [],
-      "kind": "none",
-      "is_alert": false
-    },
-    {
-      "title": "‘토마토 바이러스병’ 청정화의 조건 - 한국농어민신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzV0tuVlpZd3RGaTdPR0E5UE80a3RKTU9Xa2dJV3c0bE5FeUlqSDhaLUMxT2NXVERvdDhfaXB5WHhzQWRoYk1mQTNWUnJkWGN1RFJEbWNLTlBTbTF6U0oxS0ZzaTltbV8xUkVCRg?oc=5",
-      "date": "2026-12-15",
-      "source": "한국농어민신문",
       "regions": [],
       "provinces": [],
       "kind": "none",

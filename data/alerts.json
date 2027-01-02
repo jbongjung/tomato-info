@@ -1,7 +1,18 @@
 {
-  "updated_at": "2027-01-02 17:45 KST",
+  "updated_at": "2027-01-02 21:41 KST",
   "gangwon_detected": [],
   "virus_news": [
+    {
+      "title": "'토마토 바이러스' 전국 729농가 강타…피해 큰 익산·부여 '손실보상금' 우선 지급 - 프레시안",
+      "date": "2027-01-02",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAxdGpMN3p4bzdTNVZoenc1bGFNR3NZRU52YlBwNkxDMFRKLVdwWmhlT0QzQTl3NzMtTmFkbmZZTlR2bGU1M3J2YnROMzhnWjFKTkhYOEU0VThmRVExSWpSOGZuNFdXUHVLbVdF?oc=5",
+      "kind": "none",
+      "regions": [
+        "부여",
+        "익산"
+      ],
+      "source": "프레시안"
+    },
     {
       "title": "토마토 바이러스 피해 농가 손실보상금 우선 지급 - 농축유통신문",
       "date": "2027-01-01",
@@ -11,20 +22,20 @@
       "source": "농축유통신문"
     },
     {
-      "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
-      "date": "2027-01-01",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE12U0hZUFpxdDV5bHZsaENWSml1Z0JvOTc4clJHcjFXMTltSVJVUGJOdmdCRmlhSWxUNXFUWU8tbllCQQ?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "식약일보"
-    },
-    {
       "title": "방울토마토 모종 대란...충남·전북 육묘장 각 7곳서 갈색주름과실바이러스 확진 - 프리진뉴스",
       "date": "2027-01-01",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84dVFYNzNnZlgtZ2ZLTk95c2NGX0l0N1BxOTJSRFhORkJmdm1wZW5YMFdweDBIaVhieGFOMXgxMmJ1TUZDVEFiYXZvRmItZ3ptUnQwUnRxOE5mWC1xdktERGZ3UEN5SXdZUzlNekZLMA?oc=5",
       "kind": "detected",
       "regions": [],
       "source": "프리진뉴스"
+    },
+    {
+      "title": "토마토 바이러스 피해농가 보상금 풀린다…1,020억 우선 지급 - 식약일보",
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB1UTVpN3N4aVRrOUN4bTc3WjdDcHBiSjBHQzd6TGFENHpRWWdPVnFRRU01bko5N0MxMzVN?oc=5",
+      "kind": "detected",
+      "regions": [],
+      "source": "식약일보"
     },
     {
       "title": "토마토 바이러스 확산…종자업계 공동 대응 - 농업인신문",
@@ -161,14 +172,6 @@
       "kind": "watch",
       "regions": [],
       "source": "농축유통신문"
-    },
-    {
-      "title": "“토마토 바이러스 재유입 막는다”…확진 육묘장에 종자 검사 추가 - 농민신문",
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CSlNFUlJmUnFLcWlib3BlZ2E4TzFPLVRmRlhTSjREb3JEV3B6T0E3XzQtNTdfSVZ4aU0ybnhuZW5uMk8tcDZVa3ZvUGE0SFhMZFNUZkxPRW9jZw?oc=5",
-      "kind": "detected",
-      "regions": [],
-      "source": "농민신문"
     }
   ],
   "price": {
